@@ -1,0 +1,20 @@
+{
+	"values": {
+		"dragonsurvival:entropy_ice_dragon": {
+			"effects": [
+				{
+					"duration": 400,
+					"effect": "dragonsurvival:cave_fire"
+				},
+				{
+					"duration": 400,
+					"effect": "dragonsurvival:sturdy_skin"
+				}
+			],
+			"payment_data": {
+				"duration_multiplier": 30,
+				"experience_cost": 60
+			}
+		}
+	}
+}

@@ -1,0 +1,23 @@
+{
+	"species": "dragonsurvival:entropy_ice_dragon",
+	"stage": "dragonsurvival:ancient",
+	"model": "dragonsurvival:dragon_model",
+	"parts": {
+		"base": "base_5",
+		"bottom": "bottom_2",
+		"eyes": "eyes_51",
+		"horns": "horns_4",
+		"spikes": "spikes_9",
+		"claws": "claw_2",
+		"teeth": "teeth_2",
+		"magic": "sea_magic_6",
+		"extra": "sea_extra_wings_6",
+		"extra1": "sea_extra_tail_3",
+		"extra2": "all_extra_3",
+		"extra3": "sea_extra_wings_5",
+		"extra4": "sea_extra_wings_11",
+		"extra5": "sea_extra_3",
+		"extra6": "sea_extra_wings_8",
+		"extra7": "all_extra_1"
+	}
+}

@@ -1,0 +1,78 @@
+{
+    "actions": [
+        {
+            "target_selection": {
+                "target_type": "dragonsurvival:self",
+                "applied_effects": {
+                    "entity_effect": [
+                        {
+                            "effect_type": "dragonsurvival:projectile",
+                            "number_of_projectiles": 1.0,
+                            "projectile_data": "dragonsurvival:ball_lightning",
+                            "speed": 3,
+                            "target_direction": {
+                                "direction": "looking_at"
+                            }
+                        }
+                    ],
+                    "target_conditions": {
+                        "condition": "minecraft:entity_properties",
+                        "entity": "this",
+                        "predicate": {
+                            "type_specific": {
+                                "type": "dragonsurvival:entity_check_predicate",
+                                "check_for": "living_entity"
+                            }
+                        }
+                    },
+                    "targeting_mode": "all"
+                }
+            }
+        }
+    ],
+    "activation": {
+        "activation_type": "dragonsurvival:simple",
+        "animations": {
+            "start_and_charging": {
+                "animation_key": "spell_charge",
+                "layer": "BREATH",
+                "locks_neck": false,
+                "locks_tail": false,
+                "transition_length": 5
+            }
+        },
+        "cast_time": 6,
+        "cooldown": 200,
+        "initial_mana_cost": {
+            "type": "linear",
+            "base": 2,
+            "per_level_above_first": 1
+        }
+    },
+    "icon": {
+        "texture_entries": [
+            {
+                "from_level": 0,
+                "texture_resource": ""
+            }
+        ]
+    },
+    "upgrade": {
+        "upgrade_type": "dragonsurvival:dragon_growth",
+        "growth_requirement": {
+            "type": "lookup",
+            "values": [
+                0,
+                25,
+                40,
+                60
+            ],
+            "fallback": {
+                "type": "minecraft:linear",
+                "base": 15.0,
+                "per_level_above_first": 15.0
+            }
+        },
+        "maximum_level": 4
+    }
+}

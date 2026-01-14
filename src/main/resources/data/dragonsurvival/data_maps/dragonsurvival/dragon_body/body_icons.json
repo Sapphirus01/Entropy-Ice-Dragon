@@ -1,0 +1,19 @@
+{
+	"values": {
+		"dragonsurvival:center": {
+			"dragonsurvival:entropy_ice_dragon": "dragonsurvival:textures/gui/custom/body/center/cave_dragon.png"
+		},
+		"dragonsurvival:east": {
+			"dragonsurvival:entropy_ice_dragon": "dragonsurvival:textures/gui/custom/body/east/cave_dragon.png"
+		},
+		"dragonsurvival:north": {
+			"dragonsurvival:entropy_ice_dragon": "dragonsurvival:textures/gui/custom/body/north/cave_dragon.png"
+		},
+		"dragonsurvival:south": {
+			"dragonsurvival:entropy_ice_dragon": "dragonsurvival:textures/gui/custom/body/south/cave_dragon.png"
+		},
+		"dragonsurvival:west": {
+			"dragonsurvival:entropy_ice_dragon": "dragonsurvival:textures/gui/custom/body/west/cave_dragon.png"
+		}
+	}
+}
