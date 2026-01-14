@@ -1,0 +1,36 @@
+{
+    "general_data": {
+        "ticking_effects": [],
+        "block_hit_effects": [],
+        "common_hit_effects": [],
+        "entity_hit_condition": {
+            "condition": "entity_properties",
+            "entity": "this",
+            "predicate": {
+                "type_specific": {
+                    "type": "dragonsurvival:entity_check_predicate",
+                    "check_for": "living_entity"
+                }
+            }
+        },
+        "entity_hit_effects": [],
+        "name": "entropy_ice_dragon:entropy-order_missile"
+    },
+    "type_data": {
+        "resources": {
+            "texture_entries": [
+                {
+                    "from_level": 0,
+                    "texture_resource": "test"
+                }
+            ]
+        },
+        "behaviour_data": {
+            "height": 1.0,
+            "max_lifespan": 100,
+            "max_movement_distance": 32,
+            "width": 1.0
+        },
+        "on_destroy_effects": []
+    }
+}
