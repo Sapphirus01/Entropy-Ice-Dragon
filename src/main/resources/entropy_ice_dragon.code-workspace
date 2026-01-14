@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../../../doc"
+		},
+		{
+			"path": "../../../object"
+		}
+	],
+	"settings": {}
+}
