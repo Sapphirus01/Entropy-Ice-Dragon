@@ -63,6 +63,7 @@ versionRange = "${neo_version_range}" #mandatory
 ordering = "NONE"
 # Side this dependency is applied on - BOTH, CLIENT, or SERVER
 side = "BOTH"
+
 # Here's another dependency
 [[dependencies."${mod_id}"]]
 modId = "minecraft"
@@ -70,6 +71,14 @@ type = "required"
 # This version range declares a minimum of the current minecraft version up to but not including the next major version
 versionRange = "${minecraft_version_range}"
 ordering = "NONE"
+side = "BOTH"
+
+# A DragonSurvival Mod
+[[dependencies."${mod_id}"]]
+modId = "dragonsurvival"
+type = "required"
+versionRange = "${dragonsurvival_version_range}"
+ordering = "AFTER"
 side = "BOTH"
 
 # Features are specific properties of the game environment, that you may want to declare you require. This example declares
