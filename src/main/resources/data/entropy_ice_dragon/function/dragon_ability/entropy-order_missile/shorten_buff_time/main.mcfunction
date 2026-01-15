@@ -4,11 +4,23 @@
 # 缓存生物的buff列表到命令存储
 data modify storage entropy_ice_dragon:ram entropy-order_missile.buff_list set from entity @s active_effects
 
-# 遍历药水效果
-scoreboard players set #level eid.math ?
-scoreboard players set #t2 eid.math 3
-# p level
-scoreboard players operation #t2 eid.math *= #level eid.math
-# base
-scoreboard players add #t2 eid.math 1
+# 移除药水效果
+effect clear @s
 
+# 获取玩家技能等级（等价于成长阶段）
+# execute on attacker store result score level eid.math run dragon-ability query @s dragonsurvival:entropy-order_missile level
+execute store result score level eid.math run dragon-ability query @s dragonsurvival:entropy-order_missile level
+
+
+# 根据等级计算 left_percent = 1 - shorten_percent
+# execute if score level eid.math matches 1 \
+#     run scoreboard players set left_percent eid.math 60
+# execute if score level eid.math matches 2 \
+#     run scoreboard players set left_percent eid.math 45
+# execute if score level eid.math matches 3 \
+#     run scoreboard players set left_percent eid.math 30
+# execute if score level eid.math matches 4 \
+#     run scoreboard players set left_percent eid.math 15
+
+# 遍历获取的药水列表
+function entropy_ice_dragon:dragon_ability/entropy-order_missile/shorten_buff_time/for_buff_list
