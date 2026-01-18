@@ -8,7 +8,7 @@
                         {
                             "effect_type": "dragonsurvival:projectile",
                             "number_of_projectiles": 1.0,
-                            "projectile_data": "dragonsurvival:ball_lightning",
+                            "projectile_data": "dragonsurvival:entropy-order_missile",
                             "speed": 3,
                             "target_direction": {
                                 "direction": "looking_at"
@@ -53,7 +53,7 @@
         "texture_entries": [
             {
                 "from_level": 0,
-                "texture_resource": ""
+                "texture_resource": "test"
             }
         ]
     },

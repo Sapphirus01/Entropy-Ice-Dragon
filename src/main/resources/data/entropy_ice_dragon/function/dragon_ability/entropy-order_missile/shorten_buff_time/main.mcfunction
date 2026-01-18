@@ -8,8 +8,8 @@ data modify storage entropy_ice_dragon:ram entropy-order_missile.buff_list set f
 effect clear @s
 
 # 获取玩家技能等级（等价于成长阶段）
-# execute on attacker store result score level eid.math run dragon-ability query @s dragonsurvival:entropy-order_missile level
-execute store result score level eid.math run dragon-ability query @s dragonsurvival:entropy-order_missile level
+execute on attacker store result score level eid.math run dragon-ability query @s dragonsurvival:entropy-order_missile level
+# execute store result score level eid.math run dragon-ability query @s dragonsurvival:entropy-order_missile level
 
 
 # 根据等级计算 left_percent = 1 - shorten_percent

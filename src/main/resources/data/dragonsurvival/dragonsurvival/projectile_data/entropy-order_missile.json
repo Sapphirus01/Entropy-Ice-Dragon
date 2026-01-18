@@ -13,7 +13,26 @@
                 }
             }
         },
-        "entity_hit_effects": [],
+        "entity_hit_effects": [
+            {
+                "entity_effect": "dragonsurvival:damage",
+                "amount": {
+                    "type": "lookup",
+                    "values": [
+                        10,
+                        20,
+                        40,
+                        80
+                    ],
+                    "fallback":80
+                },
+                "damage_type":"entropy_ice_dragon:entropy-order_missile" 
+            },
+            {
+                "entity_effect": "dragonsurvival:run_function",
+                "function": "entropy_ice_dragon:dragon_ability/entropy-order_missile/shorten_buff_time/main"
+            }
+        ],
         "name": "entropy_ice_dragon:entropy-order_missile"
     },
     "type_data": {
@@ -21,7 +40,7 @@
             "texture_entries": [
                 {
                     "from_level": 0,
-                    "texture_resource": "test"
+                    "texture_resource": "dragonsurvival:ball_lightning"
                 }
             ]
         },
