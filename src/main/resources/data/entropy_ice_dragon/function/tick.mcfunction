@@ -1,0 +1,1 @@
+execute as @e if score @s eid.time matches 1.. run function entropy_ice_dragon:dragon_ability/entropy-order_missile/tick-hit_entity
