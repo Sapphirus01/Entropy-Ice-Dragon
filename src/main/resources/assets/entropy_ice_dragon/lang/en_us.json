@@ -240,6 +240,6 @@
   "skin_part.dragonsurvival.entropy_ice_dragon.teeth_8": "Two Rows Of Teeth",
   "skin_part.dragonsurvival.entropy_ice_dragon.teeth_9": "Crooked Teeth",
 
-  "item.entropy_ice_dragon.entropy_ice_dragon": "Entropy Ice Dragon"
-
+  "item.entropy_ice_dragon.entropy_ice_dragon": "Entropy Ice Dragon",
+  "item.entropy_ice_dragon.test": "Test"
 }
