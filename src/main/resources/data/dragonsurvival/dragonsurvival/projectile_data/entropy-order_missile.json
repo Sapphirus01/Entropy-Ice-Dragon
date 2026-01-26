@@ -31,6 +31,14 @@
             {
                 "entity_effect": "dragonsurvival:run_function",
                 "function": "entropy_ice_dragon:dragon_ability/entropy-order_missile/main-projectile"
+            },
+            {
+                "entity_effect": "dragonsurvival:potion",
+                "potion": {
+                    "effects": ["poison"],
+                    "amplifier": 1,
+                    "duration": 200
+                }
             }
         ],
         "name": "entropy_ice_dragon:entropy-order_missile"
