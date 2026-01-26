@@ -238,5 +238,8 @@
   "skin_part.dragonsurvival.entropy_ice_dragon.teeth_6": "Regular Fangs",
   "skin_part.dragonsurvival.entropy_ice_dragon.teeth_7": "Lower Big Fangs",
   "skin_part.dragonsurvival.entropy_ice_dragon.teeth_8": "Two Rows Of Teeth",
-  "skin_part.dragonsurvival.entropy_ice_dragon.teeth_9": "Crooked Teeth"
+  "skin_part.dragonsurvival.entropy_ice_dragon.teeth_9": "Crooked Teeth",
+
+  "item.entropy_ice_dragon.entropy_ice_dragon": "Entropy Ice Dragon"
+
 }
