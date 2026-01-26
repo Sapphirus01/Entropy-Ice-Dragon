@@ -107,7 +107,9 @@ public class Entropy_ice_dragon {
         // 将物品注册入创造模式标签页
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(EIDItems.ENTROPY_ICE_DRAGON);
+            event.accept(EIDItems.TEST);
         }
+
     }
 
     // You can use SubscribeEvent and let the Event Bus discover methods to call

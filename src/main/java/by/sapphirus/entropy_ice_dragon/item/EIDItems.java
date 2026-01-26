@@ -10,8 +10,11 @@ public class EIDItems {
     // 延迟注册
     public static final DeferredRegister.Items ITEMS=DeferredRegister.createItems(Entropy_ice_dragon.MODID);
 
-    // 注册模组物品列表
+    // 注册模组物品
     public static final DeferredItem<Item> ENTROPY_ICE_DRAGON = ITEMS.register("entropy_ice_dragon",
+            () -> new Item(new Item.Properties()));
+
+    public static final DeferredItem<Item> TEST= ITEMS.register("test",
             () -> new Item(new Item.Properties()));
 
     // 注册事件线路
