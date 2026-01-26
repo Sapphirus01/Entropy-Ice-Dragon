@@ -1,0 +1,21 @@
+package by.sapphirus.entropy_ice_dragon.item;
+
+import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
+import net.minecraft.world.item.Item;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public class EIDItems {
+    // 延迟注册
+    public static final DeferredRegister.Items ITEMS=DeferredRegister.createItems(Entropy_ice_dragon.MODID);
+
+    // 注册模组物品列表
+    public static final DeferredItem<Item> ENTROPY_ICE_DRAGON = ITEMS.register("entropy_ice_dragon",
+            () -> new Item(new Item.Properties()));
+
+    // 注册事件线路
+    public static void register(IEventBus eventBus){
+        ITEMS.register(eventBus);
+    }
+}

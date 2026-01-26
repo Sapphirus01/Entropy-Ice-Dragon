@@ -1,5 +1,6 @@
 package by.sapphirus.entropy_ice_dragon;
 
+import by.sapphirus.entropy_ice_dragon.item.EIDItems;
 import com.mojang.logging.LogUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -31,6 +32,8 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.slf4j.Logger;
+
+
 
 // The value here should match an entry in the META-INF/neoforge.mods.toml file
 @Mod(Entropy_ice_dragon.MODID)
@@ -65,6 +68,8 @@ public class Entropy_ice_dragon {
         // Register the commonSetup method for modloading
         modEventBus.addListener(this::commonSetup);
 
+        // 将延迟注册添加到事件线路中完成模组物品注册
+        EIDItems.register(modEventBus);
         // Register the Deferred Register to the mod event bus so blocks get registered
         BLOCKS.register(modEventBus);
         // Register the Deferred Register to the mod event bus so items get registered
@@ -98,6 +103,11 @@ public class Entropy_ice_dragon {
     // Add the example block item to the building blocks tab
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) event.accept(EXAMPLE_BLOCK_ITEM);
+
+        // 将物品注册入创造模式标签页
+        if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
+            event.accept(EIDItems.ENTROPY_ICE_DRAGON);
+        }
     }
 
     // You can use SubscribeEvent and let the Event Bus discover methods to call
