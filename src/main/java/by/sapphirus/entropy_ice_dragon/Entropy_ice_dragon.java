@@ -1,11 +1,13 @@
 package by.sapphirus.entropy_ice_dragon;
 
+import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
 import by.sapphirus.entropy_ice_dragon.item.EIDItems;
 import com.mojang.logging.LogUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
@@ -70,6 +72,10 @@ public class Entropy_ice_dragon {
 
         // 将延迟注册添加到事件线路中完成模组物品注册
         EIDItems.register(modEventBus);
+
+        // 将延迟注册添加到事件线路中完成模组物品注册
+        EIDEffects.register(modEventBus);
+
         // Register the Deferred Register to the mod event bus so blocks get registered
         BLOCKS.register(modEventBus);
         // Register the Deferred Register to the mod event bus so items get registered

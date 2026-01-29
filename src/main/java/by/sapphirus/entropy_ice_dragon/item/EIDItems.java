@@ -7,7 +7,7 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class EIDItems {
-    // 延迟注册
+    // 添加物品延迟注册器
     public static final DeferredRegister.Items ITEMS=DeferredRegister.createItems(Entropy_ice_dragon.MODID);
 
     // 注册模组物品
