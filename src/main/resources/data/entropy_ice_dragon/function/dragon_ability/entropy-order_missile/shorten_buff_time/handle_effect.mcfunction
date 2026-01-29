@@ -29,11 +29,11 @@ execute if score level eid.math matches 4 \
     store result storage entropy_ice_dragon:ram entropy-order_missile.hidden_effect_tmp.duration int 0.0075 \
     run data get storage entropy_ice_dragon:ram entropy-order_missile.hidden_effect_tmp.duration
 
-tellraw @a [ \
-    "名称: ",{"storage":"entropy_ice_dragon:ram","nbt": "entropy-order_missile.hidden_effect_tmp.id"}, "\n",\
-    "等级: ",{"storage":"entropy_ice_dragon:ram","nbt": "entropy-order_missile.hidden_effect_tmp.amplifier"}, "\n",\
-    "时间: ",{"storage":"entropy_ice_dragon:ram","nbt": "entropy-order_missile.hidden_effect_tmp.duration"}, "\n"\
-]
+#tellraw @a [ \
+#    "名称: ",{"storage":"entropy_ice_dragon:ram","nbt": "entropy-order_missile.hidden_effect_tmp.id"}, "\n",\
+#    "等级: ",{"storage":"entropy_ice_dragon:ram","nbt": "entropy-order_missile.hidden_effect_tmp.amplifier"}, "\n",\
+#    "时间: ",{"storage":"entropy_ice_dragon:ram","nbt": "entropy-order_missile.hidden_effect_tmp.duration"}, "\n"\
+#]
 
 function entropy_ice_dragon:dragon_ability/entropy-order_missile/shorten_buff_time/give_effect \
     with storage entropy_ice_dragon:ram entropy-order_missile.hidden_effect_tmp

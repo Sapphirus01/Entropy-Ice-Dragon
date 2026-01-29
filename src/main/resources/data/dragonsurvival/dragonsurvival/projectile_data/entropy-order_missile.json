@@ -19,12 +19,12 @@
                 "amount": {
                     "type": "lookup",
                     "values": [
+                        5,
                         10,
                         20,
-                        40,
-                        80
+                        40
                     ],
-                    "fallback":80
+                    "fallback":40
                 },
                 "damage_type":"entropy_ice_dragon:entropy-order_missile" 
             },
@@ -35,9 +35,18 @@
             {
                 "entity_effect": "dragonsurvival:potion",
                 "potion": {
-                    "effects": ["poison"],
+                    "effects": ["entropy_ice_dragon:time_stop"],
                     "amplifier": 1,
-                    "duration": 200
+                    "duration": {
+                        "type": "lookup",
+                        "values": [
+                        60,
+                        120,
+                        200,
+                        300
+                        ],
+                        "fallback":300
+                    }
                 }
             }
         ],
