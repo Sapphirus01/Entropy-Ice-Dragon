@@ -1,8 +1,12 @@
 package by.sapphirus.entropy_ice_dragon.effect;
 
+import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import org.jetbrains.annotations.NotNull;
 
@@ -17,6 +21,16 @@ public class EntropyIceScaleEffect extends MobEffect {
 
     public EntropyIceScaleEffect(MobEffectCategory category, int color) {
         super(category, color);
+            // 盔甲值
+            this.addAttributeModifier(Attributes.ARMOR,
+                    ResourceLocation.fromNamespaceAndPath(Entropy_ice_dragon.MODID, "entropy_ice_scale"), 4,
+                    AttributeModifier.Operation.ADD_VALUE 
+            );
+            // 盔甲韧性
+            this.addAttributeModifier(Attributes.ARMOR_TOUGHNESS,
+                    ResourceLocation.fromNamespaceAndPath(Entropy_ice_dragon.MODID, "entropy_ice_scale"), 2,
+                    AttributeModifier.Operation.ADD_VALUE 
+            );
     }
 
     @Override
@@ -42,6 +56,17 @@ public class EntropyIceScaleEffect extends MobEffect {
         if (livingEntity instanceof Player player){
             foodLevel = player.getFoodData().getFoodLevel();
             saturation = player.getFoodData().getSaturationLevel();
+        }
+    }
+
+    // “熵冰鳞”效果结束
+    public static void onEffectExpired(LivingEntity livingEntity, int amplifier) {
+        livingEntity.setHealth(EntropyIceScaleEffect.health);
+        livingEntity.setAbsorptionAmount(EntropyIceScaleEffect.absorption);
+
+        if (livingEntity instanceof Player player) {
+            player.getFoodData().setFoodLevel(EntropyIceScaleEffect.foodLevel);
+            player.getFoodData().setSaturation(EntropyIceScaleEffect.saturation);
         }
     }
 }

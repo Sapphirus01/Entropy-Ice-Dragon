@@ -245,5 +245,6 @@
 
   "effects.entropy_ice_dragon.time_stop": "Time Stop",
   "effects.entropy_ice_dragon.time_slow": "Time Slow",
-  "effects.entropy_ice_dragon.entropy_ice_scale": "Entropy Ice Scale"
+  "effects.entropy_ice_dragon.entropy_ice_scale": "Entropy Ice Scale",
+  "effects.entropy_ice_dragon.exile": "Exile"
 }

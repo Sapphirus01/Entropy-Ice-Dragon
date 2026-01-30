@@ -10,11 +10,11 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.entity.living.AnimalTameEvent;
 import net.neoforged.neoforge.event.entity.living.BabyEntitySpawnEvent;
 
-@EventBusSubscriber(modid = Entropy_ice_dragon.MODID, bus = EventBusSubscriber.Bus.GAME)
+@EventBusSubscriber(modid = Entropy_ice_dragon.MODID)
 public class TimeStopInteractEvent {
 
     // 检查实体是否有时停效果
-    private static boolean hasTimeStop(net.minecraft.world.entity.LivingEntity entity) {
+    private static boolean hasTimeStop(LivingEntity entity) {
         return entity != null && entity.hasEffect(EIDEffects.TIMESTOP_EFFECT);
     }
 

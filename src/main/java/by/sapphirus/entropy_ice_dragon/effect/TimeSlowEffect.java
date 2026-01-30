@@ -1,19 +1,14 @@
 package by.sapphirus.entropy_ice_dragon.effect;
 
-import net.minecraft.ChatFormatting;
+import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
-import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.scores.PlayerTeam;
-import net.minecraft.world.scores.Scoreboard;
-import net.minecraft.world.scores.Team;
 
-import javax.annotation.Nullable;
 import java.util.WeakHashMap;
 
 // TimeStop类 - 自定义的"时停"状态效果
@@ -24,6 +19,36 @@ public class TimeSlowEffect extends MobEffect {
 
     public TimeSlowEffect(MobEffectCategory category, int color) {
         super(category, color);
+            // 移动速度
+            this.addAttributeModifier(Attributes.MOVEMENT_SPEED,
+                    ResourceLocation.fromNamespaceAndPath(Entropy_ice_dragon.MODID, "time_slow"), -0.15,
+                    AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
+            );
+            // 跳跃强度
+            this.addAttributeModifier(Attributes.JUMP_STRENGTH,
+                    ResourceLocation.fromNamespaceAndPath(Entropy_ice_dragon.MODID, "time_slow"), -0.15,
+                    AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
+            );
+            // 攻击速度
+            this.addAttributeModifier(Attributes.ATTACK_SPEED,
+                    ResourceLocation.fromNamespaceAndPath(Entropy_ice_dragon.MODID, "time_slow"), -0.15,
+                    AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
+            );
+            // 破坏方块速度
+            this.addAttributeModifier(Attributes.BLOCK_BREAK_SPEED,
+                    ResourceLocation.fromNamespaceAndPath(Entropy_ice_dragon.MODID, "time_slow"), -0.15,
+                    AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
+            );
+            // 潜行速度
+            this.addAttributeModifier(Attributes.SNEAKING_SPEED,
+                    ResourceLocation.fromNamespaceAndPath(Entropy_ice_dragon.MODID, "time_slow"), -0.15,
+                    AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
+            );
+            // 水下挖掘速度
+            this.addAttributeModifier(Attributes.SUBMERGED_MINING_SPEED,
+                    ResourceLocation.fromNamespaceAndPath(Entropy_ice_dragon.MODID, "time_slow"), -0.15,
+                    AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
+            );
     }
 
 //    @Override
