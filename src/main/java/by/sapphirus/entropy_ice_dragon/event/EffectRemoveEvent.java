@@ -2,8 +2,10 @@ package by.sapphirus.entropy_ice_dragon.event;
 
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
+import by.sapphirus.entropy_ice_dragon.effect.EntropyIceScaleEffect;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.Event;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -26,6 +28,9 @@ public class EffectRemoveEvent {
     // 比对id的常量
     private static final net.minecraft.resources.ResourceLocation TIMESTOP_ID =
             net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(Entropy_ice_dragon.MODID, "time_stop");
+
+    private static final net.minecraft.resources.ResourceLocation ENTROPYICESCALE_ID =
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(Entropy_ice_dragon.MODID, "entropy_ice_scale");
 
     @SubscribeEvent
     public static void Expired(MobEffectEvent.Expired event) {
@@ -62,8 +67,22 @@ public class EffectRemoveEvent {
 
 
 
-            entity.sendSystemMessage(Component.literal("成功识别为时停效果，正在恢复状态"));
-            LOGGER.debug("成功识别为时停效果，正在恢复状态");
+            //entity.sendSystemMessage(Component.literal("成功识别为时停效果，正在恢复状态"));
+            //LOGGER.debug("成功识别为时停效果，正在恢复状态");
+        }
+
+        if (event.getEffectInstance() != null &&
+                event.getEffectInstance().getEffect().getKey().location().equals(ENTROPYICESCALE_ID)) {
+
+            var entity = event.getEntity();
+
+            entity.setHealth(EntropyIceScaleEffect.health);
+            entity.setAbsorptionAmount(EntropyIceScaleEffect.absorption);
+
+            if (entity instanceof Player player) {
+                player.getFoodData().setFoodLevel(EntropyIceScaleEffect.foodLevel);
+                player.getFoodData().setSaturation(EntropyIceScaleEffect.saturation);
+            }
         }
     }
 }

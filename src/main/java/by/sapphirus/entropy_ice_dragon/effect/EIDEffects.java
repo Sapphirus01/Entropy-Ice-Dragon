@@ -133,6 +133,34 @@ public class EIDEffects {
                     )
     );
 
+    // 注册“熵冰鳞”效果
+
+    // EntropyIceScale_EFFECT - "熵冰鳞"状态效果的注册项
+    // Holder: 包装注册结果，提供对注册对象的引用
+    public static final Holder<MobEffect> ENTROPYICESCALE_EFFECT = MOB_EFFECTS.register("entropy_ice_scale",
+            // 使用lambda表达式提供MobEffect的构造逻辑（延迟执行）
+            () -> new EntropyIceScaleEffect(  // 创建自定义的EntropyIceScaleEffect实例
+                    MobEffectCategory.BENEFICIAL,  // 效果分类：（中性/正面/负面）
+                    0x6495ED // 效果颜色：RGB颜色值
+            )
+                    // 为效果添加属性修改器
+                    .addAttributeModifier(
+                            Attributes.ARMOR,  // 修改盔甲值属性
+                            // 唯一标识符：使用模组ID和路径创建资源位置
+                            ResourceLocation.fromNamespaceAndPath(Entropy_ice_dragon.MODID, "entropy_ice_scale"),
+                            4,  // 修改值：每级增加4盔甲值
+                            AttributeModifier.Operation.ADD_VALUE // 操作类型：加值
+                    )
+                    // 为效果添加属性修改器
+                    .addAttributeModifier(
+                            Attributes.ARMOR,  // 修改盔甲韧性属性
+                            // 唯一标识符：使用模组ID和路径创建资源位置
+                            ResourceLocation.fromNamespaceAndPath(Entropy_ice_dragon.MODID, "entropy_ice_scale"),
+                            2,  // 修改值：每级增加2盔甲韧性
+                            AttributeModifier.Operation.ADD_VALUE // 操作类型：加值
+                    )
+    );
+
     // 注册事件线路
     public static void register(IEventBus eventBus){
         MOB_EFFECTS.register(eventBus);
