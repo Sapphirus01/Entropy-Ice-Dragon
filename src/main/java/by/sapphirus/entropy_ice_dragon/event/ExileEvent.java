@@ -11,6 +11,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 @EventBusSubscriber(modid = Entropy_ice_dragon.MODID)
@@ -63,6 +64,15 @@ public class ExileEvent {
     // 无法选中
     @SubscribeEvent
     public static void onAttackTarget(LivingChangeTargetEvent event) {
+        LivingEntity livingEntity = event.getEntity();
+        if (haveEffect(livingEntity)) {
+            event.setCanceled(true);
+        }
+    }
+
+    // 禁止攻击
+    @SubscribeEvent
+    public static void onAttack(AttackEntityEvent event) {
         LivingEntity livingEntity = event.getEntity();
         if (haveEffect(livingEntity)) {
             event.setCanceled(true);

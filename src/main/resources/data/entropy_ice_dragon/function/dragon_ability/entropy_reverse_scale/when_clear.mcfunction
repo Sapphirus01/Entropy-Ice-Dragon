@@ -1,0 +1,3 @@
+effect clear @s entropy_ice_dragon:entropy_ice_scale
+
+# function entropy_ice_dragon:dragon_ability/entropy_reverse_scale/for_buff_list
