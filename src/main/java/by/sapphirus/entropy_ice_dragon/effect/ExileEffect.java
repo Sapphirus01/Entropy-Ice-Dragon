@@ -2,16 +2,22 @@ package by.sapphirus.entropy_ice_dragon.effect;
 
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
+
+import java.util.Collection;
 
 public class ExileEffect extends MobEffect {
 
@@ -27,6 +33,12 @@ public class ExileEffect extends MobEffect {
     @Override
     public boolean applyEffectTick(@NotNull LivingEntity livingEntity, int amplifier) {
         livingEntity.setInvisible(true);
+
+        // 设置观察者再调回来，用于消除仇恨
+        if (livingEntity instanceof ServerPlayer serverPlayer) {
+            serverPlayer.setGameMode(GameType.SPECTATOR);
+            serverPlayer.setGameMode(GameType.SURVIVAL);
+        }
 
         if (livingEntity instanceof Mob mob) {
             mob.setNoAi(true);
@@ -49,4 +61,5 @@ public class ExileEffect extends MobEffect {
             mob.setNoAi(false);
         }
     }
+
 }

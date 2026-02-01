@@ -1,14 +1,21 @@
 package by.sapphirus.entropy_ice_dragon.effect;
 
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import org.jetbrains.annotations.NotNull;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
 
 public class EntropyIceScaleEffect extends MobEffect {
 
@@ -17,6 +24,9 @@ public class EntropyIceScaleEffect extends MobEffect {
 
     public static int foodLevel;
     public static float saturation;
+
+    public static Collection<MobEffectInstance> effectInstances;
+    public static List<MobEffectInstance> effectInstanceList = new ArrayList<>();
 
 
     public EntropyIceScaleEffect(MobEffectCategory category, int color) {
@@ -57,6 +67,12 @@ public class EntropyIceScaleEffect extends MobEffect {
             foodLevel = player.getFoodData().getFoodLevel();
             saturation = player.getFoodData().getSaturationLevel();
         }
+        // 药水效果列表
+        effectInstances = livingEntity.getActiveEffects();
+        for (MobEffectInstance mobEffectInstance : effectInstances) {
+            MobEffectInstance mobEffectInstance1 = new MobEffectInstance(mobEffectInstance);
+            effectInstanceList.add(mobEffectInstance1);
+        }
     }
 
     // “熵冰鳞”效果结束
@@ -67,6 +83,16 @@ public class EntropyIceScaleEffect extends MobEffect {
         if (livingEntity instanceof Player player) {
             player.getFoodData().setFoodLevel(EntropyIceScaleEffect.foodLevel);
             player.getFoodData().setSaturation(EntropyIceScaleEffect.saturation);
+
         }
+        // 设置药水效果
+        for (MobEffectInstance mobEffectInstance : effectInstanceList) {
+            if (!(mobEffectInstance.getEffect().value() instanceof EntropyIceScaleEffect)) {
+                livingEntity.addEffect(mobEffectInstance);
+                livingEntity.sendSystemMessage(Component.literal("1"));
+            }
+        }
+
+        effectInstanceList.clear();
     }
 }
