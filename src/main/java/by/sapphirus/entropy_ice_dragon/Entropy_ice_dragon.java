@@ -1,5 +1,6 @@
 package by.sapphirus.entropy_ice_dragon;
 
+import by.sapphirus.entropy_ice_dragon.attribute.EIDAttributes;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
 import by.sapphirus.entropy_ice_dragon.item.EIDItems;
 import com.mojang.logging.LogUtils;
@@ -73,8 +74,11 @@ public class Entropy_ice_dragon {
         // 将延迟注册添加到事件线路中完成模组物品注册
         EIDItems.register(modEventBus);
 
-        // 将延迟注册添加到事件线路中完成模组物品注册
+        // 将延迟注册添加到事件线路中完成模组效果注册
         EIDEffects.register(modEventBus);
+
+        // 将延迟注册添加到事件线路中完成模组属性注册
+        EIDAttributes.register(modEventBus);
 
         // Register the Deferred Register to the mod event bus so blocks get registered
         BLOCKS.register(modEventBus);
