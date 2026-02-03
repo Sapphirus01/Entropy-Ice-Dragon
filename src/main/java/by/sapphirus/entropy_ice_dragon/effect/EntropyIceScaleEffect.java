@@ -70,6 +70,8 @@ public class EntropyIceScaleEffect extends MobEffect {
         // 药水效果列表
         effectInstances = livingEntity.getActiveEffects();
         for (MobEffectInstance mobEffectInstance : effectInstances) {
+            // getActiveEffects()方法得到的效果实例都是浅拷贝（引用），是动态、实时的，不能用于“回溯”
+            // new MobEffectInstance(效果实例)方法得到的效果实例是深拷贝（复制），是静态的，可以用于“回溯”
             MobEffectInstance mobEffectInstance1 = new MobEffectInstance(mobEffectInstance);
             effectInstanceList.add(mobEffectInstance1);
         }
@@ -89,7 +91,6 @@ public class EntropyIceScaleEffect extends MobEffect {
         for (MobEffectInstance mobEffectInstance : effectInstanceList) {
             if (!(mobEffectInstance.getEffect().value() instanceof EntropyIceScaleEffect)) {
                 livingEntity.addEffect(mobEffectInstance);
-                livingEntity.sendSystemMessage(Component.literal("1"));
             }
         }
 
