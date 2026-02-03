@@ -246,5 +246,8 @@
   "effects.entropy_ice_dragon.time_stop": "Time Stop",
   "effects.entropy_ice_dragon.time_slow": "Time Slow",
   "effects.entropy_ice_dragon.entropy_ice_scale": "Entropy Ice Scale",
-  "effects.entropy_ice_dragon.exile": "Exile"
+  "effects.entropy_ice_dragon.exile": "Exile",
+
+  "painting.entropy_ice_dragon.two_dragons.title":"Two Dragons",
+  "painting.entropy_ice_dragon.two_dragons.author":"null"
 }

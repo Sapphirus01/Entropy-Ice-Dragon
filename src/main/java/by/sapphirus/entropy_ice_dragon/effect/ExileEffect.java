@@ -34,12 +34,6 @@ public class ExileEffect extends MobEffect {
     public boolean applyEffectTick(@NotNull LivingEntity livingEntity, int amplifier) {
         livingEntity.setInvisible(true);
 
-        // 设置观察者再调回来，用于消除仇恨
-        if (livingEntity instanceof ServerPlayer serverPlayer) {
-            serverPlayer.setGameMode(GameType.SPECTATOR);
-            serverPlayer.setGameMode(GameType.SURVIVAL);
-        }
-
         if (livingEntity instanceof Mob mob) {
             mob.setNoAi(true);
             mob.setDeltaMovement(Vec3.ZERO);
@@ -51,6 +45,15 @@ public class ExileEffect extends MobEffect {
     @Override
     public boolean shouldApplyEffectTickThisTick(int duration, int amplifier) {
         return true;
+    }
+
+    @Override
+    public void onEffectStarted(LivingEntity livingEntity, int amplifier) {
+        // 设置观察者再调回来，用于消除仇恨
+        //if (livingEntity instanceof ServerPlayer serverPlayer) {
+        //    serverPlayer.setGameMode(GameType.SPECTATOR);
+        //    serverPlayer.setGameMode(GameType.SURVIVAL);
+        //}
     }
 
     // “放逐”效果结束
