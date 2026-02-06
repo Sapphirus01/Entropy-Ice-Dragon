@@ -29,7 +29,7 @@ public class EIDAttributes {
                     0,
                     0,
                     20
-            )
+            ).setSyncable(true)
     );
 
     // 注册事件线路

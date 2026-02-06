@@ -7,6 +7,8 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -34,6 +36,12 @@ public class EntropyChangeEffect extends MobEffect {
         }
         else if (isColdBiome(biome)) {
             ColdBiomeEntropy(livingEntity,entropy);
+        }
+
+        if (entropy.getValue() > 13) {
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,2));
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN,2));
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.WITHER,2));
         }
 
         return true;

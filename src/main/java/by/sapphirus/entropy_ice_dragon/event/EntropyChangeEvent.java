@@ -13,6 +13,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.biome.Biome;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 @EventBusSubscriber(modid = Entropy_ice_dragon.MODID)
@@ -46,6 +47,18 @@ public class EntropyChangeEvent {
         }
         else
             return false;
+    }
+
+    // 玩家重生时熵值归零
+    @SubscribeEvent
+    public static void onPlayerClone(PlayerEvent.Clone event) {
+        if (event.isWasDeath()) {
+            Player player = event.getEntity();
+            AttributeInstance entropy = player.getAttribute(EIDAttributes.ENTROPY);
+            if (entropy != null) {
+                entropy.setBaseValue(0);
+            }
+        }
     }
 
 
