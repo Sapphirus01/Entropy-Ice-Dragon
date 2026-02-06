@@ -1,0 +1,33 @@
+{
+    "actions": [
+        {
+            "target_selection": {
+                "target_type": "dragonsurvival:self",
+                "applied_effects": {
+                    "entity_effect": [
+                        {
+                            "effect_type": "dragonsurvival:potion",
+                            "potion": {
+                                "effects": "entropy_ice_dragon:entropy_change",
+                                "amplifier": 0,
+                                "duration": -1
+                            }
+                        }
+                    ],
+                    "targeting_mode": "all"
+                }
+            }
+        }
+    ],
+    "activation": {
+        "activation_type": "dragonsurvival:passive"
+    },
+    "icon": {
+        "texture_entries": [
+            {
+                "from_level": 0,
+                "texture_resource": "test"
+            }
+        ]
+    } 
+}

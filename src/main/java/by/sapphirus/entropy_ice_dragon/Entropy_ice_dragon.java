@@ -1,5 +1,6 @@
 package by.sapphirus.entropy_ice_dragon;
 
+import by.dragonsurvivalteam.dragonsurvival.DragonSurvival;
 import by.sapphirus.entropy_ice_dragon.attribute.EIDAttributes;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
 import by.sapphirus.entropy_ice_dragon.item.EIDItems;
@@ -8,6 +9,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
@@ -36,6 +38,7 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.slf4j.Logger;
 
+import static by.dragonsurvivalteam.dragonsurvival.DragonSurvival.location;
 
 
 // The value here should match an entry in the META-INF/neoforge.mods.toml file
@@ -138,5 +141,9 @@ public class Entropy_ice_dragon {
             LOGGER.info("HELLO FROM CLIENT SETUP");
             LOGGER.info("MINECRAFT NAME >> {}", Minecraft.getInstance().getUser().getName());
         }
+    }
+
+    public static ResourceLocation res(final String path) {
+        return location(DragonSurvival.MODID, path);
     }
 }
