@@ -31,15 +31,35 @@ public class EIDAttributes {
                     20
             ).setSyncable(true)
     );
+    // 注册“熵核凝冰”属性持有器
+    public static final Holder<Attribute> ENTROPYICECORE = ATTRIBUTES.register("entropy_ice_core",
+            () -> new RangedAttribute(
+                    "attributes.entropy_ice_dragon.entropy_ice_core",
+                    12,
+                    12,
+                    19
+            ).setSyncable(true)
+    );
+    // 注册“熵冰归序”属性持有器
+    public static final Holder<Attribute> ENTROPYTOORDER = ATTRIBUTES.register("entropy_to_order",
+            () -> new RangedAttribute(
+                    "attributes.entropy_ice_dragon.entropy_to_order",
+                    1,
+                    0,
+                    4
+            ).setSyncable(true)
+    );
 
     // 注册事件线路
     public static void register(IEventBus eventBus) {
         ATTRIBUTES.register(eventBus);
     }
 
-    // 添加属性“熵”
+    // 添加属性
     @SubscribeEvent
     private static void modifyDefaultAttribute(EntityAttributeModificationEvent event) {
         event.add(EntityType.PLAYER,ENTROPY,0);
+        event.add(EntityType.PLAYER,ENTROPYICECORE,12);
+        event.add(EntityType.PLAYER,ENTROPYTOORDER,0);
     }
 }

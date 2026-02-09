@@ -5,6 +5,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
@@ -64,7 +66,13 @@ public class TimeSlowEffect extends MobEffect {
 
     @Override
     public boolean applyEffectTick(LivingEntity entity, int amplifier) {
-        // 只处理玩家（其他实体可能没有这些属性）
+        // 处理非玩家实体
+        if (entity instanceof Mob mob) {
+            AttributeInstance attack_speed = mob.getAttribute(Attributes.ATTACK_SPEED);
+            if (attack_speed == null) {
+            }
+        }
+        // 处理玩家（其他实体可能没有这些属性）
         if (entity instanceof Player player && !entity.level().isClientSide()) {
 
             // === 1. 攻击速度减慢（每级减慢15%）===

@@ -1,0 +1,57 @@
+{
+    "actions": [
+        {
+            "target_selection": {
+                "target_type": "dragonsurvival:self",
+                "applied_effects": {
+                    "entity_effect": [
+                        {
+                            "effect_type": "dragonsurvival:modifier",
+                            "modifiers": [
+                                {
+                                    "base": {
+                                        "id": "dragonsurvival:entropy_ice_core",
+                                        "is_hidden": true,
+                                        "should_remove_automatically": true
+                                    },
+                                    "modifiers": [
+                                        {
+                                            "amount": {
+                                                "type": "linear",
+                                                "base": 1,
+                                                "per_level_above_first": 1
+                                            },
+                                            "attribute": "entropy_ice_dragon:entropy_ice_core",
+                                            "operation": "add_value"
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "targeting_mode": "allies_and_self"
+                }
+            }
+        }
+    ],
+    "activation": {
+        "activation_type": "dragonsurvival:passive"
+    },
+    "icon": {
+        "texture_entries": [
+            {
+                "from_level": 0,
+                "texture_resource": "test"
+            }
+        ]
+    },
+    "upgrade":  {
+        "upgrade_type": "dragonsurvival:experience_points",
+        "experience_cost": {
+            "type": "minecraft:linear",
+            "base": 24,
+            "per_level_above_first": 24
+        },
+        "maximum_level": 7
+    }
+}

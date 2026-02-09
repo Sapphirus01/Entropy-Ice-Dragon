@@ -28,20 +28,28 @@ public class EntropyChangeEffect extends MobEffect {
         Holder<Biome> biomeHolder = livingEntity.level().getBiome(livingEntity.blockPosition());// 通过方块网格位置获取玩家群系存入群系持有器中
         ResourceKey<Biome> biomeResourceKey = biomeHolder.unwrapKey().orElse(null);// unwrapKey()返回一个可能为空的资源键，orElse(资源键0)当返回为空时，用资源键0代替
         ResourceLocation biome = biomeResourceKey.location();
-
+        // 一些自定义属性
         AttributeInstance entropy = livingEntity.getAttribute(EIDAttributes.ENTROPY);
+        double entropy_ice_core = livingEntity.getAttribute(EIDAttributes.ENTROPYICECORE).getValue();
+        double entropy_to_order = livingEntity.getAttribute(EIDAttributes.ENTROPYTOORDER).getValue();
+
+        // 缺陷 熵核凝冰
+        if (entropy.getValue() > entropy_ice_core) {
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,200,0,false,false,false));
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN,200,0,false,false,false));
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.WITHER,200,0,false,false,false));
+        }
+        // 熵冰归序
+        if (entropy.getValue() < 6 && entropy_to_order > 0){
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE,200, (int) entropy_to_order-1,false,false,false));
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST,200, (int) entropy_to_order-1,false,false,false));
+        }
         // 熵增
         if (isHotBiome(biome)) {
-            HotBiomeEntropy(livingEntity,entropy);
+            HotBiomeEntropy(livingEntity,entropy,entropy_to_order);
         }
         else if (isColdBiome(biome)) {
             ColdBiomeEntropy(livingEntity,entropy);
-        }
-
-        if (entropy.getValue() > 13) {
-            livingEntity.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,2));
-            livingEntity.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN,2));
-            livingEntity.addEffect(new MobEffectInstance(MobEffects.WITHER,2));
         }
 
         return true;
@@ -49,7 +57,7 @@ public class EntropyChangeEffect extends MobEffect {
 
     @Override
     public boolean shouldApplyEffectTickThisTick(int duration, int amplifier) {
-        return true;
+        return duration % 40 == 0;
     }
 
     // 判断是否为热带群系
@@ -70,16 +78,16 @@ public class EntropyChangeEffect extends MobEffect {
     }
 
     // 热带群系熵增
-    public void HotBiomeEntropy(LivingEntity livingEntity, AttributeInstance entropy) {
+    public void HotBiomeEntropy(LivingEntity livingEntity, AttributeInstance entropy, double entropy_to_order) {
         double value = entropy.getValue();
-        value += 0.001;
+        value += 0.2-0.04*entropy_to_order;
         entropy.setBaseValue(value);
     }
 
     // 寒带群系熵减
     public void ColdBiomeEntropy(LivingEntity livingEntity, AttributeInstance entropy) {
         double value = entropy.getValue();
-        value -= 0.001;
+        value -= 0.2;
         entropy.setBaseValue(value);
     }
 }
