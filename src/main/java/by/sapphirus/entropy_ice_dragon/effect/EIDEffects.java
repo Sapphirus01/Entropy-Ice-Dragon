@@ -56,7 +56,6 @@ public class EIDEffects {
             )
 
     );
-
     // 注册“放逐”效果
     public static final Holder<MobEffect> EXILE_EFFECT = MOB_EFFECTS.register("exile",
             () -> new ExileEffect(
@@ -64,7 +63,6 @@ public class EIDEffects {
                     0x6495ED
             )
     );
-
     // 注册“熵冰”效果
     public static final Holder<MobEffect> ENTROPYICE_EFFECT = MOB_EFFECTS.register("entropy_ice",
             () -> new EntropyIceEffect(
@@ -72,7 +70,6 @@ public class EIDEffects {
                     0x6495ED
             )
     );
-
     //注册“熵变”效果
     public static final Holder<MobEffect> ENTROPYCHANGE_EFFECT = MOB_EFFECTS.register("entropy_change",
             () -> new EntropyChangeEffect(
@@ -80,7 +77,13 @@ public class EIDEffects {
                     0x6495ED
             )
     );
-
+    //注册“缺陷”效果
+    public static final Holder<MobEffect> PENALTY_EFFECT = MOB_EFFECTS.register("penalty",
+            () -> new PenaltyEffect(
+                    MobEffectCategory.HARMFUL,
+                    0x6495ED
+            )
+    );
 
     // 注册事件线路
     public static void register(IEventBus eventBus){

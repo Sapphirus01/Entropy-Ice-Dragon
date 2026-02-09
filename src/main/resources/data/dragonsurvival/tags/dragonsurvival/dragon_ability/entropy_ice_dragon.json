@@ -3,6 +3,9 @@
         "dragonsurvival:entropy-order_missile",
         "dragonsurvival:entropy_reverse_scale",
         "dragonsurvival:entropy_exile_breath",
-        "dragonsurvival:natural_entropy_change"
+        "dragonsurvival:natural_entropy_change",
+        "dragonsurvival:entropy_ice_magic",
+        "dragonsurvival:entropy_ice_core",
+        "dragonsurvival:entropy_to_order"
     ]
 }
