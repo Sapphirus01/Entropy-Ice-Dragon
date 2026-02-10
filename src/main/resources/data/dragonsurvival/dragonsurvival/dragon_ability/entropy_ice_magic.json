@@ -103,9 +103,42 @@
                                 "condition": "entity_properties",
                                 "entity": "this",
                                 "predicate": {
+                                    "location": {
+                                        "block": {
+                                            "blocks": "snow"
+                                        }
+                                    }
+                                }
+                            },
+                            {
+                                "condition": "entity_properties",
+                                "entity": "this",
+                                "predicate": {
                                     "stepping_on": {
                                         "block": {
-                                            "blocks": "#minecraft:snow"
+                                            "blocks": "snow_block"
+                                        }
+                                    }
+                                }
+                            },
+                            {
+                                "condition": "entity_properties",
+                                "entity": "this",
+                                "predicate": {
+                                    "location": {
+                                        "block": {
+                                            "blocks": "powder_snow"
+                                        }
+                                    }
+                                }
+                            },
+                            {
+                                "condition": "entity_properties",
+                                "entity": "this",
+                                "predicate": {
+                                    "location": {
+                                        "block": {
+                                            "blocks": "powder_snow_cauldron"
                                         }
                                     }
                                 }

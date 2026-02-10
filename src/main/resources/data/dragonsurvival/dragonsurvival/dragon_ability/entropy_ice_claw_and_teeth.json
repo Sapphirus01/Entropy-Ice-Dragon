@@ -1,0 +1,61 @@
+{
+    "actions": [
+        {
+            "target_selection": {
+                "target_type": "dragonsurvival:self",
+                "applied_effects": {
+                    "entity_effect": [
+                        {
+                            "effect_type": "dragonsurvival:modifier",
+                            "modifiers": [
+                                {
+                                    "base": {
+                                        "id": "dragonsurvival:entropy_ice_claw_and_teeth",
+                                        "should_remove_automatically": true
+                                    },
+                                    "modifiers": [
+                                        {
+                                            "amount": {
+                                                "type": "minecraft:linear",
+                                                "base": 0.05,
+                                                "per_level_above_first": 0.05
+                                            },
+                                            "attribute": "generic.attack_damage",
+                                            "operation": "add_multiplied_total"
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "targeting_mode": "allies_and_self"
+                }
+            }
+        }
+    ],
+    "activation": {
+        "activation_type": "dragonsurvival:passive"
+    },
+    "icon": {
+        "texture_entries": [
+            {
+                "from_level": 0,
+                "texture_resource": "test"
+            }
+        ]
+    },
+    "upgrade": {
+        "upgrade_type": "dragonsurvival:dragon_growth",
+        "growth_requirement": {
+            "type": "lookup",
+            "values": [
+                0,
+                25,
+                40,
+                60
+            ],
+            "fallback": 4
+        },
+        "maximum_level": 4
+    }
+}
