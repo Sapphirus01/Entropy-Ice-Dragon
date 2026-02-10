@@ -44,7 +44,7 @@ public class EntropyChangeEffect extends MobEffect {
             livingEntity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE,200, (int) entropy_to_order-1,false,false,false));
             livingEntity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST,200, (int) entropy_to_order-1,false,false,false));
         }
-        // 熵增
+        // 熵变
         if (isHotBiome(biome)) {
             HotBiomeEntropy(livingEntity,entropy,entropy_to_order);
         }
