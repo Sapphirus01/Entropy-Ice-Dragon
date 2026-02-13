@@ -1,6 +1,7 @@
 package by.sapphirus.entropy_ice_dragon.effect;
 
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
+import by.sapphirus.entropy_ice_dragon.attachment.EntropyAttachmentHandler;
 import by.sapphirus.entropy_ice_dragon.attribute.EIDAttributes;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceKey;
@@ -33,23 +34,26 @@ public class EntropyChangeEffect extends MobEffect {
         double entropy_ice_core = livingEntity.getAttribute(EIDAttributes.ENTROPYICECORE).getValue();
         double entropy_to_order = livingEntity.getAttribute(EIDAttributes.ENTROPYTOORDER).getValue();
 
-        // 缺陷 熵核凝冰
-        if (entropy.getValue() > entropy_ice_core) {
-            livingEntity.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,200,0,false,false,false));
-            livingEntity.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN,200,0,false,false,false));
-            livingEntity.addEffect(new MobEffectInstance(MobEffects.WITHER,200,0,false,false,false));
-        }
-        // 熵冰归序
-        if (entropy.getValue() < 6 && entropy_to_order > 0){
-            livingEntity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE,200, (int) entropy_to_order-1,false,false,false));
-            livingEntity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST,200, (int) entropy_to_order-1,false,false,false));
-        }
-        // 熵变
-        if (isHotBiome(biome)) {
-            HotBiomeEntropy(livingEntity,entropy,entropy_to_order);
-        }
-        else if (isColdBiome(biome)) {
-            ColdBiomeEntropy(livingEntity,entropy);
+        if (livingEntity instanceof Player player) {
+            // 缺陷 熵核凝冰
+            if (EntropyAttachmentHandler.getEntropy(player) > entropy_ice_core) {
+                livingEntity.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 200, 0, false, false, false));
+                livingEntity.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 200, 0, false, false, false));
+                livingEntity.addEffect(new MobEffectInstance(MobEffects.WITHER, 200, 0, false, false, false));
+            }
+            // 熵冰归序
+            if (EntropyAttachmentHandler.getEntropy(player) < 6 && entropy_to_order > 0) {
+                livingEntity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 200, (int) entropy_to_order - 1, false, false, false));
+                livingEntity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 200, (int) entropy_to_order - 1, false, false, false));
+            }
+
+            // 熵变
+            if (isHotBiome(biome)) {
+                HotBiomeEntropy(player,entropy_to_order);
+            }
+            else if (isColdBiome(biome)) {
+                ColdBiomeEntropy(player);
+            }
         }
 
         return true;
@@ -78,16 +82,14 @@ public class EntropyChangeEffect extends MobEffect {
     }
 
     // 热带群系熵增
-    public void HotBiomeEntropy(LivingEntity livingEntity, AttributeInstance entropy, double entropy_to_order) {
-        double value = entropy.getValue();
-        value += 0.2-0.04*entropy_to_order;
-        entropy.setBaseValue(value);
+    public void HotBiomeEntropy(Player player, double entropy_to_order) {
+        double amount = 0.2-0.04*entropy_to_order;
+        EntropyAttachmentHandler.addEntropy(player, amount);
     }
 
     // 寒带群系熵减
-    public void ColdBiomeEntropy(LivingEntity livingEntity, AttributeInstance entropy) {
-        double value = entropy.getValue();
-        value -= 0.2;
-        entropy.setBaseValue(value);
+    public void ColdBiomeEntropy(Player player) {
+        double amount = -0.2;
+        EntropyAttachmentHandler.addEntropy(player, amount);
     }
 }

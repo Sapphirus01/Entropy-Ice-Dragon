@@ -2,11 +2,13 @@ package by.sapphirus.entropy_ice_dragon.client.gui.hud;
 
 import by.dragonsurvivalteam.dragonsurvival.common.capability.DragonStateProvider;
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
+import by.sapphirus.entropy_ice_dragon.attachment.EntropyAttachmentHandler;
 import by.sapphirus.entropy_ice_dragon.attribute.EIDAttributes;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import org.jetbrains.annotations.NotNull;
@@ -21,7 +23,6 @@ public class EntropyHud {
         if (Minecraft.getInstance().options.hideGui) {
             return;
         }
-
         LocalPlayer player = Minecraft.getInstance().player;
         if (player == null) {
             return;
@@ -31,31 +32,12 @@ public class EntropyHud {
         if (!DragonStateProvider.isDragon(player)) {
             return;
         }
-
-        //// 获取属性值（示例：魔力和怒气）
-        //float manaValue = getManaValue(player); // 0.0-1.0
-        //float rageValue = getRageValue(player); // 0.0-1.0
+        if (!Entropy_ice_dragon.isEntropyIceDragon(player)) {
+            return;
+        }
 
         double entropy = getEntropyValue(player);
-
         int rightHeight = Minecraft.getInstance().gui.rightHeight;
-
-        //// 渲染魔力条（类似饥饿条样式）
-        //if (manaValue < 1.0f) {
-        //    renderLikeHungerBar(graphics, manaValue,
-        //            Entropy_ice_dragon.res("textures/gui/custom/mana_icons.png"),
-        //            rightHeight);
-        //    rightHeight += 10;
-        //}
-//
-        //// 渲染怒气条（普通供应条样式）
-        //if (rageValue > 0) {
-        //    renderNormalBar(graphics, rageValue,
-        //            Entropy_ice_dragon.res("textures/gui/custom/rage_icons.png"),
-        //            rightHeight);
-        //    rightHeight += 10;
-        //}
-
         if (entropy >= 0) {
             renderEntropyBar(graphics, entropy,
                     Entropy_ice_dragon.res("textures/gui/custom/entropy.png"),
@@ -155,6 +137,6 @@ public class EntropyHud {
 
     private static double getEntropyValue(LocalPlayer player) {
         // 从玩家数据获取怒气值（0.0-1.0）
-        return player.getAttribute(EIDAttributes.ENTROPY).getValue();
+        return EntropyAttachmentHandler.getEntropy(player);
     }
 }
