@@ -1,6 +1,7 @@
 package by.sapphirus.entropy_ice_dragon.event;
 
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
+import by.sapphirus.entropy_ice_dragon.attachment.EIDAttachments;
 import by.sapphirus.entropy_ice_dragon.attribute.EIDAttributes;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
 import net.minecraft.core.Holder;
@@ -52,12 +53,8 @@ public class EntropyChangeEvent {
     // 玩家重生时熵值归零
     @SubscribeEvent
     public static void onPlayerClone(PlayerEvent.Clone event) {
-        if (event.isWasDeath()) {
-            Player player = event.getEntity();
-            AttributeInstance entropy = player.getAttribute(EIDAttributes.ENTROPY);
-            if (entropy != null) {
-                entropy.setBaseValue(0);
-            }
+        if (event.isWasDeath() && event.getOriginal().hasData(EIDAttachments.ENTROPY)) {
+            event.getEntity().setData(EIDAttachments.ENTROPY, 0.0);
         }
     }
 

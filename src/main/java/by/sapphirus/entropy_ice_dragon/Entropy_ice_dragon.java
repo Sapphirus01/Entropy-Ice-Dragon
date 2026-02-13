@@ -1,16 +1,22 @@
 package by.sapphirus.entropy_ice_dragon;
 
 import by.dragonsurvivalteam.dragonsurvival.DragonSurvival;
+import by.dragonsurvivalteam.dragonsurvival.common.capability.DragonStateProvider;
+import by.dragonsurvivalteam.dragonsurvival.registry.dragon.DragonSpecies;
+import by.sapphirus.entropy_ice_dragon.attachment.EIDAttachments;
 import by.sapphirus.entropy_ice_dragon.attribute.EIDAttributes;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
 import by.sapphirus.entropy_ice_dragon.item.EIDItems;
 import com.mojang.logging.LogUtils;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
@@ -83,6 +89,9 @@ public class Entropy_ice_dragon {
         // 将延迟注册添加到事件线路中完成模组属性注册
         EIDAttributes.register(modEventBus);
 
+        // 将延迟注册添加到事件线路中完成模组附件注册
+        EIDAttachments.register(modEventBus);
+
         // Register the Deferred Register to the mod event bus so blocks get registered
         BLOCKS.register(modEventBus);
         // Register the Deferred Register to the mod event bus so items get registered
@@ -145,5 +154,11 @@ public class Entropy_ice_dragon {
 
     public static ResourceLocation res(final String path) {
         return location(DragonSurvival.MODID, path);
+    }
+
+    public static boolean isEntropyIceDragon(Player player) {
+        Holder<DragonSpecies> species = DragonStateProvider.getData(player).species();
+        ResourceKey<DragonSpecies> speciesKey = species.unwrapKey().get();
+        return species != null && speciesKey.location().equals(ResourceLocation.fromNamespaceAndPath("dragonsurvival","entropy_ice_dragon"));
     }
 }
