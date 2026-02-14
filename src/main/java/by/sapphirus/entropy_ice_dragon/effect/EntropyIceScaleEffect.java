@@ -1,6 +1,7 @@
 package by.sapphirus.entropy_ice_dragon.effect;
 
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
+import by.sapphirus.entropy_ice_dragon.attachment.EntropyAttachmentHandler;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
@@ -24,6 +25,8 @@ public class EntropyIceScaleEffect extends MobEffect {
 
     public static int foodLevel;
     public static float saturation;
+
+    public static double entropy;
 
     public static Collection<MobEffectInstance> effectInstances;
     public static List<MobEffectInstance> effectInstanceList = new ArrayList<>();
@@ -66,6 +69,8 @@ public class EntropyIceScaleEffect extends MobEffect {
         if (livingEntity instanceof Player player){
             foodLevel = player.getFoodData().getFoodLevel();
             saturation = player.getFoodData().getSaturationLevel();
+
+            entropy = EntropyAttachmentHandler.getEntropy(player);
         }
         // 药水效果列表
         effectInstances = livingEntity.getActiveEffects();
@@ -79,12 +84,14 @@ public class EntropyIceScaleEffect extends MobEffect {
 
     // “熵冰鳞”效果结束
     public static void onEffectExpired(LivingEntity livingEntity, int amplifier) {
-        livingEntity.setHealth(EntropyIceScaleEffect.health);
-        livingEntity.setAbsorptionAmount(EntropyIceScaleEffect.absorption);
+        livingEntity.setHealth(health);
+        livingEntity.setAbsorptionAmount(absorption);
 
         if (livingEntity instanceof Player player) {
-            player.getFoodData().setFoodLevel(EntropyIceScaleEffect.foodLevel);
-            player.getFoodData().setSaturation(EntropyIceScaleEffect.saturation);
+            player.getFoodData().setFoodLevel(foodLevel);
+            player.getFoodData().setSaturation(saturation);
+
+            EntropyAttachmentHandler.setEntropy(player,entropy);
 
         }
         // 设置药水效果

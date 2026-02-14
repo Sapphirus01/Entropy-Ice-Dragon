@@ -13,6 +13,10 @@
                             "target_direction": {
                                 "direction": "looking_at"
                             }
+                        },
+                        {
+                            "effect_type": "dragonsurvival:run_function",
+                            "function": "entropy_ice_dragon:dragon_ability/entropy-order_missile/entropy"
                         }
                     ],
                     "target_conditions": {
@@ -28,6 +32,7 @@
                     "targeting_mode": "all"
                 }
             }
+
         }
     ],
     "activation": {
@@ -41,7 +46,7 @@
                 "transition_length": 5
             }
         },
-        "cast_time": 6,
+        "cast_time": 12,
         "cooldown": 200,
         "initial_mana_cost": {
             "type": "linear",
