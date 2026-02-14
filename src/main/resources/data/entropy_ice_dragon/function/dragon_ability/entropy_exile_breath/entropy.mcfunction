@@ -1,0 +1,1 @@
+execute as @s run entropy add 0.1

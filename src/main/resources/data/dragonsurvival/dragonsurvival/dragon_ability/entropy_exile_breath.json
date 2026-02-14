@@ -34,6 +34,10 @@
                             },
                             "speed_per_growth": 0.02,
                             "spread": 0.05
+                        },
+                        {
+                            "effect_type": "dragonsurvival:run_function",
+                            "function": "entropy_ice_dragon:dragon_ability/entropy_exile_breath/entropy"
                         }
                     ],
                     "targeting_mode": "all"
