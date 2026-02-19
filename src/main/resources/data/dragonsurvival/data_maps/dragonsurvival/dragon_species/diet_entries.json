@@ -42,14 +42,6 @@
 				}
 			},
 			{
-				"items": "minecraft:snowball",
-				"properties": {
-					"eat_seconds": 0.8,
-					"nutrition": 4,
-					"saturation": 4.0
-				}
-			},
-			{
 				"items": "#minecraft:coals",
 				"properties": {
 					"eat_seconds": 0.8,

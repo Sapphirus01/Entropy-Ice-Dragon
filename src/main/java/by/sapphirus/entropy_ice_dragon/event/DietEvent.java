@@ -14,7 +14,7 @@ public class DietEvent {
     public static void onItemUseFinish(LivingEntityUseItemEvent.Finish event) {
         if (event.getEntity() instanceof Player player) {
             if (Entropy_ice_dragon.isEntropyIceDragon(player)){
-                // 获取被使用的物品.获取物品id
+                // 获取物品id
                 String ItemID = BuiltInRegistries.ITEM.getKey(event.getItem().getItem()).toString();
                 // 吃冰和雪
                 if (ItemID.equals("minecraft:ice")) {

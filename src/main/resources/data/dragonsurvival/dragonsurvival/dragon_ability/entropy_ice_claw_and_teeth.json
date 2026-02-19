@@ -20,7 +20,7 @@
                                                 "base": 0.05,
                                                 "per_level_above_first": 0.05
                                             },
-                                            "attribute": "generic.attack_damage",
+                                            "attribute": "generic.attack_speed",
                                             "operation": "add_multiplied_total"
                                         }
                                     ]
