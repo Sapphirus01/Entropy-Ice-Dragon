@@ -10,7 +10,9 @@
                             "potion": {
                                 "effects": "entropy_ice_dragon:exile",
                                 "amplifier": 0,
-                                "duration": 400
+                                "duration": 400,
+                                "effect_particles": false,
+                                "show_icon": false
                             }
                         }
                     ],

@@ -46,7 +46,9 @@
                         300
                         ],
                         "fallback":300
-                    }
+                    },
+                    "effect_particles": false,
+                    "show_icon": false
                 }
             }
         ],

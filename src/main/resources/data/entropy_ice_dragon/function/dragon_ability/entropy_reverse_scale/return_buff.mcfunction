@@ -1,1 +1,0 @@
-$effect give $(id) $(duration) $(amplifier)

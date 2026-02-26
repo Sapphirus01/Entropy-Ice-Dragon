@@ -41,15 +41,5 @@
     ],
     "require_previous": false,
     "upgrade_type": "dragonsurvival:condition_based"
-  },
-  "usage_blocked": {
-    "condition": "minecraft:entity_properties",
-    "entity": "this",
-    "predicate": {
-      "type_specific": {
-        "type": "dragonsurvival:dragon_predicate",
-        "marked_by_ender_dragon": true
-      }
-    }
   }
 }
