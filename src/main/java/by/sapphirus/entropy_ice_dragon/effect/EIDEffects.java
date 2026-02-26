@@ -84,6 +84,13 @@ public class EIDEffects {
                     0x6495ED
             )
     );
+    //注册“熵冰化身”效果
+    public static final Holder<MobEffect> ENTROPYICEAVATAR_EFFECT = MOB_EFFECTS.register("entropy_ice_avatar",
+            () -> new EntropyIceAvatarEffect(
+                    MobEffectCategory.BENEFICIAL,
+                    0x6495ED
+            )
+    );
 
     // 注册事件线路
     public static void register(IEventBus eventBus){

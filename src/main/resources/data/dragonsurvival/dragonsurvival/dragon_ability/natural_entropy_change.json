@@ -10,7 +10,9 @@
                             "potion": {
                                 "effects": "entropy_ice_dragon:entropy_change",
                                 "amplifier": 0,
-                                "duration": -1
+                                "duration": -1,
+                                "effect_particles": false,
+                                "show_icon": false
                             }
                         }
                     ],

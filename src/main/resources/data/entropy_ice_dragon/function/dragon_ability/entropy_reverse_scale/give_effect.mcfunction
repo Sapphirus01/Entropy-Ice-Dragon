@@ -1,1 +1,1 @@
-$effect give @s entropy_ice_dragon:entropy_ice_scale infinite $(result)
+$effect give @s entropy_ice_dragon:entropy_ice_scale infinite $(result) false
