@@ -1,6 +1,7 @@
 package by.sapphirus.entropy_ice_dragon.event;
 
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
+import by.sapphirus.entropy_ice_dragon.effect.EntropyIceAvatarEffect;
 import by.sapphirus.entropy_ice_dragon.effect.EntropyIceScaleEffect;
 import by.sapphirus.entropy_ice_dragon.effect.ExileEffect;
 import by.sapphirus.entropy_ice_dragon.effect.TimeStopEffect;
@@ -36,15 +37,19 @@ public class EffectRemoveEvent {
     public static void onEffectExpired(LivingEntity livingEntity, MobEffectInstance mobEffectInstance) {
         // 移除“时停”时执行
         if (mobEffectInstance.getEffect().value() instanceof TimeStopEffect) {
-            TimeStopEffect.onEffectExpired(livingEntity,mobEffectInstance.getAmplifier());
+            TimeStopEffect.onEffectExpired(livingEntity, mobEffectInstance.getAmplifier());
         }
         // 移除“熵冰鳞”时执行
         if (mobEffectInstance.getEffect().value() instanceof EntropyIceScaleEffect) {
-            EntropyIceScaleEffect.onEffectExpired(livingEntity,mobEffectInstance.getAmplifier());
+            EntropyIceScaleEffect.onEffectExpired(livingEntity, mobEffectInstance.getAmplifier());
         }
-        //移除“放逐”时执行
+        // 移除“放逐”时执行
         if (mobEffectInstance.getEffect().value() instanceof ExileEffect) {
             ExileEffect.onEffectExpired(livingEntity, mobEffectInstance.getAmplifier());
+        }
+        // 移除“熵冰化身”时执行
+        if (mobEffectInstance.getEffect().value() instanceof EntropyIceAvatarEffect) {
+            EntropyIceAvatarEffect.onEffectExpired(livingEntity, mobEffectInstance.getAmplifier());
         }
     }
 }

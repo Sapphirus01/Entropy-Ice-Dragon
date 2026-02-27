@@ -1,0 +1,1 @@
+summon text_display ~ ~1 ~ {"text":"1"}
