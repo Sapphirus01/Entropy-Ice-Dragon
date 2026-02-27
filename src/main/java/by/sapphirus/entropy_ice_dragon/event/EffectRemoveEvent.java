@@ -47,10 +47,6 @@ public class EffectRemoveEvent {
         if (mobEffectInstance.getEffect().value() instanceof ExileEffect) {
             ExileEffect.onEffectExpired(livingEntity, mobEffectInstance.getAmplifier());
         }
-        // 移除“熵冰化身”时执行
-        if (mobEffectInstance.getEffect().value() instanceof EntropyIceAvatarEffect) {
-            EntropyIceAvatarEffect.onEffectExpired(livingEntity, mobEffectInstance.getAmplifier());
-        }
     }
 }
 
