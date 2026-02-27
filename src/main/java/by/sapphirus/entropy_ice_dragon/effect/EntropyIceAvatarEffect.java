@@ -1,5 +1,6 @@
 package by.sapphirus.entropy_ice_dragon.effect;
 
+import by.sapphirus.entropy_ice_dragon.event.EntropyIceAvatarEvent;
 import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -29,6 +30,10 @@ public class EntropyIceAvatarEffect extends MobEffect {
 
     @Override
     public boolean shouldApplyEffectTickThisTick(int duration,int amplifier) {
-        return duration % 100 == 0;
+        return duration % 100 - ((amplifier-1) * 20) == 0;
+    }
+
+    public static void onEffectExpired(LivingEntity livingEntity,int amplifier) {
+        livingEntity.hurt(EntropyIceAvatarEvent.damageSource,EntropyIceAvatarEvent.damage*(1-amplifier*0.15f));
     }
 }
