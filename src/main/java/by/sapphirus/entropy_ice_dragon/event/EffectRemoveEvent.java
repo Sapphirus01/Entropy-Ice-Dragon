@@ -5,6 +5,7 @@ import by.sapphirus.entropy_ice_dragon.effect.EntropyIceAvatarEffect;
 import by.sapphirus.entropy_ice_dragon.effect.EntropyIceScaleEffect;
 import by.sapphirus.entropy_ice_dragon.effect.ExileEffect;
 import by.sapphirus.entropy_ice_dragon.effect.TimeStopEffect;
+import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -44,9 +45,8 @@ public class EffectRemoveEvent {
             EntropyIceScaleEffect.onEffectExpired(livingEntity, mobEffectInstance.getAmplifier());
         }
         // 移除“放逐”时执行
-        if (mobEffectInstance.getEffect().value() instanceof ExileEffect) {
-            ExileEffect.onEffectExpired(livingEntity, mobEffectInstance.getAmplifier());
+        if (mobEffectInstance.getEffect().value() instanceof ExileEffect exileEffect) {
+            exileEffect.onEffectExpired(livingEntity, mobEffectInstance.getAmplifier());
         }
     }
 }
-
