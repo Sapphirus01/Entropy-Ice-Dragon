@@ -1,13 +1,10 @@
 package by.sapphirus.entropy_ice_dragon.effect;
 
-import by.sapphirus.entropy_ice_dragon.event.EntropyIceAvatarEvent;
-import net.minecraft.core.Holder;
-import net.minecraft.network.chat.Component;
+
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
-import org.jetbrains.annotations.NotNull;
 
 public class EntropyIceAvatarEffect extends MobEffect {
     int level;

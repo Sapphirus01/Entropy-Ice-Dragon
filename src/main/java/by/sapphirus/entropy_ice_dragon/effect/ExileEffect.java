@@ -1,6 +1,7 @@
 package by.sapphirus.entropy_ice_dragon.effect;
 
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffect;
@@ -20,23 +21,20 @@ import org.jetbrains.annotations.NotNull;
 import java.util.Collection;
 
 public class ExileEffect extends MobEffect {
+    // 静态是共用一个变量，实例化相当于每个实例化对象都有一个变量
+    private Vec3 pos;
 
     // 注册
     public ExileEffect(MobEffectCategory category, int color) {
         super(category,color);
-            // 攻击伤害
-            this.addAttributeModifier(Attributes.ATTACK_DAMAGE,
-                ResourceLocation.fromNamespaceAndPath(Entropy_ice_dragon.MODID, "exile"),-1f,
-                AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
     }
 
     @Override
     public boolean applyEffectTick(@NotNull LivingEntity livingEntity, int amplifier) {
-        livingEntity.setInvisible(true);
-
         if (livingEntity instanceof Mob mob) {
-            mob.setNoAi(true);
-            mob.setDeltaMovement(Vec3.ZERO);
+            // 设置位置，避免重复受到吐息影响
+            mob.setPos(pos.x,pos.y+50,pos.z);
+            mob.setInvisible(true);
         }
 
         return true;
@@ -49,19 +47,29 @@ public class ExileEffect extends MobEffect {
 
     @Override
     public void onEffectStarted(LivingEntity livingEntity, int amplifier) {
-        // 设置观察者再调回来，用于消除仇恨
-        //if (livingEntity instanceof ServerPlayer serverPlayer) {
-        //    serverPlayer.setGameMode(GameType.SPECTATOR);
-        //    serverPlayer.setGameMode(GameType.SURVIVAL);
-        //}
+        if (livingEntity instanceof Mob mob){
+            // 获取位置
+            pos = new Vec3(mob.position().toVector3f());
+
+            // 关闭ai、移动、重力，隐形
+            mob.setNoAi(true);
+            mob.setDeltaMovement(Vec3.ZERO);
+            mob.setInvisible(true);
+            mob.setNoGravity(true);
+        }
+
     }
 
     // “放逐”效果结束
-    public static void onEffectExpired(LivingEntity livingEntity, int amplifier) {
+    public void onEffectExpired(LivingEntity livingEntity, int amplifier) {
         livingEntity.setInvisible(false);
 
         if (livingEntity instanceof Mob mob) {
+            // 打开ai、移动、重力，显形
+            mob.setPos(this.pos);
             mob.setNoAi(false);
+            mob.setInvisible(false);
+            mob.setNoGravity(false);
         }
     }
 
