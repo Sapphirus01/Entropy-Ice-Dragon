@@ -194,3 +194,8 @@ idea {
         downloadJavadoc = true
     }
 }
+
+// 设置重复文件处理策略为'include'
+processResources{
+    duplicatesStrategy = 'include'
+}

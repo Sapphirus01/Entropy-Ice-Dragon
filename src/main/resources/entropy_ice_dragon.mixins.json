@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "by.sapphirus.entropy_ice_dragon.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "LivingEntityRendererMixin",
+    "CancelRenderMixin"
+  ],
+  "client": [],
+  "server": []
+}

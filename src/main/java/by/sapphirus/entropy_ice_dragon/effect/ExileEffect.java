@@ -22,7 +22,7 @@ import java.util.Collection;
 
 public class ExileEffect extends MobEffect {
     // 静态是共用一个变量，实例化相当于每个实例化对象都有一个变量
-    private Vec3 pos;
+    // private Vec3 pos;
 
     // 注册
     public ExileEffect(MobEffectCategory category, int color) {
@@ -33,7 +33,7 @@ public class ExileEffect extends MobEffect {
     public boolean applyEffectTick(@NotNull LivingEntity livingEntity, int amplifier) {
         if (livingEntity instanceof Mob mob) {
             // 设置位置，避免重复受到吐息影响
-            mob.setPos(pos.x,pos.y+50,pos.z);
+            // mob.setPos(pos.x,pos.y+50,pos.z);
             mob.setInvisible(true);
         }
 
@@ -49,7 +49,7 @@ public class ExileEffect extends MobEffect {
     public void onEffectStarted(LivingEntity livingEntity, int amplifier) {
         if (livingEntity instanceof Mob mob){
             // 获取位置
-            pos = new Vec3(mob.position().toVector3f());
+            // pos = new Vec3(mob.position().toVector3f());
 
             // 关闭ai、移动、重力，隐形
             mob.setNoAi(true);
@@ -66,7 +66,7 @@ public class ExileEffect extends MobEffect {
 
         if (livingEntity instanceof Mob mob) {
             // 打开ai、移动、重力，显形
-            mob.setPos(this.pos);
+            // mob.setPos(this.pos);
             mob.setNoAi(false);
             mob.setInvisible(false);
             mob.setNoGravity(false);
