@@ -8,7 +8,7 @@
    - Lombok 
    - Code Complexity
 5. Gradle 插件:
-   - potless
+   - spotless
 
 ## 版本历史
 | 版本 | 变化                |
