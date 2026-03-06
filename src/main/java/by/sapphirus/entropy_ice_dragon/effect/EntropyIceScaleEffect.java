@@ -1,13 +1,12 @@
 package by.sapphirus.entropy_ice_dragon.effect;
 
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
+import by.sapphirus.entropy_ice_dragon.attachment.EIDAttachments;
 import by.sapphirus.entropy_ice_dragon.attachment.EntropyAttachmentHandler;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -19,18 +18,8 @@ import java.util.Collection;
 import java.util.List;
 
 public class EntropyIceScaleEffect extends MobEffect {
-
-    public static float health;
-    public static float absorption;
-
-    public static int foodLevel;
-    public static float saturation;
-
-    public static double entropy;
-
-    public static Collection<MobEffectInstance> effectInstances;
-    public static List<MobEffectInstance> effectInstanceList = new ArrayList<>();
-
+    public Collection<MobEffectInstance> effectInstances;
+    public List<MobEffectInstance> effectInstanceList = new ArrayList<>();
 
     public EntropyIceScaleEffect(MobEffectCategory category, int color) {
         super(category, color);
@@ -45,7 +34,6 @@ public class EntropyIceScaleEffect extends MobEffect {
                     AttributeModifier.Operation.ADD_VALUE 
             );
     }
-
     @Override
     public boolean applyEffectTick(@NotNull LivingEntity livingEntity, int amplifier) {
         return true;
@@ -63,44 +51,44 @@ public class EntropyIceScaleEffect extends MobEffect {
 
     @Override
     public void onEffectStarted(@NotNull LivingEntity livingEntity, int amplifier){
-        health = livingEntity.getHealth();
-        absorption = livingEntity.getAbsorptionAmount();
 
         if (livingEntity instanceof Player player){
-            foodLevel = player.getFoodData().getFoodLevel();
-            saturation = player.getFoodData().getSaturationLevel();
+            player.setData(EIDAttachments.STORAGE_HEALTH, player.getHealth());
+            player.setData(EIDAttachments.STORAGE_ABSORPTION, player.getAbsorptionAmount());
+            player.setData(EIDAttachments.STORAGE_FOODLEVEL, player.getFoodData().getFoodLevel());
+            player.setData(EIDAttachments.STORAGE_SATURATION, player.getFoodData().getSaturationLevel());
+            player.setData(EIDAttachments.STORAGE_ENTROPY, EntropyAttachmentHandler.getEntropy(player));
 
-            entropy = EntropyAttachmentHandler.getEntropy(player);
-        }
-        // 药水效果列表
-        effectInstances = livingEntity.getActiveEffects();
-        for (MobEffectInstance mobEffectInstance : effectInstances) {
-            // getActiveEffects()方法得到的效果实例都是浅拷贝（引用），是动态、实时的，不能用于“回溯”
-            // new MobEffectInstance(效果实例)方法得到的效果实例是深拷贝（复制），是静态的，可以用于“回溯”
-            MobEffectInstance mobEffectInstance1 = new MobEffectInstance(mobEffectInstance);
-            effectInstanceList.add(mobEffectInstance1);
+            // 药水效果列表
+            effectInstances = livingEntity.getActiveEffects();
+            for (MobEffectInstance mobEffectInstance : effectInstances) {
+                // getActiveEffects()方法得到的效果实例都是浅拷贝（引用），是动态、实时的，不能用于“回溯”
+                // new MobEffectInstance(效果实例)方法得到的效果实例是深拷贝（复制），是静态的，可以用于“回溯”
+                MobEffectInstance mobEffectInstance1 = new MobEffectInstance(mobEffectInstance);
+                effectInstanceList.add(mobEffectInstance1);
+                player.setData(EIDAttachments.STORAGE_MOBEFFECTINSTANCES, effectInstanceList);
+            }
         }
     }
 
     // “熵冰鳞”效果结束
-    public static void onEffectExpired(LivingEntity livingEntity, int amplifier) {
-        livingEntity.setHealth(health);
-        livingEntity.setAbsorptionAmount(absorption);
-
+    public void onEffectExpired(LivingEntity livingEntity, int amplifier) {
         if (livingEntity instanceof Player player) {
-            player.getFoodData().setFoodLevel(foodLevel);
-            player.getFoodData().setSaturation(saturation);
+            player.setHealth(player.getData(EIDAttachments.STORAGE_HEALTH));
+            player.setAbsorptionAmount(player.getData(EIDAttachments.STORAGE_ABSORPTION));
+            player.getFoodData().setFoodLevel(player.getData(EIDAttachments.STORAGE_FOODLEVEL));
+            player.getFoodData().setSaturation(player.getData(EIDAttachments.STORAGE_SATURATION));
+            EntropyAttachmentHandler.setEntropy(player, player.getData(EIDAttachments.STORAGE_ENTROPY));
 
-            EntropyAttachmentHandler.setEntropy(player,entropy);
-
-        }
-        // 设置药水效果
-        for (MobEffectInstance mobEffectInstance : effectInstanceList) {
-            if (!(mobEffectInstance.getEffect().value() instanceof EntropyIceScaleEffect)) {
-                livingEntity.addEffect(mobEffectInstance);
+            // 设置药水效果
+            for (MobEffectInstance mobEffectInstance : player.getData(EIDAttachments.STORAGE_MOBEFFECTINSTANCES)) {
+                if (!(mobEffectInstance.getEffect().value() instanceof EntropyIceScaleEffect)) {
+                    livingEntity.addEffect(mobEffectInstance);
+                }
             }
         }
 
         effectInstanceList.clear();
     }
+
 }
