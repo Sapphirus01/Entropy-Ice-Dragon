@@ -3,6 +3,7 @@ package by.sapphirus.entropy_ice_dragon.event;
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.attachment.EntropyAttachmentHandler;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import lombok.extern.slf4j.Slf4j;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -27,6 +28,10 @@ public class DietEvent {
 
   @SubscribeEvent
   public static void onItemUseFinish(Finish event) {
+    if (Objects.isNull(event)) {
+      return;
+    }
+
     var itemIdOpt =
         Optional.of(event)
             .filter(e -> e.getEntity() instanceof Player)
