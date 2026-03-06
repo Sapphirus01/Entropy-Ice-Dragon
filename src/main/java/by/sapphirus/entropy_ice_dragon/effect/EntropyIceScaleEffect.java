@@ -3,9 +3,6 @@ package by.sapphirus.entropy_ice_dragon.effect;
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.attachment.EIDAttachments;
 import by.sapphirus.entropy_ice_dragon.attachment.EntropyAttachmentHandler;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -17,8 +14,6 @@ import net.minecraft.world.entity.player.Player;
 import org.jetbrains.annotations.NotNull;
 
 public class EntropyIceScaleEffect extends MobEffect {
-  public Collection<MobEffectInstance> effectInstances;
-  public List<MobEffectInstance> effectInstanceList = new ArrayList<>();
 
   public EntropyIceScaleEffect(MobEffectCategory category, int color) {
     super(category, color);
@@ -62,19 +57,20 @@ public class EntropyIceScaleEffect extends MobEffect {
       player.setData(EIDAttachments.STORAGE_ENTROPY, EntropyAttachmentHandler.getEntropy(player));
 
       // 药水效果列表
-      effectInstances = livingEntity.getActiveEffects();
-      for (MobEffectInstance mobEffectInstance : effectInstances) {
-        // getActiveEffects()方法得到的效果实例都是浅拷贝（引用），是动态、实时的，不能用于“回溯”
-        // new MobEffectInstance(效果实例)方法得到的效果实例是深拷贝（复制），是静态的，可以用于“回溯”
-        MobEffectInstance mobEffectInstance1 = new MobEffectInstance(mobEffectInstance);
-        effectInstanceList.add(mobEffectInstance1);
-        player.setData(EIDAttachments.STORAGE_MOBEFFECTINSTANCES, effectInstanceList);
-      }
+      var effectInstances =
+          player.getActiveEffects().stream()
+              // 过滤掉“熵冰鳞”效果本身
+              .filter(effect -> !(effect.getEffect().value() instanceof EntropyIceScaleEffect))
+              // getActiveEffects()方法得到的效果实例都是浅拷贝（引用），是动态、实时的，不能用于“回溯”
+              // new MobEffectInstance(效果实例)方法得到的效果实例是深拷贝（复制），是静态的，可以用于“回溯”
+              .map(MobEffectInstance::new)
+              .toList();
+      player.setData(EIDAttachments.STORAGE_MOBEFFECTINSTANCES, effectInstances);
     }
   }
 
   // “熵冰鳞”效果结束
-  public void onEffectExpired(LivingEntity livingEntity, int amplifier) {
+  public void onEffectExpired(LivingEntity livingEntity) {
     if (livingEntity instanceof Player player) {
       player.setHealth(player.getData(EIDAttachments.STORAGE_HEALTH));
       player.setAbsorptionAmount(player.getData(EIDAttachments.STORAGE_ABSORPTION));
@@ -83,14 +79,10 @@ public class EntropyIceScaleEffect extends MobEffect {
       EntropyAttachmentHandler.setEntropy(player, player.getData(EIDAttachments.STORAGE_ENTROPY));
 
       // 设置药水效果
-      for (MobEffectInstance mobEffectInstance :
-          player.getData(EIDAttachments.STORAGE_MOBEFFECTINSTANCES)) {
-        if (!(mobEffectInstance.getEffect().value() instanceof EntropyIceScaleEffect)) {
-          livingEntity.addEffect(mobEffectInstance);
-        }
-      }
+      player.getData(EIDAttachments.STORAGE_MOBEFFECTINSTANCES).stream()
+          // 过滤掉“熵冰鳞”效果本身
+          .filter(effect -> !(effect.getEffect().value() instanceof EntropyIceScaleEffect))
+          .forEach(player::addEffect);
     }
-
-    effectInstanceList.clear();
   }
 }

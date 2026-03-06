@@ -41,7 +41,7 @@ public class EffectRemoveEvent {
     // 移除“熵冰鳞”时执行
     if (mobEffectInstance.getEffect().value()
         instanceof EntropyIceScaleEffect entropyIceScaleEffect) {
-      entropyIceScaleEffect.onEffectExpired(livingEntity, mobEffectInstance.getAmplifier());
+      entropyIceScaleEffect.onEffectExpired(livingEntity);
     }
     // 移除“放逐”时执行
     if (mobEffectInstance.getEffect().value() instanceof ExileEffect exileEffect) {
