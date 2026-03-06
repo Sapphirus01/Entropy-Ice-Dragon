@@ -1,11 +1,9 @@
 package by.sapphirus.entropy_ice_dragon.event;
 
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
-import by.sapphirus.entropy_ice_dragon.effect.EntropyIceAvatarEffect;
 import by.sapphirus.entropy_ice_dragon.effect.EntropyIceScaleEffect;
 import by.sapphirus.entropy_ice_dragon.effect.ExileEffect;
 import by.sapphirus.entropy_ice_dragon.effect.TimeStopEffect;
-import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -16,37 +14,38 @@ import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 // modid：你的模组ID
 // bus：事件总线类型，GAME总线用于游戏逻辑相关事件
 @EventBusSubscriber(modid = Entropy_ice_dragon.MODID)
-
 public class EffectRemoveEvent {
-    // 关键注解：标记这是一个事件处理方法
-    @SubscribeEvent
-    public static void Expired(MobEffectEvent.Expired event) {
-        MobEffectInstance mobEffectInstance = event.getEffectInstance();
-        if (mobEffectInstance != null) {
-            onEffectExpired(event.getEntity(),mobEffectInstance);
-        }
+  // 关键注解：标记这是一个事件处理方法
+  @SubscribeEvent
+  public static void Expired(MobEffectEvent.Expired event) {
+    MobEffectInstance mobEffectInstance = event.getEffectInstance();
+    if (mobEffectInstance != null) {
+      onEffectExpired(event.getEntity(), mobEffectInstance);
     }
+  }
 
-    @SubscribeEvent
-    public static void Remove(MobEffectEvent.Remove event) {
-        MobEffectInstance mobEffectInstance = event.getEffectInstance();
-        if (mobEffectInstance != null) {
-            onEffectExpired(event.getEntity(),mobEffectInstance);
-        }
+  @SubscribeEvent
+  public static void Remove(MobEffectEvent.Remove event) {
+    MobEffectInstance mobEffectInstance = event.getEffectInstance();
+    if (mobEffectInstance != null) {
+      onEffectExpired(event.getEntity(), mobEffectInstance);
     }
+  }
 
-    public static void onEffectExpired(LivingEntity livingEntity, MobEffectInstance mobEffectInstance) {
-        // 移除“时停”时执行
-        if (mobEffectInstance.getEffect().value() instanceof TimeStopEffect) {
-            TimeStopEffect.onEffectExpired(livingEntity, mobEffectInstance.getAmplifier());
-        }
-        // 移除“熵冰鳞”时执行
-        if (mobEffectInstance.getEffect().value() instanceof EntropyIceScaleEffect entropyIceScaleEffect) {
-            entropyIceScaleEffect.onEffectExpired(livingEntity, mobEffectInstance.getAmplifier());
-        }
-        // 移除“放逐”时执行
-        if (mobEffectInstance.getEffect().value() instanceof ExileEffect exileEffect) {
-            exileEffect.onEffectExpired(livingEntity, mobEffectInstance.getAmplifier());
-        }
+  public static void onEffectExpired(
+      LivingEntity livingEntity, MobEffectInstance mobEffectInstance) {
+    // 移除“时停”时执行
+    if (mobEffectInstance.getEffect().value() instanceof TimeStopEffect) {
+      TimeStopEffect.onEffectExpired(livingEntity, mobEffectInstance.getAmplifier());
     }
+    // 移除“熵冰鳞”时执行
+    if (mobEffectInstance.getEffect().value()
+        instanceof EntropyIceScaleEffect entropyIceScaleEffect) {
+      entropyIceScaleEffect.onEffectExpired(livingEntity, mobEffectInstance.getAmplifier());
+    }
+    // 移除“放逐”时执行
+    if (mobEffectInstance.getEffect().value() instanceof ExileEffect exileEffect) {
+      exileEffect.onEffectExpired(livingEntity, mobEffectInstance.getAmplifier());
+    }
+  }
 }
