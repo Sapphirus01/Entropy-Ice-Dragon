@@ -59,6 +59,8 @@ public class EntropyIceScaleEffect extends MobEffect {
       // 药水效果列表
       var effectInstances =
           player.getActiveEffects().stream()
+              // 过滤掉“熵冰鳞”效果本身
+              .filter(effect -> !(effect.getEffect().value() instanceof EntropyIceScaleEffect))
               // getActiveEffects()方法得到的效果实例都是浅拷贝（引用），是动态、实时的，不能用于“回溯”
               // new MobEffectInstance(效果实例)方法得到的效果实例是深拷贝（复制），是静态的，可以用于“回溯”
               .map(MobEffectInstance::new)
@@ -77,7 +79,10 @@ public class EntropyIceScaleEffect extends MobEffect {
       EntropyAttachmentHandler.setEntropy(player, player.getData(EIDAttachments.STORAGE_ENTROPY));
 
       // 设置药水效果
-      player.getData(EIDAttachments.STORAGE_MOBEFFECTINSTANCES).forEach(player::addEffect);
+      player.getData(EIDAttachments.STORAGE_MOBEFFECTINSTANCES).stream()
+          // 过滤掉“熵冰鳞”效果本身
+          .filter(effect -> !(effect.getEffect().value() instanceof EntropyIceScaleEffect))
+          .forEach(player::addEffect);
     }
   }
 }
