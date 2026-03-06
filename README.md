@@ -1,0 +1,17 @@
+# 熵冰龙
+
+## 开发环境
+1. Java版本：21
+2. 构建工具：Gradle 8.8
+3. IDE：IntelliJ IDEA
+4. IDE 插件:
+   - Lombok 
+   - Code Complexity
+5. Gradle 插件:
+   - potless
+
+## 版本历史
+| 版本 | 变化                |
+|:------|:------------------|
+| 0.5.8 | 增强技能 "Entropy Ice" |
+| 0.1.0 | 初始化项目 |
