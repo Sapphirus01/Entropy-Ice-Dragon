@@ -4,6 +4,7 @@ import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
 import by.sapphirus.entropy_ice_dragon.effect.EntropyIceAvatarEffect;
 import java.util.*;
+import lombok.extern.slf4j.Slf4j;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.player.Player;
@@ -13,6 +14,7 @@ import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import org.apache.commons.lang3.tuple.ImmutablePair;
 
+@Slf4j
 @EventBusSubscriber(modid = Entropy_ice_dragon.MODID)
 public class EntropyIceAvatarEvent {
   // 倘若有多个玩家，那么每一个玩家的damage是单独计算的还是只有一个统一的damage（？）
@@ -24,7 +26,9 @@ public class EntropyIceAvatarEvent {
 
   @SubscribeEvent
   public static void onDamage(LivingDamageEvent.Pre event) {
-    Player player = (Player) event.getEntity();
+    if (!(event.getEntity() instanceof Player player)) {
+      return;
+    }
     var playerUuid = player.getUUID();
     playerUuidVsDamageSource.put(playerUuid, event.getSource());
 
@@ -41,7 +45,9 @@ public class EntropyIceAvatarEvent {
   // 为了避免damage混用，把伤害事件和移除效果事件写在一个类里
   @SubscribeEvent
   public static void Remove(MobEffectEvent.Remove event) {
-    Optional.ofNullable(event.getEffectInstance())
+    Optional.of(event)
+        .filter(e -> e.getEntity() instanceof Player)
+        .map(MobEffectEvent.Remove::getEffectInstance)
         .map(
             mobEffectInstance -> ImmutablePair.of(mobEffectInstance, mobEffectInstance.getEffect()))
         .filter(pair -> pair.getRight().value() instanceof EntropyIceAvatarEffect)
@@ -58,12 +64,16 @@ public class EntropyIceAvatarEvent {
               player.hurt(damageSource, damage * (1 - (amplifier + 1) * 0.15f));
               playerUuidVsDamage.put(playerUuid, 0f);
               playerUuidVsOnHurt.put(playerUuid, false);
+
+              log.debug("Damage: {}", damage);
             });
   }
 
   @SubscribeEvent
   public static void Expired(MobEffectEvent.Expired event) {
-    Optional.ofNullable(event.getEffectInstance())
+    Optional.of(event)
+        .filter(e -> e.getEntity() instanceof Player)
+        .map(MobEffectEvent.Expired::getEffectInstance)
         .map(
             mobEffectInstance -> ImmutablePair.of(mobEffectInstance, mobEffectInstance.getEffect()))
         .filter(pair -> pair.getRight().value() instanceof EntropyIceAvatarEffect)
@@ -80,6 +90,8 @@ public class EntropyIceAvatarEvent {
               player.hurt(damageSource, damage * (1 - (amplifier + 1) * 0.15f));
               playerUuidVsDamage.put(playerUuid, 0f);
               playerUuidVsOnHurt.put(playerUuid, false);
+
+              log.debug("Damage: {}", damage);
             });
   }
 }

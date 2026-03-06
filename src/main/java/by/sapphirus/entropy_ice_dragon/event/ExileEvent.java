@@ -21,9 +21,7 @@ public class ExileEvent {
 
   // 判断实体是否有“放逐”效果  // “static（静态的）”非常重要，静态方法才能直接调用（或类名调用）
   private static boolean haveEffect(LivingEntity livingEntity) {
-    if (livingEntity != null && livingEntity.hasEffect(EIDEffects.EXILE_EFFECT)) {
-      return true;
-    } else return false;
+    return livingEntity != null && livingEntity.hasEffect(EIDEffects.EXILE_EFFECT);
   }
 
   // 禁止受伤
