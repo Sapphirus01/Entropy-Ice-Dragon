@@ -12,11 +12,17 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(LivingEntityRenderer.class)
 public abstract class CancelRenderMixin {
-    @Inject(method = "render", at = @At("HEAD"), cancellable = true)
-    private void onRenderEntity(LivingEntity entity, float entityYaw, float partialTicks,
-                                PoseStack poseStack, MultiBufferSource buffer, int packedLight, CallbackInfo ci) {
-        if (entity != null && entity.hasEffect(EIDEffects.EXILE_EFFECT)) {
-            ci.cancel();
-        }
+  @Inject(method = "render", at = @At("HEAD"), cancellable = true)
+  private void onRenderEntity(
+      LivingEntity entity,
+      float entityYaw,
+      float partialTicks,
+      PoseStack poseStack,
+      MultiBufferSource buffer,
+      int packedLight,
+      CallbackInfo ci) {
+    if (entity != null && entity.hasEffect(EIDEffects.EXILE_EFFECT)) {
+      ci.cancel();
     }
+  }
 }
