@@ -9,91 +9,78 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class EIDEffects {
-    // 添加效果延迟注册器
+  // 添加效果延迟注册器
 
-    // MOB_EFFECTS - 状态效果的延迟注册器
-    // 使用DeferredRegister机制延迟注册，避免过早初始化
-    // BuiltInRegistries.MOB_EFFECT: Minecraft原版的状态效果注册表
-    // TutorialMod.MOD_ID: 使用模组ID确保注册到正确的命名空间
-    public static final DeferredRegister<MobEffect> MOB_EFFECTS =
-            DeferredRegister.create(BuiltInRegistries.MOB_EFFECT, Entropy_ice_dragon.MODID);
+  // MOB_EFFECTS - 状态效果的延迟注册器
+  // 使用DeferredRegister机制延迟注册，避免过早初始化
+  // BuiltInRegistries.MOB_EFFECT: Minecraft原版的状态效果注册表
+  // TutorialMod.MOD_ID: 使用模组ID确保注册到正确的命名空间
+  public static final DeferredRegister<MobEffect> MOB_EFFECTS =
+      DeferredRegister.create(BuiltInRegistries.MOB_EFFECT, Entropy_ice_dragon.MODID);
 
-    // 注册“时停”效果
+  // 注册“时停”效果
 
-    // TIMESTOP_EFFECT - "时停"状态效果的注册项
-    // Holder: 包装注册结果，提供对注册对象的引用
-    public static final Holder<MobEffect> TIMESTOP_EFFECT = MOB_EFFECTS.register("time_stop",
-            // 使用lambda表达式提供MobEffect的构造逻辑（延迟执行）
-            () -> new TimeStopEffect(  // 创建自定义的TimeStopEffect实例
-                    MobEffectCategory.HARMFUL,  // 效果分类：（中性/正面/负面）
-                    0x6495ED // 效果颜色：RGB颜色值
-            )
+  // TIMESTOP_EFFECT - "时停"状态效果的注册项
+  // Holder: 包装注册结果，提供对注册对象的引用
+  public static final Holder<MobEffect> TIMESTOP_EFFECT =
+      MOB_EFFECTS.register(
+          "time_stop",
+          // 使用lambda表达式提供MobEffect的构造逻辑（延迟执行）
+          () ->
+              new TimeStopEffect( // 创建自定义的TimeStopEffect实例
+                  MobEffectCategory.HARMFUL, // 效果分类：（中性/正面/负面）
+                  0x6495ED // 效果颜色：RGB颜色值
+                  ));
 
-    );
+  // 注册“时缓”效果
 
-    // 注册“时缓”效果
+  // TIMESLOW_EFFECT - "时缓"状态效果的注册项
+  // Holder: 包装注册结果，提供对注册对象的引用
+  public static final Holder<MobEffect> TIMESLOW_EFFECT =
+      MOB_EFFECTS.register(
+          "time_slow",
+          // 使用lambda表达式提供MobEffect的构造逻辑（延迟执行）
+          () ->
+              new TimeSlowEffect( // 创建自定义的TimeSlowEffect实例
+                  MobEffectCategory.HARMFUL, // 效果分类：（中性/正面/负面）
+                  0x6495ED // 效果颜色：RGB颜色值
+                  ));
 
-    // TIMESLOW_EFFECT - "时缓"状态效果的注册项
-    // Holder: 包装注册结果，提供对注册对象的引用
-    public static final Holder<MobEffect> TIMESLOW_EFFECT = MOB_EFFECTS.register("time_slow",
-            // 使用lambda表达式提供MobEffect的构造逻辑（延迟执行）
-            () -> new TimeSlowEffect(  // 创建自定义的TimeSlowEffect实例
-                    MobEffectCategory.HARMFUL,  // 效果分类：（中性/正面/负面）
-                    0x6495ED // 效果颜色：RGB颜色值
-            )
+  // 注册“熵冰鳞”效果
 
-    );
+  // EntropyIceScale_EFFECT - "熵冰鳞"状态效果的注册项
+  // Holder: 包装注册结果，提供对注册对象的引用
+  public static final Holder<MobEffect> ENTROPYICESCALE_EFFECT =
+      MOB_EFFECTS.register(
+          "entropy_ice_scale",
+          // 使用lambda表达式提供MobEffect的构造逻辑（延迟执行）
+          () ->
+              new EntropyIceScaleEffect( // 创建自定义的EntropyIceScaleEffect实例
+                  MobEffectCategory.BENEFICIAL, // 效果分类：（中性/正面/负面）
+                  0x6495ED // 效果颜色：RGB颜色值
+                  ));
+  // 注册“放逐”效果
+  public static final Holder<MobEffect> EXILE_EFFECT =
+      MOB_EFFECTS.register("exile", () -> new ExileEffect(MobEffectCategory.HARMFUL, 0x6495ED));
+  // 注册“熵冰”效果
+  public static final Holder<MobEffect> ENTROPYICE_EFFECT =
+      MOB_EFFECTS.register(
+          "entropy_ice", () -> new EntropyIceEffect(MobEffectCategory.BENEFICIAL, 0x6495ED));
+  // 注册“熵变”效果
+  public static final Holder<MobEffect> ENTROPYCHANGE_EFFECT =
+      MOB_EFFECTS.register(
+          "entropy_change", () -> new EntropyChangeEffect(MobEffectCategory.NEUTRAL, 0x6495ED));
+  // 注册“缺陷”效果
+  public static final Holder<MobEffect> PENALTY_EFFECT =
+      MOB_EFFECTS.register("penalty", () -> new PenaltyEffect(MobEffectCategory.HARMFUL, 0x6495ED));
+  // 注册“熵冰化身”效果
+  public static final Holder<MobEffect> ENTROPYICEAVATAR_EFFECT =
+      MOB_EFFECTS.register(
+          "entropy_ice_avatar",
+          () -> new EntropyIceAvatarEffect(MobEffectCategory.BENEFICIAL, 0x6495ED));
 
-    // 注册“熵冰鳞”效果
-
-    // EntropyIceScale_EFFECT - "熵冰鳞"状态效果的注册项
-    // Holder: 包装注册结果，提供对注册对象的引用
-    public static final Holder<MobEffect> ENTROPYICESCALE_EFFECT = MOB_EFFECTS.register("entropy_ice_scale",
-            // 使用lambda表达式提供MobEffect的构造逻辑（延迟执行）
-            () -> new EntropyIceScaleEffect(  // 创建自定义的EntropyIceScaleEffect实例
-                    MobEffectCategory.BENEFICIAL,  // 效果分类：（中性/正面/负面）
-                    0x6495ED // 效果颜色：RGB颜色值
-            )
-
-    );
-    // 注册“放逐”效果
-    public static final Holder<MobEffect> EXILE_EFFECT = MOB_EFFECTS.register("exile",
-            () -> new ExileEffect(
-                    MobEffectCategory.HARMFUL,
-                    0x6495ED
-            )
-    );
-    // 注册“熵冰”效果
-    public static final Holder<MobEffect> ENTROPYICE_EFFECT = MOB_EFFECTS.register("entropy_ice",
-            () -> new EntropyIceEffect(
-                    MobEffectCategory.BENEFICIAL,
-                    0x6495ED
-            )
-    );
-    //注册“熵变”效果
-    public static final Holder<MobEffect> ENTROPYCHANGE_EFFECT = MOB_EFFECTS.register("entropy_change",
-            () -> new EntropyChangeEffect(
-                    MobEffectCategory.NEUTRAL,
-                    0x6495ED
-            )
-    );
-    //注册“缺陷”效果
-    public static final Holder<MobEffect> PENALTY_EFFECT = MOB_EFFECTS.register("penalty",
-            () -> new PenaltyEffect(
-                    MobEffectCategory.HARMFUL,
-                    0x6495ED
-            )
-    );
-    //注册“熵冰化身”效果
-    public static final Holder<MobEffect> ENTROPYICEAVATAR_EFFECT = MOB_EFFECTS.register("entropy_ice_avatar",
-            () -> new EntropyIceAvatarEffect(
-                    MobEffectCategory.BENEFICIAL,
-                    0x6495ED
-            )
-    );
-
-    // 注册事件线路
-    public static void register(IEventBus eventBus){
-        MOB_EFFECTS.register(eventBus);
-    }
+  // 注册事件线路
+  public static void register(IEventBus eventBus) {
+    MOB_EFFECTS.register(eventBus);
+  }
 }
