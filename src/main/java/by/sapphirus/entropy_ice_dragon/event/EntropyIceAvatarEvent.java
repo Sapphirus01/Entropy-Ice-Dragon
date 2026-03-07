@@ -5,28 +5,28 @@ import by.sapphirus.entropy_ice_dragon.attachment.EIDAttachments;
 import by.sapphirus.entropy_ice_dragon.damagetype.EIDDamageTypes;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
 import by.sapphirus.entropy_ice_dragon.effect.EntropyIceAvatarEffect;
+import by.sapphirus.entropy_ice_dragon.utils.EventUtil;
+import by.sapphirus.entropy_ice_dragon.utils.FunctionUtil;
 import java.util.*;
 import lombok.extern.slf4j.Slf4j;
-import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
-import org.apache.commons.lang3.tuple.ImmutablePair;
 
 @Slf4j
 @EventBusSubscriber(modid = Entropy_ice_dragon.MODID)
 public class EntropyIceAvatarEvent {
   @SubscribeEvent
   public static void onDamage(LivingDamageEvent.Pre event) {
-    if (!(event.getEntity() instanceof Player player)) {
+    if (EventUtil.entityEvenNotHasPlayer(event)) {
       return;
     }
 
+    var player = EventUtil.getPlayerFromEntityEvent(event);
     // 存储原始伤害，并取消此次伤害
     if (player.hasEffect(EIDEffects.ENTROPYICEAVATAR_EFFECT)
         && !player.getData(EIDAttachments.ONHURT)) {
@@ -38,55 +38,63 @@ public class EntropyIceAvatarEvent {
   // 为了避免damage混用，把伤害事件和移除效果事件写在一个类里
   @SubscribeEvent
   public static void Remove(MobEffectEvent.Remove event) {
-    Optional.of(event)
-        .filter(e -> e.getEntity() instanceof Player)
-        .map(MobEffectEvent.Remove::getEffectInstance)
-        .map(
-            mobEffectInstance -> ImmutablePair.of(mobEffectInstance, mobEffectInstance.getEffect()))
-        .filter(pair -> pair.getRight().value() instanceof EntropyIceAvatarEffect)
-        .map(ImmutablePair::getLeft)
+    if (EventUtil.entityEvenNotHasPlayer(event)) {
+      return;
+    }
+
+    Optional.ofNullable(event.getEffectInstance())
+        .filter(
+            mobEffectInstance -> mobEffectInstance.getEffect() instanceof EntropyIceAvatarEffect)
         .map(MobEffectInstance::getAmplifier)
+        .map(FunctionUtil::add1)
         .ifPresent(
-            amplifier -> {
-            Player player = (Player) event.getEntity();
-            var playerUuid = player.getUUID();
+            augmentedAmplifier -> {
+              var player = EventUtil.getPlayerFromEntityEvent(event);
+              player.setData(EIDAttachments.ONHURT, true);
 
-            player.setData(EIDAttachments.ONHURT, true);
-            RegistryAccess registryAccess = player.registryAccess();
-            var damage = player.getData(EIDAttachments.STORAGE_DAMAGE);
-            var damageSource = new DamageSource(registryAccess.registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(EIDDamageTypes.ENTROPY_ICE_AVATAR));
-            player.hurt(damageSource, damage * (1 - (amplifier + 1) * 0.15f));
-            player.setData(EIDAttachments.STORAGE_DAMAGE,0f);
-            player.setData(EIDAttachments.ONHURT, false);
+              var damage = player.getData(EIDAttachments.STORAGE_DAMAGE);
+              var damageSource =
+                  new DamageSource(
+                      player
+                          .registryAccess()
+                          .registryOrThrow(Registries.DAMAGE_TYPE)
+                          .getHolderOrThrow(EIDDamageTypes.ENTROPY_ICE_AVATAR));
+              player.hurt(damageSource, damage * (1 - augmentedAmplifier * 0.15f));
+              player.setData(EIDAttachments.STORAGE_DAMAGE, 0f);
+              player.setData(EIDAttachments.ONHURT, false);
 
-            log.debug("Damage: {}", damage);
+              log.debug("Get damage when EntropyIceAvatarEffect is removed: {}", damage);
             });
   }
 
   @SubscribeEvent
   public static void Expired(MobEffectEvent.Expired event) {
-    Optional.of(event)
-        .filter(e -> e.getEntity() instanceof Player)
-        .map(MobEffectEvent.Expired::getEffectInstance)
-        .map(
-            mobEffectInstance -> ImmutablePair.of(mobEffectInstance, mobEffectInstance.getEffect()))
-        .filter(pair -> pair.getRight().value() instanceof EntropyIceAvatarEffect)
-        .map(ImmutablePair::getLeft)
+    if (EventUtil.entityEvenNotHasPlayer(event)) {
+      return;
+    }
+
+    Optional.ofNullable(event.getEffectInstance())
+        .filter(
+            mobEffectInstance -> mobEffectInstance.getEffect() instanceof EntropyIceAvatarEffect)
         .map(MobEffectInstance::getAmplifier)
+        .map(FunctionUtil::add1)
         .ifPresent(
-            amplifier -> {
-            Player player = (Player) event.getEntity();
-            var playerUuid = player.getUUID();
+            augmentedAmplifier -> {
+              var player = EventUtil.getPlayerFromEntityEvent(event);
+              player.setData(EIDAttachments.ONHURT, true);
 
-            player.setData(EIDAttachments.ONHURT, true);
-            RegistryAccess registryAccess = player.registryAccess();
-            var damage = player.getData(EIDAttachments.STORAGE_DAMAGE);
-            var damageSource = new DamageSource(registryAccess.registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(EIDDamageTypes.ENTROPY_ICE_AVATAR));
-            player.hurt(damageSource, damage * (1 - (amplifier + 1) * 0.15f));
-            player.setData(EIDAttachments.STORAGE_DAMAGE,0f);
-            player.setData(EIDAttachments.ONHURT, false);
+              var damage = player.getData(EIDAttachments.STORAGE_DAMAGE);
+              var damageSource =
+                  new DamageSource(
+                      player
+                          .registryAccess()
+                          .registryOrThrow(Registries.DAMAGE_TYPE)
+                          .getHolderOrThrow(EIDDamageTypes.ENTROPY_ICE_AVATAR));
+              player.hurt(damageSource, damage * (1 - augmentedAmplifier * 0.15f));
+              player.setData(EIDAttachments.STORAGE_DAMAGE, 0f);
+              player.setData(EIDAttachments.ONHURT, false);
 
-            log.debug("Damage: {}", damage);
+              log.debug("Get damage when EntropyIceAvatarEffect is expired: {}", damage);
             });
   }
 }
