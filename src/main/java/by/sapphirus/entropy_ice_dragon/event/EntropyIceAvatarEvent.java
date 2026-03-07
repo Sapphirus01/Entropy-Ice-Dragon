@@ -44,7 +44,8 @@ public class EntropyIceAvatarEvent {
 
     Optional.ofNullable(event.getEffectInstance())
         .filter(
-            mobEffectInstance -> mobEffectInstance.getEffect() instanceof EntropyIceAvatarEffect)
+            mobEffectInstance ->
+                mobEffectInstance.getEffect().value() instanceof EntropyIceAvatarEffect)
         .map(MobEffectInstance::getAmplifier)
         .map(FunctionUtil::add1)
         .ifPresent(
@@ -75,7 +76,8 @@ public class EntropyIceAvatarEvent {
 
     Optional.ofNullable(event.getEffectInstance())
         .filter(
-            mobEffectInstance -> mobEffectInstance.getEffect() instanceof EntropyIceAvatarEffect)
+            mobEffectInstance ->
+                mobEffectInstance.getEffect().value() instanceof EntropyIceAvatarEffect)
         .map(MobEffectInstance::getAmplifier)
         .map(FunctionUtil::add1)
         .ifPresent(
