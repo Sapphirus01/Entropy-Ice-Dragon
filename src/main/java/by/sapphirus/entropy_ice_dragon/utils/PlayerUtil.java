@@ -11,7 +11,7 @@ import net.minecraft.world.entity.player.Player;
 
 @UtilityClass
 public final class PlayerUtil {
-  public static Boolean playerIsEntropyIceDragon(Player player) {
+  public static boolean playerIsEntropyIceDragon(Player player) {
     return Optional.ofNullable(player)
         .map(DragonStateProvider::getData)
         .map(DragonStateHandler::species)
@@ -24,7 +24,7 @@ public final class PlayerUtil {
         .orElse(false);
   }
 
-  public static Boolean playerIsNotEntropyIceDragon(Player player) {
+  public static boolean playerIsNotEntropyIceDragon(Player player) {
     return !playerIsEntropyIceDragon(player);
   }
 }

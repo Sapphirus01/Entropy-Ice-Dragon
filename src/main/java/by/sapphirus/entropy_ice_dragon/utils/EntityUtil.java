@@ -8,11 +8,11 @@ import net.minecraft.world.entity.player.Player;
 
 @UtilityClass
 public final class EntityUtil {
-  public static Boolean entityIsPlayer(Entity entity) {
+  public static boolean entityIsPlayer(Entity entity) {
     return Objects.nonNull(entity) && entity instanceof Player;
   }
 
-  public static Boolean entityIsNotPlayer(Entity entity) {
+  public static boolean entityIsNotPlayer(Entity entity) {
     return !entityIsPlayer(entity);
   }
 
@@ -20,11 +20,11 @@ public final class EntityUtil {
     return (Player) livingEntity;
   }
 
-  public static Boolean entityIsLivingEntity(Entity entity) {
+  public static boolean entityIsLivingEntity(Entity entity) {
     return Objects.nonNull(entity) && entity instanceof LivingEntity;
   }
 
-  public static Boolean entityIsNotLivingEntity(Entity entity) {
+  public static boolean entityIsNotLivingEntity(Entity entity) {
     return !entityIsLivingEntity(entity);
   }
 }

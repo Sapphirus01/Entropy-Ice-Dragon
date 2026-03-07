@@ -29,7 +29,7 @@ public class DietEvent {
     }
 
     var player = EventUtil.getPlayerFromEntityEvent(event);
-    if (!PlayerUtil.playerIsEntropyIceDragon(player)) {
+    if (PlayerUtil.playerIsNotEntropyIceDragon(player)) {
       return;
     }
 

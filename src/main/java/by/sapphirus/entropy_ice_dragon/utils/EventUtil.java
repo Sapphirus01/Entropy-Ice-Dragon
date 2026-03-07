@@ -7,11 +7,11 @@ import net.neoforged.neoforge.event.entity.EntityEvent;
 
 @UtilityClass
 public final class EventUtil {
-  public static Boolean entityEventHasPlayer(EntityEvent event) {
+  public static boolean entityEventHasPlayer(EntityEvent event) {
     return Objects.nonNull(event) && EntityUtil.entityIsPlayer(event.getEntity());
   }
 
-  public static Boolean entityEvenNotHasPlayer(EntityEvent event) {
+  public static boolean entityEvenNotHasPlayer(EntityEvent event) {
     return !entityEventHasPlayer(event);
   }
 
@@ -19,11 +19,11 @@ public final class EventUtil {
     return (Player) event.getEntity();
   }
 
-  public static Boolean entityEventHasLivingEvent(EntityEvent event) {
+  public static boolean entityEventHasLivingEvent(EntityEvent event) {
     return Objects.nonNull(event) && EntityUtil.entityIsLivingEntity(event.getEntity());
   }
 
-  public static Boolean entityEvenNotHasLivingEvent(EntityEvent event) {
+  public static boolean entityEvenNotHasLivingEvent(EntityEvent event) {
     return !entityEventHasLivingEvent(event);
   }
 }
