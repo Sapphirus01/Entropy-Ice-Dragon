@@ -4,6 +4,7 @@ import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.effect.EntropyIceScaleEffect;
 import by.sapphirus.entropy_ice_dragon.effect.ExileEffect;
 import by.sapphirus.entropy_ice_dragon.effect.TimeStopEffect;
+import java.util.Optional;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -18,18 +19,14 @@ public class EffectRemoveEvent {
   // 关键注解：标记这是一个事件处理方法
   @SubscribeEvent
   public static void Expired(MobEffectEvent.Expired event) {
-    MobEffectInstance mobEffectInstance = event.getEffectInstance();
-    if (mobEffectInstance != null) {
-      onEffectExpired(event.getEntity(), mobEffectInstance);
-    }
+    Optional.ofNullable(event.getEffectInstance())
+        .ifPresent(mobEffectInstance -> onEffectExpired(event.getEntity(), mobEffectInstance));
   }
 
   @SubscribeEvent
   public static void Remove(MobEffectEvent.Remove event) {
-    MobEffectInstance mobEffectInstance = event.getEffectInstance();
-    if (mobEffectInstance != null) {
-      onEffectExpired(event.getEntity(), mobEffectInstance);
-    }
+    Optional.ofNullable(event.getEffectInstance())
+        .ifPresent(mobEffectInstance -> onEffectExpired(event.getEntity(), mobEffectInstance));
   }
 
   public static void onEffectExpired(

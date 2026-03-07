@@ -2,18 +2,14 @@ package by.sapphirus.entropy_ice_dragon.event;
 
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.attachment.EntropyAttachmentHandler;
+import by.sapphirus.entropy_ice_dragon.utils.EventUtil;
+import by.sapphirus.entropy_ice_dragon.utils.PlayerUtil;
 import java.util.Map;
-import java.util.Objects;
-import java.util.Optional;
 import lombok.extern.slf4j.Slf4j;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent.Finish;
-import org.apache.commons.lang3.tuple.ImmutablePair;
 
 @Slf4j
 @EventBusSubscriber(modid = Entropy_ice_dragon.MODID)
@@ -28,25 +24,20 @@ public class DietEvent {
 
   @SubscribeEvent
   public static void onItemUseFinish(Finish event) {
-    if (Objects.isNull(event)) {
+    if (EventUtil.entityEvenNotHasPlayer(event)) {
       return;
     }
 
-    var itemIdOpt =
-        Optional.of(event)
-            .filter(e -> e.getEntity() instanceof Player)
-            .map(e -> ImmutablePair.of(e, (Player) e.getEntity()))
-            .filter(p -> Entropy_ice_dragon.isEntropyIceDragon(p.getRight()))
-            .map(ImmutablePair::getLeft)
-            .map(Finish::getItem)
-            .map(ItemStack::getItem)
-            .map(BuiltInRegistries.ITEM::getKey)
-            .map(ResourceLocation::toString);
-    if (itemIdOpt.isEmpty()) {
+    var player = EventUtil.getPlayerFromEntityEvent(event);
+    if (PlayerUtil.playerIsNotEntropyIceDragon(player)) {
       return;
     }
 
-    var player = (Player) event.getEntity();
-    EntropyAttachmentHandler.addEntropy(player, foodEntropyMap.getOrDefault(itemIdOpt.get(), 0));
+    var itemId = BuiltInRegistries.ITEM.getKey(event.getItem().getItem()).toString();
+    if (itemId.isEmpty()) {
+      return;
+    }
+
+    EntropyAttachmentHandler.addEntropy(player, foodEntropyMap.getOrDefault(itemId, 0));
   }
 }
