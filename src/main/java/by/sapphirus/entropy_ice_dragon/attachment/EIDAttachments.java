@@ -84,33 +84,33 @@ public class EIDAttachments {
                   .serialize(Codec.list(MobEffectInstance.CODEC))
                   .build());
 
-    // 熵冰化身
-    // 存储等级
-    public static final Supplier<AttachmentType<Integer>> STORAGE_LEVEL =
-            ATTACHMENT_TYPES.register(
-                    "storage_level",
-                    () ->
-                            AttachmentType.builder(() -> 0).serialize(Codec.INT).sync(ByteBufCodecs.INT).build());
+  // 熵冰化身
+  // 存储等级
+  public static final Supplier<AttachmentType<Integer>> STORAGE_LEVEL =
+      ATTACHMENT_TYPES.register(
+          "storage_level",
+          () ->
+              AttachmentType.builder(() -> 0).serialize(Codec.INT).sync(ByteBufCodecs.INT).build());
 
-    // 存储伤害
-    public static final Supplier<AttachmentType<Float>> STORAGE_DAMAGE =
-            ATTACHMENT_TYPES.register(
-                    "storage_damage",
-                    () ->
-                            AttachmentType.builder(() -> 0f)
-                                    .serialize(Codec.FLOAT)
-                                    .sync(ByteBufCodecs.FLOAT)
-                                    .build());
+  // 存储伤害
+  public static final Supplier<AttachmentType<Float>> STORAGE_DAMAGE =
+      ATTACHMENT_TYPES.register(
+          "storage_damage",
+          () ->
+              AttachmentType.builder(() -> 0f)
+                  .serialize(Codec.FLOAT)
+                  .sync(ByteBufCodecs.FLOAT)
+                  .build());
 
-    // 造成伤害判定器
-    public static final Supplier<AttachmentType<Boolean>> ONHURT =
-            ATTACHMENT_TYPES.register(
-                    "onhurt",
-                    () ->
-                            AttachmentType.builder(() -> false)
-                                    .serialize(Codec.BOOL)
-                                    .sync(ByteBufCodecs.BOOL)
-                                    .build());
+  // 造成伤害判定器
+  public static final Supplier<AttachmentType<Boolean>> ONHURT =
+      ATTACHMENT_TYPES.register(
+          "onhurt",
+          () ->
+              AttachmentType.builder(() -> false)
+                  .serialize(Codec.BOOL)
+                  .sync(ByteBufCodecs.BOOL)
+                  .build());
 
   // 注册事件线路
   public static void register(IEventBus eventBus) {

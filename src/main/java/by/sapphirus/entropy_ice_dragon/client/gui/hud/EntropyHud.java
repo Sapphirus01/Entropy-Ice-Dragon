@@ -3,6 +3,7 @@ package by.sapphirus.entropy_ice_dragon.client.gui.hud;
 import by.dragonsurvivalteam.dragonsurvival.common.capability.DragonStateProvider;
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.attachment.EntropyAttachmentHandler;
+import by.sapphirus.entropy_ice_dragon.utils.PlayerUtil;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -31,7 +32,7 @@ public class EntropyHud {
     if (!DragonStateProvider.isDragon(player)) {
       return;
     }
-    if (!Entropy_ice_dragon.isEntropyIceDragon(player)) {
+    if (PlayerUtil.playerIsNotEntropyIceDragon(player)) {
       return;
     }
 
