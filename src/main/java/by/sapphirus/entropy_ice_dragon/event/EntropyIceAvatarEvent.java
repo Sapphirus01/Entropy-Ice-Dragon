@@ -1,10 +1,14 @@
 package by.sapphirus.entropy_ice_dragon.event;
 
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
+import by.sapphirus.entropy_ice_dragon.attachment.EIDAttachments;
+import by.sapphirus.entropy_ice_dragon.damagetype.EIDDamageTypes;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
 import by.sapphirus.entropy_ice_dragon.effect.EntropyIceAvatarEffect;
 import java.util.*;
 import lombok.extern.slf4j.Slf4j;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.player.Player;
@@ -17,27 +21,16 @@ import org.apache.commons.lang3.tuple.ImmutablePair;
 @Slf4j
 @EventBusSubscriber(modid = Entropy_ice_dragon.MODID)
 public class EntropyIceAvatarEvent {
-  // 倘若有多个玩家，那么每一个玩家的damage是单独计算的还是只有一个统一的damage（？）
-  private static final Map<UUID, Float> playerUuidVsDamage = new HashMap<>();
-  // TODO: 2026/03/07 记录伤害来源是没有必要的。后续新建一个专门属于熵冰龙此效果的伤害源。
-  private static final Map<UUID, DamageSource> playerUuidVsDamageSource = new HashMap<>();
-  // “熵冰化身”结束时造成伤害标签
-  private static final Map<UUID, Boolean> playerUuidVsOnHurt = new HashMap<>();
-
   @SubscribeEvent
   public static void onDamage(LivingDamageEvent.Pre event) {
     if (!(event.getEntity() instanceof Player player)) {
       return;
     }
-    var playerUuid = player.getUUID();
-    playerUuidVsDamageSource.put(playerUuid, event.getSource());
 
     // 存储原始伤害，并取消此次伤害
     if (player.hasEffect(EIDEffects.ENTROPYICEAVATAR_EFFECT)
-        && Objects.isNull(playerUuidVsOnHurt.get(playerUuid))) {
-      playerUuidVsDamage.putIfAbsent(playerUuid, 0f);
-      playerUuidVsDamage.compute(
-          playerUuid, (uuid, oldDamage) -> oldDamage + event.getOriginalDamage());
+        && !player.getData(EIDAttachments.ONHURT)) {
+      player.setData(EIDAttachments.STORAGE_DAMAGE, event.getOriginalDamage());
       event.setNewDamage(0);
     }
   }
@@ -55,17 +48,18 @@ public class EntropyIceAvatarEvent {
         .map(MobEffectInstance::getAmplifier)
         .ifPresent(
             amplifier -> {
-              Player player = (Player) event.getEntity();
-              var playerUuid = player.getUUID();
+            Player player = (Player) event.getEntity();
+            var playerUuid = player.getUUID();
 
-              playerUuidVsOnHurt.put(playerUuid, true);
-              var damageSource = playerUuidVsDamageSource.get(playerUuid);
-              var damage = playerUuidVsDamage.get(playerUuid);
-              player.hurt(damageSource, damage * (1 - (amplifier + 1) * 0.15f));
-              playerUuidVsDamage.put(playerUuid, 0f);
-              playerUuidVsOnHurt.put(playerUuid, false);
+            player.setData(EIDAttachments.ONHURT, true);
+            RegistryAccess registryAccess = player.registryAccess();
+            var damage = player.getData(EIDAttachments.STORAGE_DAMAGE);
+            var damageSource = new DamageSource(registryAccess.registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(EIDDamageTypes.ENTROPY_ICE_AVATAR));
+            player.hurt(damageSource, damage * (1 - (amplifier + 1) * 0.15f));
+            player.setData(EIDAttachments.STORAGE_DAMAGE,0f);
+            player.setData(EIDAttachments.ONHURT, false);
 
-              log.debug("Damage: {}", damage);
+            log.debug("Damage: {}", damage);
             });
   }
 
@@ -81,17 +75,18 @@ public class EntropyIceAvatarEvent {
         .map(MobEffectInstance::getAmplifier)
         .ifPresent(
             amplifier -> {
-              Player player = (Player) event.getEntity();
-              var playerUuid = player.getUUID();
+            Player player = (Player) event.getEntity();
+            var playerUuid = player.getUUID();
 
-              playerUuidVsOnHurt.put(playerUuid, true);
-              var damageSource = playerUuidVsDamageSource.get(playerUuid);
-              var damage = playerUuidVsDamage.get(playerUuid);
-              player.hurt(damageSource, damage * (1 - (amplifier + 1) * 0.15f));
-              playerUuidVsDamage.put(playerUuid, 0f);
-              playerUuidVsOnHurt.put(playerUuid, false);
+            player.setData(EIDAttachments.ONHURT, true);
+            RegistryAccess registryAccess = player.registryAccess();
+            var damage = player.getData(EIDAttachments.STORAGE_DAMAGE);
+            var damageSource = new DamageSource(registryAccess.registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(EIDDamageTypes.ENTROPY_ICE_AVATAR));
+            player.hurt(damageSource, damage * (1 - (amplifier + 1) * 0.15f));
+            player.setData(EIDAttachments.STORAGE_DAMAGE,0f);
+            player.setData(EIDAttachments.ONHURT, false);
 
-              log.debug("Damage: {}", damage);
+            log.debug("Damage: {}", damage);
             });
   }
 }

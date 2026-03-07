@@ -252,5 +252,6 @@
   "effects.entropy_ice_dragon.entropy_ice_avatar":"Entropy Ice Avatar",
 
   "painting.entropy_ice_dragon.two_dragons.title":"Two Dragons",
-  "painting.entropy_ice_dragon.two_dragons.author":"null"
+  "painting.entropy_ice_dragon.two_dragons.author":"null",
+  "death.attack.entropy_ice_dragon.entropy_ice_avatar": "You were crashed by accumulated hurt"
 }

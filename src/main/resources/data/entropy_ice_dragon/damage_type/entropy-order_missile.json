@@ -1,6 +1,6 @@
 {
     "exhaustion": 0,
-    "message_id": "entropy_ice_dragon.entropy-order_missile",
+    "message_id": "entropy_ice_dragon:entropy-order_missile",
     "scaling": "never",
     "effects": "freezing",
     "death_message_type": "default"
