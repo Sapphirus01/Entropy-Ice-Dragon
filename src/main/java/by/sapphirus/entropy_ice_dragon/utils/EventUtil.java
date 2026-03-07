@@ -1,10 +1,12 @@
 package by.sapphirus.entropy_ice_dragon.utils;
 
 import java.util.Objects;
+import lombok.experimental.UtilityClass;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.event.entity.EntityEvent;
 
-public class EventUtil {
+@UtilityClass
+public final class EventUtil {
   public static Boolean entityEventHasPlayer(EntityEvent event) {
     return Objects.nonNull(event) && EntityUtil.entityIsPlayer(event.getEntity());
   }

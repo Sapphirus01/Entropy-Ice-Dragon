@@ -1,9 +1,9 @@
 package by.sapphirus.entropy_ice_dragon.utils;
 
-import lombok.NoArgsConstructor;
+import lombok.experimental.UtilityClass;
 
-@NoArgsConstructor
-public class FunctionUtil {
+@UtilityClass
+public final class FunctionUtil {
   public static Integer add1(Integer x) {
     return x + 1;
   }
