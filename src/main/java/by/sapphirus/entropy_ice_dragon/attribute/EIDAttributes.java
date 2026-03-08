@@ -26,14 +26,14 @@ public class EIDAttributes {
               new RangedAttribute("attributes.entropy_ice_dragon.entropy", 0, 0, 20)
                   .setSyncable(true));
   // 注册“熵核凝冰”属性持有器
-  public static final Holder<Attribute> ENTROPYICECORE =
+  public static final Holder<Attribute> ENTROPY_ICE_CORE =
       ATTRIBUTES.register(
           "entropy_ice_core",
           () ->
               new RangedAttribute("attributes.entropy_ice_dragon.entropy_ice_core", 12, 12, 19)
                   .setSyncable(true));
   // 注册“熵冰归序”属性持有器
-  public static final Holder<Attribute> ENTROPYTOORDER =
+  public static final Holder<Attribute> ENTROPY_TO_ORDER =
       ATTRIBUTES.register(
           "entropy_to_order",
           () ->
@@ -49,7 +49,7 @@ public class EIDAttributes {
   @SubscribeEvent
   private static void modifyDefaultAttribute(EntityAttributeModificationEvent event) {
     event.add(EntityType.PLAYER, ENTROPY, 0);
-    event.add(EntityType.PLAYER, ENTROPYICECORE, 12);
-    event.add(EntityType.PLAYER, ENTROPYTOORDER, 0);
+    event.add(EntityType.PLAYER, ENTROPY_ICE_CORE, 12);
+    event.add(EntityType.PLAYER, ENTROPY_TO_ORDER, 0);
   }
 }
