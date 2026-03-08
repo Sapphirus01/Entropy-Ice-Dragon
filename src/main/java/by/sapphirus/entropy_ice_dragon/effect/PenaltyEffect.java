@@ -1,6 +1,7 @@
 package by.sapphirus.entropy_ice_dragon.effect;
 
 import by.sapphirus.entropy_ice_dragon.attribute.EIDAttributes;
+import java.util.Optional;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -15,14 +16,18 @@ public class PenaltyEffect extends MobEffect {
 
   @Override
   public boolean applyEffectTick(LivingEntity livingEntity, int amplifier) {
-    AttributeInstance entropy = livingEntity.getAttribute(EIDAttributes.ENTROPY);
+    return Optional.ofNullable(livingEntity.getAttribute(EIDAttributes.ENTROPY))
+        .map(AttributeInstance::getValue)
+        .filter(entropy -> entropy > 13)
+        .map(ignored -> applyPenalty(livingEntity))
+        .orElse(false);
+  }
 
-    if (entropy.getValue() > 13) {
-      livingEntity.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 2, 0, false, false, false));
-      livingEntity.addEffect(
-          new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 2, 0, false, false, false));
-      livingEntity.addEffect(new MobEffectInstance(MobEffects.WITHER, 2, 0, false, false, false));
-    }
+  private boolean applyPenalty(LivingEntity livingEntity) {
+    livingEntity.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 2, 0, false, false, false));
+    livingEntity.addEffect(
+        new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 2, 0, false, false, false));
+    livingEntity.addEffect(new MobEffectInstance(MobEffects.WITHER, 2, 0, false, false, false));
     return true;
   }
 
