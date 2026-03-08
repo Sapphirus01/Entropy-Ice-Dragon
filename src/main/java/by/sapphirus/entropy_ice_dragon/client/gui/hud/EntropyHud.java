@@ -4,7 +4,6 @@ import by.dragonsurvivalteam.dragonsurvival.common.capability.DragonStateProvide
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.attachment.EntropyAttachmentHandler;
 import by.sapphirus.entropy_ice_dragon.utils.PlayerUtil;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
@@ -18,11 +17,11 @@ public class EntropyHud {
   public static final String MANA_TYPE = "mana";
   public static final String RAGE_TYPE = "rage";
 
-  public static void render(
-      @NotNull final GuiGraphics graphics, @NotNull final DeltaTracker tracker) {
+  public static void render(@NotNull final GuiGraphics graphics) {
     if (Minecraft.getInstance().options.hideGui) {
       return;
     }
+
     LocalPlayer player = Minecraft.getInstance().player;
     if (player == null) {
       return;

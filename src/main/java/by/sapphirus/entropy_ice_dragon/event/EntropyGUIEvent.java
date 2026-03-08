@@ -12,6 +12,6 @@ public class EntropyGUIEvent {
   @SubscribeEvent
   public static void onRenderGui(RenderGuiEvent.Post event) {
     // 在玩家生命值条渲染后渲染我们的HUD
-    EntropyHud.render(event.getGuiGraphics(), event.getPartialTick());
+    EntropyHud.render(event.getGuiGraphics());
   }
 }

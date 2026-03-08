@@ -8,7 +8,6 @@ import com.mojang.brigadier.arguments.DoubleArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
-import javax.xml.transform.Source;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
@@ -30,7 +29,7 @@ public class EntropyCommand {
 
     dispatcher.register(
         Commands.literal("entropy")
-            .requires(Source -> Source.hasPermission(2))
+            .requires(source -> source.hasPermission(2))
             .then(
                 Commands.literal("add")
                     .then(
@@ -62,7 +61,9 @@ public class EntropyCommand {
     }
 
     double oldValue = EntropyAttachmentHandler.getEntropy(target);
-    double newValue = EntropyAttachmentHandler.addEntropy(target, amount);
+    EntropyAttachmentHandler.addEntropy(target, amount);
+    double newValue = EntropyAttachmentHandler.getEntropy(target);
+
     String amountStr;
     if (amount >= 0) {
       amountStr = "+" + amount;

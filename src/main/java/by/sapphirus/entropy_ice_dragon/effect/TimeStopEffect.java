@@ -18,49 +18,53 @@ import net.minecraft.world.scores.Scoreboard;
 // TimeStop类 - 自定义的"时停"状态效果
 // 继承自Minecraft的状态效果基类
 public class TimeStopEffect extends MobEffect {
+  private static final String TIME_STOP_MODIFIER_ID = "time_stop";
 
-  // 构造函数
-  // @param category 效果分类（正面/负面/中性）
-  // @param color 效果粒子和GUI显示的颜色（十六进制RGB）
+  /**
+   * @param category 效果分类（正面/负面/中性）
+   * @param color 效果粒子和GUI显示的颜色（十六进制RGB）
+   */
   public TimeStopEffect(MobEffectCategory category, int color) {
     super(category, color);
     // 移动速度
     this.addAttributeModifier(
         Attributes.MOVEMENT_SPEED,
-        ResourceLocation.fromNamespaceAndPath(Entropy_ice_dragon.MODID, "time_stop"),
+        ResourceLocation.fromNamespaceAndPath(Entropy_ice_dragon.MODID, TIME_STOP_MODIFIER_ID),
         -10f,
         AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
     // 攻击速度
     this.addAttributeModifier(
         Attributes.SNEAKING_SPEED,
-        ResourceLocation.fromNamespaceAndPath(Entropy_ice_dragon.MODID, "time_stop"),
+        ResourceLocation.fromNamespaceAndPath(Entropy_ice_dragon.MODID, TIME_STOP_MODIFIER_ID),
         -10f,
         AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
     // 攻击伤害
     this.addAttributeModifier(
         Attributes.ATTACK_DAMAGE,
-        ResourceLocation.fromNamespaceAndPath(Entropy_ice_dragon.MODID, "time_stop"),
+        ResourceLocation.fromNamespaceAndPath(Entropy_ice_dragon.MODID, TIME_STOP_MODIFIER_ID),
         -1f,
         AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
     // 跳跃强度
     this.addAttributeModifier(
         Attributes.JUMP_STRENGTH,
-        ResourceLocation.fromNamespaceAndPath(Entropy_ice_dragon.MODID, "time_stop"),
+        ResourceLocation.fromNamespaceAndPath(Entropy_ice_dragon.MODID, TIME_STOP_MODIFIER_ID),
         -1f,
         AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
     // 重力
     this.addAttributeModifier(
         Attributes.GRAVITY,
-        ResourceLocation.fromNamespaceAndPath(Entropy_ice_dragon.MODID, "time_stop"),
+        ResourceLocation.fromNamespaceAndPath(Entropy_ice_dragon.MODID, TIME_STOP_MODIFIER_ID),
         -1f,
         AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
   }
 
-  // 每刻应用效果的方法
-  // 在拥有该效果的实体上每游戏刻调用一次
-  // @param livingEntity 受效果影响的实体
-  // @param amplifier 效果强度等级（0为基础等级）
-  // @return boolean 表示效果是否成功应用
+  /**
+   * 每刻应用效果的方法 在拥有该效果的实体上每游戏刻调用一次
+   *
+   * @param livingEntity 受效果影响的实体
+   * @param amplifier 效果强度等级（0为基础等级）
+   * @return boolean 表示效果是否成功应用
+   */
   @Override
   public boolean applyEffectTick(LivingEntity livingEntity, int amplifier) {
     // 阻止跳跃
