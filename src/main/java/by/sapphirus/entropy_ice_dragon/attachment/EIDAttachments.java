@@ -112,6 +112,13 @@ public class EIDAttachments {
                   .sync(ByteBufCodecs.BOOL)
                   .build());
 
+  // 熵冰时线
+  // 熵冰等级
+  public static final Supplier<AttachmentType<Integer>> ENTROPYICE_LEVEL = ATTACHMENT_TYPES.register(
+          "entropyice_level",
+          () -> AttachmentType.builder(() -> 0).serialize(Codec.INT).sync(ByteBufCodecs.INT).build());
+
+
   // 注册事件线路
   public static void register(IEventBus eventBus) {
     ATTACHMENT_TYPES.register(eventBus);
