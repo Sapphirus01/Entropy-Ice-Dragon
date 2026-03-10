@@ -78,6 +78,12 @@ public class EIDEffects {
       MOB_EFFECTS.register(
           "entropy_ice_avatar",
           () -> new EntropyIceAvatarEffect(MobEffectCategory.BENEFICIAL, 0x6495ED));
+  // 注册“时间线”效果
+  public static final Holder<MobEffect> TIMELINE_EFFECT =
+      MOB_EFFECTS.register(
+          "timeline",
+          () -> new TimeLineEffect(MobEffectCategory.BENEFICIAL, 0x6495ED));
+
 
   // 注册事件线路
   public static void register(IEventBus eventBus) {
