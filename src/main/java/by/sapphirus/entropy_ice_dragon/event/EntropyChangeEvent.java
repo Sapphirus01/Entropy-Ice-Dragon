@@ -14,9 +14,12 @@ public class EntropyChangeEvent {
   @SubscribeEvent
   public static void onPlayerClone(PlayerEvent.Clone event) {
     if (event.isWasDeath() && event.getOriginal().hasData(EIDAttachments.ENTROPY)) {
-      log.debug(
-          "Player {} died, resetting entropy to 0",
-          event.getOriginal().getDisplayName().getString());
+
+      if (log.isDebugEnabled()) {
+        log.debug(
+            "Player {} died, resetting entropy to 0",
+            event.getOriginal().getDisplayName().getString());
+      }
       event.getEntity().setData(EIDAttachments.ENTROPY, 0.0);
     }
   }
