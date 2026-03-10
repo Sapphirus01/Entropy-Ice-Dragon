@@ -77,19 +77,16 @@ public class TimeSlowEffect extends MobEffect {
   private void affectMob(Mob mob) {}
 
   private void affectPlayer(Player player, int amplifier) {
-    try (var level = player.level()) {
-      if (level.isClientSide()) {
-        return;
-      }
+    var level = player.level();
+    if (level.isClientSide()) {
+      return;
+    }
 
-      // 攻击速度减慢 (每级减慢15%)
-      slowDownAffect(player, amplifier);
-      // 物品使用速度减慢 (每级增加15%使用时间)
-      if (player.isUsingItem()) {
-        slowDownUsingItem(player, amplifier);
-      }
-    } catch (Exception e) {
-      log.error("Error retrieving biome from level, won't apply the effect.", e);
+    // 攻击速度减慢 (每级减慢15%)
+    slowDownAffect(player, amplifier);
+    // 物品使用速度减慢 (每级增加15%使用时间)
+    if (player.isUsingItem()) {
+      slowDownUsingItem(player, amplifier);
     }
   }
 
