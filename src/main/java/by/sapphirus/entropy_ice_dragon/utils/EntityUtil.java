@@ -23,11 +23,13 @@ public final class EntityUtil {
   public static boolean entityIsLivingEntity(Entity entity) {
     return Objects.nonNull(entity) && entity instanceof LivingEntity;
   }
+
   public static boolean livingEntityIsPlayer(LivingEntity livingEntity) {
-      return Objects.nonNull(livingEntity) && livingEntity instanceof Player;
+    return Objects.nonNull(livingEntity) && livingEntity instanceof Player;
   }
+
   public static boolean livingEntityIsNotPlayer(LivingEntity livingEntity) {
-      return !livingEntityIsPlayer(livingEntity);
+    return !livingEntityIsPlayer(livingEntity);
   }
 
   public static boolean entityIsNotLivingEntity(Entity entity) {
