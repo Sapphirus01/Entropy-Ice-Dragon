@@ -64,7 +64,9 @@ public class EntropyIceAvatarEvent {
               player.setData(EIDAttachments.STORAGE_DAMAGE, 0f);
               player.setData(EIDAttachments.ONHURT, false);
 
-              log.debug("Get damage when EntropyIceAvatarEffect is removed: {}", damage);
+              if (log.isDebugEnabled()) {
+                log.debug("Get damage when EntropyIceAvatarEffect is removed: {}", damage);
+              }
             });
   }
 
@@ -96,7 +98,9 @@ public class EntropyIceAvatarEvent {
               player.setData(EIDAttachments.STORAGE_DAMAGE, 0f);
               player.setData(EIDAttachments.ONHURT, false);
 
-              log.debug("Get damage when EntropyIceAvatarEffect is expired: {}", damage);
+              if (log.isDebugEnabled()) {
+                log.debug("Get damage when EntropyIceAvatarEffect is expired: {}", damage);
+              }
             });
   }
 }
