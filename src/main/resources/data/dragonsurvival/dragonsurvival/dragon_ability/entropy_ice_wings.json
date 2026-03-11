@@ -7,7 +7,7 @@
                     "entity_effect": [
                         {
                             "effect_type": "dragonsurvival:flight",
-                            "level_requirement": 1
+                            "level_requirement": 0
                         }
                     ],
                     "targeting_mode": "allies_and_self"
