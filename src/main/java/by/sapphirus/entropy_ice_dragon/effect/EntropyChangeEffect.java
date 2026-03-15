@@ -87,18 +87,18 @@ public class EntropyChangeEffect extends MobEffect {
 
   @Override
   public boolean shouldApplyEffectTickThisTick(int duration, int amplifier) {
-    return duration % 40 == 0;
+    return duration % 20 == 0;
   }
 
   // 热带群系熵增
   public void increaseEntropyInTropicalBiome(Player player, double entropyToOrder) {
-    double deltaEntropy = 0.2 - 0.04 * entropyToOrder;
+    double deltaEntropy = 0.1 - 0.02 * entropyToOrder;
     EntropyAttachmentHandler.addEntropy(player, deltaEntropy);
   }
 
   // 寒带群系熵减
   public void increaseEntropyInPolarBiome(Player player) {
-    double deltaEntropy = -0.2;
+    double deltaEntropy = -0.1;
     EntropyAttachmentHandler.addEntropy(player, deltaEntropy);
   }
 }

@@ -1,0 +1,112 @@
+{
+    "actions": [
+        {
+            "target_selection": {
+                "target_type": "dragonsurvival:area",
+                "radius": {
+                    "type": "linear",
+                    "base": 8,
+                    "per_level_above_first": 4
+                },
+                "applied_effects": {
+                    "entity_effect": [
+                        {
+                            "effect_type": "dragonsurvival:potion",
+                            "potion": {
+                                "effects": "entropy_ice_dragon:time_slow",
+                                "amplifier": {
+                                    "type": "linear",
+                                    "base": 0,
+                                    "per_level_above_first": 1
+                                },
+                                "duration": {
+                                    "type": "linear",
+                                    "base": 200,
+                                    "per_level_above_first": 200
+                                }
+                            }
+                        }
+                    ],
+                    "targeting_mode": "enemies"
+                }
+            }
+        },
+        {
+            "target_selection": {
+                "target_type": "dragonsurvival:area",
+                "radius": {
+                    "type": "linear",
+                    "base": 8,
+                    "per_level_above_first": 4
+                },
+                "applied_effects": {
+                    "block_effect": [
+                        {
+                            "effect_type":  "dragonsurvival:particle",
+                            "particle_count": 2,
+                            "particle_data": {
+                                "particle": {
+                                    "type": "minecraft:snowflake"
+                                },
+                                "horizontal_position": {
+                                    "type": "entity_position"
+                                },
+                                "horizontal_velocity": {
+                                    "base": 0
+                                },
+                                "vertical_position": {
+                                    "type": "entity_position"
+                                },
+                                "vertical_velocity": {
+                                    "base": 0
+                                }
+                            }
+                        }
+                    ]
+                } 
+            }
+        }
+    ],
+    "activation": {
+        "activation_type": "dragonsurvival:simple",
+        "animations": {
+            "start_and_charging": {
+                "animation_key": "cast_magic_alt",
+                "layer": "BASE",
+                "locks_neck": false,
+                "locks_tail": false,
+                "transition_length": 5 
+            }
+        },
+        "can_move_while_casting": true,
+        "cast_time": 40,
+        "cooldown": 600,
+        "initial_mana_cost": 6
+    },
+    "icon": {
+        "texture_entries": [
+            {
+                "from_level": 0,
+                "texture_resource": "test"
+            }
+        ]
+    },
+    "upgrade": {
+        "upgrade_type": "dragonsurvival:dragon_growth",
+        "growth_requirement": {
+            "type": "lookup",
+            "values": [
+                0,
+                25,
+                40,
+                60
+            ],
+            "fallback": {
+                "type": "minecraft:linear",
+                "base": 15.0,
+                "per_level_above_first": 15.0
+            }
+        },
+        "maximum_level": 4
+    }
+}
