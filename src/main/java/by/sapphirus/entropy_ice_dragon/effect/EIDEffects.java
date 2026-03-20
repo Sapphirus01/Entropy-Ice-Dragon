@@ -82,6 +82,10 @@ public class EIDEffects {
   public static final Holder<MobEffect> TIMELINE_EFFECT =
       MOB_EFFECTS.register(
           "timeline", () -> new TimeLineEffect(MobEffectCategory.BENEFICIAL, 0x6495ED));
+  // 注册“熵冰风暴”效果
+    public static final Holder<MobEffect> ENTROPYICESTORM_EFFECT =
+          MOB_EFFECTS.register(
+                  "entropy_ice_storm", () -> new EntropyIceStormEffect(MobEffectCategory.BENEFICIAL, 0x6495ED));
 
   // 注册事件线路
   public static void register(IEventBus eventBus) {
