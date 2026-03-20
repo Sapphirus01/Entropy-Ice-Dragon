@@ -242,6 +242,9 @@
 
   "item.entropy_ice_dragon.entropy_ice_dragon": "Entropy Ice Dragon",
   "item.entropy_ice_dragon.test": "Test",
+  "item.entropy_ice_dragon.entropy_ice_projectile": "Entropy Ice Projectile",
+
+  "creativetab.entropy_ice_dragon.entropy_ice_dragon_items": "Entropy Ice Dragon Items",
 
   "effects.entropy_ice_dragon.time_stop": "Time Stop",
   "effects.entropy_ice_dragon.time_slow": "Time Slow",
@@ -251,8 +254,13 @@
   "effects.entropy_ice_dragon.entropy_change":"Entropy Change",
   "effects.entropy_ice_dragon.entropy_ice_avatar":"Entropy Ice Avatar",
   "effects.entropy_ice_dragon.timeline": "Timeline",
+  "effects.entropy_ice_dragon.entropy_ice_storm": "Entropy Ice Storm",
 
   "painting.entropy_ice_dragon.two_dragons.title":"Two Dragons",
   "painting.entropy_ice_dragon.two_dragons.author":"null",
-  "death.attack.entropy_ice_dragon.entropy_ice_avatar": "You were crashed by accumulated hurt"
+
+  "death.attack.entropy_ice_dragon.entropy_ice_avatar": "You were crashed by accumulated hurt",
+  "death.attack.entropy_ice_dragon.entropy_ice_storm": "Entropy ice storm destroyed you",
+
+  "entity.mccourse.entropy_ice_projectile": "Entropy Ice Projectile"
 }

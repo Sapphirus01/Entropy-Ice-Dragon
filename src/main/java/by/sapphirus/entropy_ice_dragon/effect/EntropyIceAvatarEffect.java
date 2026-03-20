@@ -29,7 +29,7 @@ public class EntropyIceAvatarEffect extends MobEffect {
             .map(MobEffectInstance::getAmplifier)
             .map(FunctionUtil::add1)
             .orElse(0);
-    player.setData(EIDAttachments.STORAGE_LEVEL, amplifier);
+    player.setData(EIDAttachments.EID_STORAGE_LEVEL, amplifier);
     // 给予熵冰效果
     livingEntity.addEffect(new MobEffectInstance(EIDEffects.ENTROPYICE_EFFECT, -1, amplifier));
     return true;

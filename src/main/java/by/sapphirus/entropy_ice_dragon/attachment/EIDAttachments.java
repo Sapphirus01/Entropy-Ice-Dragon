@@ -29,9 +29,9 @@ public class EIDAttachments {
 
   // 熵逆冰鳞
   // 存储血量
-  public static final Supplier<AttachmentType<Float>> STORAGE_HEALTH =
+  public static final Supplier<AttachmentType<Float>> EID_STORAGE_HEALTH =
       ATTACHMENT_TYPES.register(
-          "storage_health",
+          "eid_storage_health",
           () ->
               AttachmentType.builder(() -> 0f)
                   .serialize(Codec.FLOAT)
@@ -39,9 +39,9 @@ public class EIDAttachments {
                   .build());
 
   // 存储伤害吸收
-  public static final Supplier<AttachmentType<Float>> STORAGE_ABSORPTION =
+  public static final Supplier<AttachmentType<Float>> EID_STORAGE_ABSORPTION =
       ATTACHMENT_TYPES.register(
-          "storage_absorption",
+          "eid_storage_absorption",
           () ->
               AttachmentType.builder(() -> 0f)
                   .serialize(Codec.FLOAT)
@@ -49,16 +49,16 @@ public class EIDAttachments {
                   .build());
 
   // 存储饥饿值
-  public static final Supplier<AttachmentType<Integer>> STORAGE_FOODLEVEL =
+  public static final Supplier<AttachmentType<Integer>> EID_STORAGE_FOODLEVEL =
       ATTACHMENT_TYPES.register(
-          "storage_foodlevel",
+          "eid_storage_foodlevel",
           () ->
               AttachmentType.builder(() -> 0).serialize(Codec.INT).sync(ByteBufCodecs.INT).build());
 
   // 存储饱和度
-  public static final Supplier<AttachmentType<Float>> STORAGE_SATURATION =
+  public static final Supplier<AttachmentType<Float>> EID_STORAGE_SATURATION =
       ATTACHMENT_TYPES.register(
-          "storage_saturation",
+          "eid_storage_saturation",
           () ->
               AttachmentType.builder(() -> 0f)
                   .serialize(Codec.FLOAT)
@@ -66,9 +66,9 @@ public class EIDAttachments {
                   .build());
 
   // 存储熵
-  public static final Supplier<AttachmentType<Double>> STORAGE_ENTROPY =
+  public static final Supplier<AttachmentType<Double>> EID_STORAGE_ENTROPY =
       ATTACHMENT_TYPES.register(
-          "storage_entropy",
+          "eid_storage_entropy",
           () ->
               AttachmentType.builder(() -> 0.0)
                   .serialize(Codec.DOUBLE)
@@ -76,9 +76,9 @@ public class EIDAttachments {
                   .build());
 
   // 存储效果实例列表
-  public static final Supplier<AttachmentType<List<MobEffectInstance>>> STORAGE_MOBEFFECTINSTANCES =
+  public static final Supplier<AttachmentType<List<MobEffectInstance>>> EID_STORAGE_MOBEFFECTINSTANCES =
       ATTACHMENT_TYPES.register(
-          "storage_mobeffectinstances",
+          "eid_storage_mobeffectinstances",
           () ->
               AttachmentType.<List<MobEffectInstance>>builder(() -> new ArrayList<>())
                   .serialize(Codec.list(MobEffectInstance.CODEC))
@@ -86,16 +86,16 @@ public class EIDAttachments {
 
   // 熵冰化身
   // 存储等级
-  public static final Supplier<AttachmentType<Integer>> STORAGE_LEVEL =
+  public static final Supplier<AttachmentType<Integer>> EID_STORAGE_LEVEL =
       ATTACHMENT_TYPES.register(
-          "storage_level",
+          "eid_storage_level",
           () ->
               AttachmentType.builder(() -> 0).serialize(Codec.INT).sync(ByteBufCodecs.INT).build());
 
   // 存储伤害
-  public static final Supplier<AttachmentType<Float>> STORAGE_DAMAGE =
+  public static final Supplier<AttachmentType<Float>> EID_STORAGE_DAMAGE =
       ATTACHMENT_TYPES.register(
-          "storage_damage",
+          "eid_storage_damage",
           () ->
               AttachmentType.builder(() -> 0f)
                   .serialize(Codec.FLOAT)
@@ -103,9 +103,9 @@ public class EIDAttachments {
                   .build());
 
   // 造成伤害判定器
-  public static final Supplier<AttachmentType<Boolean>> ONHURT =
+  public static final Supplier<AttachmentType<Boolean>> EID_ONHURT =
       ATTACHMENT_TYPES.register(
-          "onhurt",
+          "eid_onhurt",
           () ->
               AttachmentType.builder(() -> false)
                   .serialize(Codec.BOOL)
@@ -114,11 +114,29 @@ public class EIDAttachments {
 
   // 熵冰时线
   // 熵冰等级
-  public static final Supplier<AttachmentType<Integer>> ENTROPYICE_LEVEL =
+  public static final Supplier<AttachmentType<Integer>> EID_ENTROPYICE_LEVEL =
       ATTACHMENT_TYPES.register(
-          "entropyice_level",
+          "eid_entropyice_level",
           () ->
               AttachmentType.builder(() -> 0).serialize(Codec.INT).sync(ByteBufCodecs.INT).build());
+
+    // 熵冰风暴
+    // 攻击判定器
+    public static final Supplier<AttachmentType<Boolean>> EID_ONATTACK =
+            ATTACHMENT_TYPES.register(
+                    "eid_onattack",
+                    () ->
+                            AttachmentType.builder(() -> false)
+                                    .serialize(Codec.BOOL)
+                                    .sync(ByteBufCodecs.BOOL)
+                                    .build());
+
+    // 计数器
+    public static final Supplier<AttachmentType<Integer>> EID_ENTROPYICE_COUNT =
+            ATTACHMENT_TYPES.register(
+                    "eid_entropyice_count",
+                    () ->
+                            AttachmentType.builder(() -> 0).serialize(Codec.INT).sync(ByteBufCodecs.INT).build());
 
   // 注册事件线路
   public static void register(IEventBus eventBus) {

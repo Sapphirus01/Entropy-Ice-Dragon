@@ -1,0 +1,24 @@
+{
+	"format_version": "1.21.11",
+	"credit": "Made with Blockbench",
+	"parent": "Entity",
+	"textures": {
+		"0": "entropy_ice_dragon:item/entropy_ice_projectile",
+		"particle": "entropy_ice_dragon:item/entropy_ice_projectile"
+	},
+	"elements": [
+		{
+			"from": [6, 0, 7],
+			"to": [10, 2, 9],
+			"rotation": {"angle": 0, "axis": "y", "origin": [7, 0, 7]},
+			"faces": {
+				"north": {"uv": [0, 0, 4, 2], "texture": "#1"},
+				"east": {"uv": [0, 4, 2, 6], "texture": "#1"},
+				"south": {"uv": [0, 0, 4, 2], "texture": "#1"},
+				"west": {"uv": [0, 4, 2, 6], "texture": "#1"},
+				"up": {"uv": [4, 4, 0, 2], "texture": "#1"},
+				"down": {"uv": [4, 0, 0, 2], "texture": "#1"}
+			}
+		}
+	]
+}
