@@ -20,6 +20,7 @@ public class EntropyIceProjectileItem extends Item{
         super(properties);
     }
 
+    // 使用物品时的逻辑
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand usedhand) {
         ItemStack itemStack = player.getItemInHand(usedhand);
