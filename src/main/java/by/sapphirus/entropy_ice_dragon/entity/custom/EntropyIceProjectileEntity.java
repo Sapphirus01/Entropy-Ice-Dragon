@@ -13,6 +13,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.NotNull;
 
 public class EntropyIceProjectileEntity extends AbstractArrow {
     // 设置旋转和触地补偿
@@ -34,21 +35,21 @@ public class EntropyIceProjectileEntity extends AbstractArrow {
         super(entityType, level);
     }
 
-    // 使用对应物品实例化实体的构造方法
+    // 可指定发射者的构造方法
     public EntropyIceProjectileEntity(LivingEntity shooter, Level level) {
-        super(EIDEntities.ENTROPY_ICE_PROJECTILE.get(), shooter, level, new ItemStack(EIDItems.ENTROPY_ICE_PROJECTILE.get()), null);
+        super(EIDEntities.ENTROPY_ICE_PROJECTILE.get(), shooter, level, new ItemStack(EIDItems.ENTROPY_ICE_PROJECTILE.get()), null); // 这里的物品是拾起弹射物时获得的物品
     }
 
-    // 使用Java代码实例化实体的构造方法(可指定生成位置)
+    // 可指定生成位置的构造方法
     public EntropyIceProjectileEntity(Level level, double x, double y, double z) {
         super(EIDEntities.ENTROPY_ICE_PROJECTILE.get(), level);
         this.setPos(x, y, z);
     }
 
-    // 使用对应物品实例化实体的构造方法(可指定生成位置和发射者)
+    // 可指定生成位置和发射者的构造方法
     public EntropyIceProjectileEntity(LivingEntity shooter, Level level, double x, double y, double z) {
         super(EIDEntities.ENTROPY_ICE_PROJECTILE.get(), shooter, level,
-                new ItemStack(EIDItems.ENTROPY_ICE_PROJECTILE.get()), null);
+                new ItemStack(EIDItems.ENTROPY_ICE_PROJECTILE.get()), null);// 这里的物品是拾起弹射物时获得的物品
         this.setPos(x, y, z);
     }
 
@@ -106,7 +107,7 @@ public class EntropyIceProjectileEntity extends AbstractArrow {
 
     // 玩家碰到弹射物实体后，获得对应物品
     @Override
-    protected ItemStack getDefaultPickupItem() {
+    protected @NotNull ItemStack getDefaultPickupItem() {
         return new ItemStack(EIDItems.ENTROPY_ICE_PROJECTILE.get());
     }
 
@@ -126,7 +127,7 @@ public class EntropyIceProjectileEntity extends AbstractArrow {
 
     // 击中实体后执行的逻辑
     @Override
-    protected void onHitEntity(EntityHitResult result) {
+    protected void onHitEntity(@NotNull EntityHitResult result) {
         super.onHitEntity(result);
         Entity entity = result.getEntity();
         // 重置无敌帧
@@ -143,7 +144,7 @@ public class EntropyIceProjectileEntity extends AbstractArrow {
 
     // 击中方块后执行的逻辑
     @Override
-    protected void onHitBlock(BlockHitResult result) {
+    protected void onHitBlock(@NotNull BlockHitResult result) {
         super.onHitBlock(result);
         // 记录击中地面时的旋转角度
         if (this.groundedOffset == null) {
