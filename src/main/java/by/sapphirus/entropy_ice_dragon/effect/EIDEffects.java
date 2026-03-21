@@ -86,6 +86,10 @@ public class EIDEffects {
     public static final Holder<MobEffect> ENTROPYICESTORM_EFFECT =
           MOB_EFFECTS.register(
                   "entropy_ice_storm", () -> new EntropyIceStormEffect(MobEffectCategory.BENEFICIAL, 0x6495ED));
+    // 注册“熵冰领域”效果 这个效果主要负责粒子渲染
+    public static final Holder<MobEffect> ENTROPYICEAREA_EFFECT =
+            MOB_EFFECTS.register(
+                    "entropy_ice_area", () -> new EntropoyIceAreaEffect(MobEffectCategory.BENEFICIAL, 0x6495ED));
 
   // 注册事件线路
   public static void register(IEventBus eventBus) {

@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.function.Supplier;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -137,6 +138,17 @@ public class EIDAttachments {
                     "eid_entropyice_count",
                     () ->
                             AttachmentType.builder(() -> 0).serialize(Codec.INT).sync(ByteBufCodecs.INT).build());
+
+    // 熵冰领域
+    // 位置储存
+    public static final Supplier<AttachmentType<Vec3>> EID_POS =
+            ATTACHMENT_TYPES.register(
+                    "eid_pos",
+                    () ->
+                            AttachmentType.<Vec3>builder(() -> null)
+                                    .serialize((Vec3.CODEC))
+                                    .build());
+
 
   // 注册事件线路
   public static void register(IEventBus eventBus) {
