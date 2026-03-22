@@ -28,7 +28,10 @@ public class EntropyIceStormEffect extends MobEffect {
 
             // 以实体为中心，边长为 2*radius 的立方体区域
             AABB area = player.getBoundingBox().inflate(5);
-            List<Entity> entityList = player.level().getEntities(player, area);
+            // 获取实体列表(要排除的实体, 搜索区域, 过滤条件)
+            List<Entity> entityList = player.level().getEntities(player, area, entity -> {
+                return entity instanceof LivingEntity; // 只保留活的实体
+            });
 
             // foreach 在 Java 中的写法 (in => :)
             for (Entity entity : entityList) {

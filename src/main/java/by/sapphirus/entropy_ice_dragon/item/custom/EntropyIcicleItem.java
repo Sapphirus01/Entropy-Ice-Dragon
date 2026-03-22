@@ -26,7 +26,7 @@ public class EntropyIcicleItem extends Item{
         level.playSound(null, player.getX(),player.getY(), player.getZ(),
                 SoundEvents.ARROW_SHOOT, SoundSource.NEUTRAL, 0.5f, 0.4f / (level.getRandom().nextFloat() * 0.4f * 0.8f));
         if (!level.isClientSide) {
-            spawnRandomProjectile(level, player, 10);
+            spawnRandomProjectile(level, player, 3);
 
             player.awardStat(Stats.ITEM_USED.get(this));
         }
@@ -41,8 +41,8 @@ public class EntropyIcicleItem extends Item{
     // 随机生成弹射物方法
     private void spawnRandomProjectile(Level level, Player player, int count) {
         // 扇形角度和半径
-        float fanAngel = 120f;
-        float radius = 4f;
+        float fanAngel = 180f;
+        float radius = 6f;
 
         // 获取玩家的看向方向
         Vec3 lookAngle = player.getLookAngle();
