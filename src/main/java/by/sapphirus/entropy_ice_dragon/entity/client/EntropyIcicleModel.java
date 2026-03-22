@@ -1,7 +1,7 @@
 package by.sapphirus.entropy_ice_dragon.entity.client;
 
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
-import by.sapphirus.entropy_ice_dragon.entity.custom.EntropyIceProjectileEntity;
+import by.sapphirus.entropy_ice_dragon.entity.custom.EntropyIcicleEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.EntityModel;
@@ -11,12 +11,12 @@ import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.resources.ResourceLocation;
 
-public class EntropyIceProjectileModel extends EntityModel<EntropyIceProjectileEntity> {
+public class EntropyIcicleModel extends EntityModel<EntropyIcicleEntity> {
     // This layer location should be baked with EntityRendererProvider.Context in the entity renderer and passed into this model's constructor
     public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(Entropy_ice_dragon.MODID, "entropy_ice_projectile"), "main");
     private final ModelPart bb_main;
 
-    public EntropyIceProjectileModel(ModelPart root) {
+    public EntropyIcicleModel(ModelPart root) {
         this.bb_main = root.getChild("bb_main");
     }
 
@@ -30,7 +30,7 @@ public class EntropyIceProjectileModel extends EntityModel<EntropyIceProjectileE
     }
 
     @Override
-    public void setupAnim(EntropyIceProjectileEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+    public void setupAnim(EntropyIcicleEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
 
     }
 

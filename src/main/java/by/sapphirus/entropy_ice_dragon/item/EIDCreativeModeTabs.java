@@ -20,7 +20,7 @@ public static final Supplier<CreativeModeTab> ENTROPY_ICE_DRAGON_ITEMS_TAB = CRE
                 .displayItems(((itemDisplayParameters, output) -> {
                     output.accept(EIDItems.ENTROPY_ICE_DRAGON);
                     output.accept(EIDItems.TEST);
-                    output.accept(EIDItems.ENTROPY_ICE_PROJECTILE);
+                    output.accept(EIDItems.ENTROPY_ICICLE);
                 }))
                 .build());
 

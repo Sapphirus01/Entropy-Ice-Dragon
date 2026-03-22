@@ -1,6 +1,6 @@
 package by.sapphirus.entropy_ice_dragon.item.custom;
 
-import by.sapphirus.entropy_ice_dragon.entity.custom.EntropyIceProjectileEntity;
+import by.sapphirus.entropy_ice_dragon.entity.custom.EntropyIcicleEntity;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
@@ -12,11 +12,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
-import java.util.Random;
 import java.util.concurrent.ThreadLocalRandom;
 
-public class EntropyIceProjectileItem extends Item{
-    public EntropyIceProjectileItem(Properties properties) {
+public class EntropyIcicleItem extends Item{
+    public EntropyIcicleItem(Properties properties) {
         super(properties);
     }
 
@@ -27,7 +26,7 @@ public class EntropyIceProjectileItem extends Item{
         level.playSound(null, player.getX(),player.getY(), player.getZ(),
                 SoundEvents.ARROW_SHOOT, SoundSource.NEUTRAL, 0.5f, 0.4f / (level.getRandom().nextFloat() * 0.4f * 0.8f));
         if (!level.isClientSide) {
-            spawnRandomProjectile(level, player, 3);
+            spawnRandomProjectile(level, player, 10);
 
             player.awardStat(Stats.ITEM_USED.get(this));
         }
@@ -71,8 +70,8 @@ public class EntropyIceProjectileItem extends Item{
             double spawnZ = player.getZ() + offsetZ;
 
             // 生成
-            EntropyIceProjectileEntity projectile =
-                    new EntropyIceProjectileEntity(player, level, spawnX, spawnY,spawnZ);
+            EntropyIcicleEntity projectile =
+                    new EntropyIcicleEntity(player, level, spawnX, spawnY,spawnZ);
             level.addFreshEntity(projectile);
         }
     }

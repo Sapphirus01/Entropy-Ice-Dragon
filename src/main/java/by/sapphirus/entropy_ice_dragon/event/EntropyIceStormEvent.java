@@ -3,15 +3,12 @@ package by.sapphirus.entropy_ice_dragon.event;
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.attachment.EIDAttachments;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
-import by.sapphirus.entropy_ice_dragon.entity.custom.EntropyIceProjectileEntity;
+import by.sapphirus.entropy_ice_dragon.entity.custom.EntropyIcicleEntity;
 import by.sapphirus.entropy_ice_dragon.network.LeftClickEmptyPayload;
-import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
@@ -110,8 +107,8 @@ public class EntropyIceStormEvent {
             double spawnZ = player.getZ() + offsetZ;
 
             // 生成
-            EntropyIceProjectileEntity projectile =
-                    new EntropyIceProjectileEntity(player, level, spawnX, spawnY,spawnZ);
+            EntropyIcicleEntity projectile =
+                    new EntropyIcicleEntity(player, level, spawnX, spawnY,spawnZ);
             level.addFreshEntity(projectile);
         }
     }

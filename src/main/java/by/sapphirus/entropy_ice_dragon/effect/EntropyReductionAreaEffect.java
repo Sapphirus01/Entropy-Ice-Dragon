@@ -9,8 +9,8 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.concurrent.ThreadLocalRandom;
 
-public class EntropoyIceAreaEffect extends MobEffect {
-    public EntropoyIceAreaEffect(MobEffectCategory category, int color) {
+public class EntropyReductionAreaEffect extends MobEffect {
+    public EntropyReductionAreaEffect(MobEffectCategory category, int color) {
         super(category, color);
     }
 
