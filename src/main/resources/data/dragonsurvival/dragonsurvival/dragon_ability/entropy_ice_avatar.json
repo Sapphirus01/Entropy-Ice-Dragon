@@ -11,7 +11,7 @@
                                 "effects": "entropy_ice_dragon:entropy_ice_avatar",
                                 "amplifier": {
                                     "type": "linear",
-                                    "base": 1, 
+                                    "base": 0, 
                                     "per_level_above_first": 1
                                 },
                                 "duration": 600,

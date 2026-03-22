@@ -1,7 +1,7 @@
 package by.sapphirus.entropy_ice_dragon.entity.client;
 
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
-import by.sapphirus.entropy_ice_dragon.entity.custom.EntropyIceProjectileEntity;
+import by.sapphirus.entropy_ice_dragon.entity.custom.EntropyIcicleEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -11,19 +11,18 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
-public class EntropyIceProjectileRenderer extends EntityRenderer<EntropyIceProjectileEntity> {
-    private EntropyIceProjectileModel model;
+public class EntropyIcicleRenderer extends EntityRenderer<EntropyIcicleEntity> {
+    private EntropyIcicleModel model;
 
-    public EntropyIceProjectileRenderer(EntityRendererProvider.Context context) {
+    public EntropyIcicleRenderer(EntityRendererProvider.Context context) {
         super(context);
-        this.model = new EntropyIceProjectileModel(context.bakeLayer(EntropyIceProjectileModel.LAYER_LOCATION));
+        this.model = new EntropyIcicleModel(context.bakeLayer(EntropyIcicleModel.LAYER_LOCATION));
     }
 
     @Override
-    public void render(EntropyIceProjectileEntity entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
+    public void render(EntropyIcicleEntity entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
         poseStack.pushPose();
 
         // 缩放效果
@@ -65,7 +64,7 @@ public class EntropyIceProjectileRenderer extends EntityRenderer<EntropyIceProje
     }
 
     @Override
-    public ResourceLocation getTextureLocation(EntropyIceProjectileEntity entropyIceProjectileEntity) {
-        return ResourceLocation.fromNamespaceAndPath(Entropy_ice_dragon.MODID, "textures/entity/entropy_ice_projectile/entropy_ice_projectile");
+    public ResourceLocation getTextureLocation(EntropyIcicleEntity entropyIcicleEntity) {
+        return ResourceLocation.fromNamespaceAndPath(Entropy_ice_dragon.MODID, "textures/entity/entropy_icicle/entropy_icicle");
     }
 }

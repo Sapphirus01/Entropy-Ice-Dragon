@@ -3,8 +3,8 @@
 	"credit": "Made with Blockbench",
 	"parent": "Entity",
 	"textures": {
-		"0": "entropy_ice_dragon:item/entropy_ice_projectile",
-		"particle": "entropy_ice_dragon:item/entropy_ice_projectile"
+		"0": "entropy_ice_dragon:item/entropy_icicle",
+		"particle": "entropy_ice_dragon:item/entropy_icicle"
 	},
 	"elements": [
 		{
