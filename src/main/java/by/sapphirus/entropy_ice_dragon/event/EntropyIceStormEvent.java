@@ -78,8 +78,8 @@ public class EntropyIceStormEvent {
     // 随机生成弹射物方法
     private static void spawnRandomProjectile(Level level, Player player, int count) {
         // 扇形角度和半径
-        float fanAngel = 120f;
-        float radius = 4f;
+        float fanAngel = 180f;
+        float radius = 6f;
 
         // 获取玩家的看向方向
         Vec3 lookAngle = player.getLookAngle();
