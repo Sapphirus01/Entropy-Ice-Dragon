@@ -30,9 +30,10 @@ public class ItemDisplayEntityManageEvent {
     public static void onPlayerLogin(PlayerEvent.PlayerLoggedInEvent event) {
         Player player = event.getEntity();
         if (player.hasEffect(EIDEffects.ENTROPYICESTORM_EFFECT)) {
-            OrbitingEntropyIcicleItemDisplayEntity display0 = OrbitingEntropyIcicleItemDisplayManager.getInstance().createRandomOrbitingItem(player, Objects.requireNonNull(player.getServer()).getLevel(player.level().dimension()), EIDItems.ENTROPY_ICICLE.get().getDefaultInstance(), 2, 0.2);
-            OrbitingEntropyIceScaleItemDisplayEntity display1 = OrbitingEntropyIceScaleItemDisplayManager.getInstance().createOrbitingItem(player, Objects.requireNonNull(player.getServer()).getLevel(player.level().dimension()), EIDItems.ENTROPY_ICICLE.get().getDefaultInstance(), 1, 0.15);
-
+            OrbitingEntropyIcicleItemDisplayEntity display = OrbitingEntropyIcicleItemDisplayManager.getInstance().createRandomOrbitingItem(player, Objects.requireNonNull(player.getServer()).getLevel(player.level().dimension()), EIDItems.ENTROPY_ICICLE.get().getDefaultInstance(), 2, 0.2);
+        }
+        if (player.hasEffect(EIDEffects.ENTROPYICESCALE_EFFECT)) {
+            OrbitingEntropyIceScaleItemDisplayEntity display = OrbitingEntropyIceScaleItemDisplayManager.getInstance().createOrbitingItem(player, Objects.requireNonNull(player.getServer()).getLevel(player.level().dimension()), EIDItems.ENTROPY_ICICLE.get().getDefaultInstance(), 1, 0.15);
         }
     }
 }
