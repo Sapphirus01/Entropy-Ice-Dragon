@@ -140,7 +140,7 @@ public class EIDAttachments {
                             AttachmentType.builder(() -> 0).serialize(Codec.INT).sync(ByteBufCodecs.INT).build());
 
     // 熵冰领域
-    // 位置储存
+    // 存储位置
     public static final Supplier<AttachmentType<Vec3>> EID_POS =
             ATTACHMENT_TYPES.register(
                     "eid_pos",
@@ -148,7 +148,6 @@ public class EIDAttachments {
                             AttachmentType.<Vec3>builder(() -> null)
                                     .serialize((Vec3.CODEC))
                                     .build());
-
 
   // 注册事件线路
   public static void register(IEventBus eventBus) {

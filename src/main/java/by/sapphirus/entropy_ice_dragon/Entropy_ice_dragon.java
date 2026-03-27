@@ -11,6 +11,7 @@ import by.sapphirus.entropy_ice_dragon.entity.client.EntropyIcicleRenderer;
 import by.sapphirus.entropy_ice_dragon.item.EIDCreativeModeTabs;
 import by.sapphirus.entropy_ice_dragon.item.EIDItems;
 import by.sapphirus.entropy_ice_dragon.network.LeftClickEmptyPayload;
+import by.sapphirus.entropy_ice_dragon.sound.EIDSounds;
 import com.mojang.logging.LogUtils;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -109,9 +110,6 @@ public class Entropy_ice_dragon {
     // onServerStarting() below.
     NeoForge.EVENT_BUS.register(this);
 
-      // 将延迟注册添加到事件线路中完成模组创造模式标签页注册
-    EIDCreativeModeTabs.register(modEventBus);
-
     // 将延迟注册添加到事件线路中完成模组物品注册
     EIDItems.register(modEventBus);
 
@@ -124,8 +122,14 @@ public class Entropy_ice_dragon {
     // 将延迟注册添加到事件线路中完成模组附件注册
     EIDAttachments.register(modEventBus);
 
+      // 将延迟注册添加到事件线路中完成模组创造模式标签页注册
+      EIDCreativeModeTabs.register(modEventBus);
+
     // 将延迟注册添加到事件线路中完成模组实体注册
     EIDEntities.register(modEventBus);
+
+      // 将延迟注册添加到事件线路中完成模组声音注册
+      EIDSounds.register(modEventBus);
 
     // Register the Deferred Register to the mod event bus so blocks get registered
     BLOCKS.register(modEventBus);

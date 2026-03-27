@@ -2,11 +2,16 @@ package by.sapphirus.entropy_ice_dragon.event;
 
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.effect.EntropyIceScaleEffect;
+import by.sapphirus.entropy_ice_dragon.effect.EntropyIceStormEffect;
 import by.sapphirus.entropy_ice_dragon.effect.ExileEffect;
 import by.sapphirus.entropy_ice_dragon.effect.TimeStopEffect;
 import java.util.Optional;
+
+import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingEntropyIceScaleItemDisplayManager;
+import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingEntropyIcicleItemDisplayManager;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
@@ -15,7 +20,7 @@ import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 // modid：你的模组ID
 // bus：事件总线类型，GAME总线用于游戏逻辑相关事件
 @EventBusSubscriber(modid = Entropy_ice_dragon.MODID)
-public class EffectRemoveEvent {
+public class EffectRemoveOrExpireEvent {
   // 关键注解：标记这是一个事件处理方法
   @SubscribeEvent
   public static void Expired(MobEffectEvent.Expired event) {
@@ -37,12 +42,17 @@ public class EffectRemoveEvent {
     }
     // 移除“熵冰鳞”时执行
     if (mobEffectInstance.getEffect().value()
-        instanceof EntropyIceScaleEffect entropyIceScaleEffect) {
+        instanceof EntropyIceScaleEffect entropyIceScaleEffect && livingEntity instanceof  Player player) {
       entropyIceScaleEffect.onEffectExpired(livingEntity);
+        OrbitingEntropyIceScaleItemDisplayManager.getInstance().destroyAllForPlayer(player.getUUID());
     }
     // 移除“放逐”时执行
     if (mobEffectInstance.getEffect().value() instanceof ExileEffect exileEffect) {
       exileEffect.onEffectExpired(livingEntity, mobEffectInstance.getAmplifier());
     }
+    // 移除“熵冰风暴”时执行
+      if (mobEffectInstance.getEffect().value() instanceof EntropyIceStormEffect && livingEntity instanceof Player player) {
+          OrbitingEntropyIcicleItemDisplayManager.getInstance().destroyAllForPlayer(player.getUUID());
+      }
   }
 }

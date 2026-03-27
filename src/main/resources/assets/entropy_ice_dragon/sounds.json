@@ -1,0 +1,20 @@
+{
+  "entropy_icicle_generation": {
+    "subtitle": "sounds.entropy_ice_dragon.entropy_icicle_generation",
+    "sounds": [
+      "entropy_ice_dragon.entropy_icicle_generation"
+    ]
+  },
+  "entropy_icicle_shoot": {
+    "subtitle": "sounds.entropy_ice_dragon.entropy_icicle_shoot",
+    "sounds": [
+      "entropy_ice_dragon.entropy_icicle_shoot"
+    ]
+  },
+  "entropy_icicle_hit": {
+    "subtitle": "sounds.entropy_ice_dragon.entropy_icicle_hit",
+    "sounds": [
+      "entropy_ice_dragon.entropy_icicle_hit"
+    ]
+  }
+}

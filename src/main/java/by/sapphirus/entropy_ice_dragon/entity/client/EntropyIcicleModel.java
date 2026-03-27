@@ -13,7 +13,7 @@ import net.minecraft.resources.ResourceLocation;
 
 public class EntropyIcicleModel extends EntityModel<EntropyIcicleEntity> {
     // This layer location should be baked with EntityRendererProvider.Context in the entity renderer and passed into this model's constructor
-    public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(Entropy_ice_dragon.MODID, "entropy_ice_projectile"), "main");
+    public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(Entropy_ice_dragon.MODID, "entropy_icicle"), "main");
     private final ModelPart bb_main;
 
     public EntropyIcicleModel(ModelPart root) {

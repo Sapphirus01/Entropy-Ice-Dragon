@@ -1,7 +1,7 @@
 package by.sapphirus.entropy_ice_dragon.item.custom;
 
 import by.sapphirus.entropy_ice_dragon.entity.custom.EntropyIcicleEntity;
-import net.minecraft.sounds.SoundEvents;
+import by.sapphirus.entropy_ice_dragon.sound.EIDSounds;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
@@ -24,7 +24,7 @@ public class EntropyIcicleItem extends Item{
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand usedhand) {
         ItemStack itemStack = player.getItemInHand(usedhand);
         level.playSound(null, player.getX(),player.getY(), player.getZ(),
-                SoundEvents.ARROW_SHOOT, SoundSource.NEUTRAL, 0.5f, 0.4f / (level.getRandom().nextFloat() * 0.4f * 0.8f));
+                EIDSounds.ENTROPY_ICICLE_GENERATION.get(), SoundSource.NEUTRAL, 0.5f, 0.4f / (level.getRandom().nextFloat() * 0.4f * 0.8f));
         if (!level.isClientSide) {
             spawnRandomProjectile(level, player, 3);
 

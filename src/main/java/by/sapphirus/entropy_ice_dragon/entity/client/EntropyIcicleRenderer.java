@@ -12,6 +12,7 @@ import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.NotNull;
 
 public class EntropyIcicleRenderer extends EntityRenderer<EntropyIcicleEntity> {
     private EntropyIcicleModel model;
@@ -64,7 +65,7 @@ public class EntropyIcicleRenderer extends EntityRenderer<EntropyIcicleEntity> {
     }
 
     @Override
-    public ResourceLocation getTextureLocation(EntropyIcicleEntity entropyIcicleEntity) {
+    public @NotNull ResourceLocation getTextureLocation(@NotNull EntropyIcicleEntity entropyIcicleEntity) {
         return ResourceLocation.fromNamespaceAndPath(Entropy_ice_dragon.MODID, "textures/entity/entropy_icicle/entropy_icicle");
     }
 }
