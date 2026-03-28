@@ -8,8 +8,9 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
 @EventBusSubscriber(modid = Entropy_ice_dragon.MODID)
 public class EntropyIcicleRenderEvent {
-    @SubscribeEvent
-    public static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
-        event.registerLayerDefinition(EntropyIcicleModel.LAYER_LOCATION, EntropyIcicleModel::createBodyLayer);
-    }
+  @SubscribeEvent
+  public static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
+    event.registerLayerDefinition(
+        EntropyIcicleModel.LAYER_LOCATION, EntropyIcicleModel::createBodyLayer);
+  }
 }

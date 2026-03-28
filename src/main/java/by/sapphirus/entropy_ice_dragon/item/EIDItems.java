@@ -19,9 +19,11 @@ public class EIDItems {
   public static final DeferredItem<Item> TEST =
       ITEMS.register("test", () -> new Item(new Item.Properties()));
 
-    // 注册熵冰飞弹弹射物物品
-    public static final DeferredItem<Item> ENTROPY_ICICLE = ITEMS.register("entropy_icicle",
-            () -> new EntropyIcicleItem(new Item.Properties().stacksTo(16)));
+  // 注册熵冰飞弹弹射物物品
+  public static final DeferredItem<Item> ENTROPY_ICICLE =
+      ITEMS.register(
+          "entropy_icicle", () -> new EntropyIcicleItem(new Item.Properties().stacksTo(16)));
+
   // 注册事件线路
   public static void register(IEventBus eventBus) {
     ITEMS.register(eventBus);

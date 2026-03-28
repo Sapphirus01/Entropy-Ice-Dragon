@@ -77,13 +77,14 @@ public class EIDAttachments {
                   .build());
 
   // 存储效果实例列表
-  public static final Supplier<AttachmentType<List<MobEffectInstance>>> EID_STORAGE_MOBEFFECTINSTANCES =
-      ATTACHMENT_TYPES.register(
-          "eid_storage_mobeffectinstances",
-          () ->
-              AttachmentType.<List<MobEffectInstance>>builder(() -> new ArrayList<>())
-                  .serialize(Codec.list(MobEffectInstance.CODEC))
-                  .build());
+  public static final Supplier<AttachmentType<List<MobEffectInstance>>>
+      EID_STORAGE_MOBEFFECTINSTANCES =
+          ATTACHMENT_TYPES.register(
+              "eid_storage_mobeffectinstances",
+              () ->
+                  AttachmentType.<List<MobEffectInstance>>builder(() -> new ArrayList<>())
+                      .serialize(Codec.list(MobEffectInstance.CODEC))
+                      .build());
 
   // 熵冰化身
   // 存储等级
@@ -121,34 +122,30 @@ public class EIDAttachments {
           () ->
               AttachmentType.builder(() -> 0).serialize(Codec.INT).sync(ByteBufCodecs.INT).build());
 
-    // 熵冰风暴
-    // 攻击判定器
-    public static final Supplier<AttachmentType<Boolean>> EID_ONATTACK =
-            ATTACHMENT_TYPES.register(
-                    "eid_onattack",
-                    () ->
-                            AttachmentType.builder(() -> false)
-                                    .serialize(Codec.BOOL)
-                                    .sync(ByteBufCodecs.BOOL)
-                                    .build());
+  // 熵冰风暴
+  // 攻击判定器
+  public static final Supplier<AttachmentType<Boolean>> EID_ONATTACK =
+      ATTACHMENT_TYPES.register(
+          "eid_onattack",
+          () ->
+              AttachmentType.builder(() -> false)
+                  .serialize(Codec.BOOL)
+                  .sync(ByteBufCodecs.BOOL)
+                  .build());
 
-    // 计数器
-    public static final Supplier<AttachmentType<Integer>> EID_ENTROPYICE_COUNT =
-            ATTACHMENT_TYPES.register(
-                    "eid_entropyice_count",
-                    () ->
-                            AttachmentType.builder(() -> 0).serialize(Codec.INT).sync(ByteBufCodecs.INT).build());
+  // 计数器
+  public static final Supplier<AttachmentType<Integer>> EID_ENTROPYICE_COUNT =
+      ATTACHMENT_TYPES.register(
+          "eid_entropyice_count",
+          () ->
+              AttachmentType.builder(() -> 0).serialize(Codec.INT).sync(ByteBufCodecs.INT).build());
 
-    // 熵冰领域
-    // 位置储存
-    public static final Supplier<AttachmentType<Vec3>> EID_POS =
-            ATTACHMENT_TYPES.register(
-                    "eid_pos",
-                    () ->
-                            AttachmentType.<Vec3>builder(() -> null)
-                                    .serialize((Vec3.CODEC))
-                                    .build());
-
+  // 熵冰领域
+  // 位置储存
+  public static final Supplier<AttachmentType<Vec3>> EID_POS =
+      ATTACHMENT_TYPES.register(
+          "eid_pos",
+          () -> AttachmentType.<Vec3>builder(() -> null).serialize((Vec3.CODEC)).build());
 
   // 注册事件线路
   public static void register(IEventBus eventBus) {

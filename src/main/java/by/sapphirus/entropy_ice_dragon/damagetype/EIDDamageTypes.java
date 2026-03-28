@@ -8,13 +8,13 @@ import net.minecraft.world.damagesource.DamageType;
 
 public class EIDDamageTypes {
   // 创建伤害类型的 ResourceKey
-    // “熵冰化身”伤害类型
+  // “熵冰化身”伤害类型
   public static final ResourceKey<DamageType> ENTROPY_ICE_AVATAR =
       ResourceKey.create(
           Registries.DAMAGE_TYPE,
           ResourceLocation.fromNamespaceAndPath(Entropy_ice_dragon.MODID, "entropy_ice_avatar"));
 
-    // “熵冰风暴”伤害类型
+  // “熵冰风暴”伤害类型
   public static final ResourceKey<DamageType> ENTROPY_ICE_STORM =
       ResourceKey.create(
           Registries.DAMAGE_TYPE,

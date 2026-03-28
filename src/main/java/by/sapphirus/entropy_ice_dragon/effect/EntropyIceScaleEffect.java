@@ -53,8 +53,10 @@ public class EntropyIceScaleEffect extends MobEffect {
       player.setData(EIDAttachments.EID_STORAGE_HEALTH, player.getHealth());
       player.setData(EIDAttachments.EID_STORAGE_ABSORPTION, player.getAbsorptionAmount());
       player.setData(EIDAttachments.EID_STORAGE_FOODLEVEL, player.getFoodData().getFoodLevel());
-      player.setData(EIDAttachments.EID_STORAGE_SATURATION, player.getFoodData().getSaturationLevel());
-      player.setData(EIDAttachments.EID_STORAGE_ENTROPY, EntropyAttachmentHandler.getEntropy(player));
+      player.setData(
+          EIDAttachments.EID_STORAGE_SATURATION, player.getFoodData().getSaturationLevel());
+      player.setData(
+          EIDAttachments.EID_STORAGE_ENTROPY, EntropyAttachmentHandler.getEntropy(player));
 
       // 药水效果列表
       var effectInstances =
@@ -76,7 +78,8 @@ public class EntropyIceScaleEffect extends MobEffect {
       player.setAbsorptionAmount(player.getData(EIDAttachments.EID_STORAGE_ABSORPTION));
       player.getFoodData().setFoodLevel(player.getData(EIDAttachments.EID_STORAGE_FOODLEVEL));
       player.getFoodData().setSaturation(player.getData(EIDAttachments.EID_STORAGE_SATURATION));
-      EntropyAttachmentHandler.setEntropy(player, player.getData(EIDAttachments.EID_STORAGE_ENTROPY));
+      EntropyAttachmentHandler.setEntropy(
+          player, player.getData(EIDAttachments.EID_STORAGE_ENTROPY));
 
       // 设置药水效果
       player.getData(EIDAttachments.EID_STORAGE_MOBEFFECTINSTANCES).stream()
