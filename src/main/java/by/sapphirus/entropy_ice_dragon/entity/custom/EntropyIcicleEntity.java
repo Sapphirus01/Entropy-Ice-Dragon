@@ -2,6 +2,7 @@ package by.sapphirus.entropy_ice_dragon.entity.custom;
 
 import by.sapphirus.entropy_ice_dragon.entity.EIDEntities;
 import by.sapphirus.entropy_ice_dragon.item.EIDItems;
+import by.sapphirus.entropy_ice_dragon.sound.EIDSounds;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -60,6 +61,8 @@ public class EntropyIcicleEntity extends AbstractArrow {
     public void onAddedToLevel() {
         super.onAddedToLevel();
         this.launchPosition = this.position();
+        this.playSound(EIDSounds.ENTROPY_ICICLE_GENERATION.get(), 3f, 1f);
+        this.setSoundEvent(EIDSounds.ENTROPY_ICICLE_HIT.get());
     }
 
     // tick()方法
@@ -132,6 +135,7 @@ public class EntropyIcicleEntity extends AbstractArrow {
     protected void onHitEntity(@NotNull EntityHitResult result) {
         super.onHitEntity(result);
         Entity entity = result.getEntity();
+        this.playSound(EIDSounds.ENTROPY_ICICLE_HIT.get(), 3f, 1f);
         // 重置无敌帧
         if (entity instanceof LivingEntity livingEntity) {
             livingEntity.invulnerableTime = 0;
@@ -147,6 +151,7 @@ public class EntropyIcicleEntity extends AbstractArrow {
     // 击中方块后执行的逻辑
     @Override
     protected void onHitBlock(@NotNull BlockHitResult result) {
+        this.playSound(EIDSounds.ENTROPY_ICICLE_HIT.get(), 3f, 1f);
         super.onHitBlock(result);
         // 记录击中地面时的旋转角度
         if (this.groundedOffset == null) {
@@ -156,26 +161,6 @@ public class EntropyIcicleEntity extends AbstractArrow {
         if (!this.level().isClientSide) {
             this.level().broadcastEntityEvent(this,(byte)3); // 广播消失事件给服务端
             this.discard();
-        }
-
-    }
-
-    // 在客户端播放命中粒子效果
-    @Override
-    public void handleEntityEvent(byte id) {
-        if (id == 3) {
-            // 击中效果
-            for (int i = 0; i < 20; i++) {
-                this.level().addParticle(
-                        ParticleTypes.SNOWFLAKE,
-                        this.getX(),this.getY(),this.getZ(),
-                        (random.nextDouble() - 0.5) * 0.5,
-                        (random.nextDouble() - 0.5) * 0.5,
-                        (random.nextDouble() - 0.5) * 0.5
-                );
-            }
-        } else {
-            super.handleEntityEvent(id);
         }
     }
 
@@ -234,15 +219,6 @@ public class EntropyIcicleEntity extends AbstractArrow {
         }
     }
 
-    // 生成飞行拖尾粒子
-    private void spawnTrailParticles() {
-        this.level().addParticle(
-                ParticleTypes.END_ROD,
-                this.getX(), this.getY(), this.getZ(),
-                0, 0, 0
-        );
-    }
-
     // 射线检测，以获得玩家准星所对实体或方块位置
     private Vec3 getTargetedEntityOrBlockPos(Player player, double maxDistance) {
         // 获得射线检测终点位置
@@ -296,5 +272,33 @@ public class EntropyIcicleEntity extends AbstractArrow {
         }
 
         return endPos;
+    }
+
+    // 生成飞行拖尾粒子
+    private void spawnTrailParticles() {
+        this.level().addParticle(
+                ParticleTypes.END_ROD,
+                this.getX(), this.getY(), this.getZ(),
+                0, 0, 0
+        );
+    }
+
+    // 在客户端播放命中粒子效果
+    @Override
+    public void handleEntityEvent(byte id) {
+        if (id == 3) {
+            // 击中效果
+            for (int i = 0; i < 20; i++) {
+                this.level().addParticle(
+                        ParticleTypes.SNOWFLAKE,
+                        this.getX(),this.getY(),this.getZ(),
+                        (random.nextDouble() - 0.5) * 0.5,
+                        (random.nextDouble() - 0.5) * 0.5,
+                        (random.nextDouble() - 0.5) * 0.5
+                );
+            }
+        } else {
+            super.handleEntityEvent(id);
+        }
     }
 }

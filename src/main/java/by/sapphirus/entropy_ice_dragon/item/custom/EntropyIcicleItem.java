@@ -23,8 +23,7 @@ public class EntropyIcicleItem extends Item{
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand usedhand) {
         ItemStack itemStack = player.getItemInHand(usedhand);
-        level.playSound(null, player.getX(),player.getY(), player.getZ(),
-                EIDSounds.ENTROPY_ICICLE_GENERATION.get(), SoundSource.NEUTRAL, 0.5f, 0.4f / (level.getRandom().nextFloat() * 0.4f * 0.8f));
+        // level.playSound(null, player.getX(),player.getY(), player.getZ(), EIDSounds.ENTROPY_ICICLE_GENERATION.get(), SoundSource.NEUTRAL, 0.5f, 0.4f / (level.getRandom().nextFloat() * 0.4f * 0.8f));
         if (!level.isClientSide) {
             spawnRandomProjectile(level, player, 3);
 
