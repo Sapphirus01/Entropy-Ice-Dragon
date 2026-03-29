@@ -6,6 +6,7 @@ import by.sapphirus.entropy_ice_dragon.attachment.EntropyAttachmentHandler;
 import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingEntropyIceScaleItemDisplayEntity;
 import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingEntropyIceScaleItemDisplayManager;
 import by.sapphirus.entropy_ice_dragon.item.EIDItems;
+import java.util.Objects;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -15,8 +16,6 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import org.jetbrains.annotations.NotNull;
-
-import java.util.Objects;
 
 public class EntropyIceScaleEffect extends MobEffect {
 
@@ -55,12 +54,21 @@ public class EntropyIceScaleEffect extends MobEffect {
   public void onEffectStarted(@NotNull LivingEntity livingEntity, int amplifier) {
 
     if (livingEntity instanceof Player player) {
-        OrbitingEntropyIceScaleItemDisplayEntity display = OrbitingEntropyIceScaleItemDisplayManager.getInstance().createOrbitingItem(player, Objects.requireNonNull(player.getServer()).getLevel(player.level().dimension()), EIDItems.ENTROPY_ICICLE.get().getDefaultInstance(), 1, 0.15);
+      OrbitingEntropyIceScaleItemDisplayEntity display =
+          OrbitingEntropyIceScaleItemDisplayManager.getInstance()
+              .createOrbitingItem(
+                  player,
+                  Objects.requireNonNull(player.getServer()).getLevel(player.level().dimension()),
+                  EIDItems.ENTROPY_ICICLE.get().getDefaultInstance(),
+                  1,
+                  0.15);
       player.setData(EIDAttachments.EID_STORAGE_HEALTH, player.getHealth());
       player.setData(EIDAttachments.EID_STORAGE_ABSORPTION, player.getAbsorptionAmount());
       player.setData(EIDAttachments.EID_STORAGE_FOODLEVEL, player.getFoodData().getFoodLevel());
-      player.setData(EIDAttachments.EID_STORAGE_SATURATION, player.getFoodData().getSaturationLevel());
-      player.setData(EIDAttachments.EID_STORAGE_ENTROPY, EntropyAttachmentHandler.getEntropy(player));
+      player.setData(
+          EIDAttachments.EID_STORAGE_SATURATION, player.getFoodData().getSaturationLevel());
+      player.setData(
+          EIDAttachments.EID_STORAGE_ENTROPY, EntropyAttachmentHandler.getEntropy(player));
 
       // 药水效果列表
       var effectInstances =
@@ -82,7 +90,8 @@ public class EntropyIceScaleEffect extends MobEffect {
       player.setAbsorptionAmount(player.getData(EIDAttachments.EID_STORAGE_ABSORPTION));
       player.getFoodData().setFoodLevel(player.getData(EIDAttachments.EID_STORAGE_FOODLEVEL));
       player.getFoodData().setSaturation(player.getData(EIDAttachments.EID_STORAGE_SATURATION));
-      EntropyAttachmentHandler.setEntropy(player, player.getData(EIDAttachments.EID_STORAGE_ENTROPY));
+      EntropyAttachmentHandler.setEntropy(
+          player, player.getData(EIDAttachments.EID_STORAGE_ENTROPY));
 
       // 设置药水效果
       player.getData(EIDAttachments.EID_STORAGE_MOBEFFECTINSTANCES).stream()

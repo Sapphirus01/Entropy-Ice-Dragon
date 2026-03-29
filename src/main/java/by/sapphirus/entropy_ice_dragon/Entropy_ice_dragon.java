@@ -54,47 +54,52 @@ public class Entropy_ice_dragon {
   public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS =
       DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
 
-//  // Creates a new Block with the id "entropy_ice_dragon:example_block", combining the namespace and
-//  // path
-//  public static final DeferredBlock<Block> EXAMPLE_BLOCK =
-//      BLOCKS.registerSimpleBlock(
-//          "example_block", BlockBehaviour.Properties.of().mapColor(MapColor.STONE));
-//  // Creates a new BlockItem with the id "entropy_ice_dragon:example_block", combining the namespace
-//  // and path
-//  public static final DeferredItem<BlockItem> EXAMPLE_BLOCK_ITEM =
-//      ITEMS.registerSimpleBlockItem("example_block", EXAMPLE_BLOCK);
-//
-//  // Creates a new food item with the id "entropy_ice_dragon:example_id", nutrition 1 and saturation
-//  // 2
-//  public static final DeferredItem<Item> EXAMPLE_ITEM =
-//      ITEMS.registerSimpleItem(
-//          "example_item",
-//          new Item.Properties()
-//              .food(
-//                  new FoodProperties.Builder()
-//                      .alwaysEdible()
-//                      .nutrition(1)
-//                      .saturationModifier(2f)
-//                      .build()));
+  //  // Creates a new Block with the id "entropy_ice_dragon:example_block", combining the namespace
+  // and
+  //  // path
+  //  public static final DeferredBlock<Block> EXAMPLE_BLOCK =
+  //      BLOCKS.registerSimpleBlock(
+  //          "example_block", BlockBehaviour.Properties.of().mapColor(MapColor.STONE));
+  //  // Creates a new BlockItem with the id "entropy_ice_dragon:example_block", combining the
+  // namespace
+  //  // and path
+  //  public static final DeferredItem<BlockItem> EXAMPLE_BLOCK_ITEM =
+  //      ITEMS.registerSimpleBlockItem("example_block", EXAMPLE_BLOCK);
+  //
+  //  // Creates a new food item with the id "entropy_ice_dragon:example_id", nutrition 1 and
+  // saturation
+  //  // 2
+  //  public static final DeferredItem<Item> EXAMPLE_ITEM =
+  //      ITEMS.registerSimpleItem(
+  //          "example_item",
+  //          new Item.Properties()
+  //              .food(
+  //                  new FoodProperties.Builder()
+  //                      .alwaysEdible()
+  //                      .nutrition(1)
+  //                      .saturationModifier(2f)
+  //                      .build()));
 
-//  // Creates a creative tab with the id "entropy_ice_dragon:example_tab" for the example item, that
-//  // is placed after the combat tab
-//  public static final DeferredHolder<CreativeModeTab, CreativeModeTab> EXAMPLE_TAB =
-//      CREATIVE_MODE_TABS.register(
-//          "example_tab",
-//          () ->
-//              CreativeModeTab.builder()
-//                  .title(Component.translatable("itemGroup.entropy_ice_dragon"))
-//                  .withTabsBefore(CreativeModeTabs.COMBAT)
-//                  .icon(() -> EXAMPLE_ITEM.get().getDefaultInstance())
-//                  .displayItems(
-//                      (parameters, output) -> {
-//                        output.accept(
-//                            EXAMPLE_ITEM
-//                                .get()); // Add the example item to the tab. For your own tabs, this
-//                        // method is preferred over the event
-//                      })
-//                  .build());
+  //  // Creates a creative tab with the id "entropy_ice_dragon:example_tab" for the example item,
+  // that
+  //  // is placed after the combat tab
+  //  public static final DeferredHolder<CreativeModeTab, CreativeModeTab> EXAMPLE_TAB =
+  //      CREATIVE_MODE_TABS.register(
+  //          "example_tab",
+  //          () ->
+  //              CreativeModeTab.builder()
+  //                  .title(Component.translatable("itemGroup.entropy_ice_dragon"))
+  //                  .withTabsBefore(CreativeModeTabs.COMBAT)
+  //                  .icon(() -> EXAMPLE_ITEM.get().getDefaultInstance())
+  //                  .displayItems(
+  //                      (parameters, output) -> {
+  //                        output.accept(
+  //                            EXAMPLE_ITEM
+  //                                .get()); // Add the example item to the tab. For your own tabs,
+  // this
+  //                        // method is preferred over the event
+  //                      })
+  //                  .build());
 
   // The constructor for the mod class is the first code that is run when your mod is loaded.
   // FML will recognize some parameter types like IEventBus or ModContainer and pass them in
@@ -122,14 +127,14 @@ public class Entropy_ice_dragon {
     // 将延迟注册添加到事件线路中完成模组附件注册
     EIDAttachments.register(modEventBus);
 
-      // 将延迟注册添加到事件线路中完成模组创造模式标签页注册
-      EIDCreativeModeTabs.register(modEventBus);
+    // 将延迟注册添加到事件线路中完成模组创造模式标签页注册
+    EIDCreativeModeTabs.register(modEventBus);
 
     // 将延迟注册添加到事件线路中完成模组实体注册
     EIDEntities.register(modEventBus);
 
-      // 将延迟注册添加到事件线路中完成模组声音注册
-      EIDSounds.register(modEventBus);
+    // 将延迟注册添加到事件线路中完成模组声音注册
+    EIDSounds.register(modEventBus);
 
     // Register the Deferred Register to the mod event bus so blocks get registered
     BLOCKS.register(modEventBus);
@@ -162,10 +167,10 @@ public class Entropy_ice_dragon {
     // if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) event.accept(EXAMPLE_BLOCK_ITEM);
 
     // 将物品注册入创造模式标签页
-    //if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
+    // if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
     //  event.accept(EIDItems.ENTROPY_ICE_DRAGON);
     //  event.accept(EIDItems.TEST);
-    //}
+    // }
   }
 
   // You can use SubscribeEvent and let the Event Bus discover methods to call
@@ -181,24 +186,23 @@ public class Entropy_ice_dragon {
   public static class ClientModEvents {
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
-        EntityRenderers.register(EIDEntities.ENTROPY_ICICLE.get(), EntropyIcicleRenderer::new);
+      EntityRenderers.register(EIDEntities.ENTROPY_ICICLE.get(), EntropyIcicleRenderer::new);
     }
   }
 
   // 注册网络包
-    @EventBusSubscriber(modid = Entropy_ice_dragon.MODID)
-    public static class NetworkRegistration {
-        @SubscribeEvent
-        public static void register(final RegisterPayloadHandlersEvent event) {
-            final PayloadRegistrar registrar = event.registrar(Entropy_ice_dragon.MODID);
+  @EventBusSubscriber(modid = Entropy_ice_dragon.MODID)
+  public static class NetworkRegistration {
+    @SubscribeEvent
+    public static void register(final RegisterPayloadHandlersEvent event) {
+      final PayloadRegistrar registrar = event.registrar(Entropy_ice_dragon.MODID);
 
-            registrar.playToServer(
-                    LeftClickEmptyPayload.TYPE,
-                    LeftClickEmptyPayload.STREAM_CODEC,
-                    LeftClickEmptyPayload::handle
-            );
-        }
+      registrar.playToServer(
+          LeftClickEmptyPayload.TYPE,
+          LeftClickEmptyPayload.STREAM_CODEC,
+          LeftClickEmptyPayload::handle);
     }
+  }
 
   public static ResourceLocation res(final String path) {
     return location(DragonSurvival.MODID, path);

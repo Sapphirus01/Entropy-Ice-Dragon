@@ -4,33 +4,52 @@ import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.entity.custom.EntropyIcicleEntity;
 import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingEntropyIceScaleItemDisplayEntity;
 import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingEntropyIcicleItemDisplayEntity;
+import java.util.function.Supplier;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-import java.util.function.Supplier;
-
 public class EIDEntities {
-    public static final DeferredRegister<EntityType<?>> ENTITY_TYPES =
-            DeferredRegister.create(BuiltInRegistries.ENTITY_TYPE, Entropy_ice_dragon.MODID);
+  public static final DeferredRegister<EntityType<?>> ENTITY_TYPES =
+      DeferredRegister.create(BuiltInRegistries.ENTITY_TYPE, Entropy_ice_dragon.MODID);
 
-    public static final Supplier<EntityType<EntropyIcicleEntity>> ENTROPY_ICICLE =
-            ENTITY_TYPES.register("entropy_icicle", () -> EntityType.Builder.<EntropyIcicleEntity>of(EntropyIcicleEntity::new, MobCategory.MISC)
-                    .sized(0.5f, 1.15f).build("entropy_icicle"));
+  public static final Supplier<EntityType<EntropyIcicleEntity>> ENTROPY_ICICLE =
+      ENTITY_TYPES.register(
+          "entropy_icicle",
+          () ->
+              EntityType.Builder.<EntropyIcicleEntity>of(EntropyIcicleEntity::new, MobCategory.MISC)
+                  .sized(0.5f, 1.15f)
+                  .build("entropy_icicle"));
 
-    // 注册随机绕转熵冰锥展示实体类
-    public static final Supplier<EntityType<OrbitingEntropyIcicleItemDisplayEntity>> ORBITING_ENTROPY_ICICLE_ITEM_DISPLAY =
-            ENTITY_TYPES.register("orbiting_entropy_icicle_item_display", () -> EntityType.Builder.<OrbitingEntropyIcicleItemDisplayEntity>of(OrbitingEntropyIcicleItemDisplayEntity::new, MobCategory.MISC)
-                    .sized(0.5f, 1.15f).clientTrackingRange(64).updateInterval(1).build("orbiting_entropy_icicle_item_display"));
+  // 注册随机绕转熵冰锥展示实体类
+  public static final Supplier<EntityType<OrbitingEntropyIcicleItemDisplayEntity>>
+      ORBITING_ENTROPY_ICICLE_ITEM_DISPLAY =
+          ENTITY_TYPES.register(
+              "orbiting_entropy_icicle_item_display",
+              () ->
+                  EntityType.Builder.<OrbitingEntropyIcicleItemDisplayEntity>of(
+                          OrbitingEntropyIcicleItemDisplayEntity::new, MobCategory.MISC)
+                      .sized(0.5f, 1.15f)
+                      .clientTrackingRange(64)
+                      .updateInterval(1)
+                      .build("orbiting_entropy_icicle_item_display"));
 
-    // 注册随机绕转熵冰鳞展示实体类
-    public static final Supplier<EntityType<OrbitingEntropyIceScaleItemDisplayEntity>> ORBITING_ENTROPY_ICE_SCALE_ITEM_DISPLAY =
-            ENTITY_TYPES.register("orbiting_entropy_ice_scale_item_display", () -> EntityType.Builder.<OrbitingEntropyIceScaleItemDisplayEntity>of(OrbitingEntropyIceScaleItemDisplayEntity::new, MobCategory.MISC)
-                    .sized(0.25f, 0.5f).clientTrackingRange(64).updateInterval(1).build("orbiting_entropy_ice_scale_item_display"));
+  // 注册随机绕转熵冰鳞展示实体类
+  public static final Supplier<EntityType<OrbitingEntropyIceScaleItemDisplayEntity>>
+      ORBITING_ENTROPY_ICE_SCALE_ITEM_DISPLAY =
+          ENTITY_TYPES.register(
+              "orbiting_entropy_ice_scale_item_display",
+              () ->
+                  EntityType.Builder.<OrbitingEntropyIceScaleItemDisplayEntity>of(
+                          OrbitingEntropyIceScaleItemDisplayEntity::new, MobCategory.MISC)
+                      .sized(0.25f, 0.5f)
+                      .clientTrackingRange(64)
+                      .updateInterval(1)
+                      .build("orbiting_entropy_ice_scale_item_display"));
 
-    public static void register(IEventBus eventBus) {
-        ENTITY_TYPES.register(eventBus);
-    }
+  public static void register(IEventBus eventBus) {
+    ENTITY_TYPES.register(eventBus);
+  }
 }

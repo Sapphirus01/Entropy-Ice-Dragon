@@ -5,7 +5,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 
 public class OrbitingEntropyIcicleItemDisplayRenderer extends DisplayRenderer.ItemDisplayRenderer {
 
-    public OrbitingEntropyIcicleItemDisplayRenderer(EntityRendererProvider.Context context) {
-        super(context);
-    }
+  public OrbitingEntropyIcicleItemDisplayRenderer(EntityRendererProvider.Context context) {
+    super(context);
+  }
 }

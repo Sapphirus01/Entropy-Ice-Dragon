@@ -9,31 +9,33 @@ import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 public record LeftClickEmptyPayload() implements CustomPacketPayload {
-    public static final CustomPacketPayload.Type<LeftClickEmptyPayload> TYPE =
-            new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath(Entropy_ice_dragon.MODID, "left_click_empty"));
+  public static final CustomPacketPayload.Type<LeftClickEmptyPayload> TYPE =
+      new CustomPacketPayload.Type<>(
+          ResourceLocation.fromNamespaceAndPath(Entropy_ice_dragon.MODID, "left_click_empty"));
 
-    public static final StreamCodec<FriendlyByteBuf, LeftClickEmptyPayload> STREAM_CODEC =
-            StreamCodec.ofMember(LeftClickEmptyPayload::write, LeftClickEmptyPayload::new);
+  public static final StreamCodec<FriendlyByteBuf, LeftClickEmptyPayload> STREAM_CODEC =
+      StreamCodec.ofMember(LeftClickEmptyPayload::write, LeftClickEmptyPayload::new);
 
-    public LeftClickEmptyPayload(FriendlyByteBuf buf) {
-        this();
-    }
+  public LeftClickEmptyPayload(FriendlyByteBuf buf) {
+    this();
+  }
 
-    private void write(FriendlyByteBuf buf) {
-        // 不需要写入任何数据
-    }
+  private void write(FriendlyByteBuf buf) {
+    // 不需要写入任何数据
+  }
 
-    @Override
-    public Type<? extends CustomPacketPayload> type() {
-        return TYPE;
-    }
+  @Override
+  public Type<? extends CustomPacketPayload> type() {
+    return TYPE;
+  }
 
-    public static void handle(LeftClickEmptyPayload payload, IPayloadContext context) {
-        // 在服务端执行
-        context.enqueueWork(() -> {
-            if (context.player() instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
-                EntropyIceStormEvent.onServerLeftClickEmpty(serverPlayer);
-            }
+  public static void handle(LeftClickEmptyPayload payload, IPayloadContext context) {
+    // 在服务端执行
+    context.enqueueWork(
+        () -> {
+          if (context.player() instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
+            EntropyIceStormEvent.onServerLeftClickEmpty(serverPlayer);
+          }
         });
-    }
+  }
 }

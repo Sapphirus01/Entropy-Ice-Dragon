@@ -12,16 +12,21 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
 @EventBusSubscriber(modid = Entropy_ice_dragon.MODID, value = Dist.CLIENT)
 public class EIDEntityRenderersEvent {
-    // 注册渲染器（不是注册图层定义）
-    @SubscribeEvent
-    public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(EIDEntities.ORBITING_ENTROPY_ICICLE_ITEM_DISPLAY.get(), OrbitingEntropyIcicleItemDisplayRenderer::new);
-        event.registerEntityRenderer(EIDEntities.ORBITING_ENTROPY_ICE_SCALE_ITEM_DISPLAY.get(), OrbitingEntropyIceScaleItemDisplayRenderer::new);
-    }
+  // 注册渲染器（不是注册图层定义）
+  @SubscribeEvent
+  public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+    event.registerEntityRenderer(
+        EIDEntities.ORBITING_ENTROPY_ICICLE_ITEM_DISPLAY.get(),
+        OrbitingEntropyIcicleItemDisplayRenderer::new);
+    event.registerEntityRenderer(
+        EIDEntities.ORBITING_ENTROPY_ICE_SCALE_ITEM_DISPLAY.get(),
+        OrbitingEntropyIceScaleItemDisplayRenderer::new);
+  }
 
-    // 如果有自定义模型需要注册图层定义
-    @SubscribeEvent
-    public static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
-        event.registerLayerDefinition(EntropyIcicleModel.LAYER_LOCATION, EntropyIcicleModel::createBodyLayer);
-    }
+  // 如果有自定义模型需要注册图层定义
+  @SubscribeEvent
+  public static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
+    event.registerLayerDefinition(
+        EntropyIcicleModel.LAYER_LOCATION, EntropyIcicleModel::createBodyLayer);
+  }
 }

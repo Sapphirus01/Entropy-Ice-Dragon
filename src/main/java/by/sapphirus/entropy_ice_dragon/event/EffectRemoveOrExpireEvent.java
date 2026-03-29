@@ -5,10 +5,9 @@ import by.sapphirus.entropy_ice_dragon.effect.EntropyIceScaleEffect;
 import by.sapphirus.entropy_ice_dragon.effect.EntropyIceStormEffect;
 import by.sapphirus.entropy_ice_dragon.effect.ExileEffect;
 import by.sapphirus.entropy_ice_dragon.effect.TimeStopEffect;
-import java.util.Optional;
-
 import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingEntropyIceScaleItemDisplayManager;
 import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingEntropyIcicleItemDisplayManager;
+import java.util.Optional;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -41,18 +40,19 @@ public class EffectRemoveOrExpireEvent {
       TimeStopEffect.onEffectExpired(livingEntity, mobEffectInstance.getAmplifier());
     }
     // 移除“熵冰鳞”时执行
-    if (mobEffectInstance.getEffect().value()
-        instanceof EntropyIceScaleEffect entropyIceScaleEffect && livingEntity instanceof  Player player) {
+    if (mobEffectInstance.getEffect().value() instanceof EntropyIceScaleEffect entropyIceScaleEffect
+        && livingEntity instanceof Player player) {
       entropyIceScaleEffect.onEffectExpired(livingEntity);
-        OrbitingEntropyIceScaleItemDisplayManager.getInstance().destroyAllForPlayer(player.getUUID());
+      OrbitingEntropyIceScaleItemDisplayManager.getInstance().destroyAllForPlayer(player.getUUID());
     }
     // 移除“放逐”时执行
     if (mobEffectInstance.getEffect().value() instanceof ExileEffect exileEffect) {
       exileEffect.onEffectExpired(livingEntity, mobEffectInstance.getAmplifier());
     }
     // 移除“熵冰风暴”时执行
-      if (mobEffectInstance.getEffect().value() instanceof EntropyIceStormEffect && livingEntity instanceof Player player) {
-          OrbitingEntropyIcicleItemDisplayManager.getInstance().destroyAllForPlayer(player.getUUID());
-      }
+    if (mobEffectInstance.getEffect().value() instanceof EntropyIceStormEffect
+        && livingEntity instanceof Player player) {
+      OrbitingEntropyIcicleItemDisplayManager.getInstance().destroyAllForPlayer(player.getUUID());
+    }
   }
 }
