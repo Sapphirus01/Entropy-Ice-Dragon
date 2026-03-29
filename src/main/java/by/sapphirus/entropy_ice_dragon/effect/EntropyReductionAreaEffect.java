@@ -1,7 +1,7 @@
 package by.sapphirus.entropy_ice_dragon.effect;
 
+import by.sapphirus.entropy_ice_dragon.particle.EIDParticles;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
@@ -33,7 +33,7 @@ public class EntropyReductionAreaEffect extends MobEffect {
           livingEntity
               .level()
               .addParticle(
-                  ParticleTypes.SNOWFLAKE,
+                  EIDParticles.FADE_IN_SNOWFLAKE.get(),
                   pos.x
                       + k
                           * Math.cos(

@@ -5,12 +5,14 @@ import static by.dragonsurvivalteam.dragonsurvival.DragonSurvival.location;
 import by.dragonsurvivalteam.dragonsurvival.DragonSurvival;
 import by.sapphirus.entropy_ice_dragon.attachment.EIDAttachments;
 import by.sapphirus.entropy_ice_dragon.attribute.EIDAttributes;
+import by.sapphirus.entropy_ice_dragon.client.particle.FadeInSnowflakeParticle;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
 import by.sapphirus.entropy_ice_dragon.entity.EIDEntities;
 import by.sapphirus.entropy_ice_dragon.entity.client.EntropyIcicleRenderer;
 import by.sapphirus.entropy_ice_dragon.item.EIDCreativeModeTabs;
 import by.sapphirus.entropy_ice_dragon.item.EIDItems;
 import by.sapphirus.entropy_ice_dragon.network.LeftClickEmptyPayload;
+import by.sapphirus.entropy_ice_dragon.particle.EIDParticles;
 import by.sapphirus.entropy_ice_dragon.sound.EIDSounds;
 import com.mojang.logging.LogUtils;
 import net.minecraft.client.renderer.entity.EntityRenderers;
@@ -28,6 +30,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
@@ -133,6 +136,9 @@ public class Entropy_ice_dragon {
     // 将延迟注册添加到事件线路中完成模组实体注册
     EIDEntities.register(modEventBus);
 
+    // 将延迟注册添加到事件线路中完成模组粒子效果注册
+    EIDParticles.register(modEventBus);
+
     // 将延迟注册添加到事件线路中完成模组声音注册
     EIDSounds.register(modEventBus);
 
@@ -187,6 +193,13 @@ public class Entropy_ice_dragon {
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
       EntityRenderers.register(EIDEntities.ENTROPY_ICICLE.get(), EntropyIcicleRenderer::new);
+    }
+
+    @SubscribeEvent
+    public static void registerParticleProviders(RegisterParticleProvidersEvent event) {
+      // 注册粒子对应的工厂（Provider）
+      event.registerSpriteSet(
+          EIDParticles.FADE_IN_SNOWFLAKE.get(), FadeInSnowflakeParticle.Provider::new);
     }
   }
 

@@ -35,7 +35,7 @@ public class OrbitingEntropyIceScaleItemDisplayEntity extends Display.ItemDispla
         return;
       }
 
-      this.center = targetPlayer.position().add(new Vec3(0, 0.5, 0));
+      this.center = targetPlayer.position().add(0, targetPlayer.getEyeHeight(), 0);
       this.angle += this.speed;
       if (this.angle > Math.PI * 2) {
         this.angle -= Math.PI * 2;
@@ -81,7 +81,7 @@ public class OrbitingEntropyIceScaleItemDisplayEntity extends Display.ItemDispla
     Vec3 cross = axis.cross(v);
     Vec3 rotatePerp = v.scale(cos).add(cross.scale(sin));
 
-    Vec3 yOffset = new Vec3(0, Math.sin(this.yOffset), 0).scale(0.3).add(new Vec3(0, -0.3, 0));
+    Vec3 yOffset = new Vec3(0, Math.sin(this.yOffset), 0).scale(0.3).add(new Vec3(0, -0.35, 0));
     return rotatePerp.add(yOffset);
   }
 }
