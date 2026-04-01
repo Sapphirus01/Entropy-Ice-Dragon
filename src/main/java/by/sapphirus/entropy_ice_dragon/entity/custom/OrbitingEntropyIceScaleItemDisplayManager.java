@@ -12,7 +12,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 
 public class OrbitingEntropyIceScaleItemDisplayManager {
-  // 单例模式
+
   private static final OrbitingEntropyIceScaleItemDisplayManager INSTANCE =
       new OrbitingEntropyIceScaleItemDisplayManager();
 
@@ -23,7 +23,6 @@ public class OrbitingEntropyIceScaleItemDisplayManager {
   private final Map<UUID, List<OrbitingEntropyIceScaleItemDisplayEntity>> activeDisplays =
       new ConcurrentHashMap<>();
 
-  // 私有化构造方法以阻止实例化
   private OrbitingEntropyIceScaleItemDisplayManager() {}
 
   public OrbitingEntropyIceScaleItemDisplayEntity createOrbitingItem(
@@ -32,19 +31,20 @@ public class OrbitingEntropyIceScaleItemDisplayManager {
         new OrbitingEntropyIceScaleItemDisplayEntity(
             EIDEntities.ORBITING_ENTROPY_ICE_SCALE_ITEM_DISPLAY.get(), level);
 
-    display.setDisplayItem(itemStack); // 这是被展示的物品
+    display.setDisplayItem(itemStack);
     display.setTargetPlayer(player);
     display.setOrbit(new Vec3(0, 1, 0), new Vec3(1, 0, 0), radius, speed);
 
-    Vec3 startPos = player.position().add(display.getStartOffset().scale(radius));
-    display.setPos(startPos.x, startPos.y + 1, startPos.z);
+    // 设置一个初始位置（服务端可能需要）
+    Vec3 startPos = player.position().add(0, 1, 0);
+    display.setPos(startPos);
+
     level.addFreshEntity(display);
     registerDisplays(player.getUUID(), display);
 
     return display;
   }
 
-  // 销毁指定玩家的旋转物品
   public void destroyAllForPlayer(UUID playerUUID) {
     List<OrbitingEntropyIceScaleItemDisplayEntity> displays = activeDisplays.remove(playerUUID);
     if (displays != null) {
@@ -52,7 +52,10 @@ public class OrbitingEntropyIceScaleItemDisplayManager {
     }
   }
 
-  // 将玩家和展示实体绑定
+  public List<OrbitingEntropyIceScaleItemDisplayEntity> getDisplaysForPlayer(UUID playerUUID) {
+    return activeDisplays.getOrDefault(playerUUID, new ArrayList<>());
+  }
+
   private void registerDisplays(UUID playerUUID, OrbitingEntropyIceScaleItemDisplayEntity display) {
     activeDisplays.computeIfAbsent(playerUUID, k -> new ArrayList<>()).add(display);
   }
