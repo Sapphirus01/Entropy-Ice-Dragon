@@ -4,6 +4,7 @@ import java.util.Optional;
 import java.util.UUID;
 import lombok.extern.slf4j.Slf4j;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -52,6 +53,13 @@ public class OrbitingEntropyIcicleItemDisplayEntity extends Display.ItemDisplay 
   // 累加状态 - 这些变量每tick都会增加 - 成员变量
   // 2.添加客户端独立计算用的变量
   private float clientAngle = 0; // 当前角度
+    private int clientAddParticleTimer = 0;
+    private static final int ADD_PARTICLE_INTERVAL = 4;
+
+    // 服务端距离检查相关
+    private int serverDistanceCheckTimer = 0;
+    private static final int DISTANCE_CHECK_INTERVAL = 20; // 每20tick检查一次距离
+    private static final double MAX_DISTANCE = 100.0; // 最大允许距离，超过则重置
 
   public OrbitingEntropyIcicleItemDisplayEntity(EntityType<?> entityType, Level level) {
     super(entityType, level);
@@ -112,7 +120,7 @@ public class OrbitingEntropyIcicleItemDisplayEntity extends Display.ItemDisplay 
     }
 
     // 临时计算 - 这些变量每tick计算完就失去用处 - 局部变量
-    Vec3 center = targetPlayer.position().add(new Vec3(0, 0.5, 0));
+    Vec3 center = targetPlayer.position().add(new Vec3(0, targetPlayer.getEyeHeight() / 2, 0));
     Vec3 direction = rotateAroundAxis(startOffset, axis, this.clientAngle);
     Vec3 newPos =
         new Vec3(
@@ -120,22 +128,49 @@ public class OrbitingEntropyIcicleItemDisplayEntity extends Display.ItemDisplay 
             center.y + direction.y * radius,
             center.z + direction.z * radius);
 
-    this.setPosRaw(newPos.x, newPos.y, newPos.z);
-    this.setBoundingBox(this.makeBoundingBox());
+      // 添加粒子效果(4tick添加一次，防止粒子效果过多)
+      this.clientAddParticleTimer++;
+      if (this.clientAddParticleTimer >= ADD_PARTICLE_INTERVAL) {
+          this.level().addParticle(ParticleTypes.END_ROD, this.getX(), this.getY(), this.getZ(), 0, 0, 0);
+      }
+
+    this.setPos(newPos.x, newPos.y, newPos.z);
 
     this.lookAt(EntityAnchorArgument.Anchor.EYES, center);
   }
 
   // 新增服务端tick逻辑，只检查玩家存活，不设置位置
   private void tickServer() {
-    if (this.targetPlayerUUID != null) {
+      if (this.targetPlayerUUID == null) {
+        return;
+      }
       Player targetPlayer = level().getPlayerByUUID(this.targetPlayerUUID);
       if (targetPlayer == null || !targetPlayer.isAlive()) {
         this.discard();
         return;
       }
-    }
+
+        // 定期检查距离
+        this.serverDistanceCheckTimer++;
+        if (this.serverDistanceCheckTimer >= DISTANCE_CHECK_INTERVAL) {
+            this.serverDistanceCheckTimer = 0;
+            checkAndResetPosition(targetPlayer);
+        }
+
   }
+    // 检查距离，如果太远则重置位置到玩家下方50格
+    private void checkAndResetPosition(Player targetPlayer) {
+        double distance = this.distanceTo(targetPlayer);
+
+        if (distance > MAX_DISTANCE) {
+            // 实体离玩家太远，重置到玩家下方50格
+            Vec3 resetPos = targetPlayer.position().add(0, -50, 0);
+            this.setPosRaw(resetPos.x, resetPos.y, resetPos.z);
+
+            // 可选：记录日志用于调试
+            log.debug("重置展示实体位置，原距离: {}, 新位置: {}", distance, resetPos);
+        }
+    }
 
   // 设置要跟随的玩家
   public void setTargetPlayer(Player player) {

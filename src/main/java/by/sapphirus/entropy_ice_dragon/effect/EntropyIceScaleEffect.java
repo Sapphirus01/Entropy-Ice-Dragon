@@ -15,6 +15,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
 public class EntropyIceScaleEffect extends MobEffect {
@@ -52,23 +53,29 @@ public class EntropyIceScaleEffect extends MobEffect {
 
   @Override
   public void onEffectStarted(@NotNull LivingEntity livingEntity, int amplifier) {
-
     if (livingEntity instanceof Player player) {
-      OrbitingEntropyIceScaleItemDisplayEntity display =
-          OrbitingEntropyIceScaleItemDisplayManager.getInstance()
-              .createOrbitingItem(
-                  player,
-                  Objects.requireNonNull(player.getServer()).getLevel(player.level().dimension()),
-                  EIDItems.ENTROPY_ICICLE.get().getDefaultInstance(),
-                  1,
-                  0.15);
-      player.setData(EIDAttachments.EID_STORAGE_HEALTH, player.getHealth());
-      player.setData(EIDAttachments.EID_STORAGE_ABSORPTION, player.getAbsorptionAmount());
-      player.setData(EIDAttachments.EID_STORAGE_FOODLEVEL, player.getFoodData().getFoodLevel());
+        double angle = Math.PI * 2 / (amplifier + 1);
+        for (int i = 1; i <= amplifier + 1; i++) {
+            Vec3 startOffset = new Vec3(1, 0, 0).scale(Math.sin(angle * i)).add(new Vec3(0, 0, 1).scale(Math.cos(angle * i))).normalize();
+            OrbitingEntropyIceScaleItemDisplayEntity display =
+                    OrbitingEntropyIceScaleItemDisplayManager.getInstance()
+                            .createOrbitingItem(
+                                    player,
+                                    Objects.requireNonNull(player.getServer()).getLevel(player.level().dimension()),
+                                    EIDItems.ENTROPY_ICICLE.get().getDefaultInstance(),
+                                    startOffset,
+                                    2.8 * Math.sqrt(player.getScale()),
+                                    0.15,
+                                    angle * 0.7 * i);
+        }
+
+      player.setData(EIDAttachments.ENTROPY_ICE_SCALE_HEALTH, player.getHealth());
+      player.setData(EIDAttachments.ENTROPY_ICE_SCALE_ABSORPTION, player.getAbsorptionAmount());
+      player.setData(EIDAttachments.ENTROPY_ICE_SCALE_FOODLEVEL, player.getFoodData().getFoodLevel());
       player.setData(
-          EIDAttachments.EID_STORAGE_SATURATION, player.getFoodData().getSaturationLevel());
+          EIDAttachments.ENTROPY_ICE_SCALE_SATURATION, player.getFoodData().getSaturationLevel());
       player.setData(
-          EIDAttachments.EID_STORAGE_ENTROPY, EntropyAttachmentHandler.getEntropy(player));
+          EIDAttachments.ENTROPY_ICE_SCALE_ENTROPY, EntropyAttachmentHandler.getEntropy(player));
 
       // 药水效果列表
       var effectInstances =
@@ -79,22 +86,22 @@ public class EntropyIceScaleEffect extends MobEffect {
               // new MobEffectInstance(效果实例)方法得到的效果实例是深拷贝（复制），是静态的，可以用于“回溯”
               .map(MobEffectInstance::new)
               .toList();
-      player.setData(EIDAttachments.EID_STORAGE_MOBEFFECTINSTANCES, effectInstances);
+      player.setData(EIDAttachments.ENTROPY_ICE_SCALE_MOBEFFECTINSTANCES, effectInstances);
     }
   }
 
   // “熵冰鳞”效果结束
   public void onEffectExpired(LivingEntity livingEntity) {
     if (livingEntity instanceof Player player) {
-      player.setHealth(player.getData(EIDAttachments.EID_STORAGE_HEALTH));
-      player.setAbsorptionAmount(player.getData(EIDAttachments.EID_STORAGE_ABSORPTION));
-      player.getFoodData().setFoodLevel(player.getData(EIDAttachments.EID_STORAGE_FOODLEVEL));
-      player.getFoodData().setSaturation(player.getData(EIDAttachments.EID_STORAGE_SATURATION));
+      player.setHealth(player.getData(EIDAttachments.ENTROPY_ICE_SCALE_HEALTH));
+      player.setAbsorptionAmount(player.getData(EIDAttachments.ENTROPY_ICE_SCALE_ABSORPTION));
+      player.getFoodData().setFoodLevel(player.getData(EIDAttachments.ENTROPY_ICE_SCALE_FOODLEVEL));
+      player.getFoodData().setSaturation(player.getData(EIDAttachments.ENTROPY_ICE_SCALE_SATURATION));
       EntropyAttachmentHandler.setEntropy(
-          player, player.getData(EIDAttachments.EID_STORAGE_ENTROPY));
+          player, player.getData(EIDAttachments.ENTROPY_ICE_SCALE_ENTROPY));
 
       // 设置药水效果
-      player.getData(EIDAttachments.EID_STORAGE_MOBEFFECTINSTANCES).stream()
+      player.getData(EIDAttachments.ENTROPY_ICE_SCALE_MOBEFFECTINSTANCES).stream()
           // 过滤掉“熵冰鳞”效果本身
           .filter(effect -> !(effect.getEffect().value() instanceof EntropyIceScaleEffect))
           .forEach(player::addEffect);

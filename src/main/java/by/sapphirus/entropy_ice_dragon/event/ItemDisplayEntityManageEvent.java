@@ -9,6 +9,7 @@ import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingEntropyIcicleItemDi
 import by.sapphirus.entropy_ice_dragon.item.EIDItems;
 import java.util.Objects;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
@@ -29,24 +30,34 @@ public class ItemDisplayEntityManageEvent {
   public static void onPlayerLogin(PlayerEvent.PlayerLoggedInEvent event) {
     Player player = event.getEntity();
     if (player.hasEffect(EIDEffects.ENTROPYICESTORM_EFFECT)) {
-      OrbitingEntropyIcicleItemDisplayEntity display =
-          OrbitingEntropyIcicleItemDisplayManager.getInstance()
-              .createRandomOrbitingItem(
-                  player,
-                  Objects.requireNonNull(player.getServer()).getLevel(player.level().dimension()),
-                  EIDItems.ENTROPY_ICICLE.get().getDefaultInstance(),
-                  2,
-                  0.2);
+        for (int i = 0; i < 11; i++) {
+            OrbitingEntropyIcicleItemDisplayEntity display =
+                    OrbitingEntropyIcicleItemDisplayManager.getInstance()
+                            .createRandomOrbitingItem(
+                                    player,
+                                    Objects.requireNonNull(player.getServer()).getLevel(player.level().dimension()),
+                                    EIDItems.ENTROPY_ICICLE.get().getDefaultInstance(),
+                                    5 * Math.sqrt(player.getScale()),
+                                    0.2);
+
+        }
     }
     if (player.hasEffect(EIDEffects.ENTROPYICESCALE_EFFECT)) {
-      OrbitingEntropyIceScaleItemDisplayEntity display =
-          OrbitingEntropyIceScaleItemDisplayManager.getInstance()
-              .createOrbitingItem(
-                  player,
-                  Objects.requireNonNull(player.getServer()).getLevel(player.level().dimension()),
-                  EIDItems.ENTROPY_ICICLE.get().getDefaultInstance(),
-                  1,
-                  0.15);
+        int amplifier = player.getEffect(EIDEffects.ENTROPYICESCALE_EFFECT).getAmplifier();
+        double angle = Math.PI * 2 / (amplifier + 1);
+        for (int i = 1; i <= amplifier + 1; i++) {
+            Vec3 startOffset = new Vec3(1, 0, 0).scale(Math.sin(angle * i)).add(new Vec3(0, 0, 1).scale(Math.cos(angle * i))).normalize();
+            OrbitingEntropyIceScaleItemDisplayEntity display =
+                    OrbitingEntropyIceScaleItemDisplayManager.getInstance()
+                            .createOrbitingItem(
+                                    player,
+                                    Objects.requireNonNull(player.getServer()).getLevel(player.level().dimension()),
+                                    EIDItems.ENTROPY_ICICLE.get().getDefaultInstance(),
+                                    startOffset,
+                                    2.8 * Math.sqrt(player.getScale()),
+                                    0.15,
+                                    angle * 0.7 * i);
+        }
     }
   }
 }
