@@ -64,7 +64,7 @@ public class EntropyIceScaleEffect extends MobEffect {
                                     Objects.requireNonNull(player.getServer()).getLevel(player.level().dimension()),
                                     EIDItems.ENTROPY_ICICLE.get().getDefaultInstance(),
                                     startOffset,
-                                    2.8 * Math.sqrt(player.getScale()),
+                                    3.2 * Math.sqrt(player.getScale()),
                                     0.15,
                                     angle * 0.7 * i);
         }

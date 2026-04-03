@@ -2,6 +2,7 @@ package by.sapphirus.entropy_ice_dragon.entity;
 
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.entity.custom.EntropyIcicleEntity;
+import by.sapphirus.entropy_ice_dragon.entity.custom.EntropyOrderMissileEntity;
 import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingEntropyIceScaleItemDisplayEntity;
 import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingEntropyIcicleItemDisplayEntity;
 import java.util.function.Supplier;
@@ -48,6 +49,15 @@ public class EIDEntities {
                       .clientTrackingRange(64)
                       .updateInterval(1)
                       .build("orbiting_entropy_ice_scale_item_display"));
+
+  // 注册熵冰飞弹弹射物实体类
+    public static final Supplier<EntityType<EntropyOrderMissileEntity>> ENTROPY_ORDER_MISSILE =
+            ENTITY_TYPES.register(
+                    "entropy_order_missile",
+                    () ->
+                            EntityType.Builder.<EntropyOrderMissileEntity>of(EntropyOrderMissileEntity::new, MobCategory.MISC)
+                                    .sized(0.5f, 1.15f)
+                                    .build("entropy_order_missile"));
 
   public static void register(IEventBus eventBus) {
     ENTITY_TYPES.register(eventBus);

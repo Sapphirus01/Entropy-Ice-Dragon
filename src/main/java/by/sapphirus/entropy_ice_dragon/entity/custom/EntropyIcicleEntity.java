@@ -79,8 +79,7 @@ public class EntropyIcicleEntity extends AbstractArrow {
         if (this.isGrowing) {
             this.growthTicks++;
 
-            // 在客户端生成粒子效果
-            if (this.level().isClientSide) {
+            if (!this.level().isClientSide) {
                 this.level().broadcastEntityEvent(this, (byte) 4); // 广播生长事件给服务端
             }
 
@@ -99,7 +98,7 @@ public class EntropyIcicleEntity extends AbstractArrow {
         } else {
             // 生长完成后正常飞行
             // 添加飞行拖尾粒子
-            if (this.level().isClientSide && !this.isGrounded()) {
+            if (!this.level().isClientSide && !this.isGrounded()) {
                 this.level().broadcastEntityEvent(this, (byte) 5); // 广播飞行事件给服务端
             }
 

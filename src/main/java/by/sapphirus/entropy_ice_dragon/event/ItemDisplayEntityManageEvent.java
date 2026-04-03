@@ -29,7 +29,7 @@ public class ItemDisplayEntityManageEvent {
   @SubscribeEvent
   public static void onPlayerLogin(PlayerEvent.PlayerLoggedInEvent event) {
     Player player = event.getEntity();
-    if (player.hasEffect(EIDEffects.ENTROPYICESTORM_EFFECT)) {
+    if (player.hasEffect(EIDEffects.ENTROPY_ICE_STORM_EFFECT)) {
         for (int i = 0; i < 11; i++) {
             OrbitingEntropyIcicleItemDisplayEntity display =
                     OrbitingEntropyIcicleItemDisplayManager.getInstance()
@@ -37,13 +37,13 @@ public class ItemDisplayEntityManageEvent {
                                     player,
                                     Objects.requireNonNull(player.getServer()).getLevel(player.level().dimension()),
                                     EIDItems.ENTROPY_ICICLE.get().getDefaultInstance(),
-                                    5 * Math.sqrt(player.getScale()),
+                                    7 * Math.sqrt(player.getScale()),
                                     0.2);
 
         }
     }
-    if (player.hasEffect(EIDEffects.ENTROPYICESCALE_EFFECT)) {
-        int amplifier = player.getEffect(EIDEffects.ENTROPYICESCALE_EFFECT).getAmplifier();
+    if (player.hasEffect(EIDEffects.ENTROPY_ICE_SCALE_EFFECT)) {
+        int amplifier = player.getEffect(EIDEffects.ENTROPY_ICE_SCALE_EFFECT).getAmplifier();
         double angle = Math.PI * 2 / (amplifier + 1);
         for (int i = 1; i <= amplifier + 1; i++) {
             Vec3 startOffset = new Vec3(1, 0, 0).scale(Math.sin(angle * i)).add(new Vec3(0, 0, 1).scale(Math.cos(angle * i))).normalize();
@@ -54,7 +54,7 @@ public class ItemDisplayEntityManageEvent {
                                     Objects.requireNonNull(player.getServer()).getLevel(player.level().dimension()),
                                     EIDItems.ENTROPY_ICICLE.get().getDefaultInstance(),
                                     startOffset,
-                                    2.8 * Math.sqrt(player.getScale()),
+                                    3.2 * Math.sqrt(player.getScale()),
                                     0.15,
                                     angle * 0.7 * i);
         }

@@ -87,10 +87,10 @@ public class EIDAttachments {
                       .build());
 
   // 熵冰化身
-  // 存储等级
-  public static final Supplier<AttachmentType<Integer>> ENTROPY_ICE_AVATAR_LEVEL =
+  // 存储熵冰等级
+  public static final Supplier<AttachmentType<Integer>> ENTROPY_ICE_AVATAR_ENTROPY_ICE_AMPLIFIER =
       ATTACHMENT_TYPES.register(
-          "entropy_ice_avatar_level",
+          "entropy_ice_avatar_entropy_ice_amplifier",
           () ->
               AttachmentType.builder(() -> 0).serialize(Codec.INT).sync(ByteBufCodecs.INT).build());
 
@@ -116,9 +116,9 @@ public class EIDAttachments {
 
   // 熵冰时线
   // 熵冰等级
-  public static final Supplier<AttachmentType<Integer>> ENTROPY_ICE_TIMELINE_ENTROPY_ICE_LEVEL =
+  public static final Supplier<AttachmentType<Integer>> ENTROPY_ICE_TIMELINE_ENTROPY_ICE_AMPLIFIER =
       ATTACHMENT_TYPES.register(
-          "entropy_ice_timeline_entropy_ice_level",
+          "entropy_ice_timeline_entropy_ice_amplifier",
           () ->
               AttachmentType.builder(() -> 0).serialize(Codec.INT).sync(ByteBufCodecs.INT).build());
 
@@ -149,9 +149,9 @@ public class EIDAttachments {
 
   // 熵序冰弹
     // 存储等级
-    public static final Supplier<AttachmentType<Integer>> ENTROPY_ICE_MISSILE_LEVEL =
+    public static final Supplier<AttachmentType<Integer>> ENTROPY_ORDER_MISSILE_AMPLIFIER =
             ATTACHMENT_TYPES.register(
-                    "entropy_ice_missile_level",
+                    "entropy_order_missile_amplifier",
                     () ->
                             AttachmentType.builder(() -> 0).serialize(Codec.INT).sync(ByteBufCodecs.INT).build());
 

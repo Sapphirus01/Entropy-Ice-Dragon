@@ -22,7 +22,7 @@ public class EIDEffects {
 
   // TIMESTOP_EFFECT - "时停"状态效果的注册项
   // Holder: 包装注册结果，提供对注册对象的引用
-  public static final Holder<MobEffect> TIMESTOP_EFFECT =
+  public static final Holder<MobEffect> TIME_STOP_EFFECT =
       MOB_EFFECTS.register(
           "time_stop",
           // 使用lambda表达式提供MobEffect的构造逻辑（延迟执行）
@@ -36,7 +36,7 @@ public class EIDEffects {
 
   // TIMESLOW_EFFECT - "时缓"状态效果的注册项
   // Holder: 包装注册结果，提供对注册对象的引用
-  public static final Holder<MobEffect> TIMESLOW_EFFECT =
+  public static final Holder<MobEffect> TIME_SLOW_EFFECT =
       MOB_EFFECTS.register(
           "time_slow",
           // 使用lambda表达式提供MobEffect的构造逻辑（延迟执行）
@@ -50,7 +50,7 @@ public class EIDEffects {
 
   // EntropyIceScale_EFFECT - "熵冰鳞"状态效果的注册项
   // Holder: 包装注册结果，提供对注册对象的引用
-  public static final Holder<MobEffect> ENTROPYICESCALE_EFFECT =
+  public static final Holder<MobEffect> ENTROPY_ICE_SCALE_EFFECT =
       MOB_EFFECTS.register(
           "entropy_ice_scale",
           // 使用lambda表达式提供MobEffect的构造逻辑（延迟执行）
@@ -63,18 +63,18 @@ public class EIDEffects {
   public static final Holder<MobEffect> EXILE_EFFECT =
       MOB_EFFECTS.register("exile", () -> new ExileEffect(MobEffectCategory.HARMFUL, 0x6495ED));
   // 注册“熵冰”效果
-  public static final Holder<MobEffect> ENTROPYICE_EFFECT =
+  public static final Holder<MobEffect> ENTROPY_ICE_EFFECT =
       MOB_EFFECTS.register(
           "entropy_ice", () -> new EntropyIceEffect(MobEffectCategory.BENEFICIAL, 0x6495ED));
   // 注册“熵变”效果
-  public static final Holder<MobEffect> ENTROPYCHANGE_EFFECT =
+  public static final Holder<MobEffect> ENTROPY_CHANGE_EFFECT =
       MOB_EFFECTS.register(
           "entropy_change", () -> new EntropyChangeEffect(MobEffectCategory.NEUTRAL, 0x6495ED));
   // 注册“缺陷”效果
   public static final Holder<MobEffect> PENALTY_EFFECT =
       MOB_EFFECTS.register("penalty", () -> new PenaltyEffect(MobEffectCategory.HARMFUL, 0x6495ED));
   // 注册“熵冰化身”效果
-  public static final Holder<MobEffect> ENTROPYICEAVATAR_EFFECT =
+  public static final Holder<MobEffect> ENTROPY_ICE_AVATAR_EFFECT =
       MOB_EFFECTS.register(
           "entropy_ice_avatar",
           () -> new EntropyIceAvatarEffect(MobEffectCategory.BENEFICIAL, 0x6495ED));
@@ -83,20 +83,25 @@ public class EIDEffects {
       MOB_EFFECTS.register(
           "timeline", () -> new TimeLineEffect(MobEffectCategory.BENEFICIAL, 0x6495ED));
   // 注册“熵冰风暴”效果
-  public static final Holder<MobEffect> ENTROPYICESTORM_EFFECT =
+  public static final Holder<MobEffect> ENTROPY_ICE_STORM_EFFECT =
       MOB_EFFECTS.register(
           "entropy_ice_storm",
           () -> new EntropyIceStormEffect(MobEffectCategory.BENEFICIAL, 0x6495ED));
   // 注册“熵冰领域”效果 这个效果主要负责粒子渲染
-  public static final Holder<MobEffect> ENTROPYREDUCTIONAREA_EFFECT =
+  public static final Holder<MobEffect> ENTROPY_REDUCTION_AREA_EFFECT =
       MOB_EFFECTS.register(
           "entropy_reduction_area",
           () -> new EntropyReductionAreaEffect(MobEffectCategory.BENEFICIAL, 0x6495ED));
   // 注册“熵冰凝聚”效果
-  public static final Holder<MobEffect> ENTROPYICECONDENSATION_EFFECT =
+  public static final Holder<MobEffect> ENTROPY_ICE_CONDENSATION_EFFECT =
       MOB_EFFECTS.register(
           "entropy_ice_condensation",
           () -> new EntropyIceCondensationEffect(MobEffectCategory.BENEFICIAL, 0x6495ED));
+// 注册“熵序冰弹”效果
+  public static final Holder<MobEffect> ENTROPY_ORDER_MISSILE_EFFECT =
+      MOB_EFFECTS.register(
+          "entropy_order_missile",
+          () -> new EntropyOrderMissileEffect(MobEffectCategory.BENEFICIAL, 0x6495ED));
 
   // 注册事件线路
   public static void register(IEventBus eventBus) {

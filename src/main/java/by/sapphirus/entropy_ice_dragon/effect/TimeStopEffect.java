@@ -5,6 +5,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.TamableAnimal;
@@ -14,6 +15,11 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.scores.PlayerTeam;
 import net.minecraft.world.scores.Scoreboard;
+import org.jetbrains.annotations.NotNull;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
 
 // TimeStop类 - 自定义的"时停"状态效果
 // 继承自Minecraft的状态效果基类
@@ -145,7 +151,25 @@ public class TimeStopEffect extends MobEffect {
     return true;
   }
 
-  // “时停”效果结束
+    @Override
+    public void onEffectStarted(@NotNull LivingEntity livingEntity, int amplifier) {
+        Collection<MobEffectInstance> effectInstances = livingEntity.getActiveEffects();
+        List<MobEffectInstance> newEffectInstances = new ArrayList<>();
+        for (MobEffectInstance effectInstance : effectInstances) {
+            if (effectInstance.getEffect() == EIDEffects.TIME_STOP_EFFECT) {
+                continue;
+            }
+            MobEffectInstance newEffectInstance = new MobEffectInstance(effectInstance.getEffect());
+            newEffectInstances.add(newEffectInstance);
+            livingEntity.removeEffect(effectInstance.getEffect());
+        }
+        for (MobEffectInstance effectInstance : newEffectInstances) {
+            MobEffectInstance newEffectInstance = new MobEffectInstance(effectInstance.getEffect(), (int) (effectInstance.getDuration() * (1 - (amplifier + 1) * 0.2)), effectInstance.getAmplifier() - 1);
+            livingEntity.addEffect(newEffectInstance);
+        }
+    }
+
+    // “时停”效果结束
   public static void onEffectExpired(LivingEntity livingEntity, int amplifier) {
     livingEntity.setNoGravity(false);
     if (livingEntity instanceof Mob mob) {

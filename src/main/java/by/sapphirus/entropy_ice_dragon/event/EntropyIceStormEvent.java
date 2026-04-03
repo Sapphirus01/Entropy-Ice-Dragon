@@ -28,7 +28,7 @@ public class EntropyIceStormEvent {
 
     // 客户端：检查条件并发包到服务端
     if (level.isClientSide) {
-      boolean hasEffect = player.hasEffect(EIDEffects.ENTROPYICESTORM_EFFECT);
+      boolean hasEffect = player.hasEffect(EIDEffects.ENTROPY_ICE_STORM_EFFECT);
       boolean hasAttachment = player.getData(EIDAttachments.ENTROPY_ICE_STORM_ONATTACK);
 
       if (hasEffect && hasAttachment) {
@@ -65,7 +65,7 @@ public class EntropyIceStormEvent {
       return;
     }
 
-    if (player.hasEffect(EIDEffects.ENTROPYICESTORM_EFFECT)
+    if (player.hasEffect(EIDEffects.ENTROPY_ICE_STORM_EFFECT)
         && player.getData(EIDAttachments.ENTROPY_ICE_STORM_ONATTACK)) {
       // 根据玩家的熵冰效果等级，得到一个弹射物数量的随机数
       int count = player.getData(EIDAttachments.ENTROPY_ICE_STORM_ENTROPY_ICE_COUNT) / 2 + 2;

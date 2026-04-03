@@ -27,6 +27,6 @@ public class EffectIconRenderEvent {
             return false;
           }
         },
-        EIDEffects.ENTROPYICEAVATAR_EFFECT);
+        EIDEffects.ENTROPY_ICE_AVATAR_EFFECT);
   }
 }

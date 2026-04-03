@@ -28,7 +28,7 @@ public class EntropyIceAvatarEvent {
 
     var player = EventUtil.getPlayerFromEntityEvent(event);
     // 存储原始伤害，并取消此次伤害
-    if (player.hasEffect(EIDEffects.ENTROPYICEAVATAR_EFFECT)
+    if (player.hasEffect(EIDEffects.ENTROPY_ICE_AVATAR_EFFECT)
         && !player.getData(EIDAttachments.ENTROPY_ICE_AVATAR_ONHURT)) {
       player.setData(EIDAttachments.ENTROPY_ICE_AVATAR_DAMAGE, event.getOriginalDamage());
       event.setNewDamage(0);

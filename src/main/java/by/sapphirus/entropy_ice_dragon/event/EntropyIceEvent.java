@@ -22,7 +22,7 @@ public class EntropyIceEvent {
 
     var livingAttacker = (LivingEntity) entity;
     // 在EntityUtil.entityIsNotLivingEntity(entity)判断中已经确定了entity不为null
-    Optional.ofNullable(livingAttacker.getEffect(EIDEffects.ENTROPYICE_EFFECT))
+    Optional.ofNullable(livingAttacker.getEffect(EIDEffects.ENTROPY_ICE_EFFECT))
         .map(MobEffectInstance::getAmplifier)
         .map(FunctionUtil::add1)
         .map(augmentedAmplifier -> event.getOriginalDamage() * (1 + augmentedAmplifier * 0.05f))

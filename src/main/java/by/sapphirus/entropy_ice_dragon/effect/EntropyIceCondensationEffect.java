@@ -20,15 +20,15 @@ public class EntropyIceCondensationEffect extends MobEffect {
   public void onEffectStarted(@NotNull LivingEntity livingEntity, int amplifier) {
     // 消耗3层熵冰效果
     int entropyIceAmplifier =
-        Objects.requireNonNull(livingEntity.getEffect(EIDEffects.ENTROPYICE_EFFECT)).getAmplifier();
-    if (!livingEntity.hasEffect(EIDEffects.ENTROPYICE_EFFECT) || entropyIceAmplifier < 2) {
+        Objects.requireNonNull(livingEntity.getEffect(EIDEffects.ENTROPY_ICE_EFFECT)).getAmplifier();
+    if (!livingEntity.hasEffect(EIDEffects.ENTROPY_ICE_EFFECT) || entropyIceAmplifier < 2) {
       return;
     }
     int augmentedAmplifier = entropyIceAmplifier - 3;
-    livingEntity.removeEffect(EIDEffects.ENTROPYICE_EFFECT);
+    livingEntity.removeEffect(EIDEffects.ENTROPY_ICE_EFFECT);
     if (augmentedAmplifier >= 0) {
       livingEntity.addEffect(
-          new MobEffectInstance(EIDEffects.ENTROPYICE_EFFECT, -1, augmentedAmplifier));
+          new MobEffectInstance(EIDEffects.ENTROPY_ICE_EFFECT, -1, augmentedAmplifier));
     }
 
     // 生成1d(技能等级 + 1)个熵冰锥

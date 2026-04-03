@@ -15,7 +15,7 @@ public class TimeStopInteractEvent {
 
   // 检查实体是否有时停效果
   private static boolean hasTimeStop(LivingEntity entity) {
-    return entity != null && entity.hasEffect(EIDEffects.TIMESTOP_EFFECT);
+    return entity != null && entity.hasEffect(EIDEffects.TIME_STOP_EFFECT);
   }
 
   // === 禁止玩家破坏方块 ===

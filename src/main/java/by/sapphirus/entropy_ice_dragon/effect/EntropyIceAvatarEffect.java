@@ -25,13 +25,13 @@ public class EntropyIceAvatarEffect extends MobEffect {
     var player = EntityUtil.getPlayerFromLivingEntity(livingEntity);
     // 如果熵冰效果实例不为空则获得其等级
     var amplifier =
-        Optional.ofNullable(player.getEffect(EIDEffects.ENTROPYICE_EFFECT))
+        Optional.ofNullable(player.getEffect(EIDEffects.ENTROPY_ICE_EFFECT))
             .map(MobEffectInstance::getAmplifier)
             .map(FunctionUtil::add1)
             .orElse(0);
-    player.setData(EIDAttachments.ENTROPY_ICE_AVATAR_LEVEL, amplifier);
+    player.setData(EIDAttachments.ENTROPY_ICE_AVATAR_ENTROPY_ICE_AMPLIFIER, amplifier);
     // 给予熵冰效果
-    livingEntity.addEffect(new MobEffectInstance(EIDEffects.ENTROPYICE_EFFECT, -1, amplifier));
+    livingEntity.addEffect(new MobEffectInstance(EIDEffects.ENTROPY_ICE_EFFECT, -1, amplifier));
     return true;
   }
 

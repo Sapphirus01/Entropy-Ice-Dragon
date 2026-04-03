@@ -39,7 +39,7 @@ public class EntropyIceStormEffect extends MobEffect {
       DamageSource damageSource = new DamageSource(damageTypeHolder);
 
       // 以实体为中心，边长为 2*radius 的立方体区域
-      AABB area = player.getBoundingBox().inflate(5 * Math.sqrt(player.getScale()));
+      AABB area = player.getBoundingBox().inflate(7 * Math.sqrt(player.getScale()));
       // 获取实体列表(要排除的实体, 搜索区域, 过滤条件)
       List<Entity> entityList =
           player
@@ -78,15 +78,15 @@ public class EntropyIceStormEffect extends MobEffect {
                                     player,
                                     Objects.requireNonNull(player.getServer()).getLevel(player.level().dimension()),
                                     EIDItems.ENTROPY_ICICLE.get().getDefaultInstance(),
-                                    5 * Math.sqrt(player.getScale()),
+                                    7 * Math.sqrt(player.getScale()),
                                     0.2);
 
         }
 
-      if (player.hasEffect(EIDEffects.ENTROPYICE_EFFECT)) {
-        int count = player.getEffect(EIDEffects.ENTROPYICE_EFFECT).getAmplifier() + 1;
+      if (player.hasEffect(EIDEffects.ENTROPY_ICE_EFFECT)) {
+        int count = player.getEffect(EIDEffects.ENTROPY_ICE_EFFECT).getAmplifier() + 1;
         player.setData(EIDAttachments.ENTROPY_ICE_STORM_ENTROPY_ICE_COUNT, count);
-        player.removeEffect(EIDEffects.ENTROPYICE_EFFECT);
+        player.removeEffect(EIDEffects.ENTROPY_ICE_EFFECT);
       } else {
         player.setData(EIDAttachments.ENTROPY_ICE_STORM_ENTROPY_ICE_COUNT, 0);
       }
