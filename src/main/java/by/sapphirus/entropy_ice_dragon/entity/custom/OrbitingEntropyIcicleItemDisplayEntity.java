@@ -91,13 +91,13 @@ public class OrbitingEntropyIcicleItemDisplayEntity extends Display.ItemDisplay 
   // 5.新增客户端tick逻辑，每个客户端独立计算物品位置，无网络延迟
   private void tickClient() {
     // 从同步数据中获取目标玩家UUID
-    Optional<UUID> targetUUID = this.entityData.get(DATA_TARGET_PLAYER_UUID);
+    Optional<UUID> targetPlayerUUID = this.entityData.get(DATA_TARGET_PLAYER_UUID);
     // 如果没有目标玩家，则不渲染
-    if (targetUUID.isEmpty()) {
+    if (targetPlayerUUID.isEmpty()) {
       return;
     }
     // 获取目标玩家，倘若未获取到目标玩家或目标玩家死亡，则返回
-    Player targetPlayer = level().getPlayerByUUID(targetUUID.get());
+    Player targetPlayer = level().getPlayerByUUID(targetPlayerUUID.get());
     if (targetPlayer == null || !targetPlayer.isAlive()) {
       return;
     }

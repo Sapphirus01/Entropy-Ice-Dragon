@@ -89,12 +89,12 @@ public class OrbitingEntropyIceScaleItemDisplayEntity extends Display.ItemDispla
 
     // 客户端tick逻辑 - 完全自主计算位置
     private void tickClient() {
-        Optional<UUID> targetUUID = this.entityData.get(DATA_TARGET_PLAYER_UUID);
-        if (targetUUID.isEmpty()) {
+        Optional<UUID> targetPlayerUUID = this.entityData.get(DATA_TARGET_PLAYER_UUID);
+        if (targetPlayerUUID.isEmpty()) {
             return;
         }
 
-        Player targetPlayer = level().getPlayerByUUID(targetUUID.get());
+        Player targetPlayer = level().getPlayerByUUID(targetPlayerUUID.get());
         if (targetPlayer == null || !targetPlayer.isAlive()) {
             return;
         }

@@ -19,6 +19,9 @@ import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.Objects;
+import java.util.UUID;
+
 public class EntropyOrderMissileEntity extends AbstractArrow {
     // 设置旋转和触地补偿
     private float rotation;
@@ -26,7 +29,7 @@ public class EntropyOrderMissileEntity extends AbstractArrow {
 
     // 发射位置和最大飞行距离
     private Vec3 launchPosition;
-    private static final double MAX_DISTANCE = 128;
+    private static final double MAX_DISTANCE = 80;
 
     // MC实体系统的注册构造方法
     public EntropyOrderMissileEntity(EntityType<? extends AbstractArrow> entityType, Level level) {
@@ -65,13 +68,15 @@ public class EntropyOrderMissileEntity extends AbstractArrow {
     public void onAddedToLevel() {
         super.onAddedToLevel();
         this.launchPosition = this.position();
+        Player player = (Player) this.getOwner();
+        OrbitingEntropyOrderMissileItemDisplayEntity display = OrbitingEntropyOrderMissileItemDisplayManager.getInstance().createOrbitingItem(player, Objects.requireNonNull(player.getServer()).getLevel(player.level().dimension()), EIDItems.ENTROPY_ICE_DRAGON.get().getDefaultInstance(), this.uuid, 1.5, 0.2);
+
+        Vec3 direction = this.getOwner().getLookAngle();
+        this.shoot(direction.x, direction.y, direction.z, 0.5f, 0);
     }
 
     @Override
     public void tick() {
-        Vec3 direction = this.getOwner().getLookAngle();
-        this.shoot(direction.x, direction.y, direction.z, 2.5f, 0);
-
         if (!this.level().isClientSide && !this.isGrounded()) {
             this.level().broadcastEntityEvent(this, (byte) 5); // 广播飞行事件给客户端
         }
@@ -79,6 +84,7 @@ public class EntropyOrderMissileEntity extends AbstractArrow {
         if (this.launchPosition != null) {
             double distance = this.position().distanceTo(this.launchPosition);
             if (distance > MAX_DISTANCE && !this.level().isClientSide) {
+                OrbitingEntropyOrderMissileItemDisplayManager.getInstance().destroyAllForPlayer(((Player) this.getOwner()).getUUID());
                 this.level().broadcastEntityEvent(this, (byte) 6); // 广播消失事件给服务端
                 this.discard();
             }
@@ -102,6 +108,7 @@ public class EntropyOrderMissileEntity extends AbstractArrow {
         }
         entity.hurt(this.damageSources().thrown(this, this.getOwner()), 10 * (this.getOwner().getData(EIDAttachments.ENTROPY_ORDER_MISSILE_AMPLIFIER) + 1));
         if (!this.level().isClientSide) {
+            OrbitingEntropyOrderMissileItemDisplayManager.getInstance().destroyAllForPlayer(((Player) this.getOwner()).getUUID());
             this.level().broadcastEntityEvent(this, (byte) 6); // 广播消失事件给服务端
             this.discard();
         }
@@ -116,6 +123,7 @@ public class EntropyOrderMissileEntity extends AbstractArrow {
         }
 
         if (!this.level().isClientSide) {
+            OrbitingEntropyOrderMissileItemDisplayManager.getInstance().destroyAllForPlayer(((Player) this.getOwner()).getUUID());
             this.level().broadcastEntityEvent(this, (byte) 6); // 广播消失事件给服务端
             this.discard();
         }

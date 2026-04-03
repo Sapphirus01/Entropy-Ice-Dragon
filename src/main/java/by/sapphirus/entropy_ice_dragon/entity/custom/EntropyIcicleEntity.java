@@ -29,7 +29,7 @@ public class EntropyIcicleEntity extends AbstractArrow {
 
     // 发射位置和最大飞行距离
     private Vec3 launchPosition;
-    private static final double MAX_DISTANCE = 100;
+    private static final double MAX_DISTANCE = 80;
 
     // MC实体系统的注册构造方法
     public EntropyIcicleEntity(EntityType<? extends AbstractArrow> entityType, Level level) {

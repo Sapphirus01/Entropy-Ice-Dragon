@@ -2,10 +2,7 @@ package by.sapphirus.entropy_ice_dragon.event;
 
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
-import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingEntropyIceScaleItemDisplayEntity;
-import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingEntropyIceScaleItemDisplayManager;
-import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingEntropyIcicleItemDisplayEntity;
-import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingEntropyIcicleItemDisplayManager;
+import by.sapphirus.entropy_ice_dragon.entity.custom.*;
 import by.sapphirus.entropy_ice_dragon.item.EIDItems;
 import java.util.Objects;
 import net.minecraft.world.entity.player.Player;
@@ -23,6 +20,7 @@ public class ItemDisplayEntityManageEvent {
     Player player = event.getEntity();
     OrbitingEntropyIcicleItemDisplayManager.getInstance().destroyAllForPlayer(player.getUUID());
     OrbitingEntropyIceScaleItemDisplayManager.getInstance().destroyAllForPlayer(player.getUUID());
+    OrbitingEntropyOrderMissileItemDisplayManager.getInstance().destroyAllForPlayer(player.getUUID());
   }
 
   // 玩家加入游戏时，按照效果重新生成物品展示实体
