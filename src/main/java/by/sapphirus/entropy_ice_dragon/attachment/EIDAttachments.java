@@ -30,9 +30,9 @@ public class EIDAttachments {
 
   // 熵逆冰鳞
   // 存储血量
-  public static final Supplier<AttachmentType<Float>> EID_STORAGE_HEALTH =
+  public static final Supplier<AttachmentType<Float>> ENTROPY_ICE_SCALE_HEALTH =
       ATTACHMENT_TYPES.register(
-          "eid_storage_health",
+          "entropy_ice_scale_health",
           () ->
               AttachmentType.builder(() -> 0f)
                   .serialize(Codec.FLOAT)
@@ -40,9 +40,9 @@ public class EIDAttachments {
                   .build());
 
   // 存储伤害吸收
-  public static final Supplier<AttachmentType<Float>> EID_STORAGE_ABSORPTION =
+  public static final Supplier<AttachmentType<Float>> ENTROPY_ICE_SCALE_ABSORPTION =
       ATTACHMENT_TYPES.register(
-          "eid_storage_absorption",
+          "entropy_ice_scale_absorption",
           () ->
               AttachmentType.builder(() -> 0f)
                   .serialize(Codec.FLOAT)
@@ -50,16 +50,16 @@ public class EIDAttachments {
                   .build());
 
   // 存储饥饿值
-  public static final Supplier<AttachmentType<Integer>> EID_STORAGE_FOODLEVEL =
+  public static final Supplier<AttachmentType<Integer>> ENTROPY_ICE_SCALE_FOODLEVEL =
       ATTACHMENT_TYPES.register(
-          "eid_storage_foodlevel",
+          "entropy_ice_scale_foodlevel",
           () ->
               AttachmentType.builder(() -> 0).serialize(Codec.INT).sync(ByteBufCodecs.INT).build());
 
   // 存储饱和度
-  public static final Supplier<AttachmentType<Float>> EID_STORAGE_SATURATION =
+  public static final Supplier<AttachmentType<Float>> ENTROPY_ICE_SCALE_SATURATION =
       ATTACHMENT_TYPES.register(
-          "eid_storage_saturation",
+          "entropy_ice_scale_saturation",
           () ->
               AttachmentType.builder(() -> 0f)
                   .serialize(Codec.FLOAT)
@@ -67,9 +67,9 @@ public class EIDAttachments {
                   .build());
 
   // 存储熵
-  public static final Supplier<AttachmentType<Double>> EID_STORAGE_ENTROPY =
+  public static final Supplier<AttachmentType<Double>> ENTROPY_ICE_SCALE_ENTROPY =
       ATTACHMENT_TYPES.register(
-          "eid_storage_entropy",
+          "entropy_ice_scale_entropy",
           () ->
               AttachmentType.builder(() -> 0.0)
                   .serialize(Codec.DOUBLE)
@@ -78,9 +78,9 @@ public class EIDAttachments {
 
   // 存储效果实例列表
   public static final Supplier<AttachmentType<List<MobEffectInstance>>>
-      EID_STORAGE_MOBEFFECTINSTANCES =
+      ENTROPY_ICE_SCALE_MOBEFFECTINSTANCES =
           ATTACHMENT_TYPES.register(
-              "eid_storage_mobeffectinstances",
+              "entropy_ice_scale_mobeffectinstances",
               () ->
                   AttachmentType.<List<MobEffectInstance>>builder(() -> new ArrayList<>())
                       .serialize(Codec.list(MobEffectInstance.CODEC))
@@ -88,16 +88,16 @@ public class EIDAttachments {
 
   // 熵冰化身
   // 存储等级
-  public static final Supplier<AttachmentType<Integer>> EID_STORAGE_LEVEL =
+  public static final Supplier<AttachmentType<Integer>> ENTROPY_ICE_AVATAR_LEVEL =
       ATTACHMENT_TYPES.register(
-          "eid_storage_level",
+          "entropy_ice_avatar_level",
           () ->
               AttachmentType.builder(() -> 0).serialize(Codec.INT).sync(ByteBufCodecs.INT).build());
 
   // 存储伤害
-  public static final Supplier<AttachmentType<Float>> EID_STORAGE_DAMAGE =
+  public static final Supplier<AttachmentType<Float>> ENTROPY_ICE_AVATAR_DAMAGE =
       ATTACHMENT_TYPES.register(
-          "eid_storage_damage",
+          "entropy_ice_avatar_damage",
           () ->
               AttachmentType.builder(() -> 0f)
                   .serialize(Codec.FLOAT)
@@ -105,9 +105,9 @@ public class EIDAttachments {
                   .build());
 
   // 造成伤害判定器
-  public static final Supplier<AttachmentType<Boolean>> EID_ONHURT =
+  public static final Supplier<AttachmentType<Boolean>> ENTROPY_ICE_AVATAR_ONHURT =
       ATTACHMENT_TYPES.register(
-          "eid_onhurt",
+          "entropy_ice_avatar_onhurt",
           () ->
               AttachmentType.builder(() -> false)
                   .serialize(Codec.BOOL)
@@ -116,17 +116,17 @@ public class EIDAttachments {
 
   // 熵冰时线
   // 熵冰等级
-  public static final Supplier<AttachmentType<Integer>> EID_ENTROPYICE_LEVEL =
+  public static final Supplier<AttachmentType<Integer>> ENTROPY_ICE_TIMELINE_ENTROPY_ICE_LEVEL =
       ATTACHMENT_TYPES.register(
-          "eid_entropyice_level",
+          "entropy_ice_timeline_entropy_ice_level",
           () ->
               AttachmentType.builder(() -> 0).serialize(Codec.INT).sync(ByteBufCodecs.INT).build());
 
   // 熵冰风暴
   // 攻击判定器
-  public static final Supplier<AttachmentType<Boolean>> EID_ONATTACK =
+  public static final Supplier<AttachmentType<Boolean>> ENTROPY_ICE_STORM_ONATTACK =
       ATTACHMENT_TYPES.register(
-          "eid_onattack",
+          "entropy_ice_storm_onattack",
           () ->
               AttachmentType.builder(() -> false)
                   .serialize(Codec.BOOL)
@@ -134,20 +134,28 @@ public class EIDAttachments {
                   .build());
 
   // 计数器
-  public static final Supplier<AttachmentType<Integer>> EID_ENTROPYICE_COUNT =
+  public static final Supplier<AttachmentType<Integer>> ENTROPY_ICE_STORM_ENTROPY_ICE_COUNT =
       ATTACHMENT_TYPES.register(
-          "eid_entropyice_count",
+          "entropy_ice_storm_entropy_ice_count",
           () ->
               AttachmentType.builder(() -> 0).serialize(Codec.INT).sync(ByteBufCodecs.INT).build());
 
   // 熵冰领域
   // 存储位置
-  public static final Supplier<AttachmentType<Vec3>> EID_POS =
+  public static final Supplier<AttachmentType<Vec3>> ENTROPY_ICE_IREA_POS =
       ATTACHMENT_TYPES.register(
-          "eid_pos",
+          "entropy_ice_irea_pos",
           () -> AttachmentType.<Vec3>builder(() -> null).serialize((Vec3.CODEC)).build());
 
-  // 注册事件线路
+  // 熵序冰弹
+    // 存储等级
+    public static final Supplier<AttachmentType<Integer>> ENTROPY_ICE_MISSILE_LEVEL =
+            ATTACHMENT_TYPES.register(
+                    "entropy_ice_missile_level",
+                    () ->
+                            AttachmentType.builder(() -> 0).serialize(Codec.INT).sync(ByteBufCodecs.INT).build());
+
+    // 注册事件线路
   public static void register(IEventBus eventBus) {
     ATTACHMENT_TYPES.register(eventBus);
   }

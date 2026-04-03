@@ -22,7 +22,7 @@ public class TimeLineEvent {
     }
     Player player = getPlayerFromLivingEntity(event.getEntity());
     // 获取时间线条数，并生成随机数，来决定此次攻击是否命中,若干时间线中只有一条玩家会被命中
-    int timelines = player.getData(EIDAttachments.EID_ENTROPYICE_LEVEL) / 3 + 1;
+    int timelines = player.getData(EIDAttachments.ENTROPY_ICE_TIMELINE_ENTROPY_ICE_LEVEL) / 3 + 1;
     int hitNumber = ThreadLocalRandom.current().nextInt(timelines); // 这个方法会生成一个0~(timelines-1)的随机整数
     if (hitNumber != 0) {
       event.setCanceled(true);
