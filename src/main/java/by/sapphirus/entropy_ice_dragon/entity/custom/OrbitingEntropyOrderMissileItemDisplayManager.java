@@ -26,7 +26,7 @@ public class OrbitingEntropyOrderMissileItemDisplayManager {
     private OrbitingEntropyOrderMissileItemDisplayManager() {}
 
     public OrbitingEntropyOrderMissileItemDisplayEntity createOrbitingItem(
-            Player player, ServerLevel level, ItemStack itemStack, UUID uuid, double radius, double speed) {
+            Player player, ServerLevel level, ItemStack itemStack, UUID uuid, double speed, double startAngle, double time) {
         OrbitingEntropyOrderMissileItemDisplayEntity display =
                 new OrbitingEntropyOrderMissileItemDisplayEntity(
                         EIDEntities.ORBITING_ENTROPY_ORDER_MISSILE_ITEM_DISPLAY.get(), level);
@@ -34,7 +34,7 @@ public class OrbitingEntropyOrderMissileItemDisplayManager {
         display.setDisplayItem(itemStack);
         display.setTargetPlayer(player);
         display.setTargetProjectile(uuid);
-        display.setOrbit(player.getLookAngle(), radius, speed);
+        display.setOrbit(player.getLookAngle(), speed, startAngle, time);
 
         // 设置一个初始位置（服务端可能需要）
         Vec3 startPos = player.position().add(0, -40, 0);

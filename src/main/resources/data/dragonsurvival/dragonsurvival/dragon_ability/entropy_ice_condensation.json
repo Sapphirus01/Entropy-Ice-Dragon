@@ -14,7 +14,8 @@
                                     "base": 0,
                                     "per_level_above_first": 1
                                 },
-                                "duration": 20
+                                "duration": 20,
+                                "show_icon": false
                             }
                         }
                     ],

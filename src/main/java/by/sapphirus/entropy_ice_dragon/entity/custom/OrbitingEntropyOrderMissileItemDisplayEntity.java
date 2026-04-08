@@ -29,10 +29,10 @@ public class OrbitingEntropyOrderMissileItemDisplayEntity extends Display.ItemDi
     private static final EntityDataAccessor<Optional<UUID>> DATA_TARGET_PROJECTILE_UUID =
             SynchedEntityData.defineId(
                     OrbitingEntropyOrderMissileItemDisplayEntity.class, EntityDataSerializers.OPTIONAL_UUID);
-    private static final EntityDataAccessor<Float> DATA_RADIUS =
+    private static final EntityDataAccessor<Float> DATA_SPEED =
             SynchedEntityData.defineId(
                     OrbitingEntropyOrderMissileItemDisplayEntity.class, EntityDataSerializers.FLOAT);
-    private static final EntityDataAccessor<Float> DATA_SPEED =
+    private static final EntityDataAccessor<Float> DATA_TIME =
             SynchedEntityData.defineId(
                     OrbitingEntropyOrderMissileItemDisplayEntity.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Vector3f> DATA_AXIS =
@@ -47,13 +47,15 @@ public class OrbitingEntropyOrderMissileItemDisplayEntity extends Display.ItemDi
     private UUID targetProjectileUUID;
     private Vec3 axis;
     private Vec3 startOffset;
-    private double radius;
     private double speed;
+    private double time;
 
     // 客户端独立计算用的变量
     private int clientAddParticleTimer = 0;
-    private static final int ADD_PARTICLE_INTERVAL = 4;
+    private static final int ADD_PARTICLE_INTERVAL = 2;
     private float clientAngle = 0;
+    private double radius = 2;
+    private final double RADIUS = 2;
 
     // 服务端距离检查相关
     private int serverDistanceCheckTimer = 0;
@@ -70,8 +72,8 @@ public class OrbitingEntropyOrderMissileItemDisplayEntity extends Display.ItemDi
         super.defineSynchedData(builder);
         builder.define(DATA_TARGET_PLAYER_UUID, Optional.empty());
         builder.define(DATA_TARGET_PROJECTILE_UUID, Optional.empty());
-        builder.define(DATA_RADIUS, 1.0f);
         builder.define(DATA_SPEED, 0.1f);
+        builder.define(DATA_TIME, 20f);
         builder.define(DATA_AXIS, new Vector3f(0, 1, 0));
         builder.define(DATA_START_OFFSET, new Vector3f(1, 0, 0));
     }
@@ -105,11 +107,11 @@ public class OrbitingEntropyOrderMissileItemDisplayEntity extends Display.ItemDi
         List<Entity> entityList = targetPlayer.level().getEntities(targetPlayer, area, entity -> entity.getUUID().equals(targetProjectileUUID.get())); // 只保留活的实体
 
         if (entityList.isEmpty()) {
-            targetPlayer.sendSystemMessage(Component.literal("1"));
             return;
         }
 
-        float radius = this.entityData.get(DATA_RADIUS);
+        float time = this.entityData.get(DATA_TIME);
+        this.radius -= this.RADIUS / time;
         float speed = this.entityData.get(DATA_SPEED);
 
         Vector3f axisVector3f = this.entityData.get(DATA_AXIS);
@@ -124,16 +126,17 @@ public class OrbitingEntropyOrderMissileItemDisplayEntity extends Display.ItemDi
         }
 
         // 计算位置
-        Vec3 center = entityList.getFirst().position().add(new Vec3(0, targetPlayer.getEyeHeight(), 0));
+        Vec3 center = entityList.getFirst().position();
         Vec3 direction = rotateAroundAxis(startOffset, axis, this.clientAngle);
         Vec3 newPos = new Vec3(
-                center.x + direction.x * radius,
-                center.y + direction.y * radius,
-                center.z + direction.z * radius);
+                center.x + direction.x * this.radius,
+                center.y + direction.y * this.radius,
+                center.z + direction.z * this.radius);
 
-        // 添加粒子效果(4tick添加一次，防止粒子效果过多)
+        // 添加粒子效果(2tick添加一次，防止粒子效果过多)
         this.clientAddParticleTimer++;
         if (this.clientAddParticleTimer >= ADD_PARTICLE_INTERVAL) {
+            this.clientAddParticleTimer = 0;
             this.level().addParticle(ParticleTypes.DRAGON_BREATH, this.getX(), this.getY(), this.getZ(), 0, 0, 0);
         }
 
@@ -192,23 +195,23 @@ public class OrbitingEntropyOrderMissileItemDisplayEntity extends Display.ItemDi
         this.getSlot(0).set(itemStack);
     }
 
-    public void setOrbit(Vec3 axis, double radius, double speed) {
+    public void setOrbit(Vec3 axis, double speed, double startAngle, double time) {
         this.axis = axis;
         if (Math.abs(axis.y) < 0.999) {
-            this.startOffset = axis.cross(new Vec3(0, 1, 0));
+            this.startOffset = rotateAroundAxis(axis.cross(new Vec3(0, 1, 0)), axis, startAngle);
         } else {
-            this.startOffset = axis.cross(new Vec3(1, 0, 0));
+            this.startOffset = rotateAroundAxis(axis.cross(new Vec3(1, 0, 0)), axis, startAngle);
         }
-        this.radius = radius;
         this.speed = speed;
+        this.time = time;
         if (!level().isClientSide) {
             syncParametersToClient();
         }
     }
 
     private void syncParametersToClient() {
-        this.entityData.set(DATA_RADIUS, (float) this.radius);
         this.entityData.set(DATA_SPEED, (float) this.speed);
+        this.entityData.set(DATA_TIME, (float) this.time);
         this.entityData.set(
                 DATA_AXIS, new Vector3f((float) this.axis.x, (float) this.axis.y, (float) this.axis.z));
         this.entityData.set(

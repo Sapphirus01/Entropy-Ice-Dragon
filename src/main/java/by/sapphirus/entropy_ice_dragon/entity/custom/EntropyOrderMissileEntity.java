@@ -12,19 +12,20 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.EntityHitResult;
-import net.minecraft.world.phys.Vec2;
-import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.*;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.UUID;
 
 public class EntropyOrderMissileEntity extends AbstractArrow {
-    // 设置旋转和触地补偿
+    // 设置旋转、飞行速度和触地补偿
     private float rotation;
+    private float speed = 1f;
     public Vec2 groundedOffset = new Vec2(0, 0);
 
     // 发射位置和最大飞行距离
@@ -69,10 +70,19 @@ public class EntropyOrderMissileEntity extends AbstractArrow {
         super.onAddedToLevel();
         this.launchPosition = this.position();
         Player player = (Player) this.getOwner();
-        OrbitingEntropyOrderMissileItemDisplayEntity display = OrbitingEntropyOrderMissileItemDisplayManager.getInstance().createOrbitingItem(player, Objects.requireNonNull(player.getServer()).getLevel(player.level().dimension()), EIDItems.ENTROPY_ICE_DRAGON.get().getDefaultInstance(), this.uuid, 1.5, 0.2);
+        if (player != null) {
+            Vec3 targetPos = getTargetedEntityOrBlockPos(player, 80);
+            double distance = targetPos.distanceTo(player.position());
+            double time = distance / this.speed;
+
+            for (int i = 1; i <= player.getData(EIDAttachments.ENTROPY_ORDER_MISSILE_AMPLIFIER) + 1; i++){
+                double angle = Math.PI * 2 / (player.getData(EIDAttachments.ENTROPY_ORDER_MISSILE_AMPLIFIER) + 1);
+                OrbitingEntropyOrderMissileItemDisplayEntity display = OrbitingEntropyOrderMissileItemDisplayManager.getInstance().createOrbitingItem(player, Objects.requireNonNull(player.getServer()).getLevel(player.level().dimension()), EIDItems.ENTROPY_ICE_DRAGON.get().getDefaultInstance(), this.uuid, 0.3, angle * i, time);
+            }
+        }
 
         Vec3 direction = this.getOwner().getLookAngle();
-        this.shoot(direction.x, direction.y, direction.z, 0.5f, 0);
+        this.shoot(direction.x, direction.y, direction.z, this.speed, 0);
     }
 
     @Override
@@ -90,11 +100,6 @@ public class EntropyOrderMissileEntity extends AbstractArrow {
             }
         }
         super.tick();
-    }
-
-    // 玩家碰到弹射物实体后，获得对应物品
-    protected @NotNull ItemStack getDefaultPickupItem() {
-        return new ItemStack(EIDItems.ENTROPY_ICICLE.get());
     }
 
     // 击中实体后执行的逻辑
@@ -159,6 +164,11 @@ public class EntropyOrderMissileEntity extends AbstractArrow {
         return 0.0; // 无重力
     }
 
+    // 玩家碰到弹射物实体后，获得对应物品
+    protected @NotNull ItemStack getDefaultPickupItem() {
+        return new ItemStack(EIDItems.ENTROPY_ICICLE.get());
+    }
+
     // 获取是否碰到方块
     public boolean isGrounded() {
         return this.inGround;
@@ -171,5 +181,66 @@ public class EntropyOrderMissileEntity extends AbstractArrow {
             this.rotation = 0;
         }
         return this.rotation;
+    }
+
+    // 射线检测，以获得玩家准星所对实体或方块位置
+    private Vec3 getTargetedEntityOrBlockPos(Player player, double maxDistance) {
+        // 获得射线检测终点位置
+        Vec3 eyePos = player.getEyePosition();
+        Vec3 lookAngle = player.getLookAngle(); // 这是个单位向量
+        Vec3 endPos =
+                eyePos.add(lookAngle.x * maxDistance, lookAngle.y * maxDistance, lookAngle.z * maxDistance);
+
+        // 先检测实体
+        // 实体检测没有直接的接口，所以我们以沿着视线方向的扩展区域为搜索区域，获取所有实体
+        // 创建搜索区域
+        AABB searchBox =
+                player
+                        .getBoundingBox()
+                        .expandTowards(lookAngle.scale(maxDistance)) // 柱体区域的高沿视角方向，长度为最大距离
+                        .inflate(1); // 半径为1
+
+        // 使用 Level 中的 getEntities 方法获取区域内所有实体
+        List<Entity> candidates =
+                player
+                        .level()
+                        .getEntities(
+                                player,
+                                searchBox,
+                                entity -> {
+                                    return entity instanceof LivingEntity;
+                                });
+
+        // 找出最近的被射线击中的实体位置
+        double closestDistance = Double.MAX_VALUE;
+        Optional<Vec3> targetPoint = Optional.empty();
+
+        for (Entity entity : candidates) {
+            // 使用 AABB 自带的 clip 方法计算射线交点
+            Optional<Vec3> hitPoint =
+                    entity.getBoundingBox().clip(eyePos, endPos); // 指定射线起点和终点，对单一实体进行的射线检测
+            if (hitPoint.isPresent()) {
+                double distance = hitPoint.get().distanceTo(eyePos);
+                if (distance < closestDistance) {
+                    closestDistance = distance;
+                    targetPoint = hitPoint;
+                }
+            }
+        }
+        if (targetPoint.isPresent()) {
+            return targetPoint.get();
+        }
+
+        // 没有实体，再检测方块
+        ClipContext context =
+                new ClipContext(eyePos, endPos, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, player);
+
+        BlockHitResult blockHitResult = player.level().clip(context); // 指定起点和终点，检测并返回离起点最近的方块
+
+        if (blockHitResult.getType() == HitResult.Type.BLOCK) {
+            return blockHitResult.getLocation();
+        }
+
+        return endPos;
     }
 }
