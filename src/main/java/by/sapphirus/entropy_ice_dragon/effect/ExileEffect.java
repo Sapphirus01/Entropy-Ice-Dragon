@@ -47,7 +47,7 @@ public class ExileEffect extends MobEffect {
   }
 
   // “放逐”效果结束
-  public void onEffectExpired(LivingEntity livingEntity, int amplifier) {
+  public void onEffectRemoveOrExpired(LivingEntity livingEntity) {
     livingEntity.setInvisible(false);
 
     if (livingEntity instanceof Mob mob) {

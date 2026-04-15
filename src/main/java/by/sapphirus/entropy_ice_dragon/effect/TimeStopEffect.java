@@ -153,24 +153,11 @@ public class TimeStopEffect extends MobEffect {
 
     @Override
     public void onEffectStarted(@NotNull LivingEntity livingEntity, int amplifier) {
-        Collection<MobEffectInstance> effectInstances = livingEntity.getActiveEffects();
-        List<MobEffectInstance> newEffectInstances = new ArrayList<>();
-        for (MobEffectInstance effectInstance : effectInstances) {
-            if (effectInstance.getEffect() == EIDEffects.TIME_STOP_EFFECT) {
-                continue;
-            }
-            MobEffectInstance newEffectInstance = new MobEffectInstance(effectInstance.getEffect());
-            newEffectInstances.add(newEffectInstance);
-            livingEntity.removeEffect(effectInstance.getEffect());
-        }
-        for (MobEffectInstance effectInstance : newEffectInstances) {
-            MobEffectInstance newEffectInstance = new MobEffectInstance(effectInstance.getEffect(), (int) (effectInstance.getDuration() * (1 - (amplifier + 1) * 0.2)), effectInstance.getAmplifier() - 1);
-            livingEntity.addEffect(newEffectInstance);
-        }
+
     }
 
     // “时停”效果结束
-  public static void onEffectExpired(LivingEntity livingEntity, int amplifier) {
+  public static void onEffectRemoveOrExpired(LivingEntity livingEntity) {
     livingEntity.setNoGravity(false);
     if (livingEntity instanceof Mob mob) {
       mob.setNoAi(false);

@@ -17,10 +17,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.*;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
-import java.util.UUID;
+import java.util.*;
 
 public class EntropyOrderMissileEntity extends AbstractArrow {
     // 设置旋转、飞行速度和触地补偿
@@ -109,7 +106,22 @@ public class EntropyOrderMissileEntity extends AbstractArrow {
         Entity entity = result.getEntity();
         if (entity instanceof LivingEntity livingEntity) {
             Player shooter = (Player) this.getOwner();
-            livingEntity.addEffect(new MobEffectInstance(EIDEffects.TIME_STOP_EFFECT, 80 * (shooter.getData(EIDAttachments.ENTROPY_ORDER_MISSILE_AMPLIFIER) + 1), shooter.getData(EIDAttachments.ENTROPY_ORDER_MISSILE_AMPLIFIER)));
+            int amplifier = shooter.getData(EIDAttachments.ENTROPY_ORDER_MISSILE_AMPLIFIER);
+            livingEntity.addEffect(new MobEffectInstance(EIDEffects.TIME_STOP_EFFECT, 80 * (amplifier + 1), amplifier));
+            Collection<MobEffectInstance> effectInstances = livingEntity.getActiveEffects();
+            List<MobEffectInstance> newEffectInstances = new ArrayList<>();
+            for (MobEffectInstance effectInstance : effectInstances) {
+                if (effectInstance.getEffect() == EIDEffects.TIME_STOP_EFFECT) {
+                    continue;
+                }
+                MobEffectInstance newEffectInstance = new MobEffectInstance(effectInstance.getEffect());
+                newEffectInstances.add(newEffectInstance);
+                livingEntity.removeEffect(effectInstance.getEffect());
+            }
+            for (MobEffectInstance effectInstance : newEffectInstances) {
+                MobEffectInstance newEffectInstance = new MobEffectInstance(effectInstance.getEffect(), (int) (effectInstance.getDuration() * (1 - (amplifier + 1) * 0.2)), effectInstance.getAmplifier() - 1);
+                livingEntity.addEffect(newEffectInstance);
+            }
         }
         entity.hurt(this.damageSources().thrown(this, this.getOwner()), 10 * (this.getOwner().getData(EIDAttachments.ENTROPY_ORDER_MISSILE_AMPLIFIER) + 1));
         if (!this.level().isClientSide) {

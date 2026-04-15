@@ -1,10 +1,7 @@
 package by.sapphirus.entropy_ice_dragon.event;
 
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
-import by.sapphirus.entropy_ice_dragon.effect.EntropyIceScaleEffect;
-import by.sapphirus.entropy_ice_dragon.effect.EntropyIceStormEffect;
-import by.sapphirus.entropy_ice_dragon.effect.ExileEffect;
-import by.sapphirus.entropy_ice_dragon.effect.TimeStopEffect;
+import by.sapphirus.entropy_ice_dragon.effect.*;
 import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingEntropyIceScaleItemDisplayManager;
 import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingEntropyIcicleItemDisplayManager;
 import java.util.Optional;
@@ -37,17 +34,17 @@ public class EffectRemoveOrExpireEvent {
       LivingEntity livingEntity, MobEffectInstance mobEffectInstance) {
     // 移除“时停”时执行
     if (mobEffectInstance.getEffect().value() instanceof TimeStopEffect) {
-      TimeStopEffect.onEffectExpired(livingEntity, mobEffectInstance.getAmplifier());
+      TimeStopEffect.onEffectRemoveOrExpired(livingEntity);
     }
     // 移除“熵冰鳞”时执行
     if (mobEffectInstance.getEffect().value() instanceof EntropyIceScaleEffect entropyIceScaleEffect
         && livingEntity instanceof Player player) {
-      entropyIceScaleEffect.onEffectExpired(livingEntity);
+      entropyIceScaleEffect.onEffectRemoveOrExpired(livingEntity);
       OrbitingEntropyIceScaleItemDisplayManager.getInstance().destroyAllForPlayer(player.getUUID());
     }
     // 移除“放逐”时执行
     if (mobEffectInstance.getEffect().value() instanceof ExileEffect exileEffect) {
-      exileEffect.onEffectExpired(livingEntity, mobEffectInstance.getAmplifier());
+      exileEffect.onEffectRemoveOrExpired(livingEntity);
     }
     // 移除“熵冰风暴”时执行
     if (mobEffectInstance.getEffect().value() instanceof EntropyIceStormEffect

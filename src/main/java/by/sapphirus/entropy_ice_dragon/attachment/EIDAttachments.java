@@ -154,6 +154,22 @@ public class EIDAttachments {
                     "entropy_order_missile_amplifier",
                     () ->
                             AttachmentType.builder(() -> 0).serialize(Codec.INT).sync(ByteBufCodecs.INT).build());
+    // 熵冰回魂
+    // 计时器   copyOnDeath()方法可以在玩家死亡后保留附件信息
+    public static final Supplier<AttachmentType<Integer>> ENTROPY_ICE_REVIVAL_TIMER =
+            ATTACHMENT_TYPES.register(
+                    "entropy_ice_revival_timer",
+                    () ->
+                            AttachmentType.builder(() -> 0).serialize(Codec.INT).sync(ByteBufCodecs.INT).copyOnDeath().build());
+    // 自定义复活动画标记（用于 Mixin 判断）
+    public static final Supplier<AttachmentType<Boolean>> IS_CUSTOM_REVIVAL =
+            ATTACHMENT_TYPES.register(
+                    "is_custom_revival",
+                    () -> AttachmentType.builder(() -> false)
+                            .serialize(Codec.BOOL)
+                            .sync(ByteBufCodecs.BOOL)  // 添加这行！确保同步到客户端
+                            .build()
+            );
 
     // 注册事件线路
   public static void register(IEventBus eventBus) {

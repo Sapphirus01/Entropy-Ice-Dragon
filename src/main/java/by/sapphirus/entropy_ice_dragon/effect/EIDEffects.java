@@ -102,6 +102,11 @@ public class EIDEffects {
       MOB_EFFECTS.register(
           "entropy_order_missile",
           () -> new EntropyOrderMissileEffect(MobEffectCategory.BENEFICIAL, 0x6495ED));
+  // 注册“熵冰回魂”效果
+  public static final Holder<MobEffect> ENTROPY_ICE_REVIVAL_EFFECT =
+      MOB_EFFECTS.register(
+          "entropy_ice_revival",
+          () -> new EntropyIceRevivalEffect(MobEffectCategory.BENEFICIAL, 0x6495ED));
 
   // 注册事件线路
   public static void register(IEventBus eventBus) {
