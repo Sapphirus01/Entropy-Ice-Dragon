@@ -71,7 +71,10 @@
             "type": "ticking"
         },
         "max_duration": 60,
-        "cooldown": 1200
+        "cooldown": 1200,
+        "notification": {
+            "usage_blocked": "只有成年及以上的龙能使用这个技能"
+        }
     },
     "icon": {
         "texture_entries": [
@@ -80,5 +83,22 @@
                 "texture_resource": "test"
             }
         ]
-    } 
+    },
+    "usage_blocked": {
+        "condition":"inverted",
+        "term":{
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+                "type_specific": {
+                    "type": "dragonsurvival:dragon_predicate",
+                    "stage_specific": {
+                        "growth": {
+                            "min": 40
+                        }
+                    }
+                }
+            }
+        }
+    }
 }

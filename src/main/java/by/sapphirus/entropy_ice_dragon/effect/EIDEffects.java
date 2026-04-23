@@ -97,7 +97,7 @@ public class EIDEffects {
       MOB_EFFECTS.register(
           "entropy_ice_condensation",
           () -> new EntropyIceCondensationEffect(MobEffectCategory.BENEFICIAL, 0x6495ED));
-// 注册“熵序冰弹”效果
+  // 注册“熵序冰弹”效果
   public static final Holder<MobEffect> ENTROPY_ORDER_MISSILE_EFFECT =
       MOB_EFFECTS.register(
           "entropy_order_missile",
@@ -107,6 +107,11 @@ public class EIDEffects {
       MOB_EFFECTS.register(
           "entropy_ice_revival",
           () -> new EntropyIceRevivalEffect(MobEffectCategory.BENEFICIAL, 0x6495ED));
+  // 注册“熵冰坚韧”效果
+  public static final Holder<MobEffect> ENTROPY_ICE_TENACITY_EFFECT =
+      MOB_EFFECTS.register(
+          "entropy_ice_tenacity",
+          () -> new EntropyIceTenacityEffect(MobEffectCategory.BENEFICIAL, 0x6495ED));
 
   // 注册事件线路
   public static void register(IEventBus eventBus) {

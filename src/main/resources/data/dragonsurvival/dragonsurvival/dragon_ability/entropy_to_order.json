@@ -49,9 +49,26 @@
         "upgrade_type": "dragonsurvival:experience_points",
         "experience_cost": {
             "type": "minecraft:linear",
-            "base": 48,
-            "per_level_above_first": 48
+            "base": 64,
+            "per_level_above_first": 64
         },
         "maximum_level": 4
+    },
+    "usage_blocked": {
+        "condition":"inverted",
+        "term":{
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+                "type_specific": {
+                    "type": "dragonsurvival:dragon_predicate",
+                    "stage_specific": {
+                        "growth": {
+                            "min": 25
+                        }
+                    }
+                }
+            }
+        }
     }
 }

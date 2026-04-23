@@ -20,7 +20,8 @@ public class EntropyIceCondensationEffect extends MobEffect {
   public void onEffectStarted(@NotNull LivingEntity livingEntity, int amplifier) {
     // 消耗3层熵冰效果
     int entropyIceAmplifier =
-        Objects.requireNonNull(livingEntity.getEffect(EIDEffects.ENTROPY_ICE_EFFECT)).getAmplifier();
+        Objects.requireNonNull(livingEntity.getEffect(EIDEffects.ENTROPY_ICE_EFFECT))
+            .getAmplifier();
     if (!livingEntity.hasEffect(EIDEffects.ENTROPY_ICE_EFFECT) || entropyIceAmplifier < 2) {
       return;
     }

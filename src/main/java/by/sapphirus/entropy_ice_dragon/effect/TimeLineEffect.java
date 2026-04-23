@@ -35,7 +35,8 @@ public class TimeLineEffect extends MobEffect {
     // 从玩家身上的“熵冰”效果获取等级
     MobEffectInstance entropy_ice = player.getEffect(EIDEffects.ENTROPY_ICE_EFFECT);
     if (entropy_ice != null) {
-      player.setData(EIDAttachments.ENTROPY_ICE_TIMELINE_ENTROPY_ICE_AMPLIFIER, entropy_ice.getAmplifier());
+      player.setData(
+          EIDAttachments.ENTROPY_ICE_TIMELINE_ENTROPY_ICE_AMPLIFIER, entropy_ice.getAmplifier());
     } else {
       player.setData(EIDAttachments.ENTROPY_ICE_TIMELINE_ENTROPY_ICE_AMPLIFIER, 0);
     }

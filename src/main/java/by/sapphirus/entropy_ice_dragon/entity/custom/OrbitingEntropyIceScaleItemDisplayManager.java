@@ -26,7 +26,13 @@ public class OrbitingEntropyIceScaleItemDisplayManager {
   private OrbitingEntropyIceScaleItemDisplayManager() {}
 
   public OrbitingEntropyIceScaleItemDisplayEntity createOrbitingItem(
-      Player player, ServerLevel level, ItemStack itemStack, Vec3 startOffset, double radius, double speed, double YOffset) {
+      Player player,
+      ServerLevel level,
+      ItemStack itemStack,
+      Vec3 startOffset,
+      double radius,
+      double speed,
+      double YOffset) {
     OrbitingEntropyIceScaleItemDisplayEntity display =
         new OrbitingEntropyIceScaleItemDisplayEntity(
             EIDEntities.ORBITING_ENTROPY_ICE_SCALE_ITEM_DISPLAY.get(), level);
@@ -35,7 +41,7 @@ public class OrbitingEntropyIceScaleItemDisplayManager {
     display.setTargetPlayer(player);
     display.setOrbit(new Vec3(0, 1, 0), startOffset, radius, speed, YOffset);
 
-      // 设置一个初始位置（服务端可能需要）
+    // 设置一个初始位置（服务端可能需要）
     Vec3 startPos = player.position().add(0, -50, 0);
     display.setPos(startPos);
 

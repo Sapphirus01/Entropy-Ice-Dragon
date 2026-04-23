@@ -33,7 +33,10 @@
         "can_move_while_casting": true,
         "cast_time": 80,
         "cooldown": 2000,
-        "initial_mana_cost": 12
+        "initial_mana_cost": 12,
+        "notification": {
+            "usage_blocked": "只有成年及以上的龙能使用这个技能"
+        }
     },
     "icon": {
         "texture_entries": [
@@ -42,5 +45,22 @@
                 "texture_resource": "test"
             }
         ]
+    },
+    "usage_blocked": {
+        "condition":"inverted",
+        "term":{
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+                "type_specific": {
+                    "type": "dragonsurvival:dragon_predicate",
+                    "stage_specific": {
+                        "growth": {
+                            "min": 40
+                        }
+                    }
+                }
+            }
+        }
     }
 }

@@ -54,24 +54,29 @@ public class EntropyIceScaleEffect extends MobEffect {
   @Override
   public void onEffectStarted(@NotNull LivingEntity livingEntity, int amplifier) {
     if (livingEntity instanceof Player player) {
-        double angle = Math.PI * 2 / (amplifier + 1);
-        for (int i = 1; i <= amplifier + 1; i++) {
-            Vec3 startOffset = new Vec3(1, 0, 0).scale(Math.sin(angle * i)).add(new Vec3(0, 0, 1).scale(Math.cos(angle * i))).normalize();
-            OrbitingEntropyIceScaleItemDisplayEntity display =
-                    OrbitingEntropyIceScaleItemDisplayManager.getInstance()
-                            .createOrbitingItem(
-                                    player,
-                                    Objects.requireNonNull(player.getServer()).getLevel(player.level().dimension()),
-                                    EIDItems.ENTROPY_ICICLE.get().getDefaultInstance(),
-                                    startOffset,
-                                    3.2 * Math.sqrt(player.getScale()),
-                                    0.15,
-                                    angle * 0.7 * i);
-        }
+      double angle = Math.PI * 2 / (amplifier + 1);
+      for (int i = 1; i <= amplifier + 1; i++) {
+        Vec3 startOffset =
+            new Vec3(1, 0, 0)
+                .scale(Math.sin(angle * i))
+                .add(new Vec3(0, 0, 1).scale(Math.cos(angle * i)))
+                .normalize();
+        OrbitingEntropyIceScaleItemDisplayEntity display =
+            OrbitingEntropyIceScaleItemDisplayManager.getInstance()
+                .createOrbitingItem(
+                    player,
+                    Objects.requireNonNull(player.getServer()).getLevel(player.level().dimension()),
+                    EIDItems.ENTROPY_ICICLE.get().getDefaultInstance(),
+                    startOffset,
+                    3.2 * Math.sqrt(player.getScale()),
+                    0.15,
+                    angle * 0.7 * i);
+      }
 
       player.setData(EIDAttachments.ENTROPY_ICE_SCALE_HEALTH, player.getHealth());
       player.setData(EIDAttachments.ENTROPY_ICE_SCALE_ABSORPTION, player.getAbsorptionAmount());
-      player.setData(EIDAttachments.ENTROPY_ICE_SCALE_FOODLEVEL, player.getFoodData().getFoodLevel());
+      player.setData(
+          EIDAttachments.ENTROPY_ICE_SCALE_FOODLEVEL, player.getFoodData().getFoodLevel());
       player.setData(
           EIDAttachments.ENTROPY_ICE_SCALE_SATURATION, player.getFoodData().getSaturationLevel());
       player.setData(
@@ -96,7 +101,9 @@ public class EntropyIceScaleEffect extends MobEffect {
       player.setHealth(player.getData(EIDAttachments.ENTROPY_ICE_SCALE_HEALTH));
       player.setAbsorptionAmount(player.getData(EIDAttachments.ENTROPY_ICE_SCALE_ABSORPTION));
       player.getFoodData().setFoodLevel(player.getData(EIDAttachments.ENTROPY_ICE_SCALE_FOODLEVEL));
-      player.getFoodData().setSaturation(player.getData(EIDAttachments.ENTROPY_ICE_SCALE_SATURATION));
+      player
+          .getFoodData()
+          .setSaturation(player.getData(EIDAttachments.ENTROPY_ICE_SCALE_SATURATION));
       EntropyAttachmentHandler.setEntropy(
           player, player.getData(EIDAttachments.ENTROPY_ICE_SCALE_ENTROPY));
 

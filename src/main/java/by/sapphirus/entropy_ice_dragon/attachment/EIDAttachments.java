@@ -104,7 +104,7 @@ public class EIDAttachments {
                   .sync(ByteBufCodecs.FLOAT)
                   .build());
 
-  // 造成伤害判定器
+  // 造成伤害标记
   public static final Supplier<AttachmentType<Boolean>> ENTROPY_ICE_AVATAR_ONHURT =
       ATTACHMENT_TYPES.register(
           "entropy_ice_avatar_onhurt",
@@ -148,30 +148,34 @@ public class EIDAttachments {
           () -> AttachmentType.<Vec3>builder(() -> null).serialize((Vec3.CODEC)).build());
 
   // 熵序冰弹
-    // 存储等级
-    public static final Supplier<AttachmentType<Integer>> ENTROPY_ORDER_MISSILE_AMPLIFIER =
-            ATTACHMENT_TYPES.register(
-                    "entropy_order_missile_amplifier",
-                    () ->
-                            AttachmentType.builder(() -> 0).serialize(Codec.INT).sync(ByteBufCodecs.INT).build());
-    // 熵冰回魂
-    // 计时器   copyOnDeath()方法可以在玩家死亡后保留附件信息
-    public static final Supplier<AttachmentType<Integer>> ENTROPY_ICE_REVIVAL_TIMER =
-            ATTACHMENT_TYPES.register(
-                    "entropy_ice_revival_timer",
-                    () ->
-                            AttachmentType.builder(() -> 0).serialize(Codec.INT).sync(ByteBufCodecs.INT).copyOnDeath().build());
-    // 自定义复活动画标记（用于 Mixin 判断）
-    public static final Supplier<AttachmentType<Boolean>> IS_CUSTOM_REVIVAL =
-            ATTACHMENT_TYPES.register(
-                    "is_custom_revival",
-                    () -> AttachmentType.builder(() -> false)
-                            .serialize(Codec.BOOL)
-                            .sync(ByteBufCodecs.BOOL)  // 添加这行！确保同步到客户端
-                            .build()
-            );
+  // 存储等级
+  public static final Supplier<AttachmentType<Integer>> ENTROPY_ORDER_MISSILE_AMPLIFIER =
+      ATTACHMENT_TYPES.register(
+          "entropy_order_missile_amplifier",
+          () ->
+              AttachmentType.builder(() -> 0).serialize(Codec.INT).sync(ByteBufCodecs.INT).build());
+  // 熵冰回魂
+  // 计时器   copyOnDeath()方法可以在玩家死亡后保留附件信息
+  public static final Supplier<AttachmentType<Integer>> ENTROPY_ICE_REVIVAL_TIMER =
+      ATTACHMENT_TYPES.register(
+          "entropy_ice_revival_timer",
+          () ->
+              AttachmentType.builder(() -> 0)
+                  .serialize(Codec.INT)
+                  .sync(ByteBufCodecs.INT)
+                  .copyOnDeath()
+                  .build());
+  // 自定义复活动画标记（用于 Mixin 判断）
+  public static final Supplier<AttachmentType<Boolean>> ENTROPY_ICE_REVIVAL_IS_CUSTOM_REVIVAL =
+      ATTACHMENT_TYPES.register(
+          "entropy_ice_revival_is_custom_revival",
+          () ->
+              AttachmentType.builder(() -> false)
+                  .serialize(Codec.BOOL)
+                  .sync(ByteBufCodecs.BOOL) // 添加这行！确保同步到客户端
+                  .build());
 
-    // 注册事件线路
+  // 注册事件线路
   public static void register(IEventBus eventBus) {
     ATTACHMENT_TYPES.register(eventBus);
   }

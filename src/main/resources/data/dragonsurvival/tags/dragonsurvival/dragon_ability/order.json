@@ -15,6 +15,7 @@
         "dragonsurvival:entropy_ice_area",
         "dragonsurvival:entropy_ice_storm",
         "dragonsurvival:entropy_ice_condensation",
-        "dragonsurvival:entropy_ice_revival"
+        "dragonsurvival:entropy_ice_revival",
+        "dragonsurvival:entropy_ice_tenacity"
     ]
 }

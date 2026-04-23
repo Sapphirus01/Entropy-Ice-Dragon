@@ -7,6 +7,7 @@ import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingEntropyIcicleItemDi
 import by.sapphirus.entropy_ice_dragon.item.EIDItems;
 import java.util.List;
 import java.util.Objects;
+import java.util.concurrent.ThreadLocalRandom;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.damagesource.DamageSource;
@@ -71,17 +72,17 @@ public class EntropyIceStormEffect extends MobEffect {
   @Override
   public void onEffectStarted(@NotNull LivingEntity livingEntity, int amplifier) {
     if (livingEntity instanceof Player player) {
-        for (int i = 0; i < 11; i++) {
-            OrbitingEntropyIcicleItemDisplayEntity display =
-                    OrbitingEntropyIcicleItemDisplayManager.getInstance()
-                            .createRandomOrbitingItem(
-                                    player,
-                                    Objects.requireNonNull(player.getServer()).getLevel(player.level().dimension()),
-                                    EIDItems.ENTROPY_ICICLE.get().getDefaultInstance(),
-                                    7 * Math.sqrt(player.getScale()),
-                                    0.2);
-
-        }
+      for (int i = 0; i < 13; i++) {
+        int radiusOffset = ThreadLocalRandom.current().nextInt(-3, 3);
+        OrbitingEntropyIcicleItemDisplayEntity display =
+            OrbitingEntropyIcicleItemDisplayManager.getInstance()
+                .createRandomOrbitingItem(
+                    player,
+                    Objects.requireNonNull(player.getServer()).getLevel(player.level().dimension()),
+                    EIDItems.ENTROPY_ICICLE.get().getDefaultInstance(),
+                    (7 + radiusOffset) * Math.sqrt(player.getScale()),
+                    0.2);
+      }
 
       if (player.hasEffect(EIDEffects.ENTROPY_ICE_EFFECT)) {
         int count = player.getEffect(EIDEffects.ENTROPY_ICE_EFFECT).getAmplifier() + 1;

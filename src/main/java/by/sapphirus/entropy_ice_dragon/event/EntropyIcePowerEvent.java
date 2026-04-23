@@ -12,7 +12,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 
 @EventBusSubscriber(modid = Entropy_ice_dragon.MODID)
-public class EntropyIceEvent {
+public class EntropyIcePowerEvent {
   @SubscribeEvent
   public static void onAttack(LivingDamageEvent.Pre event) {
     var entity = event.getSource().getEntity();

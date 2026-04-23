@@ -11,19 +11,19 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
 public class EntropyOrderMissileEffect extends MobEffect {
-    public EntropyOrderMissileEffect(MobEffectCategory category, int color) {
-        super(category, color);
-    }
+  public EntropyOrderMissileEffect(MobEffectCategory category, int color) {
+    super(category, color);
+  }
 
-    @Override
-    public void onEffectStarted(@NotNull LivingEntity livingEntity, int amplifier) {
-        if (livingEntity instanceof Player player) {
-            player.setData(EIDAttachments.ENTROPY_ORDER_MISSILE_AMPLIFIER, amplifier);
-            Vec3 position = player.getEyePosition();
-            Level level = player.level();
-            EntropyOrderMissileEntity projectile =
-                    new EntropyOrderMissileEntity(player, level, position.x, position.y, position.z);
-            level.addFreshEntity(projectile);
-        }
+  @Override
+  public void onEffectStarted(@NotNull LivingEntity livingEntity, int amplifier) {
+    if (livingEntity instanceof Player player) {
+      player.setData(EIDAttachments.ENTROPY_ORDER_MISSILE_AMPLIFIER, amplifier);
+      Vec3 position = player.getEyePosition();
+      Level level = player.level();
+      EntropyOrderMissileEntity projectile =
+          new EntropyOrderMissileEntity(player, level, position.x, position.y, position.z);
+      level.addFreshEntity(projectile);
     }
+  }
 }

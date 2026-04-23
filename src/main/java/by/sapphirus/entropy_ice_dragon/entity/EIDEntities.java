@@ -2,7 +2,6 @@ package by.sapphirus.entropy_ice_dragon.entity;
 
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.entity.custom.*;
-
 import java.util.function.Supplier;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EntityType;
@@ -49,26 +48,27 @@ public class EIDEntities {
                       .build("orbiting_entropy_ice_scale_item_display"));
 
   // 注册熵冰飞弹弹射物实体类
-    public static final Supplier<EntityType<EntropyOrderMissileEntity>> ENTROPY_ORDER_MISSILE =
-            ENTITY_TYPES.register(
-                    "entropy_order_missile",
-                    () ->
-                            EntityType.Builder.<EntropyOrderMissileEntity>of(EntropyOrderMissileEntity::new, MobCategory.MISC)
-                                    .sized(0.5f, 1.15f)
-                                    .build("entropy_order_missile"));
+  public static final Supplier<EntityType<EntropyOrderMissileEntity>> ENTROPY_ORDER_MISSILE =
+      ENTITY_TYPES.register(
+          "entropy_order_missile",
+          () ->
+              EntityType.Builder.<EntropyOrderMissileEntity>of(
+                      EntropyOrderMissileEntity::new, MobCategory.MISC)
+                  .sized(0.5f, 1.15f)
+                  .build("entropy_order_missile"));
 
-    // 注册绕转熵冰飞弹展示实体类
-    public static final Supplier<EntityType<OrbitingEntropyOrderMissileItemDisplayEntity>>
-            ORBITING_ENTROPY_ORDER_MISSILE_ITEM_DISPLAY =
-            ENTITY_TYPES.register(
-                    "orbiting_entropy_order_missile_item_display",
-                    () ->
-                            EntityType.Builder.<OrbitingEntropyOrderMissileItemDisplayEntity>of(
-                                            OrbitingEntropyOrderMissileItemDisplayEntity::new, MobCategory.MISC)
-                                    .sized(0.25f, 0.5f)
-                                    .clientTrackingRange(64)
-                                    .updateInterval(1)
-                                    .build("orbiting_entropy_order_missile_item_display"));
+  // 注册绕转熵冰飞弹展示实体类
+  public static final Supplier<EntityType<OrbitingEntropyOrderMissileItemDisplayEntity>>
+      ORBITING_ENTROPY_ORDER_MISSILE_ITEM_DISPLAY =
+          ENTITY_TYPES.register(
+              "orbiting_entropy_order_missile_item_display",
+              () ->
+                  EntityType.Builder.<OrbitingEntropyOrderMissileItemDisplayEntity>of(
+                          OrbitingEntropyOrderMissileItemDisplayEntity::new, MobCategory.MISC)
+                      .sized(0.25f, 0.5f)
+                      .clientTrackingRange(64)
+                      .updateInterval(1)
+                      .build("orbiting_entropy_order_missile_item_display"));
 
   public static void register(IEventBus eventBus) {
     ENTITY_TYPES.register(eventBus);
