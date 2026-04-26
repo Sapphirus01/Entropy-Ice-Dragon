@@ -70,6 +70,19 @@ public class EIDEntities {
                       .updateInterval(1)
                       .build("orbiting_entropy_order_missile_item_display"));
 
+  // 注册随机绕转镜影展示实体类
+  public static final Supplier<EntityType<OrbitingMirrorImageItemDisplayEntity>>
+      ORBITING_MIRROR_IMAGE_ITEM_DISPLAY =
+          ENTITY_TYPES.register(
+              "orbiting_mirror_image_item_display",
+              () ->
+                  EntityType.Builder.<OrbitingMirrorImageItemDisplayEntity>of(
+                          OrbitingMirrorImageItemDisplayEntity::new, MobCategory.MISC)
+                      .sized(0.25f, 0.5f)
+                      .clientTrackingRange(64)
+                      .updateInterval(1)
+                      .build("orbiting_mirror_image_item_display"));
+
   public static void register(IEventBus eventBus) {
     ENTITY_TYPES.register(eventBus);
   }

@@ -4,6 +4,7 @@ import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.effect.*;
 import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingEntropyIceScaleItemDisplayManager;
 import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingEntropyIcicleItemDisplayManager;
+import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingMirrorImageItemDisplayManager;
 import java.util.Optional;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
@@ -50,6 +51,11 @@ public class EffectRemoveOrExpireEvent {
     if (mobEffectInstance.getEffect().value() instanceof EntropyIceStormEffect
         && livingEntity instanceof Player player) {
       OrbitingEntropyIcicleItemDisplayManager.getInstance().destroyAllForPlayer(player.getUUID());
+    }
+    // 移除“时间线”时执行
+    if (mobEffectInstance.getEffect().value() instanceof TimelineEffect
+        && livingEntity instanceof Player player) {
+      OrbitingMirrorImageItemDisplayManager.getInstance().destroyAllForPlayer(player.getUUID());
     }
   }
 }

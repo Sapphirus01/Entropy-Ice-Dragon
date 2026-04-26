@@ -23,6 +23,7 @@ public class ItemDisplayEntityManageEvent {
     OrbitingEntropyIceScaleItemDisplayManager.getInstance().destroyAllForPlayer(player.getUUID());
     OrbitingEntropyOrderMissileItemDisplayManager.getInstance()
         .destroyAllForPlayer(player.getUUID());
+    OrbitingMirrorImageItemDisplayManager.getInstance().destroyAllForPlayer(player.getUUID());
   }
 
   // 玩家加入游戏时，按照效果重新生成物品展示实体
@@ -61,6 +62,26 @@ public class ItemDisplayEntityManageEvent {
                     3.2 * Math.sqrt(player.getScale()),
                     0.15,
                     angle * 0.7 * i);
+      }
+    }
+
+    if (player.hasEffect(EIDEffects.TIMELINE_EFFECT)) {
+      double angle = Math.PI / 2;
+      for (int i = 1; i <= 4; i++) {
+        Vec3 startOffset =
+            new Vec3(1, 0, 0)
+                .scale(Math.sin(angle * i))
+                .add(new Vec3(0, 0, 1).scale(Math.cos(angle * i)))
+                .normalize();
+        OrbitingMirrorImageItemDisplayEntity display =
+            OrbitingMirrorImageItemDisplayManager.getInstance()
+                .createOrbitingItem(
+                    player,
+                    Objects.requireNonNull(player.getServer()).getLevel(player.level().dimension()),
+                    EIDItems.ENTROPY_ICICLE.get().getDefaultInstance(),
+                    startOffset,
+                    0.64 * Math.sqrt(player.getScale()),
+                    0.08);
       }
     }
   }

@@ -4,6 +4,7 @@ import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.attachment.EIDAttachments;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
 import by.sapphirus.entropy_ice_dragon.utils.PlayerUtil;
+import java.util.List;
 import net.minecraft.network.protocol.game.ClientboundEntityEventPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -15,8 +16,6 @@ import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
-
-import java.util.List;
 
 @EventBusSubscriber(modid = Entropy_ice_dragon.MODID)
 public class EntropyIceRevivalEvent {
@@ -31,18 +30,28 @@ public class EntropyIceRevivalEvent {
       player.setHealth(10 * player.getScale());
       player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 1800, (int) player.getScale()));
       player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 600, 0));
-      player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 300, (int) player.getScale() / 2));
+      player.addEffect(
+          new MobEffectInstance(MobEffects.REGENERATION, 300, (int) player.getScale() / 2));
       player.setData(EIDAttachments.ENTROPY, 0.0);
 
       // 获取一定范围内的所有实体
-        AABB area = player.getBoundingBox().inflate(10 * Math.sqrt(player.getScale()));
-        List<Entity> entityList = player.level().getEntities(player, area, entity -> {return entity instanceof LivingEntity;});
+      AABB area = player.getBoundingBox().inflate(10 * Math.sqrt(player.getScale()));
+      List<Entity> entityList =
+          player
+              .level()
+              .getEntities(
+                  player,
+                  area,
+                  entity -> {
+                    return entity instanceof LivingEntity;
+                  });
 
-        for (Entity entity : entityList) {
-            if (entity instanceof LivingEntity livingEntity) {
-                livingEntity.addEffect(new MobEffectInstance(EIDEffects.TIME_STOP_EFFECT, (int) player.getScale() * 40, 0));
-            }
+      for (Entity entity : entityList) {
+        if (entity instanceof LivingEntity livingEntity) {
+          livingEntity.addEffect(
+              new MobEffectInstance(EIDEffects.TIME_STOP_EFFECT, (int) player.getScale() * 40, 0));
         }
+      }
 
       player.setData(EIDAttachments.ENTROPY_ICE_REVIVAL_TIMER, 12000);
 

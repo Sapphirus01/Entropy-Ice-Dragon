@@ -22,6 +22,9 @@ public class EIDEntityRenderersEvent {
     event.registerEntityRenderer(
         EIDEntities.ORBITING_ENTROPY_ORDER_MISSILE_ITEM_DISPLAY.get(),
         OrbitingEntropyOrderMissileItemDisplayRenderer::new);
+    event.registerEntityRenderer(
+        EIDEntities.ORBITING_MIRROR_IMAGE_ITEM_DISPLAY.get(),
+        OrbitingMirrorImageItemDisplayRenderer::new);
   }
 
   // 如果有自定义模型需要注册图层定义

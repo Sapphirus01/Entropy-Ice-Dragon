@@ -87,16 +87,16 @@ public class EntropyIcicleEntity extends AbstractArrow {
       if (this.growthTicks >= MAX_GROWTH_TICK) {
         this.isGrowing = false;
         this.growthTicks = MAX_GROWTH_TICK;
-
-        if (this.getOwner() instanceof LivingEntity shooter) {
-          this.shootTowardsLookTarget(shooter);
-        }
       }
 
       // 生长期间不调用父类的tick（不移动）
       this.baseTick();
     } else {
       // 生长完成后正常飞行
+
+      if (this.getOwner() instanceof LivingEntity shooter) {
+        this.shootTowardsLookTarget(shooter);
+      }
       // 添加飞行拖尾粒子
       if (!this.level().isClientSide && !this.isGrounded()) {
         this.level().broadcastEntityEvent(this, (byte) 5); // 广播飞行事件给服务端
@@ -221,7 +221,7 @@ public class EntropyIcicleEntity extends AbstractArrow {
       Vec3 direction =
           targetPos.subtract(this.position()).normalize(); // subtract 坐标相减，normalize 单位化
       this.shoot(
-          direction.x, direction.y, direction.z, 2f, 0); // 设置弹射物的速度向量(x轴方向分量，y轴方向分量，z轴方向分量，速度，散布)
+          direction.x, direction.y, direction.z, 1.2f, 0); // 设置弹射物的速度向量(x轴方向分量，y轴方向分量，z轴方向分量，速度，散布)
     } else {
       Vec3 lookAngle = shooter.getLookAngle();
       this.shoot(lookAngle.x, lookAngle.y, lookAngle.z, 2f, 0);

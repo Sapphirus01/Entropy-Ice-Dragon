@@ -13,7 +13,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
 @EventBusSubscriber(modid = Entropy_ice_dragon.MODID)
-public class TimeLineEvent {
+public class TimelineEvent {
   @SubscribeEvent
   public static void damageDismiss(LivingIncomingDamageEvent event) {
     if (livingEntityIsNotPlayer(event.getEntity())
