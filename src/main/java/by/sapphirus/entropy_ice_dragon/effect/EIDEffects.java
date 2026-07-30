@@ -46,7 +46,7 @@ public class EIDEffects {
                   0x6495ED // 效果颜色：RGB颜色值
                   ));
 
-  // 注册“熵冰鳞”效果
+  // 注册“熵冰鳞”效果，用于回溯
 
   // EntropyIceScale_EFFECT - "熵冰鳞"状态效果的注册项
   // Holder: 包装注册结果，提供对注册对象的引用
@@ -87,7 +87,7 @@ public class EIDEffects {
       MOB_EFFECTS.register(
           "entropy_ice_storm",
           () -> new EntropyIceStormEffect(MobEffectCategory.BENEFICIAL, 0x6495ED));
-  // 注册“熵冰领域”效果 这个效果主要负责粒子渲染
+  // 注册“熵减领域”效果 这个效果主要负责“熵冰领域”的粒子渲染
   public static final Holder<MobEffect> ENTROPY_REDUCTION_AREA_EFFECT =
       MOB_EFFECTS.register(
           "entropy_reduction_area",
@@ -97,12 +97,12 @@ public class EIDEffects {
       MOB_EFFECTS.register(
           "entropy_ice_condensation",
           () -> new EntropyIceCondensationEffect(MobEffectCategory.BENEFICIAL, 0x6495ED));
-  // 注册“熵序冰弹”效果
+  // 注册“熵序冰弹”效果，用于发射熵冰弹
   public static final Holder<MobEffect> ENTROPY_ORDER_MISSILE_EFFECT =
       MOB_EFFECTS.register(
           "entropy_order_missile",
           () -> new EntropyOrderMissileEffect(MobEffectCategory.BENEFICIAL, 0x6495ED));
-  // 注册“熵冰回魂”效果
+  // 注册“熵冰回魂”效果，免死被动
   public static final Holder<MobEffect> ENTROPY_ICE_REVIVAL_EFFECT =
       MOB_EFFECTS.register(
           "entropy_ice_revival",
@@ -112,6 +112,14 @@ public class EIDEffects {
       MOB_EFFECTS.register(
           "entropy_ice_tenacity",
           () -> new EntropyIceTenacityEffect(MobEffectCategory.BENEFICIAL, 0x6495ED));
+  // 注册“熵乱”效果
+  public static final Holder<MobEffect> ENTROPY_CHAOS_EFFECT =
+      MOB_EFFECTS.register(
+          "entropy_chaos", () -> new EntropyChaosEffect(MobEffectCategory.HARMFUL, 0x6495ED));
+  // 注册“熵时”效果，这个效果是玩家使用“熵乱冰息”的附加效果，用于改变方块实体的时间
+  public static final Holder<MobEffect> ENTROPY_TIME_EFFECT =
+      MOB_EFFECTS.register(
+          "entropy_time", () -> new EntropyTimeEffect(MobEffectCategory.BENEFICIAL, 0x6495ED));
 
   // 注册事件线路
   public static void register(IEventBus eventBus) {

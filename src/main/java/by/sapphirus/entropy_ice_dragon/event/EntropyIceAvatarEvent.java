@@ -56,13 +56,13 @@ public class EntropyIceAvatarEvent {
               player.setData(EIDAttachments.ENTROPY_ICE_AVATAR_ONHURT, true);
 
               var damage = player.getData(EIDAttachments.ENTROPY_ICE_AVATAR_DAMAGE);
-              var damageSource =
+              var entropyIceAvatarDamageSource =
                   new DamageSource(
                       player
                           .registryAccess()
                           .registryOrThrow(Registries.DAMAGE_TYPE)
                           .getHolderOrThrow(EIDDamageTypes.ENTROPY_ICE_AVATAR));
-              player.hurt(damageSource, damage * (1 - augmentedAmplifier * 0.15f));
+              player.hurt(entropyIceAvatarDamageSource, damage * (1 - augmentedAmplifier * 0.15f));
               player.setData(EIDAttachments.ENTROPY_ICE_AVATAR_DAMAGE, 0f);
               player.setData(EIDAttachments.ENTROPY_ICE_AVATAR_ONHURT, false);
 
@@ -90,13 +90,13 @@ public class EntropyIceAvatarEvent {
               player.setData(EIDAttachments.ENTROPY_ICE_AVATAR_ONHURT, true);
 
               var damage = player.getData(EIDAttachments.ENTROPY_ICE_AVATAR_DAMAGE);
-              var damageSource =
+              var entropyIceAvatarDamageSource =
                   new DamageSource(
                       player
                           .registryAccess()
                           .registryOrThrow(Registries.DAMAGE_TYPE)
                           .getHolderOrThrow(EIDDamageTypes.ENTROPY_ICE_AVATAR));
-              player.hurt(damageSource, damage * (1 - augmentedAmplifier * 0.15f));
+              player.hurt(entropyIceAvatarDamageSource, damage * (1 - augmentedAmplifier * 0.15f));
               player.setData(EIDAttachments.ENTROPY_ICE_AVATAR_DAMAGE, 0f);
               player.setData(EIDAttachments.ENTROPY_ICE_AVATAR_ONHURT, false);
 

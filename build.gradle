@@ -85,6 +85,7 @@ sourceSets {
 }
 
 repositories {
+    // 配置CourseMaven仓库
     mavenLocal()
     mavenCentral()
     maven {
@@ -96,7 +97,7 @@ repositories {
 }
 
 dependencies {
-    // CurseMaven 依赖
+    // DragonSurvival 依赖
     implementation "curse.maven:dragons-survival-420799:7296733"
     implementation "curse.maven:geckolib-388172:6920810"
 

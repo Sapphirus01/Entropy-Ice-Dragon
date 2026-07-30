@@ -37,7 +37,7 @@ public abstract class GameRendererMixin {
         if (isCustomRevival != null && isCustomRevival) {
           player.setData(EIDAttachments.ENTROPY_ICE_REVIVAL_IS_CUSTOM_REVIVAL, false);
 
-          // 替换为你的自定义物品
+          // 复活被动，可将弹出物品替换为你的自定义物品
           ItemStack customStack = new ItemStack(Items.DRAGON_EGG);
           this.itemActivationItem = customStack;
           this.itemActivationTicks = 40;

@@ -35,7 +35,7 @@
                                 "type": "minecraft:dragon_breath"
                             },
                             "speed_per_growth": 0.02,
-                            "spread": 0.05
+                            "spread": 0.02
                         },
                         {
                             "effect_type": "dragonsurvival:run_function",

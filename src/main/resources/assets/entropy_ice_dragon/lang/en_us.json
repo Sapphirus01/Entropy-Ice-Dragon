@@ -260,7 +260,8 @@
   "effects.entropy_ice_dragon.entropy_order_missile": "Entropy Order Missile",
   "effects.entropy_ice_dragon.entropy_ice_revival": "Entropy Ice Revival",
   "effects.entropy_ice_dragon.entropy_ice_tenacity": "Entropy Ice Tenacity",
-
+  "effects.entropy_ice_dragon.entropy_chaos": "Entropy Chaos",
+  "effects.entropy_ice_dragon.entropy_time": "Entropy Time",
 
   "painting.entropy_ice_dragon.two_dragons.title":"Two Dragons",
   "painting.entropy_ice_dragon.two_dragons.author":"null",

@@ -32,12 +32,12 @@ public class EntropyIceStormEffect extends MobEffect {
       player.setData(EIDAttachments.ENTROPY_ICE_STORM_ONATTACK, true);
 
       // 延迟获取 DamageSource，在效果生效时才获取
-      Holder<DamageType> damageTypeHolder =
+      Holder<DamageType> entropyIceStormDamageTypeHolder =
           player
               .registryAccess()
               .registryOrThrow(Registries.DAMAGE_TYPE)
               .getHolderOrThrow(EIDDamageTypes.ENTROPY_ICE_STORM);
-      DamageSource damageSource = new DamageSource(damageTypeHolder);
+      DamageSource entropyIceStormDamageSource = new DamageSource(entropyIceStormDamageTypeHolder);
 
       // 以实体为中心，边长为 2*radius 的立方体区域
       AABB area = player.getBoundingBox().inflate(7 * Math.sqrt(player.getScale()));
@@ -54,7 +54,7 @@ public class EntropyIceStormEffect extends MobEffect {
 
       // foreach 在 Java 中的写法 (in => :)
       for (Entity entity : entityList) {
-        entity.hurt(damageSource, 10);
+        entity.hurt(entropyIceStormDamageSource, 5 * player.getScale());
         // 击退实体 (使用setDeltaMovement来平滑过渡)
         Vec3 knockback = entity.position().subtract(livingEntity.position()).normalize().scale(0.5);
         entity.setDeltaMovement(knockback);

@@ -87,16 +87,16 @@ public class EntropyIcicleEntity extends AbstractArrow {
       if (this.growthTicks >= MAX_GROWTH_TICK) {
         this.isGrowing = false;
         this.growthTicks = MAX_GROWTH_TICK;
+
+        // 生长完成后正常飞行
+        if (this.getOwner() instanceof LivingEntity shooter) {
+          this.shootTowardsLookTarget(shooter);
+        }
       }
 
       // 生长期间不调用父类的tick（不移动）
       this.baseTick();
     } else {
-      // 生长完成后正常飞行
-
-      if (this.getOwner() instanceof LivingEntity shooter) {
-        this.shootTowardsLookTarget(shooter);
-      }
       // 添加飞行拖尾粒子
       if (!this.level().isClientSide && !this.isGrounded()) {
         this.level().broadcastEntityEvent(this, (byte) 5); // 广播飞行事件给服务端
