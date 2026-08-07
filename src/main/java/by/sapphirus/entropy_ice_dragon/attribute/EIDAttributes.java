@@ -18,13 +18,6 @@ public class EIDAttributes {
   public static final DeferredRegister<Attribute> ATTRIBUTES =
       DeferredRegister.create(BuiltInRegistries.ATTRIBUTE, Entropy_ice_dragon.MODID);
 
-  // 注册“熵值”属性持有器
-  public static final Holder<Attribute> ENTROPY =
-      ATTRIBUTES.register(
-          "entropy",
-          () ->
-              new RangedAttribute("attributes.entropy_ice_dragon.entropy", 0, 0, 20)
-                  .setSyncable(true));
   // 注册“熵核凝冰”属性持有器
   public static final Holder<Attribute> ENTROPY_ICE_CORE =
       ATTRIBUTES.register(
@@ -48,7 +41,6 @@ public class EIDAttributes {
   // 添加属性
   @SubscribeEvent
   private static void modifyDefaultAttribute(EntityAttributeModificationEvent event) {
-    event.add(EntityType.PLAYER, ENTROPY, 0);
     event.add(EntityType.PLAYER, ENTROPY_ICE_CORE, 12);
     event.add(EntityType.PLAYER, ENTROPY_TO_ORDER, 0);
   }

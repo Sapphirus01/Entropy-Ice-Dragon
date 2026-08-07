@@ -1,5 +1,6 @@
 package by.sapphirus.entropy_ice_dragon.effect;
 
+import by.sapphirus.entropy_ice_dragon.attachment.EIDAttachments;
 import by.sapphirus.entropy_ice_dragon.attribute.EIDAttributes;
 import java.util.Optional;
 import net.minecraft.world.effect.MobEffect;
@@ -16,9 +17,8 @@ public class PenaltyEffect extends MobEffect {
 
   @Override
   public boolean applyEffectTick(LivingEntity livingEntity, int amplifier) {
-    return Optional.ofNullable(livingEntity.getAttribute(EIDAttributes.ENTROPY))
-        .map(AttributeInstance::getValue)
-        .filter(entropy -> entropy > 13)
+    return Optional.ofNullable(livingEntity.getData(EIDAttachments.ENTROPY))
+        .filter(entropy -> entropy > 12)
         .map(ignored -> applyPenalty(livingEntity))
         .orElse(false);
   }
