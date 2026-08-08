@@ -15,6 +15,11 @@ public class EntropyReductionAreaEffect extends MobEffect {
 
   @Override
   public boolean applyEffectTick(@NotNull LivingEntity livingEntity, int amplifier) {
+    // Level.addParticle only has a rendering implementation on the logical client.
+    if (!livingEntity.level().isClientSide) {
+      return false;
+    }
+
     Vec3 pos = new Vec3(livingEntity.getX(), livingEntity.getY(), livingEntity.getZ());
 
     int radius = 8 + 4 * amplifier;

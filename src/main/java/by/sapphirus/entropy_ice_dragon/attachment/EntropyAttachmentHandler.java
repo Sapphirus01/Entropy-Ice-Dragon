@@ -1,38 +1,109 @@
 package by.sapphirus.entropy_ice_dragon.attachment;
 
+import by.sapphirus.entropy_ice_dragon.attribute.EIDAttributes;
+import java.util.Objects;
+import java.util.Optional;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.player.Player;
 
-public class EntropyAttachmentHandler {
-  // default private constructor to prevent instantiation
+public final class EntropyAttachmentHandler {
+  public static final double MIN_ENTROPY = 0.0;
+  public static final double MAX_ENTROPY = 20.0;
+  public static final double LOW_ENTROPY_LIMIT = 6.0;
+  public static final double BASE_CORE_THRESHOLD = 12.0;
+  public static final double MAX_CORE_THRESHOLD = 19.0;
+
   private EntropyAttachmentHandler() {}
 
-  // 设置最值
-  // Make the bound value the private static final variable of the class
-  private static final double MAX = 20.0;
-  private static final double MIN = 0.0;
-
-  // 获取玩家的熵值
-  // static getter method which can be used in the static context
   public static double getEntropy(Player player) {
-    return player.getData(EIDAttachments.ENTROPY);
+    return clamp(Objects.requireNonNull(player).getData(EIDAttachments.ENTROPY));
   }
 
-  // 增加熵值
-  // TODO: It's very strange that this method not only adds entropy but also returns the new value
-  // TODO: Consider separating the concerns by creating a separate method for adding entropy and
-  // TODO: another for retrieving the new value after addition.
-  public static void addEntropy(Player player, double amount) {
-    var currentEntropy = player.getData(EIDAttachments.ENTROPY);
-    setEntropy(player, clamp(currentEntropy + amount));
+  public static ChangeResult setEntropy(Player player, double value) {
+    double oldValue = getEntropy(player);
+    return writeEntropy(player, oldValue, value, value - oldValue);
   }
 
-  // 设置熵值
-  // static setter method which can be used in the static context
-  public static void setEntropy(Player player, double value) {
-    player.setData(EIDAttachments.ENTROPY, clamp(value));
+  public static ChangeResult addEntropy(Player player, double amount) {
+    double oldValue = getEntropy(player);
+    if (Double.isNaN(amount)) {
+      return new ChangeResult(oldValue, oldValue, amount, 0.0, true, false);
+    }
+    return writeEntropy(player, oldValue, oldValue + amount, amount);
+  }
+
+  public static ChangeResult subtractEntropy(Player player, double amount) {
+    return addEntropy(player, -amount);
   }
 
   public static double clamp(double value) {
-    return Math.clamp(value, MIN, MAX);
+    if (Double.isNaN(value) || value == Double.NEGATIVE_INFINITY) {
+      return MIN_ENTROPY;
+    }
+    if (value == Double.POSITIVE_INFINITY) {
+      return MAX_ENTROPY;
+    }
+    return Math.clamp(value, MIN_ENTROPY, MAX_ENTROPY);
   }
+
+  public static EntropyRange classifyRange(Player player) {
+    double entropy = getEntropy(player);
+    if (entropy < LOW_ENTROPY_LIMIT) {
+      return EntropyRange.LOW;
+    }
+    if (entropy > getCoreThreshold(player)) {
+      return EntropyRange.ABOVE_CORE;
+    }
+    return EntropyRange.NORMAL;
+  }
+
+  public static boolean isBelow(Player player, double value) {
+    return getEntropy(player) < value;
+  }
+
+  public static boolean isAbove(Player player, double value) {
+    return getEntropy(player) > value;
+  }
+
+  public static boolean isAtOrAbove(Player player, double value) {
+    return getEntropy(player) >= value;
+  }
+
+  public static double getCoreThreshold(Player player) {
+    double value =
+        Optional.ofNullable(player.getAttribute(EIDAttributes.ENTROPY_ICE_CORE))
+            .map(AttributeInstance::getValue)
+            .orElse(BASE_CORE_THRESHOLD);
+    if (!Double.isFinite(value)) {
+      return BASE_CORE_THRESHOLD;
+    }
+    return Math.clamp(value, BASE_CORE_THRESHOLD, MAX_CORE_THRESHOLD);
+  }
+
+  private static ChangeResult writeEntropy(
+      Player player, double oldValue, double requestedValue, double requestedDelta) {
+    double newValue = clamp(requestedValue);
+    boolean wasClamped = Double.compare(requestedValue, newValue) != 0;
+    if (player.level().isClientSide) {
+      return new ChangeResult(oldValue, oldValue, requestedDelta, 0.0, wasClamped, false);
+    }
+
+    player.setData(EIDAttachments.ENTROPY, newValue);
+    return new ChangeResult(
+        oldValue, newValue, requestedDelta, newValue - oldValue, wasClamped, true);
+  }
+
+  public enum EntropyRange {
+    LOW,
+    NORMAL,
+    ABOVE_CORE
+  }
+
+  public record ChangeResult(
+      double oldValue,
+      double newValue,
+      double requestedDelta,
+      double actualDelta,
+      boolean wasClamped,
+      boolean wasApplied) {}
 }

@@ -24,7 +24,7 @@ public class EIDSounds {
 
   // 注册声音事件方法
   private static Supplier<SoundEvent> registerSoundEvent(String name) {
-    ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Entropy_ice_dragon.MODID, name);
+    ResourceLocation id = Entropy_ice_dragon.addonId(name);
     return SOUND_EVENTS.register(name, () -> SoundEvent.createVariableRangeEvent(id));
   }
 

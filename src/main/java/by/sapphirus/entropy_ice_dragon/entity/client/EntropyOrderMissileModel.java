@@ -9,15 +9,12 @@ import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
-import net.minecraft.resources.ResourceLocation;
 
 public class EntropyOrderMissileModel extends EntityModel<EntropyOrderMissileEntity> {
   // This layer location should be baked with EntityRendererProvider.Context in the entity renderer
   // and passed into this model's constructor
   public static final ModelLayerLocation LAYER_LOCATION =
-      new ModelLayerLocation(
-          ResourceLocation.fromNamespaceAndPath(Entropy_ice_dragon.MODID, "entropy_icicle"),
-          "main");
+      new ModelLayerLocation(Entropy_ice_dragon.addonId("entropy_icicle"), "main");
   private final ModelPart bb_main;
 
   public EntropyOrderMissileModel(ModelPart root) {

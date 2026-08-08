@@ -22,7 +22,7 @@ import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 public class EntropyIceAvatarEvent {
   @SubscribeEvent
   public static void onDamage(LivingDamageEvent.Pre event) {
-    if (EventUtil.entityEvenNotHasPlayer(event)) {
+    if (event.getEntity().level().isClientSide || EventUtil.entityEvenNotHasPlayer(event)) {
       return;
     }
 
@@ -40,7 +40,7 @@ public class EntropyIceAvatarEvent {
   // 为了避免damage混用，把伤害事件和移除效果事件写在一个类里
   @SubscribeEvent
   public static void Remove(MobEffectEvent.Remove event) {
-    if (EventUtil.entityEvenNotHasPlayer(event)) {
+    if (event.getEntity().level().isClientSide || EventUtil.entityEvenNotHasPlayer(event)) {
       return;
     }
 
@@ -63,8 +63,7 @@ public class EntropyIceAvatarEvent {
                           .registryOrThrow(Registries.DAMAGE_TYPE)
                           .getHolderOrThrow(EIDDamageTypes.ENTROPY_ICE_AVATAR));
               player.hurt(entropyIceAvatarDamageSource, damage * (1 - augmentedAmplifier * 0.15f));
-              player.setData(EIDAttachments.ENTROPY_ICE_AVATAR_DAMAGE, 0f);
-              player.setData(EIDAttachments.ENTROPY_ICE_AVATAR_ONHURT, false);
+              clearTemporaryState(player);
 
               if (log.isDebugEnabled()) {
                 log.debug("Get damage when EntropyIceAvatarEffect is removed: {}", damage);
@@ -74,7 +73,7 @@ public class EntropyIceAvatarEvent {
 
   @SubscribeEvent
   public static void Expired(MobEffectEvent.Expired event) {
-    if (EventUtil.entityEvenNotHasPlayer(event)) {
+    if (event.getEntity().level().isClientSide || EventUtil.entityEvenNotHasPlayer(event)) {
       return;
     }
 
@@ -97,12 +96,17 @@ public class EntropyIceAvatarEvent {
                           .registryOrThrow(Registries.DAMAGE_TYPE)
                           .getHolderOrThrow(EIDDamageTypes.ENTROPY_ICE_AVATAR));
               player.hurt(entropyIceAvatarDamageSource, damage * (1 - augmentedAmplifier * 0.15f));
-              player.setData(EIDAttachments.ENTROPY_ICE_AVATAR_DAMAGE, 0f);
-              player.setData(EIDAttachments.ENTROPY_ICE_AVATAR_ONHURT, false);
+              clearTemporaryState(player);
 
               if (log.isDebugEnabled()) {
                 log.debug("Get damage when EntropyIceAvatarEffect is expired: {}", damage);
               }
             });
+  }
+
+  private static void clearTemporaryState(net.minecraft.world.entity.player.Player player) {
+    player.removeData(EIDAttachments.ENTROPY_ICE_AVATAR_ENTROPY_ICE_AMPLIFIER);
+    player.removeData(EIDAttachments.ENTROPY_ICE_AVATAR_DAMAGE);
+    player.removeData(EIDAttachments.ENTROPY_ICE_AVATAR_ONHURT);
   }
 }

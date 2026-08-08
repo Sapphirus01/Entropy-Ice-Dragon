@@ -1,11 +1,9 @@
 package by.sapphirus.entropy_ice_dragon.effect;
 
 import by.sapphirus.entropy_ice_dragon.item.EIDItems;
-import java.util.Objects;
 import java.util.concurrent.ThreadLocalRandom;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
-import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -18,18 +16,9 @@ public class EntropyIceCondensationEffect extends MobEffect {
 
   @Override
   public void onEffectStarted(@NotNull LivingEntity livingEntity, int amplifier) {
-    // 消耗3层熵冰效果
-    int entropyIceAmplifier =
-        Objects.requireNonNull(livingEntity.getEffect(EIDEffects.ENTROPY_ICE_EFFECT))
-            .getAmplifier();
-    if (!livingEntity.hasEffect(EIDEffects.ENTROPY_ICE_EFFECT) || entropyIceAmplifier < 2) {
+    // 消耗3层熵冰效果；验证失败时不改变当前层数。
+    if (!EntropyIceStackService.consumeStacks(livingEntity, 3)) {
       return;
-    }
-    int augmentedAmplifier = entropyIceAmplifier - 3;
-    livingEntity.removeEffect(EIDEffects.ENTROPY_ICE_EFFECT);
-    if (augmentedAmplifier >= 0) {
-      livingEntity.addEffect(
-          new MobEffectInstance(EIDEffects.ENTROPY_ICE_EFFECT, -1, augmentedAmplifier));
     }
 
     // 生成1d(技能等级 + 1)个熵冰锥

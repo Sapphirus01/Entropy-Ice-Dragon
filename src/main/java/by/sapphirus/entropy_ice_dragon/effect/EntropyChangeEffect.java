@@ -24,7 +24,7 @@ public class EntropyChangeEffect extends MobEffect {
 
   @Override
   public boolean applyEffectTick(@NotNull LivingEntity livingEntity, int amplifier) {
-    if (EntityUtil.entityIsNotPlayer(livingEntity)) {
+    if (livingEntity.level().isClientSide || EntityUtil.entityIsNotPlayer(livingEntity)) {
       return false;
     }
 
@@ -36,10 +36,6 @@ public class EntropyChangeEffect extends MobEffect {
             .unwrapKey()
             .map(ResourceKey::location);
 
-    double entropyIceCore =
-        Optional.ofNullable(livingEntity.getAttribute(EIDAttributes.ENTROPY_ICE_CORE))
-            .map(AttributeInstance::getValue)
-            .orElse(0.);
     double entropyToOrder =
         Optional.ofNullable(livingEntity.getAttribute(EIDAttributes.ENTROPY_TO_ORDER))
             .map(AttributeInstance::getValue)
@@ -47,7 +43,7 @@ public class EntropyChangeEffect extends MobEffect {
     var entropy = EntropyAttachmentHandler.getEntropy(player);
 
     // 缺陷 熵核凝冰
-    applyEntropyIceCore(player, entropy, entropyIceCore);
+    applyEntropyIceCore(player);
     // 熵冰归序
     applyEntropyToOrder(player, entropy, entropyToOrder);
     // 熵变
@@ -56,8 +52,9 @@ public class EntropyChangeEffect extends MobEffect {
     return true;
   }
 
-  private void applyEntropyIceCore(Player player, double entropy, double entropyIceCore) {
-    if (entropy > entropyIceCore) {
+  private void applyEntropyIceCore(Player player) {
+    double coreThreshold = EntropyAttachmentHandler.getCoreThreshold(player);
+    if (EntropyAttachmentHandler.isAbove(player, coreThreshold)) {
       player.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 200, 0, false, false, false));
       player.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 200, 0, false, false, false));
       player.addEffect(new MobEffectInstance(MobEffects.WITHER, 200, 0, false, false, false));

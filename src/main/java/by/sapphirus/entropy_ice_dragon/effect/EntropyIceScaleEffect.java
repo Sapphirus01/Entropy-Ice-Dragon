@@ -7,7 +7,6 @@ import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingEntropyIceScaleItem
 import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingEntropyIceScaleItemDisplayManager;
 import by.sapphirus.entropy_ice_dragon.item.EIDItems;
 import java.util.Objects;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -25,13 +24,13 @@ public class EntropyIceScaleEffect extends MobEffect {
     // 盔甲值
     this.addAttributeModifier(
         Attributes.ARMOR,
-        ResourceLocation.fromNamespaceAndPath(Entropy_ice_dragon.MODID, "entropy_ice_scale"),
+        Entropy_ice_dragon.addonId("entropy_ice_scale"),
         4,
         AttributeModifier.Operation.ADD_VALUE);
     // 盔甲韧性
     this.addAttributeModifier(
         Attributes.ARMOR_TOUGHNESS,
-        ResourceLocation.fromNamespaceAndPath(Entropy_ice_dragon.MODID, "entropy_ice_scale"),
+        Entropy_ice_dragon.addonId("entropy_ice_scale"),
         2,
         AttributeModifier.Operation.ADD_VALUE);
   }
@@ -53,7 +52,7 @@ public class EntropyIceScaleEffect extends MobEffect {
 
   @Override
   public void onEffectStarted(@NotNull LivingEntity livingEntity, int amplifier) {
-    if (livingEntity instanceof Player player) {
+    if (!livingEntity.level().isClientSide && livingEntity instanceof Player player) {
       double angle = Math.PI * 2 / (amplifier + 1);
       for (int i = 1; i <= amplifier + 1; i++) {
         Vec3 startOffset =
@@ -97,7 +96,7 @@ public class EntropyIceScaleEffect extends MobEffect {
 
   // “熵冰鳞”效果结束
   public void onEffectRemoveOrExpired(LivingEntity livingEntity) {
-    if (livingEntity instanceof Player player) {
+    if (!livingEntity.level().isClientSide && livingEntity instanceof Player player) {
       player.setHealth(player.getData(EIDAttachments.ENTROPY_ICE_SCALE_HEALTH));
       player.setAbsorptionAmount(player.getData(EIDAttachments.ENTROPY_ICE_SCALE_ABSORPTION));
       player.getFoodData().setFoodLevel(player.getData(EIDAttachments.ENTROPY_ICE_SCALE_FOODLEVEL));
@@ -112,6 +111,13 @@ public class EntropyIceScaleEffect extends MobEffect {
           // 过滤掉“熵冰鳞”效果本身
           .filter(effect -> !(effect.getEffect().value() instanceof EntropyIceScaleEffect))
           .forEach(player::addEffect);
+
+      player.removeData(EIDAttachments.ENTROPY_ICE_SCALE_HEALTH);
+      player.removeData(EIDAttachments.ENTROPY_ICE_SCALE_ABSORPTION);
+      player.removeData(EIDAttachments.ENTROPY_ICE_SCALE_FOODLEVEL);
+      player.removeData(EIDAttachments.ENTROPY_ICE_SCALE_SATURATION);
+      player.removeData(EIDAttachments.ENTROPY_ICE_SCALE_ENTROPY);
+      player.removeData(EIDAttachments.ENTROPY_ICE_SCALE_MOBEFFECTINSTANCES);
     }
   }
 }

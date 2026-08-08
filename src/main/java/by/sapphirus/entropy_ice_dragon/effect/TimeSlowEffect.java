@@ -2,7 +2,6 @@ package by.sapphirus.entropy_ice_dragon.effect;
 
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import lombok.extern.slf4j.Slf4j;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
@@ -23,37 +22,37 @@ public class TimeSlowEffect extends MobEffect {
     // 移动速度
     this.addAttributeModifier(
         Attributes.MOVEMENT_SPEED,
-        ResourceLocation.fromNamespaceAndPath(Entropy_ice_dragon.MODID, TIME_SLOW_MODIFIER_ID),
+        Entropy_ice_dragon.addonId(TIME_SLOW_MODIFIER_ID),
         -0.15,
         AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
     // 跳跃强度
     this.addAttributeModifier(
         Attributes.JUMP_STRENGTH,
-        ResourceLocation.fromNamespaceAndPath(Entropy_ice_dragon.MODID, TIME_SLOW_MODIFIER_ID),
+        Entropy_ice_dragon.addonId(TIME_SLOW_MODIFIER_ID),
         -0.15,
         AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
     // 攻击速度
     this.addAttributeModifier(
         Attributes.ATTACK_SPEED,
-        ResourceLocation.fromNamespaceAndPath(Entropy_ice_dragon.MODID, TIME_SLOW_MODIFIER_ID),
+        Entropy_ice_dragon.addonId(TIME_SLOW_MODIFIER_ID),
         -0.15,
         AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
     // 破坏方块速度
     this.addAttributeModifier(
         Attributes.BLOCK_BREAK_SPEED,
-        ResourceLocation.fromNamespaceAndPath(Entropy_ice_dragon.MODID, TIME_SLOW_MODIFIER_ID),
+        Entropy_ice_dragon.addonId(TIME_SLOW_MODIFIER_ID),
         -0.15,
         AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
     // 潜行速度
     this.addAttributeModifier(
         Attributes.SNEAKING_SPEED,
-        ResourceLocation.fromNamespaceAndPath(Entropy_ice_dragon.MODID, TIME_SLOW_MODIFIER_ID),
+        Entropy_ice_dragon.addonId(TIME_SLOW_MODIFIER_ID),
         -0.15,
         AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
     // 水下挖掘速度
     this.addAttributeModifier(
         Attributes.SUBMERGED_MINING_SPEED,
-        ResourceLocation.fromNamespaceAndPath(Entropy_ice_dragon.MODID, TIME_SLOW_MODIFIER_ID),
+        Entropy_ice_dragon.addonId(TIME_SLOW_MODIFIER_ID),
         -0.15,
         AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
   }

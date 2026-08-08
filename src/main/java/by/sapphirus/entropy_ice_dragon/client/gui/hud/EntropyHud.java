@@ -41,7 +41,7 @@ public class EntropyHud {
       renderEntropyBar(
           graphics,
           entropy,
-          Entropy_ice_dragon.res("textures/gui/custom/entropy.png"),
+          Entropy_ice_dragon.addonId("textures/gui/custom/entropy.png"),
           rightHeight);
       rightHeight += 10;
     }

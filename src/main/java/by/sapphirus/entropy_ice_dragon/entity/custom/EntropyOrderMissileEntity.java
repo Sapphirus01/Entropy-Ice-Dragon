@@ -1,11 +1,11 @@
 package by.sapphirus.entropy_ice_dragon.entity.custom;
 
-import by.sapphirus.entropy_ice_dragon.attachment.EIDAttachments;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
 import by.sapphirus.entropy_ice_dragon.entity.EIDEntities;
 import by.sapphirus.entropy_ice_dragon.item.EIDItems;
 import java.util.*;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -19,9 +19,12 @@ import net.minecraft.world.phys.*;
 import org.jetbrains.annotations.NotNull;
 
 public class EntropyOrderMissileEntity extends AbstractArrow {
+  private static final String ABILITY_AMPLIFIER_TAG = "AbilityAmplifier";
+
   // 设置旋转、飞行速度和触地补偿
   private float rotation;
   private float speed = 1f;
+  private int abilityAmplifier;
   public Vec2 groundedOffset = new Vec2(0, 0);
 
   // 发射位置和最大飞行距离
@@ -52,6 +55,11 @@ public class EntropyOrderMissileEntity extends AbstractArrow {
   // 可指定生成位置和发射者的构造方法
   public EntropyOrderMissileEntity(
       LivingEntity shooter, Level level, double x, double y, double z) {
+    this(shooter, level, x, y, z, 0);
+  }
+
+  public EntropyOrderMissileEntity(
+      LivingEntity shooter, Level level, double x, double y, double z, int abilityAmplifier) {
     super(
         EIDEntities.ENTROPY_ICICLE.get(),
         shooter,
@@ -59,6 +67,7 @@ public class EntropyOrderMissileEntity extends AbstractArrow {
         new ItemStack(EIDItems.ENTROPY_ICICLE.get()),
         null); // 这里的物品是拾起弹射物时获得的物品
     this.setPos(x, y, z);
+    this.abilityAmplifier = Math.max(0, abilityAmplifier);
   }
 
   // 记录添加到世界时的位置作为发射点
@@ -66,17 +75,17 @@ public class EntropyOrderMissileEntity extends AbstractArrow {
   public void onAddedToLevel() {
     super.onAddedToLevel();
     this.launchPosition = this.position();
-    Player player = (Player) this.getOwner();
-    if (player != null) {
+    if (this.level().isClientSide) {
+      return;
+    }
+
+    if (this.getOwner() instanceof Player player) {
       Vec3 targetPos = getTargetedEntityOrBlockPos(player, 80);
       double distance = targetPos.distanceTo(player.position());
       double time = distance / this.speed;
 
-      for (int i = 1;
-          i <= player.getData(EIDAttachments.ENTROPY_ORDER_MISSILE_AMPLIFIER) + 1;
-          i++) {
-        double angle =
-            Math.PI * 2 / (player.getData(EIDAttachments.ENTROPY_ORDER_MISSILE_AMPLIFIER) + 1);
+      for (int i = 1; i <= this.abilityAmplifier + 1; i++) {
+        double angle = Math.PI * 2 / (this.abilityAmplifier + 1);
         OrbitingEntropyOrderMissileItemDisplayEntity display =
             OrbitingEntropyOrderMissileItemDisplayManager.getInstance()
                 .createOrbitingItem(
@@ -88,10 +97,21 @@ public class EntropyOrderMissileEntity extends AbstractArrow {
                     angle * i,
                     time);
       }
+      Vec3 direction = player.getLookAngle();
+      this.shoot(direction.x, direction.y, direction.z, this.speed, 0);
     }
+  }
 
-    Vec3 direction = this.getOwner().getLookAngle();
-    this.shoot(direction.x, direction.y, direction.z, this.speed, 0);
+  @Override
+  public void addAdditionalSaveData(@NotNull CompoundTag tag) {
+    super.addAdditionalSaveData(tag);
+    tag.putInt(ABILITY_AMPLIFIER_TAG, this.abilityAmplifier);
+  }
+
+  @Override
+  public void readAdditionalSaveData(@NotNull CompoundTag tag) {
+    super.readAdditionalSaveData(tag);
+    this.abilityAmplifier = Math.max(0, tag.getInt(ABILITY_AMPLIFIER_TAG));
   }
 
   @Override
@@ -116,23 +136,23 @@ public class EntropyOrderMissileEntity extends AbstractArrow {
   @Override
   protected void onHitEntity(@NotNull EntityHitResult result) {
     super.onHitEntity(result);
+    if (this.level().isClientSide) {
+      return;
+    }
+
     Entity entity = result.getEntity();
     if (entity instanceof LivingEntity livingEntity) {
-      Player shooter = (Player) this.getOwner();
-      int amplifier = shooter.getData(EIDAttachments.ENTROPY_ORDER_MISSILE_AMPLIFIER);
+      int amplifier = this.abilityAmplifier;
       livingEntity.addEffect(
           new MobEffectInstance(EIDEffects.TIME_STOP_EFFECT, 80 * (amplifier + 1), amplifier));
-      Collection<MobEffectInstance> effectInstances = livingEntity.getActiveEffects();
-      List<MobEffectInstance> newEffectInstances = new ArrayList<>();
+      List<MobEffectInstance> effectInstances =
+          livingEntity.getActiveEffects().stream()
+              .filter(effectInstance -> effectInstance.getEffect() != EIDEffects.TIME_STOP_EFFECT)
+              .map(MobEffectInstance::new)
+              .toList();
+      effectInstances.forEach(
+          effectInstance -> livingEntity.removeEffect(effectInstance.getEffect()));
       for (MobEffectInstance effectInstance : effectInstances) {
-        if (effectInstance.getEffect() == EIDEffects.TIME_STOP_EFFECT) {
-          continue;
-        }
-        MobEffectInstance newEffectInstance = new MobEffectInstance(effectInstance.getEffect());
-        newEffectInstances.add(newEffectInstance);
-        livingEntity.removeEffect(effectInstance.getEffect());
-      }
-      for (MobEffectInstance effectInstance : newEffectInstances) {
         MobEffectInstance newEffectInstance =
             new MobEffectInstance(
                 effectInstance.getEffect(),
@@ -142,8 +162,7 @@ public class EntropyOrderMissileEntity extends AbstractArrow {
       }
     }
     entity.hurt(
-        this.damageSources().thrown(this, this.getOwner()),
-        10 * (this.getOwner().getData(EIDAttachments.ENTROPY_ORDER_MISSILE_AMPLIFIER) + 1));
+        this.damageSources().thrown(this, this.getOwner()), 10 * (this.abilityAmplifier + 1));
     if (!this.level().isClientSide) {
       OrbitingEntropyOrderMissileItemDisplayManager.getInstance()
           .destroyAllForPlayer(((Player) this.getOwner()).getUUID());

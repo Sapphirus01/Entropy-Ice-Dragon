@@ -5,13 +5,11 @@ import by.sapphirus.entropy_ice_dragon.event.EntropyIceStormEvent;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 public record LeftClickEmptyPayload() implements CustomPacketPayload {
   public static final CustomPacketPayload.Type<LeftClickEmptyPayload> TYPE =
-      new CustomPacketPayload.Type<>(
-          ResourceLocation.fromNamespaceAndPath(Entropy_ice_dragon.MODID, "left_click_empty"));
+      new CustomPacketPayload.Type<>(Entropy_ice_dragon.addonId("left_click_empty"));
 
   public static final StreamCodec<FriendlyByteBuf, LeftClickEmptyPayload> STREAM_CODEC =
       StreamCodec.ofMember(LeftClickEmptyPayload::write, LeftClickEmptyPayload::new);

@@ -73,7 +73,6 @@ public class EntropyIcicleRenderer extends EntityRenderer<EntropyIcicleEntity> {
   @Override
   public @NotNull ResourceLocation getTextureLocation(
       @NotNull EntropyIcicleEntity entropyIcicleEntity) {
-    return ResourceLocation.fromNamespaceAndPath(
-        Entropy_ice_dragon.MODID, "textures/entity/entropy_icicle/entropy_icicle");
+    return Entropy_ice_dragon.addonId("textures/entity/entropy_icicle/entropy_icicle");
   }
 }

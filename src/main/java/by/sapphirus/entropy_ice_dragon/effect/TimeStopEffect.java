@@ -2,7 +2,6 @@ package by.sapphirus.entropy_ice_dragon.effect;
 
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import net.minecraft.ChatFormatting;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
@@ -29,31 +28,31 @@ public class TimeStopEffect extends MobEffect {
     // 移动速度
     this.addAttributeModifier(
         Attributes.MOVEMENT_SPEED,
-        ResourceLocation.fromNamespaceAndPath(Entropy_ice_dragon.MODID, TIME_STOP_MODIFIER_ID),
+        Entropy_ice_dragon.addonId(TIME_STOP_MODIFIER_ID),
         -0.15f,
         AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
     // 潜行速度
     this.addAttributeModifier(
         Attributes.SNEAKING_SPEED,
-        ResourceLocation.fromNamespaceAndPath(Entropy_ice_dragon.MODID, TIME_STOP_MODIFIER_ID),
+        Entropy_ice_dragon.addonId(TIME_STOP_MODIFIER_ID),
         -0.15f,
         AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
     // 攻击速度
     this.addAttributeModifier(
         Attributes.ATTACK_SPEED,
-        ResourceLocation.fromNamespaceAndPath(Entropy_ice_dragon.MODID, TIME_STOP_MODIFIER_ID),
+        Entropy_ice_dragon.addonId(TIME_STOP_MODIFIER_ID),
         -0.15f,
         AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
     // 跳跃强度
     this.addAttributeModifier(
         Attributes.JUMP_STRENGTH,
-        ResourceLocation.fromNamespaceAndPath(Entropy_ice_dragon.MODID, TIME_STOP_MODIFIER_ID),
+        Entropy_ice_dragon.addonId(TIME_STOP_MODIFIER_ID),
         -0.15f,
         AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
     // 重力
     this.addAttributeModifier(
         Attributes.GRAVITY,
-        ResourceLocation.fromNamespaceAndPath(Entropy_ice_dragon.MODID, TIME_STOP_MODIFIER_ID),
+        Entropy_ice_dragon.addonId(TIME_STOP_MODIFIER_ID),
         -0.15f,
         AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
   }

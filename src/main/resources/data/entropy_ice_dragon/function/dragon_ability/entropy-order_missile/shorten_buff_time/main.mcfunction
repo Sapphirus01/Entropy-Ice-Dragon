@@ -2,7 +2,14 @@
 # 输入: 减少百分比
 
 # 缓存生物的buff列表到命令存储
-data modify storage entropy_ice_dragon:ram entropy-order_missile.buff_list set from entity @s active_effects
+# executor/@s: projectile-hit living entity; position/rotation/dimension: hit entity
+# attacker: expected to resolve to the projectile owner for the level query
+# lifecycle: synchronous; shared storage/fake-player scratch is cleared before return
+# requires: eid.math and an entity executor
+data remove storage entropy_ice_dragon:ram entropy-order-missile
+scoreboard players reset level eid.math
+scoreboard players reset amplifier eid.math
+data modify storage entropy_ice_dragon:ram entropy-order-missile.buff_list set from entity @s active_effects
 
 # 移除药水效果
 effect clear @s
@@ -24,3 +31,7 @@ execute on attacker store result score level eid.math run dragon-ability query @
 
 # 遍历获取的药水列表
 function entropy_ice_dragon:dragon_ability/entropy-order_missile/shorten_buff_time/for_buff_list
+
+data remove storage entropy_ice_dragon:ram entropy-order-missile
+scoreboard players reset level eid.math
+scoreboard players reset amplifier eid.math

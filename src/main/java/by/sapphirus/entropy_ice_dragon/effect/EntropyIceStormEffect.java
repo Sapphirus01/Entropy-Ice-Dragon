@@ -28,7 +28,7 @@ public class EntropyIceStormEffect extends MobEffect {
 
   @Override
   public boolean applyEffectTick(@NotNull LivingEntity livingEntity, int amplifier) {
-    if (livingEntity instanceof Player player) {
+    if (!livingEntity.level().isClientSide && livingEntity instanceof Player player) {
       player.setData(EIDAttachments.ENTROPY_ICE_STORM_ONATTACK, true);
 
       // 延迟获取 DamageSource，在效果生效时才获取
@@ -71,6 +71,9 @@ public class EntropyIceStormEffect extends MobEffect {
   // 开始时消耗所有熵冰层数，并将熵冰层数存入计数器内
   @Override
   public void onEffectStarted(@NotNull LivingEntity livingEntity, int amplifier) {
+    if (livingEntity.level().isClientSide) {
+      return;
+    }
     if (livingEntity instanceof Player player) {
       for (int i = 0; i < 13; i++) {
         int radiusOffset = ThreadLocalRandom.current().nextInt(-3, 3);
@@ -84,13 +87,9 @@ public class EntropyIceStormEffect extends MobEffect {
                     0.2);
       }
 
-      if (player.hasEffect(EIDEffects.ENTROPY_ICE_EFFECT)) {
-        int count = player.getEffect(EIDEffects.ENTROPY_ICE_EFFECT).getAmplifier() + 1;
-        player.setData(EIDAttachments.ENTROPY_ICE_STORM_ENTROPY_ICE_COUNT, count);
-        player.removeEffect(EIDEffects.ENTROPY_ICE_EFFECT);
-      } else {
-        player.setData(EIDAttachments.ENTROPY_ICE_STORM_ENTROPY_ICE_COUNT, 0);
-      }
+      int count = EntropyIceStackService.getStacks(player);
+      player.setData(EIDAttachments.ENTROPY_ICE_STORM_ENTROPY_ICE_COUNT, count);
+      EntropyIceStackService.clearStacks(player);
     }
   }
 }

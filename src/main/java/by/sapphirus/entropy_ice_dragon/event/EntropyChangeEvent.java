@@ -2,6 +2,7 @@ package by.sapphirus.entropy_ice_dragon.event;
 
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.attachment.EIDAttachments;
+import by.sapphirus.entropy_ice_dragon.attachment.EntropyAttachmentHandler;
 import lombok.extern.slf4j.Slf4j;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -13,14 +14,16 @@ public class EntropyChangeEvent {
   // 玩家重生时熵值归零
   @SubscribeEvent
   public static void onPlayerClone(PlayerEvent.Clone event) {
-    if (event.isWasDeath() && event.getOriginal().hasData(EIDAttachments.ENTROPY)) {
+    if (!event.getEntity().level().isClientSide
+        && event.isWasDeath()
+        && event.getOriginal().hasData(EIDAttachments.ENTROPY)) {
 
       if (log.isDebugEnabled()) {
         log.debug(
             "Player {} died, resetting entropy to 0",
             event.getOriginal().getDisplayName().getString());
       }
-      event.getEntity().setData(EIDAttachments.ENTROPY, 0.0);
+      EntropyAttachmentHandler.setEntropy(event.getEntity(), 0.0);
     }
   }
 }

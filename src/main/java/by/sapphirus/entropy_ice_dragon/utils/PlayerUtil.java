@@ -2,11 +2,11 @@ package by.sapphirus.entropy_ice_dragon.utils;
 
 import by.dragonsurvivalteam.dragonsurvival.common.capability.DragonStateHandler;
 import by.dragonsurvivalteam.dragonsurvival.common.capability.DragonStateProvider;
+import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import java.util.Optional;
 import lombok.experimental.UtilityClass;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 
 @UtilityClass
@@ -20,8 +20,7 @@ public final class PlayerUtil {
         .map(ResourceKey::location)
         .map(
             resourceLocation ->
-                resourceLocation.equals(
-                    ResourceLocation.fromNamespaceAndPath("dragonsurvival", "entropy_ice_dragon")))
+                resourceLocation.equals(Entropy_ice_dragon.dragonSurvivalId("entropy_ice_dragon")))
         .orElse(false);
   }
 

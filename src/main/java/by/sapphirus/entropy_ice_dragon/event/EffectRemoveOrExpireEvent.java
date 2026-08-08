@@ -1,6 +1,7 @@
 package by.sapphirus.entropy_ice_dragon.event;
 
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
+import by.sapphirus.entropy_ice_dragon.attachment.EIDAttachments;
 import by.sapphirus.entropy_ice_dragon.effect.*;
 import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingEntropyIceScaleItemDisplayManager;
 import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingEntropyIcicleItemDisplayManager;
@@ -33,6 +34,9 @@ public class EffectRemoveOrExpireEvent {
 
   public static void onEffectExpired(
       LivingEntity livingEntity, MobEffectInstance mobEffectInstance) {
+    if (livingEntity.level().isClientSide) {
+      return;
+    }
     // 移除“时停”时执行
     if (mobEffectInstance.getEffect().value() instanceof TimeStopEffect) {
       TimeStopEffect.onEffectRemoveOrExpired(livingEntity);
@@ -51,11 +55,14 @@ public class EffectRemoveOrExpireEvent {
     if (mobEffectInstance.getEffect().value() instanceof EntropyIceStormEffect
         && livingEntity instanceof Player player) {
       OrbitingEntropyIcicleItemDisplayManager.getInstance().destroyAllForPlayer(player.getUUID());
+      player.removeData(EIDAttachments.ENTROPY_ICE_STORM_ONATTACK);
+      player.removeData(EIDAttachments.ENTROPY_ICE_STORM_ENTROPY_ICE_COUNT);
     }
     // 移除“时间线”时执行
     if (mobEffectInstance.getEffect().value() instanceof TimelineEffect
         && livingEntity instanceof Player player) {
       OrbitingMirrorImageItemDisplayManager.getInstance().destroyAllForPlayer(player.getUUID());
+      player.removeData(EIDAttachments.ENTROPY_ICE_TIMELINE_ENTROPY_ICE_AMPLIFIER);
     }
   }
 }

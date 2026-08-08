@@ -1,8 +1,5 @@
 package by.sapphirus.entropy_ice_dragon;
 
-import static by.dragonsurvivalteam.dragonsurvival.DragonSurvival.location;
-
-import by.dragonsurvivalteam.dragonsurvival.DragonSurvival;
 import by.sapphirus.entropy_ice_dragon.attachment.EIDAttachments;
 import by.sapphirus.entropy_ice_dragon.attribute.EIDAttributes;
 import by.sapphirus.entropy_ice_dragon.client.particle.FadeInSnowflakeParticle;
@@ -217,7 +214,19 @@ public class Entropy_ice_dragon {
     }
   }
 
+  public static ResourceLocation addonId(final String path) {
+    return ResourceLocation.fromNamespaceAndPath(MODID, path);
+  }
+
+  public static ResourceLocation dragonSurvivalId(final String path) {
+    return ResourceLocation.fromNamespaceAndPath("dragonsurvival", path);
+  }
+
+  /**
+   * @deprecated Use {@link #addonId(String)} or {@link #dragonSurvivalId(String)} explicitly.
+   */
+  @Deprecated(forRemoval = false)
   public static ResourceLocation res(final String path) {
-    return location(DragonSurvival.MODID, path);
+    return dragonSurvivalId(path);
   }
 }

@@ -67,7 +67,6 @@ public class EntropyOrderMissileRenderer extends EntityRenderer<EntropyOrderMiss
   @Override
   public @NotNull ResourceLocation getTextureLocation(
       @NotNull EntropyOrderMissileEntity entropyOrderMissileEntity) {
-    return ResourceLocation.fromNamespaceAndPath(
-        Entropy_ice_dragon.MODID, "textures/entity/entropy_icicle/entropy_order_missile");
+    return Entropy_ice_dragon.addonId("textures/entity/entropy_icicle/entropy_order_missile");
   }
 }

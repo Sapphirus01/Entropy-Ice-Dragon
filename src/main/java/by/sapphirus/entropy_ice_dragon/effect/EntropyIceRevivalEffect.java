@@ -15,11 +15,12 @@ public class EntropyIceRevivalEffect extends MobEffect {
   // 当shouldApplyEffectTickThisTick()返回true时，applyEffectTick()才会被调用
   @Override
   public boolean applyEffectTick(@NotNull LivingEntity livingEntity, int amplifier) {
-    if (livingEntity instanceof Player player
+    if (!livingEntity.level().isClientSide
+        && livingEntity instanceof Player player
         && player.getData(EIDAttachments.ENTROPY_ICE_REVIVAL_TIMER) > 0) {
       player.setData(
           EIDAttachments.ENTROPY_ICE_REVIVAL_TIMER,
-          player.getData(EIDAttachments.ENTROPY_ICE_REVIVAL_TIMER) - 20);
+          Math.max(0, player.getData(EIDAttachments.ENTROPY_ICE_REVIVAL_TIMER) - 20));
     }
 
     return true;

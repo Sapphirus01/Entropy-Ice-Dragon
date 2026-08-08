@@ -10,7 +10,6 @@ import by.sapphirus.entropy_ice_dragon.item.EIDItems;
 import java.util.Objects;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
-import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
@@ -33,7 +32,7 @@ public class TimelineEffect extends MobEffect {
 
   @Override
   public void onEffectStarted(@NotNull LivingEntity livingEntity, int amplifier) {
-    if (livingEntityIsNotPlayer(livingEntity)) {
+    if (livingEntity.level().isClientSide || livingEntityIsNotPlayer(livingEntity)) {
       return;
     }
     Player player = getPlayerFromLivingEntity(livingEntity);
@@ -56,15 +55,10 @@ public class TimelineEffect extends MobEffect {
                   0.08);
     }
 
-    // 从玩家身上的“熵冰”效果获取等级
-    MobEffectInstance entropy_ice = player.getEffect(EIDEffects.ENTROPY_ICE_EFFECT);
-    if (entropy_ice != null) {
-      player.setData(
-          EIDAttachments.ENTROPY_ICE_TIMELINE_ENTROPY_ICE_AMPLIFIER, entropy_ice.getAmplifier());
-    } else {
-      player.setData(EIDAttachments.ENTROPY_ICE_TIMELINE_ENTROPY_ICE_AMPLIFIER, 0);
-    }
+    // The persisted ID is legacy-named, but new values use actual stack counts.
+    int stacks = EntropyIceStackService.getStacks(player);
+    player.setData(EIDAttachments.ENTROPY_ICE_TIMELINE_ENTROPY_ICE_AMPLIFIER, stacks);
     // 清除“熵冰”效果
-    player.removeEffect(EIDEffects.ENTROPY_ICE_EFFECT);
+    EntropyIceStackService.clearStacks(player);
   }
 }
