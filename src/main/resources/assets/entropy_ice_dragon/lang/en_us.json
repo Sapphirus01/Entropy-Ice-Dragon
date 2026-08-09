@@ -262,6 +262,9 @@
   "effects.entropy_ice_dragon.entropy_ice_tenacity": "Entropy Ice Tenacity",
   "effects.entropy_ice_dragon.entropy_chaos": "Entropy Chaos",
   "effects.entropy_ice_dragon.entropy_time": "Entropy Time",
+  "effect.entropy_ice_dragon.magic_resistance": "Magic Resistance",
+  "dragon_ability.dragonsurvival.magic_resistance": "Magic Resistance",
+  "dragon_ability.dragonsurvival.magic_resistance.desc": "Reduces magic damage by 10% per level, up to 40%.",
 
   "painting.entropy_ice_dragon.two_dragons.title":"Two Dragons",
   "painting.entropy_ice_dragon.two_dragons.author":"null",

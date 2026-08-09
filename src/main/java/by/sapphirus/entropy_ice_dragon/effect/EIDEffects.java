@@ -112,6 +112,10 @@ public class EIDEffects {
       MOB_EFFECTS.register(
           "entropy_ice_tenacity",
           () -> new EntropyIceTenacityEffect(MobEffectCategory.BENEFICIAL, 0x6495ED));
+  public static final Holder<MobEffect> MAGIC_RESISTANCE_EFFECT =
+      MOB_EFFECTS.register(
+          "magic_resistance",
+          () -> new MagicResistanceEffect(MobEffectCategory.BENEFICIAL, 0x6495ED));
   // 注册“熵乱”效果
   public static final Holder<MobEffect> ENTROPY_CHAOS_EFFECT =
       MOB_EFFECTS.register(

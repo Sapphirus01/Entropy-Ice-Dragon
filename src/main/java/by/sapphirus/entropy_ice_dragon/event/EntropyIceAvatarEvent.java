@@ -21,7 +21,7 @@ import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 @Slf4j
 @EventBusSubscriber(modid = Entropy_ice_dragon.MODID)
 public class EntropyIceAvatarEvent {
-  @SubscribeEvent(priority = EventPriority.LOW)
+  @SubscribeEvent(priority = EventPriority.LOWEST)
   public static void onDamage(LivingDamageEvent.Pre event) {
     if (event.getEntity().level().isClientSide || EventUtil.entityEvenNotHasPlayer(event)) {
       return;
