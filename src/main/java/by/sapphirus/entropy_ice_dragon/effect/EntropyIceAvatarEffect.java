@@ -1,6 +1,5 @@
 package by.sapphirus.entropy_ice_dragon.effect;
 
-import by.sapphirus.entropy_ice_dragon.attachment.EIDAttachments;
 import by.sapphirus.entropy_ice_dragon.utils.EntityUtil;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -20,8 +19,7 @@ public class EntropyIceAvatarEffect extends MobEffect {
     }
 
     var player = EntityUtil.getPlayerFromLivingEntity(livingEntity);
-    int stacks = EntropyIceStackService.addStacks(player, 1);
-    player.setData(EIDAttachments.ENTROPY_ICE_AVATAR_ENTROPY_ICE_AMPLIFIER, stacks);
+    EntropyIceStackService.addStacks(player, 1);
     return true;
   }
 

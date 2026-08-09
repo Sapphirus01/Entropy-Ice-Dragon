@@ -12,7 +12,8 @@ import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 public class EntropyIceTenacityEvent {
   @SubscribeEvent(priority = EventPriority.HIGHEST)
   public static void onDamage(LivingDamageEvent.Pre event) {
-    if (event.getEntity() instanceof Player player
+    if (!event.getEntity().level().isClientSide
+        && event.getEntity() instanceof Player player
         && player.hasEffect(EIDEffects.ENTROPY_ICE_TENACITY_EFFECT)) {
       float originalDamage = event.getOriginalDamage();
       if (originalDamage <= 3 * player.getScale()) {
@@ -20,8 +21,6 @@ public class EntropyIceTenacityEvent {
       } else if (originalDamage > 3 * player.getScale()
           && originalDamage <= 9 * player.getScale()) {
         event.setNewDamage(3 * player.getScale());
-      } else {
-        event.setNewDamage(originalDamage);
       }
     }
   }

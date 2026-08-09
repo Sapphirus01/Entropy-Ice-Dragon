@@ -88,6 +88,7 @@ public class EntropyHud {
 
     // 渲染10个图标，每个图标代表2熵值
     for (int i = 0; i < 10; ++i) {
+      int visualSlot = 9 - i;
       // 计算当前图标代表的熵值范围
       int minEntropyForFull = (i * 2) + 2; // 需要这个值才能显示满图标
       int halfEntropy = (i * 2) + 1; // 显示半满图标的熵值
@@ -111,7 +112,8 @@ public class EntropyHud {
       }
 
       // 绘制图标
-      graphics.blit(texture, left - i * 8 - 9, top + offset, 9, 9, uOffset, 0, 9, 9, 27, 9);
+      graphics.blit(
+          texture, left - visualSlot * 8 - 9, top + offset, 9, 9, uOffset, 0, 9, 9, 27, 9);
     }
   }
 

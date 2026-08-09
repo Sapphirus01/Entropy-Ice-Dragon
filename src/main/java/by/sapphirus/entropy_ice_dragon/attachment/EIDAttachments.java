@@ -83,7 +83,7 @@ public class EIDAttachments {
   public static final Supplier<AttachmentType<Float>> ENTROPY_ICE_AVATAR_DAMAGE =
       ATTACHMENT_TYPES.register(
           "entropy_ice_avatar_damage",
-          () -> AttachmentType.builder(() -> 0f).serialize(Codec.FLOAT, value -> false).build());
+          () -> AttachmentType.builder(() -> 0f).serialize(Codec.FLOAT).build());
 
   // 造成伤害标记
   public static final Supplier<AttachmentType<Boolean>> ENTROPY_ICE_AVATAR_ONHURT =

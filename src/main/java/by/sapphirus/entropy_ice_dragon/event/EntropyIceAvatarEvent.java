@@ -12,6 +12,7 @@ import lombok.extern.slf4j.Slf4j;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
@@ -20,19 +21,22 @@ import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 @Slf4j
 @EventBusSubscriber(modid = Entropy_ice_dragon.MODID)
 public class EntropyIceAvatarEvent {
-  @SubscribeEvent
+  @SubscribeEvent(priority = EventPriority.LOW)
   public static void onDamage(LivingDamageEvent.Pre event) {
     if (event.getEntity().level().isClientSide || EventUtil.entityEvenNotHasPlayer(event)) {
       return;
     }
 
     var player = EventUtil.getPlayerFromEntityEvent(event);
-    // 存储原始伤害，并取消此次伤害
+    // 存储当前事件阶段仍待扣除的伤害，并取消此次伤害
     if (player.hasEffect(EIDEffects.ENTROPY_ICE_AVATAR_EFFECT)
         && !player.getData(EIDAttachments.ENTROPY_ICE_AVATAR_ONHURT)) {
-      float newDamage =
-          event.getOriginalDamage() + player.getData(EIDAttachments.ENTROPY_ICE_AVATAR_DAMAGE);
-      player.setData(EIDAttachments.ENTROPY_ICE_AVATAR_DAMAGE, newDamage);
+      float remainingDamage = event.getNewDamage();
+      if (remainingDamage > 0) {
+        float accumulatedDamage =
+            remainingDamage + player.getData(EIDAttachments.ENTROPY_ICE_AVATAR_DAMAGE);
+        player.setData(EIDAttachments.ENTROPY_ICE_AVATAR_DAMAGE, accumulatedDamage);
+      }
       event.setNewDamage(0);
     }
   }
