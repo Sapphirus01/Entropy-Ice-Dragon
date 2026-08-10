@@ -1,0 +1,7 @@
+{
+    "replace": true,
+    "values": [
+        "dragonsurvival:item_blacklist",
+        "dragonsurvival:fear"
+    ]
+}

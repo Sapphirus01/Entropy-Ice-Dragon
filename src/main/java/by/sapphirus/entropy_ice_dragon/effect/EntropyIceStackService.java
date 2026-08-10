@@ -48,7 +48,8 @@ public final class EntropyIceStackService {
               SHOW_PARTICLES,
               SHOW_ICON);
       if (entity.hasEffect(EIDEffects.ENTROPY_ICE_EFFECT)) {
-        // Keep the max-health modifier present until the replacement is ready, avoiding a health clamp.
+        // Keep the max-health modifier present until the replacement is ready, avoiding a health
+        // clamp.
         entity.forceAddEffect(updatedEffect, null);
       } else {
         entity.addEffect(updatedEffect);

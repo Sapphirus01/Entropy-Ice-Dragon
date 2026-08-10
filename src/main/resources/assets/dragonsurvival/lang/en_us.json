@@ -1,7 +1,7 @@
 {
- "dragon_species.dragonsurvival.entropy_ice_dragon": "Test Cave Dragon",
-  "dragon_species.dragonsurvival.entropy_ice_dragon.altar.desc": "§7■ §6Test Cave Dragon§r§7 are fragile but ferocious §fcreatures§r§7.",
-  "dragon_species.dragonsurvival.entropy_ice_dragon.banner.desc": "§7■ §6Test Dragon§r§7 are fragile but ferocious §fcreatures§r§7.",
+ "dragon_species.dragonsurvival.entropy_ice_dragon": "Entropy Ice Dragon",
+  "dragon_species.dragonsurvival.entropy_ice_dragon.altar.desc": "§7■ §6Entropy Ice Dragon§r§7 shapes deep ice and §fentropy§r§7 to influence the flow of time.",
+  "dragon_species.dragonsurvival.entropy_ice_dragon.banner.desc": "§7■ §6Entropy Ice Dragon§r§7 shapes deep ice and §fentropy§r§7 to influence the flow of time.",
   "skin_part.dragonsurvival.entropy_ice_dragon.none": "",
   "skin_part.dragonsurvival.entropy_ice_dragon.all_extra_1": "Crown",
   "skin_part.dragonsurvival.entropy_ice_dragon.all_extra_10": "Warden Paws",

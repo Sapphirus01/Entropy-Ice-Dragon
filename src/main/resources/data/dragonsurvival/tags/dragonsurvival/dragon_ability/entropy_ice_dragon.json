@@ -1,4 +1,5 @@
 {
+    "replace": true,
     "values": [
         "dragonsurvival:entropy_order_missile",
         "dragonsurvival:entropy_reverse_scale",
