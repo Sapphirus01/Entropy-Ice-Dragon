@@ -5,23 +5,36 @@ import java.util.Optional;
 import java.util.UUID;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Display;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3f;
 
 public class OrbitingEntropyOrderMissileItemDisplayEntity extends Display.ItemDisplay {
-  // 1. Entity Data字段
-  private static final EntityDataAccessor<Optional<UUID>> DATA_TARGET_PLAYER_UUID =
+  private static final String TARGET_OWNER_UUID_TAG = "TargetOwnerUuid";
+  private static final String TARGET_PROJECTILE_UUID_TAG = "TargetProjectileUuid";
+  private static final String ORBIT_SPEED_TAG = "OrbitSpeed";
+  private static final String ORBIT_TIME_TAG = "OrbitTime";
+  private static final String AXIS_X_TAG = "AxisX";
+  private static final String AXIS_Y_TAG = "AxisY";
+  private static final String AXIS_Z_TAG = "AxisZ";
+  private static final String OFFSET_X_TAG = "OffsetX";
+  private static final String OFFSET_Y_TAG = "OffsetY";
+  private static final String OFFSET_Z_TAG = "OffsetZ";
+  private static final String SERVER_AGE_TAG = "ServerAge";
+  private static final String MISSING_TARGET_TICKS_TAG = "MissingTargetTicks";
+
+  private static final EntityDataAccessor<Optional<UUID>> DATA_TARGET_OWNER_UUID =
       SynchedEntityData.defineId(
           OrbitingEntropyOrderMissileItemDisplayEntity.class, EntityDataSerializers.OPTIONAL_UUID);
   private static final EntityDataAccessor<Optional<UUID>> DATA_TARGET_PROJECTILE_UUID =
@@ -40,25 +53,25 @@ public class OrbitingEntropyOrderMissileItemDisplayEntity extends Display.ItemDi
       SynchedEntityData.defineId(
           OrbitingEntropyOrderMissileItemDisplayEntity.class, EntityDataSerializers.VECTOR3);
 
-  // 固定参数
-  private UUID targetPlayerUUID;
-  private UUID targetProjectileUUID;
-  private Vec3 axis;
-  private Vec3 startOffset;
-  private double speed;
-  private double time;
-
-  // 客户端独立计算用的变量
-  private int clientAddParticleTimer = 0;
   private static final int ADD_PARTICLE_INTERVAL = 2;
-  private float clientAngle = 0;
-  private double radius = 2;
-  private final double RADIUS = 2;
+  private static final int DISTANCE_CHECK_INTERVAL = 10;
+  private static final int MISSING_TARGET_GRACE_TICKS = 40;
+  private static final int MAX_LIFETIME_TICKS = 400;
+  private static final double SEARCH_DISTANCE = 160.0;
+  private static final double INITIAL_RADIUS = 2.0;
 
-  // 服务端距离检查相关
-  private int serverDistanceCheckTimer = 0;
-  private static final int DISTANCE_CHECK_INTERVAL = 20; // 每20tick检查一次距离
-  private static final double MAX_DISTANCE = 120; // 最大允许距离，超过则重置
+  private UUID targetOwnerUuid;
+  private UUID targetProjectileUuid;
+  private Vec3 axis = new Vec3(0.0, 1.0, 0.0);
+  private Vec3 startOffset = new Vec3(1.0, 0.0, 0.0);
+  private double speed = 0.1;
+  private double time = 20.0;
+  private int serverAge;
+  private int missingTargetTicks;
+  private int serverDistanceCheckTimer;
+  private int clientAddParticleTimer;
+  private float clientAngle;
+  private double radius = INITIAL_RADIUS;
 
   public OrbitingEntropyOrderMissileItemDisplayEntity(EntityType<?> entityType, Level level) {
     super(entityType, level);
@@ -68,78 +81,119 @@ public class OrbitingEntropyOrderMissileItemDisplayEntity extends Display.ItemDi
   @Override
   protected void defineSynchedData(SynchedEntityData.@NotNull Builder builder) {
     super.defineSynchedData(builder);
-    builder.define(DATA_TARGET_PLAYER_UUID, Optional.empty());
+    builder.define(DATA_TARGET_OWNER_UUID, Optional.empty());
     builder.define(DATA_TARGET_PROJECTILE_UUID, Optional.empty());
-    builder.define(DATA_SPEED, 0.1f);
-    builder.define(DATA_TIME, 20f);
-    builder.define(DATA_AXIS, new Vector3f(0, 1, 0));
-    builder.define(DATA_START_OFFSET, new Vector3f(1, 0, 0));
+    builder.define(DATA_SPEED, 0.1F);
+    builder.define(DATA_TIME, 20.0F);
+    builder.define(DATA_AXIS, new Vector3f(0.0F, 1.0F, 0.0F));
+    builder.define(DATA_START_OFFSET, new Vector3f(1.0F, 0.0F, 0.0F));
+  }
+
+  @Override
+  public void onAddedToLevel() {
+    super.onAddedToLevel();
+    if (!this.level().isClientSide && this.targetProjectileUuid != null) {
+      OrbitingEntropyOrderMissileItemDisplayManager.getInstance()
+          .registerDisplay(this.targetProjectileUuid, this);
+    }
   }
 
   @Override
   public void tick() {
     super.tick();
     this.setNoGravity(true);
-
-    if (level().isClientSide) {
+    if (this.level().isClientSide) {
       tickClient();
     } else {
       tickServer();
     }
   }
 
-  // 客户端tick逻辑 - 完全自主计算位置
-  private void tickClient() {
-    Optional<UUID> targetPlayerUUID = this.entityData.get(DATA_TARGET_PLAYER_UUID);
-    if (targetPlayerUUID.isEmpty()) {
-      return;
+  @Override
+  public void addAdditionalSaveData(@NotNull CompoundTag tag) {
+    super.addAdditionalSaveData(tag);
+    if (this.targetOwnerUuid != null) {
+      tag.putUUID(TARGET_OWNER_UUID_TAG, this.targetOwnerUuid);
     }
-
-    Player targetPlayer = level().getPlayerByUUID(targetPlayerUUID.get());
-    if (targetPlayer == null || !targetPlayer.isAlive()) {
-      return;
+    if (this.targetProjectileUuid != null) {
+      tag.putUUID(TARGET_PROJECTILE_UUID_TAG, this.targetProjectileUuid);
     }
+    tag.putDouble(ORBIT_SPEED_TAG, this.speed);
+    tag.putDouble(ORBIT_TIME_TAG, Math.max(1.0, this.time));
+    tag.putDouble(AXIS_X_TAG, this.axis.x);
+    tag.putDouble(AXIS_Y_TAG, this.axis.y);
+    tag.putDouble(AXIS_Z_TAG, this.axis.z);
+    tag.putDouble(OFFSET_X_TAG, this.startOffset.x);
+    tag.putDouble(OFFSET_Y_TAG, this.startOffset.y);
+    tag.putDouble(OFFSET_Z_TAG, this.startOffset.z);
+    tag.putInt(SERVER_AGE_TAG, Math.max(0, this.serverAge));
+    tag.putInt(MISSING_TARGET_TICKS_TAG, Math.max(0, this.missingTargetTicks));
+  }
 
-    AABB area = targetPlayer.getBoundingBox().inflate(80);
-    Optional<UUID> targetProjectileUUID = this.entityData.get(DATA_TARGET_PROJECTILE_UUID);
-    List<Entity> entityList =
-        targetPlayer
-            .level()
-            .getEntities(
-                targetPlayer,
-                area,
-                entity -> entity.getUUID().equals(targetProjectileUUID.get())); // 只保留活的实体
-
-    if (entityList.isEmpty()) {
-      return;
-    }
-
-    float time = this.entityData.get(DATA_TIME);
-    this.radius -= this.RADIUS / time;
-    float speed = this.entityData.get(DATA_SPEED);
-
-    Vector3f axisVector3f = this.entityData.get(DATA_AXIS);
-    Vector3f startOffsetVector3f = this.entityData.get(DATA_START_OFFSET);
-    Vec3 axis = new Vec3(axisVector3f.x, axisVector3f.y, axisVector3f.z);
-    Vec3 startOffset =
-        new Vec3(startOffsetVector3f.x, startOffsetVector3f.y, startOffsetVector3f.z);
-
-    // 更新角度
-    this.clientAngle += speed;
-    if (this.clientAngle > Math.PI * 2) {
-      this.clientAngle -= (float) (Math.PI * 2);
-    }
-
-    // 计算位置
-    Vec3 center = entityList.getFirst().position();
-    Vec3 direction = rotateAroundAxis(startOffset, axis, this.clientAngle);
-    Vec3 newPos =
+  @Override
+  public void readAdditionalSaveData(@NotNull CompoundTag tag) {
+    super.readAdditionalSaveData(tag);
+    this.targetOwnerUuid =
+        tag.hasUUID(TARGET_OWNER_UUID_TAG) ? tag.getUUID(TARGET_OWNER_UUID_TAG) : null;
+    this.targetProjectileUuid =
+        tag.hasUUID(TARGET_PROJECTILE_UUID_TAG) ? tag.getUUID(TARGET_PROJECTILE_UUID_TAG) : null;
+    this.speed = finiteOrDefault(tag.getDouble(ORBIT_SPEED_TAG), 0.1);
+    this.time = Math.max(1.0, finiteOrDefault(tag.getDouble(ORBIT_TIME_TAG), 20.0));
+    this.axis =
         new Vec3(
-            center.x + direction.x * this.radius,
-            center.y + direction.y * this.radius,
-            center.z + direction.z * this.radius);
+            finiteOrDefault(tag.getDouble(AXIS_X_TAG), 0.0),
+            finiteOrDefault(tag.getDouble(AXIS_Y_TAG), 1.0),
+            finiteOrDefault(tag.getDouble(AXIS_Z_TAG), 0.0));
+    this.startOffset =
+        new Vec3(
+            finiteOrDefault(tag.getDouble(OFFSET_X_TAG), 1.0),
+            finiteOrDefault(tag.getDouble(OFFSET_Y_TAG), 0.0),
+            finiteOrDefault(tag.getDouble(OFFSET_Z_TAG), 0.0));
+    this.serverAge = Math.max(0, tag.getInt(SERVER_AGE_TAG));
+    this.missingTargetTicks = Math.max(0, tag.getInt(MISSING_TARGET_TICKS_TAG));
+    syncParametersToClient();
+  }
 
-    // 添加粒子效果(2tick添加一次，防止粒子效果过多)
+  @Override
+  public void remove(@NotNull RemovalReason reason) {
+    if (!this.level().isClientSide && this.targetProjectileUuid != null) {
+      OrbitingEntropyOrderMissileItemDisplayManager.getInstance()
+          .unregisterDisplay(this.targetProjectileUuid, this);
+    }
+    super.remove(reason);
+  }
+
+  private void tickClient() {
+    UUID projectileUuid = this.entityData.get(DATA_TARGET_PROJECTILE_UUID).orElse(null);
+    if (projectileUuid == null) {
+      return;
+    }
+
+    List<EntropyOrderMissileEntity> projectiles =
+        this.level()
+            .getEntitiesOfClass(
+                EntropyOrderMissileEntity.class,
+                this.getBoundingBox().inflate(SEARCH_DISTANCE),
+                projectile -> projectile.getUUID().equals(projectileUuid));
+    if (projectiles.isEmpty()) {
+      return;
+    }
+
+    float safeTime = Math.max(1.0F, this.entityData.get(DATA_TIME));
+    this.radius = Math.max(0.0, this.radius - INITIAL_RADIUS / safeTime);
+    this.clientAngle += this.entityData.get(DATA_SPEED);
+    if (this.clientAngle > Math.PI * 2.0) {
+      this.clientAngle -= (float) (Math.PI * 2.0);
+    }
+
+    Vector3f axisVector = this.entityData.get(DATA_AXIS);
+    Vector3f offsetVector = this.entityData.get(DATA_START_OFFSET);
+    Vec3 syncedAxis = new Vec3(axisVector.x, axisVector.y, axisVector.z);
+    Vec3 syncedOffset = new Vec3(offsetVector.x, offsetVector.y, offsetVector.z);
+    Vec3 center = projectiles.getFirst().position();
+    Vec3 direction = rotateAroundAxis(syncedOffset, syncedAxis, this.clientAngle);
+    Vec3 newPos = center.add(direction.scale(this.radius));
+
     this.clientAddParticleTimer++;
     if (this.clientAddParticleTimer >= ADD_PARTICLE_INTERVAL) {
       this.clientAddParticleTimer = 0;
@@ -147,54 +201,59 @@ public class OrbitingEntropyOrderMissileItemDisplayEntity extends Display.ItemDi
           .addParticle(ParticleTypes.DRAGON_BREATH, this.getX(), this.getY(), this.getZ(), 0, 0, 0);
     }
 
-    // 客户端设置位置
-    this.setPos(newPos.x, newPos.y, newPos.z);
+    this.setPos(newPos);
     this.lookAt(EntityAnchorArgument.Anchor.EYES, center);
   }
 
-  // 服务端tick逻辑 - 只检查距离，不计算位置
   private void tickServer() {
-    if (this.targetPlayerUUID == null) {
-      return;
-    }
-
-    Player targetPlayer = level().getPlayerByUUID(this.targetPlayerUUID);
-    if (targetPlayer == null || !targetPlayer.isAlive()) {
+    this.serverAge++;
+    if (this.serverAge > MAX_LIFETIME_TICKS
+        || this.targetOwnerUuid == null
+        || this.targetProjectileUuid == null
+        || !(this.level() instanceof ServerLevel serverLevel)) {
       this.discard();
       return;
     }
 
-    // 定期检查距离
     this.serverDistanceCheckTimer++;
-    if (this.serverDistanceCheckTimer >= DISTANCE_CHECK_INTERVAL) {
-      this.serverDistanceCheckTimer = 0;
-      checkAndResetPosition(targetPlayer);
+    if (this.serverDistanceCheckTimer < DISTANCE_CHECK_INTERVAL) {
+      return;
     }
+    this.serverDistanceCheckTimer = 0;
+
+    Entity owner = serverLevel.getEntity(this.targetOwnerUuid);
+    Entity projectile = serverLevel.getEntity(this.targetProjectileUuid);
+    boolean ownerValid = owner instanceof LivingEntity livingOwner && livingOwner.isAlive();
+    boolean projectileValid =
+        projectile instanceof EntropyOrderMissileEntity && projectile.isAlive();
+    if (!ownerValid || !projectileValid) {
+      this.missingTargetTicks += DISTANCE_CHECK_INTERVAL;
+      if (this.missingTargetTicks >= MISSING_TARGET_GRACE_TICKS) {
+        this.discard();
+      }
+      return;
+    }
+
+    this.missingTargetTicks = 0;
+    this.setPos(projectile.position());
   }
 
-  // 检查距离，如果太远则重置位置到玩家下方50格
-  private void checkAndResetPosition(Player targetPlayer) {
-    double distance = this.distanceTo(targetPlayer);
-
-    if (distance > MAX_DISTANCE) {
-      // 实体离玩家太远，重置到玩家下方50格
-      Vec3 resetPos = targetPlayer.position().add(0, -40, 0);
-      this.setPosRaw(resetPos.x, resetPos.y, resetPos.z);
-    }
-  }
-
-  public void setTargetPlayer(Player player) {
-    this.targetPlayerUUID = player.getUUID();
-    if (!level().isClientSide) {
-      this.entityData.set(DATA_TARGET_PLAYER_UUID, Optional.of(player.getUUID()));
+  public void setTargetOwner(LivingEntity owner) {
+    this.targetOwnerUuid = owner.getUUID();
+    if (!this.level().isClientSide) {
+      this.entityData.set(DATA_TARGET_OWNER_UUID, Optional.of(this.targetOwnerUuid));
     }
   }
 
   public void setTargetProjectile(UUID uuid) {
-    this.targetProjectileUUID = uuid;
-    if (!level().isClientSide) {
+    this.targetProjectileUuid = uuid;
+    if (!this.level().isClientSide) {
       this.entityData.set(DATA_TARGET_PROJECTILE_UUID, Optional.of(uuid));
     }
+  }
+
+  public boolean targetsProjectile(UUID uuid) {
+    return uuid != null && uuid.equals(this.targetProjectileUuid);
   }
 
   public void setDisplayItem(ItemStack itemStack) {
@@ -202,22 +261,31 @@ public class OrbitingEntropyOrderMissileItemDisplayEntity extends Display.ItemDi
   }
 
   public void setOrbit(Vec3 axis, double speed, double startAngle, double time) {
-    this.axis = axis;
-    if (Math.abs(axis.y) < 0.999) {
-      this.startOffset = rotateAroundAxis(axis.cross(new Vec3(0, 1, 0)), axis, startAngle);
+    Vec3 safeAxis = axis.lengthSqr() > 1.0E-7 ? axis.normalize() : new Vec3(0.0, 1.0, 0.0);
+    this.axis = safeAxis;
+    if (Math.abs(safeAxis.y) < 0.999) {
+      this.startOffset =
+          rotateAroundAxis(safeAxis.cross(new Vec3(0.0, 1.0, 0.0)), safeAxis, startAngle);
     } else {
-      this.startOffset = rotateAroundAxis(axis.cross(new Vec3(1, 0, 0)), axis, startAngle);
+      this.startOffset =
+          rotateAroundAxis(safeAxis.cross(new Vec3(1.0, 0.0, 0.0)), safeAxis, startAngle);
     }
-    this.speed = speed;
-    this.time = time;
-    if (!level().isClientSide) {
+    this.speed = finiteOrDefault(speed, 0.1);
+    this.time = Math.max(1.0, finiteOrDefault(time, 20.0));
+    if (!this.level().isClientSide) {
       syncParametersToClient();
     }
   }
 
   private void syncParametersToClient() {
+    if (this.targetOwnerUuid != null) {
+      this.entityData.set(DATA_TARGET_OWNER_UUID, Optional.of(this.targetOwnerUuid));
+    }
+    if (this.targetProjectileUuid != null) {
+      this.entityData.set(DATA_TARGET_PROJECTILE_UUID, Optional.of(this.targetProjectileUuid));
+    }
     this.entityData.set(DATA_SPEED, (float) this.speed);
-    this.entityData.set(DATA_TIME, (float) this.time);
+    this.entityData.set(DATA_TIME, (float) Math.max(1.0, this.time));
     this.entityData.set(
         DATA_AXIS, new Vector3f((float) this.axis.x, (float) this.axis.y, (float) this.axis.z));
     this.entityData.set(
@@ -226,12 +294,13 @@ public class OrbitingEntropyOrderMissileItemDisplayEntity extends Display.ItemDi
             (float) this.startOffset.x, (float) this.startOffset.y, (float) this.startOffset.z));
   }
 
-  private Vec3 rotateAroundAxis(Vec3 v, Vec3 axis, double angle) {
+  private static Vec3 rotateAroundAxis(Vec3 vector, Vec3 axis, double angle) {
     double cos = Math.cos(angle);
     double sin = Math.sin(angle);
+    return vector.scale(cos).add(axis.cross(vector).scale(sin));
+  }
 
-    Vec3 cross = axis.cross(v);
-
-    return v.scale(cos).add(cross.scale(sin));
+  private static double finiteOrDefault(double value, double fallback) {
+    return Double.isFinite(value) ? value : fallback;
   }
 }

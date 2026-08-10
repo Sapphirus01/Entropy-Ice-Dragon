@@ -10,6 +10,7 @@ import java.util.Optional;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
@@ -37,10 +38,6 @@ public class EffectRemoveOrExpireEvent {
     if (livingEntity.level().isClientSide) {
       return;
     }
-    // 移除“时停”时执行
-    if (mobEffectInstance.getEffect().value() instanceof TimeStopEffect) {
-      TimeStopEffect.onEffectRemoveOrExpired(livingEntity);
-    }
     // 移除“熵冰鳞”时执行
     if (mobEffectInstance.getEffect().value() instanceof EntropyIceScaleEffect entropyIceScaleEffect
         && livingEntity instanceof Player player) {
@@ -63,6 +60,25 @@ public class EffectRemoveOrExpireEvent {
         && livingEntity instanceof Player player) {
       OrbitingMirrorImageItemDisplayManager.getInstance().destroyAllForPlayer(player.getUUID());
       player.removeData(EIDAttachments.ENTROPY_ICE_TIMELINE_ENTROPY_ICE_AMPLIFIER);
+    }
+  }
+
+  @SubscribeEvent(priority = EventPriority.LOWEST)
+  public static void cleanupExpiredTimeStop(MobEffectEvent.Expired event) {
+    cleanupTimeStop(event.getEntity(), event.getEffectInstance());
+  }
+
+  @SubscribeEvent(priority = EventPriority.LOWEST)
+  public static void cleanupRemovedTimeStop(MobEffectEvent.Remove event) {
+    cleanupTimeStop(event.getEntity(), event.getEffectInstance());
+  }
+
+  private static void cleanupTimeStop(
+      LivingEntity livingEntity, MobEffectInstance mobEffectInstance) {
+    if (!livingEntity.level().isClientSide
+        && mobEffectInstance != null
+        && mobEffectInstance.getEffect().value() instanceof TimeStopEffect) {
+      TimeStopEffect.onEffectRemoveOrExpired(livingEntity);
     }
   }
 }

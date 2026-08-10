@@ -1,17 +1,14 @@
 package by.sapphirus.entropy_ice_dragon.effect;
 
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
-import net.minecraft.ChatFormatting;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.scores.PlayerTeam;
-import net.minecraft.world.scores.Scoreboard;
 import org.jetbrains.annotations.NotNull;
 
 // TimeStop类 - 自定义的"时停"状态效果
@@ -66,73 +63,18 @@ public class TimeStopEffect extends MobEffect {
    */
   @Override
   public boolean applyEffectTick(@NotNull LivingEntity livingEntity, int amplifier) {
+    if (livingEntity.level().isClientSide) {
+      return true;
+    }
 
-    // === 停止AI ===
+    TimeStopService.ensureManaged(livingEntity);
     if (livingEntity instanceof Mob mob) {
-      // 阻止跳跃
       mob.setJumping(false);
-
-      // 设置无重力
-      mob.setNoGravity(false);
-
-      // 立即停止所有垂直运动
-      Vec3 motion = mob.getDeltaMovement();
-      mob.setDeltaMovement(Vec3.ZERO);
-
-      mob.setXRot(livingEntity.xRotO);
-      mob.setYRot(livingEntity.yRotO);
-      // 禁用AI（停止自主移动、攻击等）
       mob.setNoAi(true);
-
-      // 强制停止当前所有动作
-      mob.setAggressive(false); // 停止攻击状态
-      mob.setTarget(null); // 清除攻击目标
-
-      // 对于可驯服动物，防止被驯服
-      if (mob instanceof TamableAnimal tamable) {
-        tamable.setOrderedToSit(false); // 防止坐下状态
-      }
-
-      // 停止使用物品（如果有）
-      mob.stopUsingItem();
+      mob.setNoGravity(true);
+      mob.setDeltaMovement(Vec3.ZERO);
     }
-
-    /* // 取消攻击和使用物品
-    if (livingEntity instanceof Player player) {
-      player.swingTime = 0; // 重置攻击冷却
-      player.stopUsingItem(); // 停止使用物品
-
-      // player.setXRot(0);
-      // player.setYRot(0);  // 锁定旋转
-
-      player.setPos(player.getX(), player.getY(), player.getZ()); // 锁定位置
-    } */
-
-    // === 核心：设置彩色发光 ===
-    // 确保只在服务端执行，避免重复操作和同步问题
-    if (!livingEntity.level().isClientSide()) {
-      // 获取世界的主计分板
-      Scoreboard scoreboard = livingEntity.level().getScoreboard();
-      // 为你的效果创建一个唯一的队伍名称（避免与其他模组冲突）
-      String teamName = "eid_time_stop_glow"; // 例如用你的modid做前缀
-
-      // 获取或创建队伍
-      PlayerTeam glowTeam = scoreboard.getPlayerTeam(teamName);
-      if (glowTeam == null) {
-        glowTeam = scoreboard.addPlayerTeam(teamName);
-        // 设置队伍颜色，例如：AQUA（青色）
-        glowTeam.setColor(ChatFormatting.AQUA);
-      }
-
-      // 将实体加入队伍
-      scoreboard.addPlayerToTeam(livingEntity.getScoreboardName(), glowTeam);
-
-      // 启用发光效果
-      livingEntity.setGlowingTag(true);
-    }
-
-    // 如果没有水平碰撞，调用父类的默认处理逻辑
-    return super.applyEffectTick(livingEntity, amplifier);
+    return true;
   }
 
   // 判断是否在当前游戏刻应用效果
@@ -146,15 +88,20 @@ public class TimeStopEffect extends MobEffect {
   }
 
   @Override
-  public void onEffectStarted(@NotNull LivingEntity livingEntity, int amplifier) {}
+  public void onEffectStarted(@NotNull LivingEntity livingEntity, int amplifier) {
+    TimeStopService.ensureManaged(livingEntity);
+  }
+
+  @Override
+  public void onMobRemoved(
+      @NotNull LivingEntity livingEntity,
+      int amplifier,
+      @NotNull Entity.RemovalReason removalReason) {
+    TimeStopService.cleanup(livingEntity);
+  }
 
   // “时停”效果结束
   public static void onEffectRemoveOrExpired(LivingEntity livingEntity) {
-    if (livingEntity instanceof Mob mob) {
-      mob.setNoGravity(false);
-      mob.setNoAi(false);
-    }
-
-    livingEntity.setGlowingTag(false);
+    TimeStopService.cleanup(livingEntity);
   }
 }

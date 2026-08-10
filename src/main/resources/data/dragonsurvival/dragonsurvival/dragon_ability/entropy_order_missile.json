@@ -20,7 +20,7 @@
                         },
                         {
                             "effect_type": "dragonsurvival:run_function",
-                            "function": "entropy_ice_dragon:dragon_ability/entropy-order_missile/entropy"
+                            "function": "entropy_ice_dragon:dragon_ability/entropy_order_missile/entropy"
                         }
                     ],
                     "targeting_mode": "all"

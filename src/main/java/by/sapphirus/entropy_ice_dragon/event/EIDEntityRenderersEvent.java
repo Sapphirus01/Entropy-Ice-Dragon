@@ -13,6 +13,9 @@ public class EIDEntityRenderersEvent {
   // 注册渲染器（不是注册图层定义）
   @SubscribeEvent
   public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+    event.registerEntityRenderer(EIDEntities.ENTROPY_ICICLE.get(), EntropyIcicleRenderer::new);
+    event.registerEntityRenderer(
+        EIDEntities.ENTROPY_ORDER_MISSILE.get(), EntropyOrderMissileRenderer::new);
     event.registerEntityRenderer(
         EIDEntities.ORBITING_ENTROPY_ICICLE_ITEM_DISPLAY.get(),
         OrbitingEntropyIcicleItemDisplayRenderer::new);
@@ -32,7 +35,5 @@ public class EIDEntityRenderersEvent {
   public static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
     event.registerLayerDefinition(
         EntropyIcicleModel.LAYER_LOCATION, EntropyIcicleModel::createBodyLayer);
-    event.registerLayerDefinition(
-        EntropyOrderMissileModel.LAYER_LOCATION, EntropyOrderMissileModel::createBodyLayer);
   }
 }

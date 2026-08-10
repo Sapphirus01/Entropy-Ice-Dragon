@@ -21,8 +21,6 @@ public class ItemDisplayEntityManageEvent {
     Player player = event.getEntity();
     OrbitingEntropyIcicleItemDisplayManager.getInstance().destroyAllForPlayer(player.getUUID());
     OrbitingEntropyIceScaleItemDisplayManager.getInstance().destroyAllForPlayer(player.getUUID());
-    OrbitingEntropyOrderMissileItemDisplayManager.getInstance()
-        .destroyAllForPlayer(player.getUUID());
     OrbitingMirrorImageItemDisplayManager.getInstance().destroyAllForPlayer(player.getUUID());
   }
 

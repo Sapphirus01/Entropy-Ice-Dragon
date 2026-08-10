@@ -57,6 +57,18 @@ public final class EntropyAttachmentHandler {
     return EntropyRange.NORMAL;
   }
 
+  /** Classifies the fixed entropy bands used by the entropy-order missile. */
+  public static EntropyRange classifyMissileRange(double entropy) {
+    double clampedEntropy = clamp(entropy);
+    if (clampedEntropy < LOW_ENTROPY_LIMIT) {
+      return EntropyRange.LOW;
+    }
+    if (clampedEntropy < BASE_CORE_THRESHOLD) {
+      return EntropyRange.NORMAL;
+    }
+    return EntropyRange.ABOVE_CORE;
+  }
+
   public static boolean isBelow(Player player, double value) {
     return getEntropy(player) < value;
   }

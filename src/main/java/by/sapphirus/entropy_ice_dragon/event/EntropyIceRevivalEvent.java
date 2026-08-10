@@ -4,6 +4,7 @@ import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.attachment.EIDAttachments;
 import by.sapphirus.entropy_ice_dragon.attachment.EntropyAttachmentHandler;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
+import by.sapphirus.entropy_ice_dragon.effect.TimeStopService;
 import by.sapphirus.entropy_ice_dragon.utils.PlayerUtil;
 import java.util.List;
 import net.minecraft.network.protocol.game.ClientboundEntityEventPacket;
@@ -38,8 +39,11 @@ public class EntropyIceRevivalEvent {
           player.level().getEntities(player, area, entity -> entity instanceof LivingEntity);
       for (Entity entity : entityList) {
         if (entity instanceof LivingEntity livingEntity) {
-          livingEntity.addEffect(
-              new MobEffectInstance(EIDEffects.TIME_STOP_EFFECT, (int) player.getScale() * 40, 0));
+          TimeStopService.apply(
+              livingEntity,
+              (int) player.getScale() * 40,
+              1,
+              EntropyAttachmentHandler.EntropyRange.LOW);
         }
       }
 

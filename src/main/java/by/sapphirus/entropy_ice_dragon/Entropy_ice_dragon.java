@@ -5,14 +5,12 @@ import by.sapphirus.entropy_ice_dragon.attribute.EIDAttributes;
 import by.sapphirus.entropy_ice_dragon.client.particle.FadeInSnowflakeParticle;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
 import by.sapphirus.entropy_ice_dragon.entity.EIDEntities;
-import by.sapphirus.entropy_ice_dragon.entity.client.EntropyIcicleRenderer;
 import by.sapphirus.entropy_ice_dragon.item.EIDCreativeModeTabs;
 import by.sapphirus.entropy_ice_dragon.item.EIDItems;
 import by.sapphirus.entropy_ice_dragon.network.LeftClickEmptyPayload;
 import by.sapphirus.entropy_ice_dragon.particle.EIDParticles;
 import by.sapphirus.entropy_ice_dragon.sound.EIDSounds;
 import com.mojang.logging.LogUtils;
-import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -25,7 +23,6 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.common.NeoForge;
@@ -187,11 +184,6 @@ public class Entropy_ice_dragon {
   // annotated with @SubscribeEvent
   @EventBusSubscriber(modid = MODID, value = Dist.CLIENT)
   public static class ClientModEvents {
-    @SubscribeEvent
-    public static void onClientSetup(FMLClientSetupEvent event) {
-      EntityRenderers.register(EIDEntities.ENTROPY_ICICLE.get(), EntropyIcicleRenderer::new);
-    }
-
     @SubscribeEvent
     public static void registerParticleProviders(RegisterParticleProvidersEvent event) {
       // 注册粒子对应的工厂（Provider）

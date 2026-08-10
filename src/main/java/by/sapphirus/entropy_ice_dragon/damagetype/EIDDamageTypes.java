@@ -14,4 +14,9 @@ public class EIDDamageTypes {
   // “熵冰风暴”伤害类型
   public static final ResourceKey<DamageType> ENTROPY_ICE_STORM =
       ResourceKey.create(Registries.DAMAGE_TYPE, Entropy_ice_dragon.addonId("entropy_ice_storm"));
+
+  // “熵序冰弹”伤害类型
+  public static final ResourceKey<DamageType> ENTROPY_ORDER_MISSILE =
+      ResourceKey.create(
+          Registries.DAMAGE_TYPE, Entropy_ice_dragon.addonId("entropy_order_missile"));
 }

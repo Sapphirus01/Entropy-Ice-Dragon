@@ -2,33 +2,35 @@ package by.sapphirus.entropy_ice_dragon.entity.custom;
 
 import by.sapphirus.entropy_ice_dragon.entity.EIDEntities;
 import java.util.ArrayList;
-import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 public class OrbitingEntropyOrderMissileItemDisplayManager {
   private static final OrbitingEntropyOrderMissileItemDisplayManager INSTANCE =
       new OrbitingEntropyOrderMissileItemDisplayManager();
+  private static final double CLEANUP_SEARCH_RADIUS = 160.0;
+
+  private final Map<UUID, Set<OrbitingEntropyOrderMissileItemDisplayEntity>> activeDisplays =
+      new ConcurrentHashMap<>();
+
+  private OrbitingEntropyOrderMissileItemDisplayManager() {}
 
   public static OrbitingEntropyOrderMissileItemDisplayManager getInstance() {
     return INSTANCE;
   }
 
-  private final Map<UUID, List<OrbitingEntropyOrderMissileItemDisplayEntity>> activeDisplays =
-      new ConcurrentHashMap<>();
-
-  private OrbitingEntropyOrderMissileItemDisplayManager() {}
-
   public OrbitingEntropyOrderMissileItemDisplayEntity createOrbitingItem(
-      Player player,
+      LivingEntity owner,
+      EntropyOrderMissileEntity projectile,
       ServerLevel level,
       ItemStack itemStack,
-      UUID uuid,
       double speed,
       double startAngle,
       double time) {
@@ -37,33 +39,44 @@ public class OrbitingEntropyOrderMissileItemDisplayManager {
             EIDEntities.ORBITING_ENTROPY_ORDER_MISSILE_ITEM_DISPLAY.get(), level);
 
     display.setDisplayItem(itemStack);
-    display.setTargetPlayer(player);
-    display.setTargetProjectile(uuid);
-    display.setOrbit(player.getLookAngle(), speed, startAngle, time);
-
-    // 设置一个初始位置（服务端可能需要）
-    Vec3 startPos = player.position().add(0, -40, 0);
-    display.setPos(startPos);
-
+    display.setTargetOwner(owner);
+    display.setTargetProjectile(projectile.getUUID());
+    display.setOrbit(owner.getLookAngle(), speed, startAngle, Math.max(1.0, time));
+    display.setPos(projectile.position());
     level.addFreshEntity(display);
-    registerDisplays(player.getUUID(), display);
-
+    registerDisplay(projectile.getUUID(), display);
     return display;
   }
 
-  public void destroyAllForPlayer(UUID playerUUID) {
-    List<OrbitingEntropyOrderMissileItemDisplayEntity> displays = activeDisplays.remove(playerUUID);
-    if (displays != null) {
-      displays.forEach(OrbitingEntropyOrderMissileItemDisplayEntity::discard);
+  public void destroyForProjectile(ServerLevel level, UUID projectileUuid, Vec3 center) {
+    Set<OrbitingEntropyOrderMissileItemDisplayEntity> mapped =
+        this.activeDisplays.remove(projectileUuid);
+    if (mapped != null) {
+      new ArrayList<>(mapped).forEach(OrbitingEntropyOrderMissileItemDisplayEntity::discard);
     }
+
+    AABB searchArea = new AABB(center, center).inflate(CLEANUP_SEARCH_RADIUS);
+    level
+        .getEntitiesOfClass(
+            OrbitingEntropyOrderMissileItemDisplayEntity.class,
+            searchArea,
+            display -> !display.isRemoved() && display.targetsProjectile(projectileUuid))
+        .forEach(OrbitingEntropyOrderMissileItemDisplayEntity::discard);
   }
 
-  public List<OrbitingEntropyOrderMissileItemDisplayEntity> getDisplaysForPlayer(UUID playerUUID) {
-    return activeDisplays.getOrDefault(playerUUID, new ArrayList<>());
+  void registerDisplay(UUID projectileUuid, OrbitingEntropyOrderMissileItemDisplayEntity display) {
+    this.activeDisplays
+        .computeIfAbsent(projectileUuid, ignored -> ConcurrentHashMap.newKeySet())
+        .add(display);
   }
 
-  private void registerDisplays(
-      UUID playerUUID, OrbitingEntropyOrderMissileItemDisplayEntity display) {
-    activeDisplays.computeIfAbsent(playerUUID, k -> new ArrayList<>()).add(display);
+  void unregisterDisplay(
+      UUID projectileUuid, OrbitingEntropyOrderMissileItemDisplayEntity display) {
+    this.activeDisplays.computeIfPresent(
+        projectileUuid,
+        (ignored, displays) -> {
+          displays.remove(display);
+          return displays.isEmpty() ? null : displays;
+        });
   }
 }
