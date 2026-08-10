@@ -1,6 +1,7 @@
-package by.sapphirus.entropy_ice_dragon.effect;
+package by.sapphirus.entropy_ice_dragon.service;
 
 import by.sapphirus.entropy_ice_dragon.attachment.EntropyAttachmentHandler.EntropyRange;
+import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
 import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;

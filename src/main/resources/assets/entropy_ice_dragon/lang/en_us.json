@@ -313,6 +313,8 @@
 
   "death.attack.entropy_ice_dragon.entropy_ice_avatar": "You were crashed by accumulated hurt",
   "death.attack.entropy_ice_dragon.entropy_ice_storm": "Entropy ice storm destroyed you",
+  "death.attack.entropy_ice_dragon.entropy_chaos": "%1$s was unraveled by entropy chaos",
+  "death.attack.entropy_ice_dragon.entropy_chaos.player": "%1$s was unraveled by %2$s's entropy chaos",
 
   "entity.mccourse.entropy_icicle": "Entropy Icicle"
 }

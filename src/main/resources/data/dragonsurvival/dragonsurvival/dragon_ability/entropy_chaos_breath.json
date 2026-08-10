@@ -2,31 +2,6 @@
     "actions": [
         {
             "target_selection": {
-                "target_type": "dragonsurvival:dragon_breath",
-                "applied_effects": {
-                    "entity_effect": [
-                        {
-                            "effect_type": "dragonsurvival:potion",
-                            "potion": {
-                                "effects": "entropy_ice_dragon:entropy_chaos",
-                                "amplifier": {
-                                    "type": "linear",
-                                    "base": 0, 
-                                    "per_level_above_first": 1
-                                },
-                                "duration": 30,
-                                "effect_particles": false,
-                                "show_icon": false
-                            }
-                        }
-                    ],
-                    "targeting_mode": "all_except_self"
-                },
-                "range_multiplier": 10
-            }
-        },
-        {
-            "target_selection": {
                 "target_type": "dragonsurvival:self",
                 "applied_effects": {
                     "entity_effect": [
@@ -42,10 +17,6 @@
                             "spread": 0.03
                         },
                         {
-                            "effect_type": "dragonsurvival:run_function",
-                            "function": "entropy_ice_dragon:dragon_ability/entropy_chaos_breath/entropy"
-                        },
-                        {
                             "effect_type":"dragonsurvival:potion",
                             "potion": {
                                 "effects": "entropy_ice_dragon:entropy_time",
@@ -54,7 +25,7 @@
                                     "base": 0, 
                                     "per_level_above_first": 1
                                 },
-                                "duration": 30,
+                                "duration": 2,
                                 "effect_particles": false,
                                 "show_icon": false
                             
@@ -84,16 +55,12 @@
                 "transition_length": 5
             }
         },
-        "cast_time": 30,
+        "cast_time": 2,
         "continuous_mana_cost": {
-            "amount": 0.1,
+            "amount": 0.025,
             "type": "ticking"
         },
-        "max_duration": 60,
-        "cooldown": 1200,
-        "notification": {
-            "usage_blocked": "只有成年及以上的龙能使用这个技能"
-        }
+        "cooldown": 40
     },
     "icon": {
         "texture_entries": [
@@ -103,21 +70,22 @@
             }
         ]
     },
-    "usage_blocked": {
-        "condition":"inverted",
-        "term":{
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-                "type_specific": {
-                    "type": "dragonsurvival:dragon_predicate",
-                    "stage_specific": {
-                        "growth": {
-                            "min": 40
-                        }
-                    }
-                }
+    "upgrade": {
+        "upgrade_type": "dragonsurvival:dragon_growth",
+        "growth_requirement": {
+            "type": "lookup",
+            "values": [
+                0,
+                25,
+                40,
+                60
+            ],
+            "fallback": {
+                "type": "minecraft:linear",
+                "base": 15.0,
+                "per_level_above_first": 15.0
             }
-        }
+        },
+        "maximum_level": 4
     }
 }

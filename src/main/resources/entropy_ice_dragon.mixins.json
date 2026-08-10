@@ -4,9 +4,7 @@
   "package": "by.sapphirus.entropy_ice_dragon.mixin",
   "compatibilityLevel": "JAVA_21",
   "refmap": "entropy_ice_dragon.refmap.json",
-  "mixins": [
-    "AbstractFurnaceBlockEntityAccessor"
-  ],
+  "mixins": [],
   "client": [
     "GameRendererMixin"
   ],

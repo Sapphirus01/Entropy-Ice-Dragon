@@ -6,6 +6,7 @@ import by.sapphirus.entropy_ice_dragon.effect.*;
 import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingEntropyIceScaleItemDisplayManager;
 import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingEntropyIcicleItemDisplayManager;
 import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingMirrorImageItemDisplayManager;
+import by.sapphirus.entropy_ice_dragon.service.EntropyChaosBreathService;
 import java.util.Optional;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
@@ -60,6 +61,11 @@ public class EffectRemoveOrExpireEvent {
         && livingEntity instanceof Player player) {
       OrbitingMirrorImageItemDisplayManager.getInstance().destroyAllForPlayer(player.getUUID());
       player.removeData(EIDAttachments.ENTROPY_ICE_TIMELINE_ENTROPY_ICE_AMPLIFIER);
+    }
+    // 熵乱冰息控制效果停止刷新后，清理纯瞬时引导会话和扫描缓存。
+    if (mobEffectInstance.getEffect().value() instanceof EntropyTimeEffect
+        && livingEntity instanceof Player player) {
+      EntropyChaosBreathService.stop(player.getUUID());
     }
   }
 

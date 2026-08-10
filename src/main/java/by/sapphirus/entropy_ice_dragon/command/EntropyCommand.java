@@ -3,7 +3,7 @@ package by.sapphirus.entropy_ice_dragon.command;
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.attachment.EntropyAttachmentHandler;
 import by.sapphirus.entropy_ice_dragon.attachment.EntropyAttachmentHandler.ChangeResult;
-import by.sapphirus.entropy_ice_dragon.effect.EntropyIceStackService;
+import by.sapphirus.entropy_ice_dragon.service.EntropyIceStackService;
 import by.sapphirus.entropy_ice_dragon.utils.PlayerUtil;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.DoubleArgumentType;

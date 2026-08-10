@@ -1,5 +1,6 @@
 package by.sapphirus.entropy_ice_dragon.effect;
 
+import by.sapphirus.entropy_ice_dragon.service.EntropyIceStackService;
 import by.sapphirus.entropy_ice_dragon.utils.EntityUtil;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;

@@ -1,5 +1,6 @@
-package by.sapphirus.entropy_ice_dragon.effect;
+package by.sapphirus.entropy_ice_dragon.service;
 
+import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 

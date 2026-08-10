@@ -4,7 +4,7 @@ import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.attachment.EIDAttachments;
 import by.sapphirus.entropy_ice_dragon.attachment.EntropyAttachmentHandler;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
-import by.sapphirus.entropy_ice_dragon.effect.TimeStopService;
+import by.sapphirus.entropy_ice_dragon.service.TimeStopService;
 import by.sapphirus.entropy_ice_dragon.utils.PlayerUtil;
 import java.util.List;
 import net.minecraft.network.protocol.game.ClientboundEntityEventPacket;
