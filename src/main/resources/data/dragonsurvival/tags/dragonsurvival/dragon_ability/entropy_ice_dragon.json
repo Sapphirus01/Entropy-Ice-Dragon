@@ -16,8 +16,10 @@
         "dragonsurvival:entropy_ice_storm",
         "dragonsurvival:entropy_ice_condensation",
         "dragonsurvival:entropy_ice_revival",
+        "dragonsurvival:entropy_ice_power",
         "dragonsurvival:entropy_ice_tenacity",
         "dragonsurvival:magic_resistance",
+        "dragonsurvival:low_entropy_resistance",
         "dragonsurvival:entropy_chaos_breath"
     ]
 }

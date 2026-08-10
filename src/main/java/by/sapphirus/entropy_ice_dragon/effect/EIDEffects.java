@@ -66,6 +66,11 @@ public class EIDEffects {
   public static final Holder<MobEffect> ENTROPY_ICE_EFFECT =
       MOB_EFFECTS.register(
           "entropy_ice", () -> new EntropyIceEffect(MobEffectCategory.BENEFICIAL, 0x6495ED));
+  // 注册“熵冰之力”常驻标记效果
+  public static final Holder<MobEffect> ENTROPY_ICE_POWER_EFFECT =
+      MOB_EFFECTS.register(
+          "entropy_ice_power",
+          () -> new EntropyIcePowerEffect(MobEffectCategory.BENEFICIAL, 0x6495ED));
   // 注册“熵变”效果
   public static final Holder<MobEffect> ENTROPY_CHANGE_EFFECT =
       MOB_EFFECTS.register(
@@ -116,6 +121,11 @@ public class EIDEffects {
       MOB_EFFECTS.register(
           "magic_resistance",
           () -> new MagicResistanceEffect(MobEffectCategory.BENEFICIAL, 0x6495ED));
+  // 注册“低熵抗性”常驻标记效果
+  public static final Holder<MobEffect> LOW_ENTROPY_RESISTANCE_EFFECT =
+      MOB_EFFECTS.register(
+          "low_entropy_resistance",
+          () -> new LowEntropyResistanceEffect(MobEffectCategory.BENEFICIAL, 0x6495ED));
   // 注册“熵乱”效果
   public static final Holder<MobEffect> ENTROPY_CHAOS_EFFECT =
       MOB_EFFECTS.register(

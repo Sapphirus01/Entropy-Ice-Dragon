@@ -36,16 +36,23 @@ public final class EntropyIceStackService {
       return normalizedStacks;
     }
 
-    entity.removeEffect(EIDEffects.ENTROPY_ICE_EFFECT);
-    if (normalizedStacks > 0) {
-      entity.addEffect(
+    if (normalizedStacks == 0) {
+      entity.removeEffect(EIDEffects.ENTROPY_ICE_EFFECT);
+    } else {
+      MobEffectInstance updatedEffect =
           new MobEffectInstance(
               EIDEffects.ENTROPY_ICE_EFFECT,
               INFINITE_DURATION,
               normalizedStacks - 1,
               AMBIENT,
               SHOW_PARTICLES,
-              SHOW_ICON));
+              SHOW_ICON);
+      if (entity.hasEffect(EIDEffects.ENTROPY_ICE_EFFECT)) {
+        // Keep the max-health modifier present until the replacement is ready, avoiding a health clamp.
+        entity.forceAddEffect(updatedEffect, null);
+      } else {
+        entity.addEffect(updatedEffect);
+      }
     }
     return normalizedStacks;
   }

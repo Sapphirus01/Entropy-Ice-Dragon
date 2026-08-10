@@ -13,6 +13,16 @@ import org.jetbrains.annotations.NotNull;
 
 /** 自定义龙种属性条HUD */
 public class EntropyHud {
+  private static final int ICON_SIZE = 9;
+  private static final int ICON_SPACING = 8;
+  private static final int ICON_COUNT = 10;
+  private static final int FULL_FRAME_U = 0;
+  private static final int LEGACY_HALF_FRAME_U = 9;
+  private static final int HALF_FILLED_WIDTH = 5;
+  private static final int EMPTY_FRAME_U = 18;
+  private static final int TEXTURE_WIDTH = 27;
+  private static final int TEXTURE_HEIGHT = 9;
+
   // 属性类型常量
   public static final String MANA_TYPE = "mana";
   public static final String RAGE_TYPE = "rage";
@@ -57,7 +67,7 @@ public class EntropyHud {
     int left = Minecraft.getInstance().getWindow().getGuiScaledWidth() / 2 + 91;
     int top = Minecraft.getInstance().getWindow().getGuiScaledHeight() - rightHeight;
 
-    for (int i = 0; i < 10; ++i) {
+    for (int i = 0; i < ICON_COUNT; ++i) {
       // 抖动效果：低值时抖动
       int offset = 0;
       if (value < 0.3f && Minecraft.getInstance().player.tickCount % 10 < 5) {
@@ -66,14 +76,25 @@ public class EntropyHud {
 
       int uOffset;
       if (i * 2 + 1 < foodLevel) {
-        uOffset = 0; // 满
+        uOffset = FULL_FRAME_U; // 满
       } else if (i * 2 + 1 == foodLevel) {
-        uOffset = 9; // 半满
+        uOffset = LEGACY_HALF_FRAME_U; // 半满
       } else {
-        uOffset = 18; // 空
+        uOffset = EMPTY_FRAME_U; // 空
       }
 
-      graphics.blit(texture, left - i * 8 - 9, top + offset, 9, 9, uOffset, 0, 9, 9, 27, 9);
+      graphics.blit(
+          texture,
+          left - i * ICON_SPACING - ICON_SIZE,
+          top + offset,
+          ICON_SIZE,
+          ICON_SIZE,
+          uOffset,
+          0,
+          ICON_SIZE,
+          ICON_SIZE,
+          TEXTURE_WIDTH,
+          TEXTURE_HEIGHT);
     }
   }
 
@@ -87,8 +108,8 @@ public class EntropyHud {
     int entropyLevel = (int) Math.round(entropy);
 
     // 渲染10个图标，每个图标代表2熵值
-    for (int i = 0; i < 10; ++i) {
-      int visualSlot = 9 - i;
+    for (int i = 0; i < ICON_COUNT; ++i) {
+      int visualSlot = ICON_COUNT - 1 - i;
       // 计算当前图标代表的熵值范围
       int minEntropyForFull = (i * 2) + 2; // 需要这个值才能显示满图标
       int halfEntropy = (i * 2) + 1; // 显示半满图标的熵值
@@ -99,22 +120,45 @@ public class EntropyHud {
         offset = Minecraft.getInstance().player.level().random.nextInt(3) - 1;
       }
 
-      int uOffset;
+      int x = left - visualSlot * ICON_SPACING - ICON_SIZE;
+      int y = top + offset;
       if (entropyLevel >= minEntropyForFull) {
-        // 满图标：熵值 >= (i*2)+2
-        uOffset = 0;
+        blitIconFrame(graphics, texture, x, y, FULL_FRAME_U);
       } else if (entropyLevel == halfEntropy) {
-        // 半满图标：熵值 == (i*2)+1
-        uOffset = 9;
+        // 先保留完整空轮廓，再仅用完整帧左侧覆盖填充区域。
+        blitIconFrame(graphics, texture, x, y, EMPTY_FRAME_U);
+        graphics.blit(
+            texture,
+            x,
+            y,
+            HALF_FILLED_WIDTH,
+            ICON_SIZE,
+            FULL_FRAME_U,
+            0,
+            HALF_FILLED_WIDTH,
+            ICON_SIZE,
+            TEXTURE_WIDTH,
+            TEXTURE_HEIGHT);
       } else {
-        // 空图标：熵值 <= i*2
-        uOffset = 18;
+        blitIconFrame(graphics, texture, x, y, EMPTY_FRAME_U);
       }
-
-      // 绘制图标
-      graphics.blit(
-          texture, left - visualSlot * 8 - 9, top + offset, 9, 9, uOffset, 0, 9, 9, 27, 9);
     }
+  }
+
+  private static void blitIconFrame(
+      GuiGraphics graphics, ResourceLocation texture, int x, int y, int uOffset) {
+    graphics.blit(
+        texture,
+        x,
+        y,
+        ICON_SIZE,
+        ICON_SIZE,
+        uOffset,
+        0,
+        ICON_SIZE,
+        ICON_SIZE,
+        TEXTURE_WIDTH,
+        TEXTURE_HEIGHT);
   }
 
   // === 你需要自己实现的部分 ===
