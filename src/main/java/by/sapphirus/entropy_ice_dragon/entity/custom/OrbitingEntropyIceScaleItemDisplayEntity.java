@@ -1,8 +1,9 @@
 package by.sapphirus.entropy_ice_dragon.entity.custom;
 
+import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
+import by.sapphirus.entropy_ice_dragon.service.ExileService;
 import java.util.Optional;
 import java.util.UUID;
-import lombok.extern.slf4j.Slf4j;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -17,10 +18,8 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3f;
 
-@Slf4j
+/** Non-persistent, owner-derived visual for entropy reverse scale. */
 public class OrbitingEntropyIceScaleItemDisplayEntity extends Display.ItemDisplay {
-
-  // 1. Entity Data字段
   private static final EntityDataAccessor<Optional<UUID>> DATA_TARGET_PLAYER_UUID =
       SynchedEntityData.defineId(
           OrbitingEntropyIceScaleItemDisplayEntity.class, EntityDataSerializers.OPTIONAL_UUID);
@@ -30,7 +29,7 @@ public class OrbitingEntropyIceScaleItemDisplayEntity extends Display.ItemDispla
   private static final EntityDataAccessor<Float> DATA_SPEED =
       SynchedEntityData.defineId(
           OrbitingEntropyIceScaleItemDisplayEntity.class, EntityDataSerializers.FLOAT);
-  private static final EntityDataAccessor<Float> DATA_YOFFSET =
+  private static final EntityDataAccessor<Float> DATA_Y_OFFSET =
       SynchedEntityData.defineId(
           OrbitingEntropyIceScaleItemDisplayEntity.class, EntityDataSerializers.FLOAT);
   private static final EntityDataAccessor<Vector3f> DATA_AXIS =
@@ -39,25 +38,20 @@ public class OrbitingEntropyIceScaleItemDisplayEntity extends Display.ItemDispla
   private static final EntityDataAccessor<Vector3f> DATA_START_OFFSET =
       SynchedEntityData.defineId(
           OrbitingEntropyIceScaleItemDisplayEntity.class, EntityDataSerializers.VECTOR3);
+  private static final EntityDataAccessor<Boolean> DATA_RETURNING =
+      SynchedEntityData.defineId(
+          OrbitingEntropyIceScaleItemDisplayEntity.class, EntityDataSerializers.BOOLEAN);
 
-  // 固定参数
-  private UUID targetPlayerUUID;
-  private Vec3 axis;
-  private Vec3 startOffset;
-  private double YOffset;
-  private double radius;
-  private double speed;
+  private static final int ENTRY_TICKS = 12;
+  private static final int RETURN_TICKS = 8;
+  private static final int PARTICLE_INTERVAL_TICKS = 4;
 
-  // 客户端独立计算用的变量
-  private int clientAddParticleTimer = 0;
-  private static final int ADD_PARTICLE_INTERVAL = 4;
-  private float clientAngle = 0;
-  private float clientYOffset = 0;
-
-  // 服务端距离检查相关
-  private int serverDistanceCheckTimer = 0;
-  private static final int DISTANCE_CHECK_INTERVAL = 20; // 每20tick检查一次距离
-  private static final double MAX_DISTANCE = 100.0; // 最大允许距离，超过则重置
+  private int clientParticleTimer;
+  private int clientEntryTicks;
+  private int clientReturnTicks;
+  private float clientAngle;
+  private float clientYOffset;
+  private int serverReturnTicks;
 
   public OrbitingEntropyIceScaleItemDisplayEntity(EntityType<?> entityType, Level level) {
     super(entityType, level);
@@ -68,117 +62,125 @@ public class OrbitingEntropyIceScaleItemDisplayEntity extends Display.ItemDispla
   protected void defineSynchedData(SynchedEntityData.@NotNull Builder builder) {
     super.defineSynchedData(builder);
     builder.define(DATA_TARGET_PLAYER_UUID, Optional.empty());
-    builder.define(DATA_RADIUS, 1.0f);
-    builder.define(DATA_SPEED, 0.1f);
-    builder.define(DATA_YOFFSET, 0.1f);
-    builder.define(DATA_AXIS, new Vector3f(0, 1, 0));
-    builder.define(DATA_START_OFFSET, new Vector3f(1, 0, 0));
+    builder.define(DATA_RADIUS, 1.0F);
+    builder.define(DATA_SPEED, 0.1F);
+    builder.define(DATA_Y_OFFSET, 0.1F);
+    builder.define(DATA_AXIS, new Vector3f(0.0F, 1.0F, 0.0F));
+    builder.define(DATA_START_OFFSET, new Vector3f(1.0F, 0.0F, 0.0F));
+    builder.define(DATA_RETURNING, false);
   }
 
   @Override
   public void tick() {
     super.tick();
     this.setNoGravity(true);
-
-    if (level().isClientSide) {
+    if (this.level().isClientSide) {
       tickClient();
     } else {
       tickServer();
     }
   }
 
-  // 客户端tick逻辑 - 完全自主计算位置
+  @Override
+  public boolean shouldBeSaved() {
+    return false;
+  }
+
+  @Override
+  public void lerpTo(double x, double y, double z, float yRot, float xRot, int steps) {
+    if (!this.level().isClientSide) {
+      super.lerpTo(x, y, z, yRot, xRot, steps);
+    }
+  }
+
   private void tickClient() {
-    Optional<UUID> targetPlayerUUID = this.entityData.get(DATA_TARGET_PLAYER_UUID);
-    if (targetPlayerUUID.isEmpty()) {
+    UUID playerId = getTargetPlayerUUID();
+    if (playerId == null) {
+      return;
+    }
+    Player target = this.level().getPlayerByUUID(playerId);
+    if (target == null || !target.isAlive()) {
       return;
     }
 
-    Player targetPlayer = level().getPlayerByUUID(targetPlayerUUID.get());
-    if (targetPlayer == null || !targetPlayer.isAlive()) {
-      return;
-    }
-
-    float radius = this.entityData.get(DATA_RADIUS);
     float speed = this.entityData.get(DATA_SPEED);
-    float YOffset = this.entityData.get(DATA_YOFFSET);
+    this.clientAngle = wrapRadians(this.clientAngle + speed);
+    this.clientYOffset = wrapRadians(this.clientYOffset + speed * 0.7F);
 
-    Vector3f axisVector3f = this.entityData.get(DATA_AXIS);
-    Vector3f startOffsetVector3f = this.entityData.get(DATA_START_OFFSET);
-    Vec3 axis = new Vec3(axisVector3f.x, axisVector3f.y, axisVector3f.z);
-    Vec3 startOffset =
-        new Vec3(startOffsetVector3f.x, startOffsetVector3f.y, startOffsetVector3f.z);
-
-    // 更新角度
-    this.clientAngle += speed;
-    if (this.clientAngle > Math.PI * 2) {
-      this.clientAngle -= (float) (Math.PI * 2);
-    }
-
-    this.clientYOffset += (float) (speed * 0.7);
-    if (this.clientYOffset > Math.PI * 2) {
-      this.clientYOffset -= (float) (Math.PI * 2);
-    }
-
-    // 计算位置
-    Vec3 center = targetPlayer.position().add(new Vec3(0, targetPlayer.getEyeHeight(), 0));
+    Vector3f axisData = this.entityData.get(DATA_AXIS);
+    Vector3f offsetData = this.entityData.get(DATA_START_OFFSET);
+    Vec3 axis = new Vec3(axisData.x, axisData.y, axisData.z);
+    Vec3 startOffset = new Vec3(offsetData.x, offsetData.y, offsetData.z);
+    Vec3 center = target.position().add(0.0, target.getEyeHeight() * 0.75, 0.0);
     Vec3 direction =
-        rotateAroundAxis(startOffset, axis, this.clientAngle, this.clientYOffset + YOffset);
-    Vec3 newPos =
-        new Vec3(
-            center.x + direction.x * radius,
-            center.y + direction.y * radius,
-            center.z + direction.z * radius);
+        rotateAroundAxis(
+            startOffset,
+            axis,
+            this.clientAngle,
+            this.clientYOffset + this.entityData.get(DATA_Y_OFFSET));
 
-    // 添加粒子效果(4tick添加一次，防止粒子效果过多)
-    this.clientAddParticleTimer++;
-    if (this.clientAddParticleTimer >= ADD_PARTICLE_INTERVAL) {
+    double scale;
+    if (isReturning()) {
+      this.clientReturnTicks = Math.min(RETURN_TICKS, this.clientReturnTicks + 1);
+      scale = 1.0 - this.clientReturnTicks / (double) RETURN_TICKS;
+    } else {
+      this.clientEntryTicks = Math.min(ENTRY_TICKS, this.clientEntryTicks + 1);
+      scale = this.clientEntryTicks / (double) ENTRY_TICKS;
+    }
+    double radius = this.entityData.get(DATA_RADIUS) * Math.max(0.0, scale);
+    Vec3 position = center.add(direction.scale(radius));
+    this.setOldPosAndRot();
+    this.setPos(position.x, position.y, position.z);
+    this.lookAt(EntityAnchorArgument.Anchor.EYES, center);
+
+    if (!isReturning() && ++this.clientParticleTimer >= PARTICLE_INTERVAL_TICKS) {
+      this.clientParticleTimer = 0;
       this.level()
           .addParticle(ParticleTypes.DRAGON_BREATH, this.getX(), this.getY(), this.getZ(), 0, 0, 0);
     }
-
-    // 客户端设置位置
-    this.setPos(newPos.x, newPos.y, newPos.z);
-    this.lookAt(EntityAnchorArgument.Anchor.EYES, center);
   }
 
-  // 服务端tick逻辑 - 只检查距离，不计算位置
   private void tickServer() {
-    if (this.targetPlayerUUID == null) {
+    UUID playerId = getTargetPlayerUUID();
+    if (playerId == null) {
+      this.discard();
       return;
     }
-
-    Player targetPlayer = level().getPlayerByUUID(this.targetPlayerUUID);
-    if (targetPlayer == null || !targetPlayer.isAlive()) {
+    Player target = this.level().getPlayerByUUID(playerId);
+    if (target == null || !target.isAlive() || target.isRemoved()) {
       this.discard();
       return;
     }
 
-    // 定期检查距离
-    this.serverDistanceCheckTimer++;
-    if (this.serverDistanceCheckTimer >= DISTANCE_CHECK_INTERVAL) {
-      this.serverDistanceCheckTimer = 0;
-      checkAndResetPosition(targetPlayer);
+    Vec3 center = target.position().add(0.0, target.getEyeHeight() * 0.75, 0.0);
+    this.setPos(center.x, center.y, center.z);
+    if (isReturning()) {
+      if (++this.serverReturnTicks >= RETURN_TICKS) {
+        this.discard();
+      }
+      return;
+    }
+    if (!target.hasEffect(EIDEffects.ENTROPY_ICE_SCALE_EFFECT) || ExileService.isExiled(target)) {
+      this.discard();
     }
   }
 
-  // 检查距离，如果太远则重置位置到玩家下方50格
-  private void checkAndResetPosition(Player targetPlayer) {
-    double distance = this.distanceTo(targetPlayer);
+  public UUID getTargetPlayerUUID() {
+    return this.entityData.get(DATA_TARGET_PLAYER_UUID).orElse(null);
+  }
 
-    if (distance > MAX_DISTANCE) {
-      // 实体离玩家太远，重置到玩家下方50格
-      Vec3 resetPos = targetPlayer.position().add(0, -50, 0);
-      this.setPosRaw(resetPos.x, resetPos.y, resetPos.z);
+  public boolean isReturning() {
+    return this.entityData.get(DATA_RETURNING);
+  }
 
-      // 可选：记录日志用于调试
-      log.debug("重置展示实体位置，原距离: {}, 新位置: {}", distance, resetPos);
+  public void beginReturn() {
+    if (!this.level().isClientSide) {
+      this.entityData.set(DATA_RETURNING, true);
     }
   }
 
   public void setTargetPlayer(Player player) {
-    this.targetPlayerUUID = player.getUUID();
-    if (!level().isClientSide) {
+    if (!this.level().isClientSide) {
       this.entityData.set(DATA_TARGET_PLAYER_UUID, Optional.of(player.getUUID()));
     }
   }
@@ -187,37 +189,29 @@ public class OrbitingEntropyIceScaleItemDisplayEntity extends Display.ItemDispla
     this.getSlot(0).set(itemStack);
   }
 
-  public void setOrbit(Vec3 axis, Vec3 startOffset, double radius, double speed, double YOffset) {
-    this.axis = axis;
-    this.startOffset = startOffset;
-    this.radius = radius;
-    this.speed = speed;
-    this.YOffset = YOffset;
-    if (!level().isClientSide) {
-      syncParametersToClient();
+  public void setOrbit(Vec3 axis, Vec3 startOffset, double radius, double speed, double yOffset) {
+    if (this.level().isClientSide) {
+      return;
     }
-  }
-
-  private void syncParametersToClient() {
-    this.entityData.set(DATA_RADIUS, (float) this.radius);
-    this.entityData.set(DATA_SPEED, (float) this.speed);
-    this.entityData.set(DATA_YOFFSET, (float) this.YOffset);
-    this.entityData.set(
-        DATA_AXIS, new Vector3f((float) this.axis.x, (float) this.axis.y, (float) this.axis.z));
+    this.entityData.set(DATA_RADIUS, (float) radius);
+    this.entityData.set(DATA_SPEED, (float) speed);
+    this.entityData.set(DATA_Y_OFFSET, (float) yOffset);
+    this.entityData.set(DATA_AXIS, new Vector3f((float) axis.x, (float) axis.y, (float) axis.z));
     this.entityData.set(
         DATA_START_OFFSET,
-        new Vector3f(
-            (float) this.startOffset.x, (float) this.startOffset.y, (float) this.startOffset.z));
+        new Vector3f((float) startOffset.x, (float) startOffset.y, (float) startOffset.z));
   }
 
-  private Vec3 rotateAroundAxis(Vec3 v, Vec3 axis, double angle, float yOffset) {
-    double cos = Math.cos(angle);
-    double sin = Math.sin(angle);
+  private static float wrapRadians(float value) {
+    float fullTurn = (float) (Math.PI * 2.0);
+    return value >= fullTurn ? value - fullTurn : value;
+  }
 
-    Vec3 cross = axis.cross(v);
-    Vec3 rotatePerp = v.scale(cos).add(cross.scale(sin));
-
-    Vec3 yOffsetVec3 = new Vec3(0, Math.sin(yOffset), 0).scale(0.3).add(new Vec3(0, -0.35, 0));
-    return rotatePerp.add(yOffsetVec3);
+  private static Vec3 rotateAroundAxis(Vec3 vector, Vec3 axis, double angle, float yOffset) {
+    double cosine = Math.cos(angle);
+    double sine = Math.sin(angle);
+    Vec3 rotated = vector.scale(cosine).add(axis.cross(vector).scale(sine));
+    Vec3 verticalOffset = new Vec3(0.0, Math.sin(yOffset), 0.0).scale(0.3).add(0.0, -0.35, 0.0);
+    return rotated.add(verticalOffset);
   }
 }

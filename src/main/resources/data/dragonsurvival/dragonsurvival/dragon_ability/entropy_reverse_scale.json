@@ -6,8 +6,18 @@
                 "applied_effects": {
                     "entity_effect": [
                         {
-                            "effect_type": "dragonsurvival:run_function",
-                            "function": "entropy_ice_dragon:dragon_ability/entropy_reverse_scale/main"
+                            "effect_type": "dragonsurvival:potion",
+                            "potion": {
+                                "effects": "entropy_ice_dragon:entropy_reverse_scale_cast",
+                                "amplifier": {
+                                    "type": "linear",
+                                    "base": 0,
+                                    "per_level_above_first": 1
+                                },
+                                "duration": 1,
+                                "effect_particles": false,
+                                "show_icon": false
+                            }
                         }
                     ],
                     "targeting_mode": "all"
@@ -27,7 +37,7 @@
             }
         },
         "cast_time": 20,
-        "cooldown": 400,
+        "cooldown": 600,
         "initial_mana_cost": 4
     },
     "icon": {

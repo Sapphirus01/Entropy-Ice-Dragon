@@ -1,68 +1,142 @@
 package by.sapphirus.entropy_ice_dragon.entity.custom;
 
 import by.sapphirus.entropy_ice_dragon.entity.EIDEntities;
+import by.sapphirus.entropy_ice_dragon.item.EIDItems;
+import by.sapphirus.entropy_ice_dragon.service.EntropyReverseScaleService;
+import by.sapphirus.entropy_ice_dragon.service.ExileService;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
-import java.util.Map;
 import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 
-public class OrbitingEntropyIceScaleItemDisplayManager {
-
+/** Idempotent lifecycle coordinator for the derived entropy-scale visuals. */
+public final class OrbitingEntropyIceScaleItemDisplayManager {
   private static final OrbitingEntropyIceScaleItemDisplayManager INSTANCE =
       new OrbitingEntropyIceScaleItemDisplayManager();
+  private static final double RADIUS = 3.2;
+  private static final double SPEED = 0.15;
 
   public static OrbitingEntropyIceScaleItemDisplayManager getInstance() {
     return INSTANCE;
   }
 
-  private final Map<UUID, List<OrbitingEntropyIceScaleItemDisplayEntity>> activeDisplays =
-      new ConcurrentHashMap<>();
-
   private OrbitingEntropyIceScaleItemDisplayManager() {}
 
-  public OrbitingEntropyIceScaleItemDisplayEntity createOrbitingItem(
-      Player player,
-      ServerLevel level,
-      ItemStack itemStack,
-      Vec3 startOffset,
-      double radius,
-      double speed,
-      double YOffset) {
-    OrbitingEntropyIceScaleItemDisplayEntity display =
-        new OrbitingEntropyIceScaleItemDisplayEntity(
-            EIDEntities.ORBITING_ENTROPY_ICE_SCALE_ITEM_DISPLAY.get(), level);
+  public void reconcile(ServerPlayer player, int amplifier) {
+    if (!EntropyReverseScaleService.isAnchored(player) || ExileService.isExiled(player)) {
+      destroy(player);
+      return;
+    }
 
-    display.setDisplayItem(itemStack);
-    display.setTargetPlayer(player);
-    display.setOrbit(new Vec3(0, 1, 0), startOffset, radius, speed, YOffset);
+    int desiredCount = Math.clamp(amplifier, 0, 3) + 1;
+    MinecraftServer server = player.getServer();
+    if (server == null) {
+      return;
+    }
 
-    // 设置一个初始位置（服务端可能需要）
-    Vec3 startPos = player.position().add(0, -50, 0);
-    display.setPos(startPos);
+    for (ServerLevel level : server.getAllLevels()) {
+      if (level != player.serverLevel()) {
+        findDisplays(level, player.getUUID())
+            .forEach(OrbitingEntropyIceScaleItemDisplayEntity::discard);
+      }
+    }
 
-    level.addFreshEntity(display);
-    registerDisplays(player.getUUID(), display);
+    List<OrbitingEntropyIceScaleItemDisplayEntity> displays =
+        findDisplays(player.serverLevel(), player.getUUID());
+    displays.sort(Comparator.comparingInt(Entity::getId));
+    displays.removeIf(
+        display -> {
+          if (display.isRemoved() || display.isReturning()) {
+            display.discard();
+            return true;
+          }
+          return false;
+        });
 
-    return display;
-  }
+    while (displays.size() > desiredCount) {
+      displays.remove(displays.size() - 1).discard();
+    }
+    while (displays.size() < desiredCount) {
+      displays.add(create(player, displays.size(), desiredCount));
+    }
 
-  public void destroyAllForPlayer(UUID playerUUID) {
-    List<OrbitingEntropyIceScaleItemDisplayEntity> displays = activeDisplays.remove(playerUUID);
-    if (displays != null) {
-      displays.forEach(OrbitingEntropyIceScaleItemDisplayEntity::discard);
+    for (int index = 0; index < displays.size(); index++) {
+      configure(displays.get(index), player, index, desiredCount);
     }
   }
 
-  public List<OrbitingEntropyIceScaleItemDisplayEntity> getDisplaysForPlayer(UUID playerUUID) {
-    return activeDisplays.getOrDefault(playerUUID, new ArrayList<>());
+  public void beginReturn(ServerPlayer player) {
+    forEachDisplay(player, OrbitingEntropyIceScaleItemDisplayEntity::beginReturn);
   }
 
-  private void registerDisplays(UUID playerUUID, OrbitingEntropyIceScaleItemDisplayEntity display) {
-    activeDisplays.computeIfAbsent(playerUUID, k -> new ArrayList<>()).add(display);
+  public void destroy(ServerPlayer player) {
+    forEachDisplay(player, OrbitingEntropyIceScaleItemDisplayEntity::discard);
+  }
+
+  public List<OrbitingEntropyIceScaleItemDisplayEntity> getDisplaysForPlayer(ServerPlayer player) {
+    return List.copyOf(findDisplays(player.serverLevel(), player.getUUID()));
+  }
+
+  private OrbitingEntropyIceScaleItemDisplayEntity create(
+      ServerPlayer player, int index, int count) {
+    OrbitingEntropyIceScaleItemDisplayEntity display =
+        new OrbitingEntropyIceScaleItemDisplayEntity(
+            EIDEntities.ORBITING_ENTROPY_ICE_SCALE_ITEM_DISPLAY.get(), player.serverLevel());
+    configure(display, player, index, count);
+    Vec3 startOffset = startOffset(index, count).scale(0.25);
+    Vec3 startPosition =
+        player.position().add(0.0, player.getEyeHeight() * 0.75, 0.0).add(startOffset);
+    display.setPos(startPosition);
+    player.serverLevel().addFreshEntity(display);
+    return display;
+  }
+
+  private void configure(
+      OrbitingEntropyIceScaleItemDisplayEntity display, ServerPlayer player, int index, int count) {
+    double angleStep = Math.PI * 2.0 / count;
+    display.setDisplayItem(EIDItems.ENTROPY_ICICLE.get().getDefaultInstance());
+    display.setTargetPlayer(player);
+    display.setOrbit(
+        new Vec3(0.0, 1.0, 0.0),
+        startOffset(index, count),
+        RADIUS * Math.sqrt(player.getScale()),
+        SPEED,
+        angleStep * 0.7 * (index + 1));
+  }
+
+  private static Vec3 startOffset(int index, int count) {
+    double angle = Math.PI * 2.0 * (index + 1) / count;
+    return new Vec3(Math.sin(angle), 0.0, Math.cos(angle)).normalize();
+  }
+
+  private static List<OrbitingEntropyIceScaleItemDisplayEntity> findDisplays(
+      ServerLevel level, UUID playerId) {
+    List<OrbitingEntropyIceScaleItemDisplayEntity> displays = new ArrayList<>();
+    for (Entity entity : level.getAllEntities()) {
+      if (entity instanceof OrbitingEntropyIceScaleItemDisplayEntity display
+          && playerId.equals(display.getTargetPlayerUUID())) {
+        displays.add(display);
+      }
+    }
+    return displays;
+  }
+
+  private static void forEachDisplay(
+      ServerPlayer player,
+      java.util.function.Consumer<OrbitingEntropyIceScaleItemDisplayEntity> action) {
+    MinecraftServer server = player.getServer();
+    if (server == null) {
+      return;
+    }
+    for (ServerLevel level : server.getAllLevels()) {
+      List<OrbitingEntropyIceScaleItemDisplayEntity> displays =
+          findDisplays(level, player.getUUID());
+      displays.forEach(action);
+    }
   }
 }

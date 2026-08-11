@@ -64,6 +64,10 @@ public class EIDEffects {
                   MobEffectCategory.BENEFICIAL, // 效果分类：（中性/正面/负面）
                   0x6495ED // 效果颜色：RGB颜色值
                   ));
+  public static final Holder<MobEffect> ENTROPY_REVERSE_SCALE_CAST_EFFECT =
+      MOB_EFFECTS.register(
+          "entropy_reverse_scale_cast",
+          () -> new EntropyReverseScaleCastEffect(MobEffectCategory.BENEFICIAL, 0x6495ED));
   // 注册“放逐”效果
   public static final Holder<MobEffect> EXILE_EFFECT =
       MOB_EFFECTS.register("exile", () -> new ExileEffect(MobEffectCategory.HARMFUL, 0x6495ED));

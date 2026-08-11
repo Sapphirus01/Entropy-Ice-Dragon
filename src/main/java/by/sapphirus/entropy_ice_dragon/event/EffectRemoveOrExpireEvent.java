@@ -3,10 +3,10 @@ package by.sapphirus.entropy_ice_dragon.event;
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.attachment.EIDAttachments;
 import by.sapphirus.entropy_ice_dragon.effect.*;
-import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingEntropyIceScaleItemDisplayManager;
 import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingEntropyIcicleItemDisplayManager;
 import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingMirrorImageItemDisplayManager;
 import by.sapphirus.entropy_ice_dragon.service.EntropyChaosBreathService;
+import by.sapphirus.entropy_ice_dragon.service.EntropyReverseScaleService;
 import by.sapphirus.entropy_ice_dragon.service.ExileService;
 import java.util.Optional;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -26,25 +26,26 @@ public class EffectRemoveOrExpireEvent {
   @SubscribeEvent
   public static void Expired(MobEffectEvent.Expired event) {
     Optional.ofNullable(event.getEffectInstance())
-        .ifPresent(mobEffectInstance -> onEffectExpired(event.getEntity(), mobEffectInstance));
+        .ifPresent(
+            mobEffectInstance -> onEffectRemovedOrExpired(event.getEntity(), mobEffectInstance));
   }
 
   @SubscribeEvent
   public static void Remove(MobEffectEvent.Remove event) {
     Optional.ofNullable(event.getEffectInstance())
-        .ifPresent(mobEffectInstance -> onEffectExpired(event.getEntity(), mobEffectInstance));
+        .ifPresent(
+            mobEffectInstance -> onEffectRemovedOrExpired(event.getEntity(), mobEffectInstance));
   }
 
-  public static void onEffectExpired(
+  public static void onEffectRemovedOrExpired(
       LivingEntity livingEntity, MobEffectInstance mobEffectInstance) {
     if (livingEntity.level().isClientSide) {
       return;
     }
     // 移除“熵冰鳞”时执行
-    if (mobEffectInstance.getEffect().value() instanceof EntropyIceScaleEffect entropyIceScaleEffect
-        && livingEntity instanceof Player player) {
-      entropyIceScaleEffect.onEffectRemoveOrExpired(livingEntity);
-      OrbitingEntropyIceScaleItemDisplayManager.getInstance().destroyAllForPlayer(player.getUUID());
+    if (mobEffectInstance.getEffect().value() instanceof EntropyIceScaleEffect
+        && livingEntity instanceof net.minecraft.server.level.ServerPlayer player) {
+      EntropyReverseScaleService.requestRestore(player);
     }
     // 移除“放逐”时执行
     if (mobEffectInstance.getEffect().value() instanceof ExileEffect) {

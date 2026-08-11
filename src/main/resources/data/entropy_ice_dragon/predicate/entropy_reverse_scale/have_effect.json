@@ -1,9 +1,0 @@
-{
-    "condition": "entity_properties",
-    "entity": "this",
-    "predicate": {
-        "effects": {
-            "entropy_ice_dragon:entropy_ice_scale": {}
-        }
-    }
-}

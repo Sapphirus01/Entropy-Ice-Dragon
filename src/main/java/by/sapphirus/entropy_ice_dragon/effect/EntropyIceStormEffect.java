@@ -2,15 +2,15 @@ package by.sapphirus.entropy_ice_dragon.effect;
 
 import by.sapphirus.entropy_ice_dragon.attachment.EIDAttachments;
 import by.sapphirus.entropy_ice_dragon.damagetype.EIDDamageTypes;
-import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingEntropyIcicleItemDisplayEntity;
 import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingEntropyIcicleItemDisplayManager;
 import by.sapphirus.entropy_ice_dragon.item.EIDItems;
 import by.sapphirus.entropy_ice_dragon.service.EntropyIceStackService;
+import by.sapphirus.entropy_ice_dragon.service.EntropyReverseScaleService;
 import java.util.List;
-import java.util.Objects;
 import java.util.concurrent.ThreadLocalRandom;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.effect.MobEffect;
@@ -72,25 +72,36 @@ public class EntropyIceStormEffect extends MobEffect {
   // 开始时消耗所有熵冰层数，并将熵冰层数存入计数器内
   @Override
   public void onEffectStarted(@NotNull LivingEntity livingEntity, int amplifier) {
-    if (livingEntity.level().isClientSide) {
+    if (!(livingEntity instanceof ServerPlayer player)
+        || EntropyReverseScaleService.isRestoring(player)) {
       return;
     }
-    if (livingEntity instanceof Player player) {
-      for (int i = 0; i < 13; i++) {
-        int radiusOffset = ThreadLocalRandom.current().nextInt(-3, 3);
-        OrbitingEntropyIcicleItemDisplayEntity display =
-            OrbitingEntropyIcicleItemDisplayManager.getInstance()
-                .createRandomOrbitingItem(
-                    player,
-                    Objects.requireNonNull(player.getServer()).getLevel(player.level().dimension()),
-                    EIDItems.ENTROPY_ICICLE.get().getDefaultInstance(),
-                    (7 + radiusOffset) * Math.sqrt(player.getScale()),
-                    0.2);
-      }
 
-      int count = EntropyIceStackService.getStacks(player);
-      player.setData(EIDAttachments.ENTROPY_ICE_STORM_ENTROPY_ICE_COUNT, count);
-      EntropyIceStackService.clearStacks(player);
+    int count = EntropyIceStackService.getStacks(player);
+    player.setData(EIDAttachments.ENTROPY_ICE_STORM_ENTROPY_ICE_COUNT, count);
+    EntropyIceStackService.clearStacks(player);
+    rebuildDisplays(player);
+  }
+
+  public static void restoreFromSnapshot(
+      ServerPlayer player, int storedStacks, boolean stormOnAttack) {
+    player.setData(EIDAttachments.ENTROPY_ICE_STORM_ENTROPY_ICE_COUNT, Math.max(0, storedStacks));
+    player.setData(EIDAttachments.ENTROPY_ICE_STORM_ONATTACK, stormOnAttack);
+    rebuildDisplays(player);
+  }
+
+  public static void rebuildDisplays(ServerPlayer player) {
+    OrbitingEntropyIcicleItemDisplayManager manager =
+        OrbitingEntropyIcicleItemDisplayManager.getInstance();
+    manager.destroyAllForPlayer(player.getUUID());
+    for (int i = 0; i < 13; i++) {
+      int radiusOffset = ThreadLocalRandom.current().nextInt(-3, 3);
+      manager.createRandomOrbitingItem(
+          player,
+          player.serverLevel(),
+          EIDItems.ENTROPY_ICICLE.get().getDefaultInstance(),
+          (7 + radiusOffset) * Math.sqrt(player.getScale()),
+          0.2);
     }
   }
 }

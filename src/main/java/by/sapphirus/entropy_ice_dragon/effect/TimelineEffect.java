@@ -1,18 +1,14 @@
 package by.sapphirus.entropy_ice_dragon.effect;
 
-import static by.sapphirus.entropy_ice_dragon.utils.EntityUtil.getPlayerFromLivingEntity;
-import static by.sapphirus.entropy_ice_dragon.utils.EntityUtil.livingEntityIsNotPlayer;
-
 import by.sapphirus.entropy_ice_dragon.attachment.EIDAttachments;
-import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingMirrorImageItemDisplayEntity;
 import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingMirrorImageItemDisplayManager;
 import by.sapphirus.entropy_ice_dragon.item.EIDItems;
 import by.sapphirus.entropy_ice_dragon.service.EntropyIceStackService;
-import java.util.Objects;
+import by.sapphirus.entropy_ice_dragon.service.EntropyReverseScaleService;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
@@ -33,10 +29,28 @@ public class TimelineEffect extends MobEffect {
 
   @Override
   public void onEffectStarted(@NotNull LivingEntity livingEntity, int amplifier) {
-    if (livingEntity.level().isClientSide || livingEntityIsNotPlayer(livingEntity)) {
+    if (!(livingEntity instanceof ServerPlayer player)
+        || EntropyReverseScaleService.isRestoring(player)) {
       return;
     }
-    Player player = getPlayerFromLivingEntity(livingEntity);
+
+    // The persisted ID is legacy-named, but new values use actual stack counts.
+    int stacks = EntropyIceStackService.getStacks(player);
+    player.setData(EIDAttachments.ENTROPY_ICE_TIMELINE_ENTROPY_ICE_AMPLIFIER, stacks);
+    EntropyIceStackService.clearStacks(player);
+    rebuildDisplays(player);
+  }
+
+  public static void restoreFromSnapshot(ServerPlayer player, int storedStacks) {
+    player.setData(
+        EIDAttachments.ENTROPY_ICE_TIMELINE_ENTROPY_ICE_AMPLIFIER, Math.max(0, storedStacks));
+    rebuildDisplays(player);
+  }
+
+  public static void rebuildDisplays(ServerPlayer player) {
+    OrbitingMirrorImageItemDisplayManager manager =
+        OrbitingMirrorImageItemDisplayManager.getInstance();
+    manager.destroyAllForPlayer(player.getUUID());
 
     double angle = Math.PI / 2;
     for (int i = 1; i <= 4; i++) {
@@ -45,21 +59,13 @@ public class TimelineEffect extends MobEffect {
               .scale(Math.sin(angle * i))
               .add(new Vec3(0, 0, 1).scale(Math.cos(angle * i)))
               .normalize();
-      OrbitingMirrorImageItemDisplayEntity display =
-          OrbitingMirrorImageItemDisplayManager.getInstance()
-              .createOrbitingItem(
-                  player,
-                  Objects.requireNonNull(player.getServer()).getLevel(player.level().dimension()),
-                  EIDItems.ENTROPY_ICICLE.get().getDefaultInstance(),
-                  startOffset,
-                  0.64 * Math.sqrt(player.getScale()),
-                  0.08);
+      manager.createOrbitingItem(
+          player,
+          player.serverLevel(),
+          EIDItems.ENTROPY_ICICLE.get().getDefaultInstance(),
+          startOffset,
+          0.64 * Math.sqrt(player.getScale()),
+          0.08);
     }
-
-    // The persisted ID is legacy-named, but new values use actual stack counts.
-    int stacks = EntropyIceStackService.getStacks(player);
-    player.setData(EIDAttachments.ENTROPY_ICE_TIMELINE_ENTROPY_ICE_AMPLIFIER, stacks);
-    // 清除“熵冰”效果
-    EntropyIceStackService.clearStacks(player);
   }
 }

@@ -72,6 +72,18 @@ public class EIDAttachments {
                       .serialize(Codec.list(MobEffectInstance.CODEC))
                       .build());
 
+  // Unified atomic snapshot. Persisted server-side, intentionally not synchronized or copied on
+  // death. NeoForge still copies serializable attachments for non-death player clones.
+  public static final Supplier<AttachmentType<EntropyReverseScaleSnapshot>>
+      ENTROPY_REVERSE_SCALE_SNAPSHOT =
+          ATTACHMENT_TYPES.register(
+              "entropy_reverse_scale_snapshot",
+              () ->
+                  AttachmentType.builder(() -> EntropyReverseScaleSnapshot.EMPTY)
+                      .serialize(
+                          EntropyReverseScaleSnapshot.CODEC, EntropyReverseScaleSnapshot::valid)
+                      .build());
+
   // 熵冰化身
   // 存储熵冰等级
   public static final Supplier<AttachmentType<Integer>> ENTROPY_ICE_AVATAR_ENTROPY_ICE_AMPLIFIER =

@@ -2,6 +2,8 @@
   "effect.entropy_ice_dragon.time_slow": "时缓",
   "effect.entropy_ice_dragon.time_acceleration": "时序加速",
   "effect.entropy_ice_dragon.entropy_ice_area_cast": "熵冰领域施法",
+  "effect.entropy_ice_dragon.entropy_ice_scale": "熵冰鳞",
+  "effect.entropy_ice_dragon.entropy_reverse_scale_cast": "熵逆冰鳞施法",
   "effect.entropy_ice_dragon.entropy_reduction_area": "熵减领域",
   "effect.entropy_ice_dragon.entropy_increase_area": "熵增领域",
   "dragon_ability.dragonsurvival.entropy_ice_area": "熵冰领域",

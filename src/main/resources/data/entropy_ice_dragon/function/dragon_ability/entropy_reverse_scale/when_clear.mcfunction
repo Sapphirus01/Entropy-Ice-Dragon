@@ -1,1 +1,0 @@
-effect clear @s entropy_ice_dragon:entropy_ice_scale
