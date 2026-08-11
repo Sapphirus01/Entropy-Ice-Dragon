@@ -1,3 +1,12 @@
 {
-  "death.attack.entropy_ice_dragon.entropy_ice_avatar": "你被积累的伤痛击碎了"
+  "effect.entropy_ice_dragon.time_slow": "时缓",
+  "effect.entropy_ice_dragon.time_acceleration": "时序加速",
+  "effect.entropy_ice_dragon.entropy_ice_area_cast": "熵冰领域施法",
+  "effect.entropy_ice_dragon.entropy_reduction_area": "熵减领域",
+  "effect.entropy_ice_dragon.entropy_increase_area": "熵增领域",
+  "dragon_ability.dragonsurvival.entropy_ice_area": "熵冰领域",
+  "dragon_ability.dragonsurvival.entropy_ice_area.desc": "站立释放熵减领域，减速、伤害敌人并降低护甲；潜行释放熵增领域，加速自己和友方并提升护甲。",
+  "death.attack.entropy_ice_dragon.entropy_ice_avatar": "你被积累的伤痛击碎了",
+  "death.attack.entropy_ice_dragon.entropy_ice_area": "%1$s被冻结在熵冰领域的时序之外",
+  "death.attack.entropy_ice_dragon.entropy_ice_area.player": "%1$s被冻结在%2$s的熵冰领域中"
 }

@@ -262,6 +262,11 @@
   "effects.entropy_ice_dragon.entropy_ice_tenacity": "Entropy Ice Tenacity",
   "effects.entropy_ice_dragon.entropy_chaos": "Entropy Chaos",
   "effects.entropy_ice_dragon.entropy_time": "Entropy Time",
+  "effect.entropy_ice_dragon.time_slow": "Time Slow",
+  "effect.entropy_ice_dragon.time_acceleration": "Time Acceleration",
+  "effect.entropy_ice_dragon.entropy_ice_area_cast": "Entropy Ice Area Cast",
+  "effect.entropy_ice_dragon.entropy_reduction_area": "Entropy Reduction Area",
+  "effect.entropy_ice_dragon.entropy_increase_area": "Entropy Increase Area",
   "effect.entropy_ice_dragon.magic_resistance": "Magic Resistance",
   "effect.entropy_ice_dragon.entropy_ice_power": "Entropy Ice Power",
   "effect.entropy_ice_dragon.low_entropy_resistance": "Low Entropy Resistance",
@@ -315,6 +320,8 @@
   "death.attack.entropy_ice_dragon.entropy_ice_storm": "Entropy ice storm destroyed you",
   "death.attack.entropy_ice_dragon.entropy_chaos": "%1$s was unraveled by entropy chaos",
   "death.attack.entropy_ice_dragon.entropy_chaos.player": "%1$s was unraveled by %2$s's entropy chaos",
+  "death.attack.entropy_ice_dragon.entropy_ice_area": "%1$s was frozen out of time by an entropy-ice area",
+  "death.attack.entropy_ice_dragon.entropy_ice_area.player": "%1$s was frozen out of time by %2$s's entropy-ice area",
 
   "entity.mccourse.entropy_icicle": "Entropy Icicle"
 }

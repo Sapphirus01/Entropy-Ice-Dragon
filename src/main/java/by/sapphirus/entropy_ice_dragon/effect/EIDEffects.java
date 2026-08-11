@@ -46,6 +46,11 @@ public class EIDEffects {
                   0x6495ED // 效果颜色：RGB颜色值
                   ));
 
+  public static final Holder<MobEffect> TIME_ACCELERATION_EFFECT =
+      MOB_EFFECTS.register(
+          "time_acceleration",
+          () -> new TimeAccelerationEffect(MobEffectCategory.BENEFICIAL, 0x6495ED));
+
   // 注册“熵冰鳞”效果，用于回溯
 
   // EntropyIceScale_EFFECT - "熵冰鳞"状态效果的注册项
@@ -92,11 +97,19 @@ public class EIDEffects {
       MOB_EFFECTS.register(
           "entropy_ice_storm",
           () -> new EntropyIceStormEffect(MobEffectCategory.BENEFICIAL, 0x6495ED));
-  // 注册“熵减领域”效果 这个效果主要负责“熵冰领域”的粒子渲染
+  // 注册“熵冰领域”施法触发与两种长期控制效果
+  public static final Holder<MobEffect> ENTROPY_ICE_AREA_CAST_EFFECT =
+      MOB_EFFECTS.register(
+          "entropy_ice_area_cast",
+          () -> new EntropyIceAreaCastEffect(MobEffectCategory.BENEFICIAL, 0x6495ED));
   public static final Holder<MobEffect> ENTROPY_REDUCTION_AREA_EFFECT =
       MOB_EFFECTS.register(
           "entropy_reduction_area",
           () -> new EntropyReductionAreaEffect(MobEffectCategory.BENEFICIAL, 0x6495ED));
+  public static final Holder<MobEffect> ENTROPY_INCREASE_AREA_EFFECT =
+      MOB_EFFECTS.register(
+          "entropy_increase_area",
+          () -> new EntropyIncreaseAreaEffect(MobEffectCategory.BENEFICIAL, 0x6495ED));
   // 注册“熵冰凝聚”效果
   public static final Holder<MobEffect> ENTROPY_ICE_CONDENSATION_EFFECT =
       MOB_EFFECTS.register(
