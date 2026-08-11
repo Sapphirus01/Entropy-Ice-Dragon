@@ -1,29 +1,21 @@
 package by.sapphirus.entropy_ice_dragon.effect;
 
+import by.sapphirus.entropy_ice_dragon.service.ExileService;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
+/** Thin effect adapter; all authoritative state is owned by {@link ExileService}. */
 public class ExileEffect extends MobEffect {
-  // 静态是共用一个变量，实例化相当于每个实例化对象都有一个变量
-  // private Vec3 pos;
-
-  // 注册
   public ExileEffect(MobEffectCategory category, int color) {
     super(category, color);
   }
 
   @Override
   public boolean applyEffectTick(@NotNull LivingEntity livingEntity, int amplifier) {
-    if (livingEntity instanceof Mob mob) {
-      // 设置位置，避免重复受到吐息影响
-      // mob.setPos(pos.x,pos.y+50,pos.z);
-      mob.setInvisible(true);
-    }
-
+    ExileService.ensureManaged(livingEntity);
     return true;
   }
 
@@ -33,29 +25,17 @@ public class ExileEffect extends MobEffect {
   }
 
   @Override
-  public void onEffectStarted(LivingEntity livingEntity, int amplifier) {
-    if (livingEntity instanceof Mob mob) {
-      // 获取位置
-      // pos = new Vec3(mob.position().toVector3f());
-
-      // 关闭ai、移动、重力，隐形
-      mob.setNoAi(true);
-      mob.setDeltaMovement(Vec3.ZERO);
-      mob.setInvisible(true);
-      mob.setNoGravity(true);
-    }
+  public void onEffectStarted(@NotNull LivingEntity livingEntity, int amplifier) {
+    ExileService.onEffectStarted(livingEntity);
   }
 
-  // “放逐”效果结束
-  public void onEffectRemoveOrExpired(LivingEntity livingEntity) {
-    livingEntity.setInvisible(false);
-
-    if (livingEntity instanceof Mob mob) {
-      // 打开ai、移动、重力，显形
-      // mob.setPos(this.pos);
-      mob.setNoAi(false);
-      mob.setInvisible(false);
-      mob.setNoGravity(false);
+  @Override
+  public void onMobRemoved(
+      @NotNull LivingEntity livingEntity,
+      int amplifier,
+      @NotNull Entity.RemovalReason removalReason) {
+    if (removalReason.shouldDestroy()) {
+      ExileService.onEntityDestroyed(livingEntity);
     }
   }
 }

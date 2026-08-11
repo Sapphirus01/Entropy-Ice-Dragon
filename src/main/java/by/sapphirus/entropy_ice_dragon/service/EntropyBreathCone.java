@@ -14,12 +14,23 @@ public record EntropyBreathCone(
   private static final double TANGENT_HALF_ANGLE = Math.tan(HALF_ANGLE_RADIANS);
 
   public static EntropyBreathCone fromPlayer(ServerPlayer player, double range) {
+    return create(player, range, TANGENT_HALF_ANGLE);
+  }
+
+  public static EntropyBreathCone fromPlayer(
+      ServerPlayer player, double range, double fullAngleDegrees) {
+    double halfAngleRadians = Math.toRadians(fullAngleDegrees / 2.0);
+    return create(player, range, Math.tan(halfAngleRadians));
+  }
+
+  private static EntropyBreathCone create(
+      ServerPlayer player, double range, double tangentHalfAngle) {
     Vec3 origin = player.getEyePosition();
     Vec3 direction = player.getLookAngle().normalize();
     Vec3 end = origin.add(direction.scale(range));
-    double baseRadius = range * TANGENT_HALF_ANGLE;
+    double baseRadius = range * tangentHalfAngle;
     AABB bounds = createBounds(origin, end, direction, baseRadius);
-    return new EntropyBreathCone(origin, direction, range, TANGENT_HALF_ANGLE, bounds);
+    return new EntropyBreathCone(origin, direction, range, tangentHalfAngle, bounds);
   }
 
   public boolean contains(Vec3 point) {

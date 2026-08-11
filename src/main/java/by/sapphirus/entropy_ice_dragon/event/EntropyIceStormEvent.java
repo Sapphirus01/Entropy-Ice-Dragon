@@ -5,6 +5,7 @@ import by.sapphirus.entropy_ice_dragon.attachment.EIDAttachments;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
 import by.sapphirus.entropy_ice_dragon.entity.custom.EntropyIcicleEntity;
 import by.sapphirus.entropy_ice_dragon.network.LeftClickEmptyPayload;
+import by.sapphirus.entropy_ice_dragon.service.ExileService;
 import java.util.concurrent.ThreadLocalRandom;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
@@ -28,7 +29,7 @@ public class EntropyIceStormEvent {
 
     // 客户端：检查条件并发包到服务端
     if (level.isClientSide) {
-      if (player.hasEffect(EIDEffects.ENTROPY_ICE_STORM_EFFECT)) {
+      if (!ExileService.isExiled(player) && player.hasEffect(EIDEffects.ENTROPY_ICE_STORM_EFFECT)) {
         // 发送包到服务端
         PacketDistributor.sendToServer(new LeftClickEmptyPayload());
       }
@@ -62,7 +63,8 @@ public class EntropyIceStormEvent {
       return;
     }
 
-    if (player.isAlive()
+    if (!ExileService.isExiled(player)
+        && player.isAlive()
         && !player.isSpectator()
         && player.hasEffect(EIDEffects.ENTROPY_ICE_STORM_EFFECT)
         && player.getData(EIDAttachments.ENTROPY_ICE_STORM_ONATTACK)) {

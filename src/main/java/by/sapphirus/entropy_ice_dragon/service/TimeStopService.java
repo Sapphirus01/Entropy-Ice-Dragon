@@ -40,7 +40,7 @@ public final class TimeStopService {
     int clampedDuration = Math.max(1, durationTicks);
     int clampedSkillLevel = Math.clamp(skillLevel, 1, 4);
     EntropyRange safeRange = entropyRange == null ? EntropyRange.LOW : entropyRange;
-    takeControl(target, safeRange, true);
+    takeControl(target, safeRange, true, false);
     boolean applied =
         target.addEffect(
             new MobEffectInstance(
@@ -52,13 +52,87 @@ public final class TimeStopService {
 
   /** Covers commands and legacy callers that apply the effect without using {@link #apply}. */
   public static void ensureManaged(LivingEntity target) {
-    if (!target.level().isClientSide && !hasManagedState(target)) {
-      takeControl(target, EntropyRange.LOW, false);
+    if (target.level().isClientSide) {
+      return;
+    }
+    boolean missingMobControl =
+        target instanceof Mob
+            && !EntityControlStateService.hasController(
+                target, EntityControlStateService.Controller.TIME_STOP);
+    if (!hasManagedState(target) || missingMobControl) {
+      takeControl(target, EntropyRange.LOW, false, true);
+    } else if (target instanceof Mob) {
+      EntityControlStateService.maintain(target);
+    }
+  }
+
+  /** Used by {@link by.sapphirus.entropy_ice_dragon.effect.TimeStopEffect#onEffectStarted}. */
+  public static void onEffectStarted(LivingEntity target) {
+    if (!target.level().isClientSide) {
+      takeControl(target, EntropyRange.LOW, false, false);
+    }
+  }
+
+  public static void onRemovalScheduled(LivingEntity target) {
+    if (target.level().isClientSide) {
+      return;
+    }
+    var server = target.getServer();
+    if (server != null) {
+      server.execute(() -> reconcile(target));
+    }
+  }
+
+  public static void reconcile(LivingEntity target) {
+    if (target.level().isClientSide || target.isRemoved()) {
+      return;
+    }
+    boolean missingMobControl =
+        target instanceof Mob
+            && !EntityControlStateService.hasController(
+                target, EntityControlStateService.Controller.TIME_STOP);
+    if (target.hasEffect(EIDEffects.TIME_STOP_EFFECT)
+        && (!hasManagedState(target) || missingMobControl)) {
+      ensureManaged(target);
+    } else if (!target.hasEffect(EIDEffects.TIME_STOP_EFFECT)
+        && (hasManagedState(target)
+            || EntityControlStateService.hasController(
+                target, EntityControlStateService.Controller.TIME_STOP))) {
+      cleanup(target);
     }
   }
 
   public static void cleanup(LivingEntity target) {
-    if (target.level().isClientSide || !hasManagedState(target)) {
+    if (target.level().isClientSide) {
+      return;
+    }
+
+    if (target instanceof Mob
+        && hasManagedState(target)
+        && !EntityControlStateService.hasController(
+            target, EntityControlStateService.Controller.TIME_STOP)) {
+      EntityControlStateService.acquireRecovered(
+          target, EntityControlStateService.Controller.TIME_STOP);
+    }
+
+    restoreVisualState(target);
+    EntityControlStateService.release(target, EntityControlStateService.Controller.TIME_STOP);
+  }
+
+  public static void onEntityDestroyed(LivingEntity target) {
+    if (target.level().isClientSide) {
+      return;
+    }
+    restoreVisualState(target, false);
+    EntityControlStateService.forget(target);
+  }
+
+  private static void restoreVisualState(LivingEntity target) {
+    restoreVisualState(target, true);
+  }
+
+  private static void restoreVisualState(LivingEntity target, boolean restoreEntityGlowing) {
+    if (!hasManagedState(target)) {
       return;
     }
 
@@ -69,7 +143,10 @@ public final class TimeStopService {
     PlayerTeam currentTeam = scoreboard.getPlayersTeam(scoreboardName);
 
     if (isManagedTeam(currentTeam)) {
-      if (state.getBoolean(HAS_ORIGINAL_TEAM_TAG)) {
+      boolean hasOriginalTeam =
+          state.getBoolean(HAS_ORIGINAL_TEAM_TAG)
+              || state.contains(ORIGINAL_TEAM_TAG, Tag.TAG_STRING);
+      if (hasOriginalTeam) {
         PlayerTeam originalTeam = scoreboard.getPlayerTeam(state.getString(ORIGINAL_TEAM_TAG));
         if (originalTeam != null) {
           scoreboard.addPlayerToTeam(scoreboardName, originalTeam);
@@ -81,38 +158,51 @@ public final class TimeStopService {
       }
     }
 
-    target.setGlowingTag(state.getBoolean(ORIGINAL_GLOWING_TAG));
-    if (state.getBoolean(MANAGED_MOB_TAG) && target instanceof Mob mob) {
-      mob.setNoAi(state.getBoolean(ORIGINAL_NO_AI_TAG));
-      mob.setNoGravity(state.getBoolean(ORIGINAL_NO_GRAVITY_TAG));
+    if (restoreEntityGlowing) {
+      target.setGlowingTag(state.getBoolean(ORIGINAL_GLOWING_TAG));
     }
-
     persistentData.remove(STATE_TAG);
   }
 
   private static void takeControl(
-      LivingEntity target, EntropyRange entropyRange, boolean updateRange) {
+      LivingEntity target,
+      EntropyRange entropyRange,
+      boolean updateRange,
+      boolean recoveringExistingEffect) {
     CompoundTag persistentData = target.getPersistentData();
     CompoundTag state;
-    if (!hasManagedState(target)) {
+    boolean hadManagedState = hasManagedState(target);
+    if (target instanceof Mob) {
+      if (recoveringExistingEffect || hadManagedState) {
+        EntityControlStateService.acquireRecovered(
+            target, EntityControlStateService.Controller.TIME_STOP);
+      } else {
+        EntityControlStateService.acquire(target, EntityControlStateService.Controller.TIME_STOP);
+      }
+    }
+
+    if (!hadManagedState) {
       state = new CompoundTag();
       Scoreboard scoreboard = target.level().getScoreboard();
       PlayerTeam originalTeam = scoreboard.getPlayersTeam(target.getScoreboardName());
-      boolean legacyState = originalTeam != null && LEGACY_TEAM.equals(originalTeam.getName());
+      boolean managedOrLegacyTeam =
+          originalTeam != null
+              && (LEGACY_TEAM.equals(originalTeam.getName()) || isManagedTeam(originalTeam));
 
       state.putBoolean(ACTIVE_TAG, true);
-      state.putBoolean(ORIGINAL_GLOWING_TAG, legacyState ? false : target.hasGlowingTag());
       state.putBoolean(
-          HAS_ORIGINAL_TEAM_TAG,
-          originalTeam != null && !legacyState && !isManagedTeam(originalTeam));
-      if (originalTeam != null && !legacyState && !isManagedTeam(originalTeam)) {
+          ORIGINAL_GLOWING_TAG,
+          recoveringExistingEffect && managedOrLegacyTeam ? false : target.hasGlowingTag());
+      state.putBoolean(HAS_ORIGINAL_TEAM_TAG, originalTeam != null && !managedOrLegacyTeam);
+      if (originalTeam != null && !managedOrLegacyTeam) {
         state.putString(ORIGINAL_TEAM_TAG, originalTeam.getName());
       }
-      state.putBoolean(ORIGINAL_NO_GRAVITY_TAG, target.isNoGravity());
+      state.putBoolean(
+          ORIGINAL_NO_GRAVITY_TAG, EntityControlStateService.originalNoGravity(target));
       state.putBoolean(HAD_TIME_STOP_TAG, target.hasEffect(EIDEffects.TIME_STOP_EFFECT));
       state.putBoolean(MANAGED_MOB_TAG, target instanceof Mob);
-      if (target instanceof Mob mob) {
-        state.putBoolean(ORIGINAL_NO_AI_TAG, mob.isNoAi());
+      if (target instanceof Mob) {
+        state.putBoolean(ORIGINAL_NO_AI_TAG, EntityControlStateService.originalNoAi(target));
       }
     } else {
       state = persistentData.getCompound(STATE_TAG);
@@ -124,18 +214,29 @@ public final class TimeStopService {
     persistentData.put(STATE_TAG, state);
     moveToManagedTeam(target, readRange(state));
     target.setGlowingTag(true);
-
-    if (target instanceof Mob mob) {
-      mob.setNoAi(true);
-      mob.setNoGravity(true);
-      mob.setDeltaMovement(0.0, 0.0, 0.0);
+    if (target instanceof Mob) {
+      EntityControlStateService.maintain(target);
     }
   }
 
-  private static boolean hasManagedState(LivingEntity target) {
+  public static boolean hasManagedState(LivingEntity target) {
     CompoundTag persistentData = target.getPersistentData();
     return persistentData.contains(STATE_TAG, Tag.TAG_COMPOUND)
         && persistentData.getCompound(STATE_TAG).getBoolean(ACTIVE_TAG);
+  }
+
+  /** Preserves glow, team, and range baselines when effects move to a non-death player clone. */
+  public static void copyForNonDeathClone(LivingEntity original, LivingEntity clone) {
+    if (clone.level().isClientSide) {
+      return;
+    }
+    if (hasManagedState(original)) {
+      clone
+          .getPersistentData()
+          .put(STATE_TAG, original.getPersistentData().getCompound(STATE_TAG).copy());
+    } else {
+      clone.getPersistentData().remove(STATE_TAG);
+    }
   }
 
   private static void moveToManagedTeam(LivingEntity target, EntropyRange entropyRange) {
@@ -179,6 +280,7 @@ public final class TimeStopService {
     }
     return LOW_TEAM.equals(team.getName())
         || MEDIUM_TEAM.equals(team.getName())
-        || HIGH_TEAM.equals(team.getName());
+        || HIGH_TEAM.equals(team.getName())
+        || LEGACY_TEAM.equals(team.getName());
   }
 }

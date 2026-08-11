@@ -18,7 +18,7 @@
                     ],
                     "targeting_mode": "all_except_self"
                 },
-                "range_multiplier": 10
+                "range_multiplier": 5
             }
         },
         {

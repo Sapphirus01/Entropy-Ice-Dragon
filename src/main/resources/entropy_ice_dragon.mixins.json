@@ -4,8 +4,15 @@
   "package": "by.sapphirus.entropy_ice_dragon.mixin",
   "compatibilityLevel": "JAVA_21",
   "refmap": "entropy_ice_dragon.refmap.json",
-  "mixins": [],
+  "mixins": [
+    "ExileDragonAbilityMixin",
+    "ExileEntitySoundMixin",
+    "ExileLivingEntityCollisionMixin",
+    "ExilePlayerSoundMixin",
+    "ServerGamePacketListenerImplMixin"
+  ],
   "client": [
+    "ExileEntityRenderDispatcherMixin",
     "GameRendererMixin"
   ],
   "injectors": {

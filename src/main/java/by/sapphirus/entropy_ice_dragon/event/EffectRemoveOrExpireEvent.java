@@ -7,6 +7,7 @@ import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingEntropyIceScaleItem
 import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingEntropyIcicleItemDisplayManager;
 import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingMirrorImageItemDisplayManager;
 import by.sapphirus.entropy_ice_dragon.service.EntropyChaosBreathService;
+import by.sapphirus.entropy_ice_dragon.service.ExileService;
 import java.util.Optional;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
@@ -46,8 +47,8 @@ public class EffectRemoveOrExpireEvent {
       OrbitingEntropyIceScaleItemDisplayManager.getInstance().destroyAllForPlayer(player.getUUID());
     }
     // 移除“放逐”时执行
-    if (mobEffectInstance.getEffect().value() instanceof ExileEffect exileEffect) {
-      exileEffect.onEffectRemoveOrExpired(livingEntity);
+    if (mobEffectInstance.getEffect().value() instanceof ExileEffect) {
+      ExileService.onRemovalScheduled(livingEntity);
     }
     // 移除“熵冰风暴”时执行
     if (mobEffectInstance.getEffect().value() instanceof EntropyIceStormEffect

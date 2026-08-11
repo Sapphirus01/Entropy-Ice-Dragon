@@ -15,7 +15,8 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 public class LowEntropyResistanceEvent {
   private static final double ENTROPY_THRESHOLD_PER_LEVEL = 2.0;
 
-  @SubscribeEvent(priority = EventPriority.HIGHEST)
+  // Exile's HIGHEST isolation must cancel before passive resistance observes the damage.
+  @SubscribeEvent(priority = EventPriority.HIGH)
   public static void onIncomingDamage(LivingIncomingDamageEvent event) {
     if (event.getEntity().level().isClientSide
         || !(event.getEntity() instanceof Player player)

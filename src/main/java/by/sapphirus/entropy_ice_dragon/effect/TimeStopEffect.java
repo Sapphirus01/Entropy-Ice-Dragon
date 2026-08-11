@@ -6,10 +6,8 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
 // TimeStop类 - 自定义的"时停"状态效果
@@ -69,12 +67,6 @@ public class TimeStopEffect extends MobEffect {
     }
 
     TimeStopService.ensureManaged(livingEntity);
-    if (livingEntity instanceof Mob mob) {
-      mob.setJumping(false);
-      mob.setNoAi(true);
-      mob.setNoGravity(true);
-      mob.setDeltaMovement(Vec3.ZERO);
-    }
     return true;
   }
 
@@ -90,7 +82,7 @@ public class TimeStopEffect extends MobEffect {
 
   @Override
   public void onEffectStarted(@NotNull LivingEntity livingEntity, int amplifier) {
-    TimeStopService.ensureManaged(livingEntity);
+    TimeStopService.onEffectStarted(livingEntity);
   }
 
   @Override
@@ -98,11 +90,13 @@ public class TimeStopEffect extends MobEffect {
       @NotNull LivingEntity livingEntity,
       int amplifier,
       @NotNull Entity.RemovalReason removalReason) {
-    TimeStopService.cleanup(livingEntity);
+    if (removalReason.shouldDestroy()) {
+      TimeStopService.onEntityDestroyed(livingEntity);
+    }
   }
 
   // “时停”效果结束
   public static void onEffectRemoveOrExpired(LivingEntity livingEntity) {
-    TimeStopService.cleanup(livingEntity);
+    TimeStopService.onRemovalScheduled(livingEntity);
   }
 }
