@@ -99,6 +99,15 @@ public class EIDAttachments {
           "entropy_ice_avatar_high_entropy",
           () -> AttachmentType.builder(() -> false).sync(ByteBufCodecs.BOOL).build());
 
+  // 熵冰时线统一持久状态。玩法状态保持服务端权威；客户端从受追踪展示实体读取视觉数据。
+  public static final Supplier<AttachmentType<EntropyIceTimelineState>> ENTROPY_ICE_TIMELINE_STATE =
+      ATTACHMENT_TYPES.register(
+          "entropy_ice_timeline_state",
+          () ->
+              AttachmentType.builder(() -> EntropyIceTimelineState.EMPTY)
+                  .serialize(EntropyIceTimelineState.CODEC, EntropyIceTimelineState::valid)
+                  .build());
+
   // 0.18.4 及更早版本的兼容注册 ID。新业务只迁移读取，不再写入。
   public static final Supplier<AttachmentType<Integer>> ENTROPY_ICE_AVATAR_ENTROPY_ICE_AMPLIFIER =
       ATTACHMENT_TYPES.register(
@@ -115,12 +124,11 @@ public class EIDAttachments {
           "entropy_ice_avatar_onhurt",
           () -> AttachmentType.builder(() -> false).serialize(Codec.BOOL, value -> false).build());
 
-  // 熵冰时线
-  // 熵冰等级
+  // 0.18.5 熵冰时线兼容注册 ID。新业务只迁移读取，不再写入。
   public static final Supplier<AttachmentType<Integer>> ENTROPY_ICE_TIMELINE_ENTROPY_ICE_AMPLIFIER =
       ATTACHMENT_TYPES.register(
           "entropy_ice_timeline_entropy_ice_amplifier",
-          () -> AttachmentType.builder(() -> 0).serialize(Codec.INT).build());
+          () -> AttachmentType.builder(() -> 0).serialize(Codec.INT, value -> false).build());
 
   // 熵冰风暴
   // 攻击判定器

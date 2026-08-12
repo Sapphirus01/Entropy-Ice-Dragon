@@ -9,23 +9,11 @@
                             "effect_type": "dragonsurvival:potion",
                             "potion": {
                                 "amplifier": 0,
-                                "duration": 1200,
-                                "effects": "entropy_ice_dragon:timeline"
+                                "duration": 1,
+                                "effects": "entropy_ice_dragon:entropy_ice_timeline_cast",
+                                "effect_particles": false,
+                                "show_icon": false
                             }
-                        }
-                    ],
-                    "targeting_mode": "allies_and_self"
-                }
-            }
-        },
-        {
-            "target_selection": {
-                "target_type": "dragonsurvival:self",
-                "applied_effects": {
-                    "entity_effect": [
-                        {
-                            "effect_type": "dragonsurvival:run_function",
-                            "function": "entropy_ice_dragon:dragon_ability/entropy_ice_timeline/entropy"
                         }
                     ],
                     "targeting_mode": "allies_and_self"
@@ -46,7 +34,7 @@
         },
         "can_move_while_casting": true,
         "cast_time": 60,
-        "cooldown": 60,
+        "cooldown": 2400,
         "initial_mana_cost": 8,
         "notification": {
             "usage_blocked": "只有成年及以上的龙能使用这个技能"

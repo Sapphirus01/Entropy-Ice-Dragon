@@ -4,7 +4,6 @@ import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.attachment.EIDAttachments;
 import by.sapphirus.entropy_ice_dragon.effect.*;
 import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingEntropyIcicleItemDisplayManager;
-import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingMirrorImageItemDisplayManager;
 import by.sapphirus.entropy_ice_dragon.service.EntropyChaosBreathService;
 import by.sapphirus.entropy_ice_dragon.service.EntropyReverseScaleService;
 import by.sapphirus.entropy_ice_dragon.service.ExileService;
@@ -57,12 +56,6 @@ public class EffectRemoveOrExpireEvent {
       OrbitingEntropyIcicleItemDisplayManager.getInstance().destroyAllForPlayer(player.getUUID());
       player.removeData(EIDAttachments.ENTROPY_ICE_STORM_ONATTACK);
       player.removeData(EIDAttachments.ENTROPY_ICE_STORM_ENTROPY_ICE_COUNT);
-    }
-    // 移除“时间线”时执行
-    if (mobEffectInstance.getEffect().value() instanceof TimelineEffect
-        && livingEntity instanceof Player player) {
-      OrbitingMirrorImageItemDisplayManager.getInstance().destroyAllForPlayer(player.getUUID());
-      player.removeData(EIDAttachments.ENTROPY_ICE_TIMELINE_ENTROPY_ICE_AMPLIFIER);
     }
     // 熵乱冰息控制效果停止刷新后，清理纯瞬时引导会话和扫描缓存。
     if (mobEffectInstance.getEffect().value() instanceof EntropyTimeEffect

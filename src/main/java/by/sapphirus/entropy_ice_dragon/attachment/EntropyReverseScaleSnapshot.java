@@ -188,11 +188,13 @@ public record EntropyReverseScaleSnapshot(
   /** Minimum audited state needed to reconstruct effects whose behavior is not self-contained. */
   public record EffectCompanionState(
       int timelineStoredStacks,
+      EntropyIceTimelineState timelineState,
       int stormStoredStacks,
       boolean stormOnAttack,
       EntropyIceAvatarState avatarState) {
     public static final EffectCompanionState EMPTY =
-        new EffectCompanionState(0, 0, false, EntropyIceAvatarState.EMPTY);
+        new EffectCompanionState(
+            0, EntropyIceTimelineState.EMPTY, 0, false, EntropyIceAvatarState.EMPTY);
 
     private static final Codec<EffectCompanionState> CODEC =
         RecordCodecBuilder.create(
@@ -202,6 +204,9 @@ public record EntropyReverseScaleSnapshot(
                         Codec.intRange(0, Integer.MAX_VALUE)
                             .fieldOf("timeline_stored_stacks")
                             .forGetter(EffectCompanionState::timelineStoredStacks),
+                        EntropyIceTimelineState.CODEC
+                            .optionalFieldOf("timeline_state", EntropyIceTimelineState.EMPTY)
+                            .forGetter(EffectCompanionState::timelineState),
                         Codec.intRange(0, Integer.MAX_VALUE)
                             .fieldOf("storm_stored_stacks")
                             .forGetter(EffectCompanionState::stormStoredStacks),
@@ -214,12 +219,14 @@ public record EntropyReverseScaleSnapshot(
                     .apply(instance, EffectCompanionState::new));
 
     public EffectCompanionState {
+      timelineState = timelineState == null ? EntropyIceTimelineState.EMPTY : timelineState;
       avatarState = avatarState == null ? EntropyIceAvatarState.EMPTY : avatarState;
     }
 
     private static boolean isValid(EffectCompanionState state) {
       return state != null
           && state.timelineStoredStacks >= 0
+          && (!state.timelineState.valid() || EntropyIceTimelineState.isValid(state.timelineState))
           && state.stormStoredStacks >= 0
           && (!state.avatarState.valid() || EntropyIceAvatarState.isValid(state.avatarState));
     }

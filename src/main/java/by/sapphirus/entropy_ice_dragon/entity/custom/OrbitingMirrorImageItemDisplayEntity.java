@@ -2,8 +2,7 @@ package by.sapphirus.entropy_ice_dragon.entity.custom;
 
 import java.util.Optional;
 import java.util.UUID;
-import lombok.extern.slf4j.Slf4j;
-import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -16,43 +15,31 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3f;
 
-@Slf4j
+/** A non-persistent visual with client-derived rendering and a server-authoritative position. */
 public class OrbitingMirrorImageItemDisplayEntity extends Display.ItemDisplay {
-
-  // 1. Entity Data字段
-  private static final EntityDataAccessor<Optional<UUID>> DATA_TARGET_PLAYER_UUID =
+  private static final EntityDataAccessor<Optional<UUID>> DATA_OWNER_UUID =
       SynchedEntityData.defineId(
           OrbitingMirrorImageItemDisplayEntity.class, EntityDataSerializers.OPTIONAL_UUID);
-  private static final EntityDataAccessor<Float> DATA_RADIUS =
+  private static final EntityDataAccessor<Integer> DATA_PROJECTION_INDEX =
       SynchedEntityData.defineId(
-          OrbitingMirrorImageItemDisplayEntity.class, EntityDataSerializers.FLOAT);
-  private static final EntityDataAccessor<Float> DATA_SPEED =
+          OrbitingMirrorImageItemDisplayEntity.class, EntityDataSerializers.INT);
+  private static final EntityDataAccessor<Boolean> DATA_HIGH_ENTROPY =
       SynchedEntityData.defineId(
-          OrbitingMirrorImageItemDisplayEntity.class, EntityDataSerializers.FLOAT);
-  private static final EntityDataAccessor<Vector3f> DATA_AXIS =
-      SynchedEntityData.defineId(
-          OrbitingMirrorImageItemDisplayEntity.class, EntityDataSerializers.VECTOR3);
-  private static final EntityDataAccessor<Vector3f> DATA_START_OFFSET =
+          OrbitingMirrorImageItemDisplayEntity.class, EntityDataSerializers.BOOLEAN);
+  private static final EntityDataAccessor<Vector3f> DATA_RELATIVE_POSITION =
       SynchedEntityData.defineId(
           OrbitingMirrorImageItemDisplayEntity.class, EntityDataSerializers.VECTOR3);
 
-  // 固定参数
-  private UUID targetPlayerUUID;
-  private Vec3 axis;
-  private Vec3 startOffset;
-  private double radius;
-  private double speed;
+  private static final DustParticleOptions LOW_DUST =
+      new DustParticleOptions(new Vector3f(0.38F, 0.78F, 1.0F), 0.65F);
+  private static final DustParticleOptions HIGH_DUST =
+      new DustParticleOptions(new Vector3f(0.42F, 0.28F, 0.92F), 0.65F);
+  private static final int PARTICLE_INTERVAL_TICKS = 6;
+  private static final double CLIENT_RELATIVE_LERP = 0.35;
 
-  // 客户端独立计算用的变量
-  private int clientAddParticleTimer = 0;
-  private static final int ADD_PARTICLE_INTERVAL = 4;
-  private float clientAngle = 0;
-  private float clientRadiusOffset = 0;
-
-  // 服务端距离检查相关
-  private int serverDistanceCheckTimer = 0;
-  private static final int DISTANCE_CHECK_INTERVAL = 20; // 每20tick检查一次距离
-  private static final double MAX_DISTANCE = 100.0; // 最大允许距离，超过则重置
+  private int clientParticleTimer;
+  private boolean clientPositionInitialized;
+  private Vec3 clientRelativePosition = Vec3.ZERO;
 
   public OrbitingMirrorImageItemDisplayEntity(EntityType<?> entityType, Level level) {
     super(entityType, level);
@@ -62,151 +49,117 @@ public class OrbitingMirrorImageItemDisplayEntity extends Display.ItemDisplay {
   @Override
   protected void defineSynchedData(SynchedEntityData.@NotNull Builder builder) {
     super.defineSynchedData(builder);
-    builder.define(DATA_TARGET_PLAYER_UUID, Optional.empty());
-    builder.define(DATA_RADIUS, 1.0f);
-    builder.define(DATA_SPEED, 0.1f);
-    builder.define(DATA_AXIS, new Vector3f(0, 1, 0));
-    builder.define(DATA_START_OFFSET, new Vector3f(1, 0, 0));
+    builder.define(DATA_OWNER_UUID, Optional.empty());
+    builder.define(DATA_PROJECTION_INDEX, -1);
+    builder.define(DATA_HIGH_ENTROPY, false);
+    builder.define(DATA_RELATIVE_POSITION, new Vector3f());
   }
 
   @Override
   public void tick() {
     super.tick();
     this.setNoGravity(true);
-
-    if (level().isClientSide) {
-      tickClient();
+    if (this.level().isClientSide) {
+      tickClientPosition();
+      tickClientParticles();
     } else {
-      tickServer();
+      discardIfOwnerIsUnavailable();
     }
   }
 
-  // 客户端tick逻辑 - 完全自主计算位置
-  private void tickClient() {
-    Optional<UUID> targetPlayerUUID = this.entityData.get(DATA_TARGET_PLAYER_UUID);
-    if (targetPlayerUUID.isEmpty()) {
-      return;
-    }
-
-    Player targetPlayer = level().getPlayerByUUID(targetPlayerUUID.get());
-    if (targetPlayer == null || !targetPlayer.isAlive()) {
-      return;
-    }
-
-    float radius = this.entityData.get(DATA_RADIUS);
-    float speed = this.entityData.get(DATA_SPEED);
-
-    Vector3f axisVector3f = this.entityData.get(DATA_AXIS);
-    Vector3f startOffsetVector3f = this.entityData.get(DATA_START_OFFSET);
-    Vec3 axis = new Vec3(axisVector3f.x, axisVector3f.y, axisVector3f.z);
-    Vec3 startOffset =
-        new Vec3(startOffsetVector3f.x, startOffsetVector3f.y, startOffsetVector3f.z);
-
-    // 更新角度
-    this.clientAngle += speed;
-    if (this.clientAngle > Math.PI * 2) {
-      this.clientAngle -= (float) (Math.PI * 2);
-    }
-
-    this.clientRadiusOffset += (float) (speed * 6.4);
-    if (this.clientRadiusOffset > Math.PI * 2) {
-      this.clientRadiusOffset -= (float) (Math.PI * 2);
-    }
-
-    // 计算位置
-    Vec3 center = targetPlayer.position().add(new Vec3(0, targetPlayer.getEyeHeight() / 2, 0));
-    Vec3 direction = rotateAroundAxis(startOffset, axis, this.clientAngle);
-    Vec3 newPos =
-        new Vec3(
-            center.x + direction.x * radius * Math.sin(this.clientRadiusOffset),
-            center.y + direction.y * radius * Math.sin(this.clientRadiusOffset),
-            center.z + direction.z * radius * Math.sin(this.clientRadiusOffset));
-
-    // 添加粒子效果(4tick添加一次，防止粒子效果过多)
-    this.clientAddParticleTimer++;
-    if (this.clientAddParticleTimer >= ADD_PARTICLE_INTERVAL) {
-      this.level()
-          .addParticle(ParticleTypes.ENCHANT, this.getX(), this.getY(), this.getZ(), 0, 0, 0);
-    }
-
-    // 客户端设置位置
-    this.setPos(newPos.x, newPos.y, newPos.z);
-    // this.lookAt(EntityAnchorArgument.Anchor.EYES, center);
+  @Override
+  public boolean shouldBeSaved() {
+    return false;
   }
 
-  // 服务端tick逻辑 - 只检查距离，不计算位置
-  private void tickServer() {
-    if (this.targetPlayerUUID == null) {
-      return;
-    }
-
-    Player targetPlayer = level().getPlayerByUUID(this.targetPlayerUUID);
-    if (targetPlayer == null || !targetPlayer.isAlive()) {
-      this.discard();
-      return;
-    }
-
-    // 定期检查距离
-    this.serverDistanceCheckTimer++;
-    if (this.serverDistanceCheckTimer >= DISTANCE_CHECK_INTERVAL) {
-      this.serverDistanceCheckTimer = 0;
-      checkAndResetPosition(targetPlayer);
+  @Override
+  public void lerpTo(double x, double y, double z, float yRot, float xRot, int steps) {
+    if (!this.level().isClientSide) {
+      super.lerpTo(x, y, z, yRot, xRot, steps);
     }
   }
 
-  // 检查距离，如果太远则重置位置到玩家下方50格
-  private void checkAndResetPosition(Player targetPlayer) {
-    double distance = this.distanceTo(targetPlayer);
-
-    if (distance > MAX_DISTANCE) {
-      // 实体离玩家太远，重置到玩家下方50格
-      Vec3 resetPos = targetPlayer.position().add(0, -50, 0);
-      this.setPosRaw(resetPos.x, resetPos.y, resetPos.z);
-
-      // 可选：记录日志用于调试
-      log.debug("重置展示实体位置，原距离: {}, 新位置: {}", distance, resetPos);
+  public void configure(
+      UUID ownerUuid, int projectionIndex, boolean highEntropy, Vec3 relativePosition) {
+    if (this.level().isClientSide) {
+      return;
     }
+    this.entityData.set(DATA_OWNER_UUID, Optional.of(ownerUuid));
+    this.entityData.set(DATA_PROJECTION_INDEX, projectionIndex);
+    this.entityData.set(DATA_HIGH_ENTROPY, highEntropy);
+    this.entityData.set(
+        DATA_RELATIVE_POSITION,
+        new Vector3f(
+            (float) relativePosition.x, (float) relativePosition.y, (float) relativePosition.z));
   }
 
-  public void setTargetPlayer(Player player) {
-    this.targetPlayerUUID = player.getUUID();
-    if (!level().isClientSide) {
-      this.entityData.set(DATA_TARGET_PLAYER_UUID, Optional.of(player.getUUID()));
-    }
+  public Optional<UUID> ownerUuid() {
+    return this.entityData.get(DATA_OWNER_UUID);
+  }
+
+  public int projectionIndex() {
+    return this.entityData.get(DATA_PROJECTION_INDEX);
+  }
+
+  public boolean highEntropy() {
+    return this.entityData.get(DATA_HIGH_ENTROPY);
   }
 
   public void setDisplayItem(ItemStack itemStack) {
-    this.getSlot(0).set(itemStack);
+    this.getSlot(0).set(itemStack.copy());
   }
 
-  public void setOrbit(Vec3 axis, Vec3 startOffset, double radius, double speed) {
-    this.axis = axis;
-    this.startOffset = startOffset;
-    this.radius = radius;
-    this.speed = speed;
-    if (!level().isClientSide) {
-      syncParametersToClient();
+  private void tickClientPosition() {
+    Optional<UUID> ownerUuid = this.ownerUuid();
+    if (ownerUuid.isEmpty()) {
+      return;
     }
+    Player owner = this.level().getPlayerByUUID(ownerUuid.get());
+    if (owner == null || !owner.isAlive() || owner.isRemoved()) {
+      return;
+    }
+
+    Vector3f relativeData = this.entityData.get(DATA_RELATIVE_POSITION);
+    Vec3 targetRelative = new Vec3(relativeData.x, relativeData.y, relativeData.z);
+    if (!this.clientPositionInitialized) {
+      this.clientRelativePosition = targetRelative;
+      this.clientPositionInitialized = true;
+    } else {
+      this.clientRelativePosition =
+          this.clientRelativePosition.lerp(targetRelative, CLIENT_RELATIVE_LERP);
+    }
+
+    Vec3 position = owner.position().add(this.clientRelativePosition);
+    this.setOldPosAndRot();
+    this.setPos(position.x, position.y, position.z);
   }
 
-  private void syncParametersToClient() {
-    this.entityData.set(DATA_RADIUS, (float) this.radius);
-    this.entityData.set(DATA_SPEED, (float) this.speed);
-    this.entityData.set(
-        DATA_AXIS, new Vector3f((float) this.axis.x, (float) this.axis.y, (float) this.axis.z));
-    this.entityData.set(
-        DATA_START_OFFSET,
-        new Vector3f(
-            (float) this.startOffset.x, (float) this.startOffset.y, (float) this.startOffset.z));
+  private void tickClientParticles() {
+    this.clientParticleTimer++;
+    if (this.clientParticleTimer < PARTICLE_INTERVAL_TICKS) {
+      return;
+    }
+    this.clientParticleTimer = 0;
+    this.level()
+        .addParticle(
+            this.highEntropy() ? HIGH_DUST : LOW_DUST,
+            this.getX(),
+            this.getY() + 0.25,
+            this.getZ(),
+            0.0,
+            0.005,
+            0.0);
   }
 
-  private Vec3 rotateAroundAxis(Vec3 v, Vec3 axis, double angle) {
-    double cos = Math.cos(angle);
-    double sin = Math.sin(angle);
-
-    Vec3 cross = axis.cross(v);
-    Vec3 rotatePerp = v.scale(cos).add(cross.scale(sin));
-
-    return rotatePerp;
+  private void discardIfOwnerIsUnavailable() {
+    Optional<UUID> ownerUuid = this.ownerUuid();
+    if (ownerUuid.isEmpty()) {
+      this.discard();
+      return;
+    }
+    Player owner = this.level().getPlayerByUUID(ownerUuid.get());
+    if (owner == null || !owner.isAlive() || owner.isRemoved() || owner.level() != this.level()) {
+      this.discard();
+    }
   }
 }

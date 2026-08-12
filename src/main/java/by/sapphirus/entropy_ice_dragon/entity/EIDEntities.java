@@ -78,6 +78,7 @@ public class EIDEntities {
               () ->
                   EntityType.Builder.<OrbitingMirrorImageItemDisplayEntity>of(
                           OrbitingMirrorImageItemDisplayEntity::new, MobCategory.MISC)
+                      .noSave()
                       .sized(0.25f, 0.5f)
                       .clientTrackingRange(64)
                       .updateInterval(1)

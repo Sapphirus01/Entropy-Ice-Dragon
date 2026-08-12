@@ -100,6 +100,10 @@ public class EIDEffects {
   public static final Holder<MobEffect> TIMELINE_EFFECT =
       MOB_EFFECTS.register(
           "timeline", () -> new TimelineEffect(MobEffectCategory.BENEFICIAL, 0x6495ED));
+  public static final Holder<MobEffect> ENTROPY_ICE_TIMELINE_CAST_EFFECT =
+      MOB_EFFECTS.register(
+          "entropy_ice_timeline_cast",
+          () -> new EntropyIceTimelineCastEffect(MobEffectCategory.BENEFICIAL, 0x6495ED));
   // 注册“熵冰风暴”效果
   public static final Holder<MobEffect> ENTROPY_ICE_STORM_EFFECT =
       MOB_EFFECTS.register(
