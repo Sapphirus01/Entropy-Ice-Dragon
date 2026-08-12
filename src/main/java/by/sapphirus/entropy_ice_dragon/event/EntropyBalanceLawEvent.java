@@ -2,6 +2,7 @@ package by.sapphirus.entropy_ice_dragon.event;
 
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.attachment.EntropyAttachmentHandler;
+import by.sapphirus.entropy_ice_dragon.damagetype.EIDDamageTypes;
 import by.sapphirus.entropy_ice_dragon.utils.PlayerUtil;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.EventPriority;
@@ -19,6 +20,11 @@ public class EntropyBalanceLawEvent {
     if (event.getEntity().level().isClientSide
         || !(event.getEntity() instanceof Player player)
         || !PlayerUtil.playerIsEntropyIceDragon(player)) {
+      return;
+    }
+    var damageTypeKey = event.getSource().typeHolder().unwrapKey();
+    if (damageTypeKey.isPresent()
+        && damageTypeKey.get().equals(EIDDamageTypes.ENTROPY_ICE_AVATAR)) {
       return;
     }
 

@@ -5,6 +5,7 @@
   "compatibilityLevel": "JAVA_21",
   "refmap": "entropy_ice_dragon.refmap.json",
   "mixins": [
+    "DragonAbilityCooldownMixin",
     "ExileDragonAbilityMixin",
     "ExileEntitySoundMixin",
     "ExileLivingEntityCollisionMixin",

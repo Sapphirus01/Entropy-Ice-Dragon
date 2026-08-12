@@ -2,6 +2,7 @@ package by.sapphirus.entropy_ice_dragon.service;
 
 import by.sapphirus.entropy_ice_dragon.attachment.EIDAttachments;
 import by.sapphirus.entropy_ice_dragon.attachment.EntropyAttachmentHandler;
+import by.sapphirus.entropy_ice_dragon.attachment.EntropyIceAvatarState;
 import by.sapphirus.entropy_ice_dragon.attachment.EntropyReverseScaleSnapshot;
 import by.sapphirus.entropy_ice_dragon.attachment.EntropyReverseScaleSnapshot.EffectCompanionState;
 import by.sapphirus.entropy_ice_dragon.attachment.EntropyReverseScaleSnapshot.Phase;
@@ -101,13 +102,9 @@ public final class EntropyReverseScaleService {
       return EntropyReverseScaleSnapshot.EMPTY;
     }
 
-    float avatarDamage = 0.0F;
-    if (player.hasEffect(EIDEffects.ENTROPY_ICE_AVATAR_EFFECT)) {
-      Float existing = player.getExistingDataOrNull(EIDAttachments.ENTROPY_ICE_AVATAR_DAMAGE);
-      if (existing != null && Float.isFinite(existing) && existing >= 0.0F) {
-        avatarDamage = existing;
-      }
-    }
+    EntropyIceAvatarState avatarState = EntropyIceAvatarService.snapshotState(player);
+    float avatarDamage =
+        EntropyIceAvatarState.isValid(avatarState) ? avatarState.accumulatedDamage() : 0.0F;
 
     Integer timelineStoredStacks =
         player.hasEffect(EIDEffects.TIMELINE_EFFECT)
@@ -126,7 +123,8 @@ public final class EntropyReverseScaleService {
         new EffectCompanionState(
             normalizeStoredStacks(timelineStoredStacks),
             normalizeStoredStacks(stormStoredStacks),
-            Boolean.TRUE.equals(stormOnAttack));
+            Boolean.TRUE.equals(stormOnAttack),
+            avatarState);
 
     return EntropyReverseScaleSnapshot.anchored(
         player.getHealth(),
@@ -405,14 +403,30 @@ public final class EntropyReverseScaleService {
       if (!isSnapshotSafeEffect(savedEffect)) {
         continue;
       }
+
+      if (savedEffect.is(EIDEffects.ENTROPY_ICE_AVATAR_EFFECT)) {
+        EntropyIceAvatarState savedAvatarState = snapshot.effectCompanions().avatarState();
+        if (!EntropyIceAvatarState.isValid(savedAvatarState)) {
+          savedAvatarState =
+              EntropyIceAvatarService.legacySnapshotState(
+                  savedEffect, snapshot.avatarDamage(), snapshot.entropy());
+        }
+        try {
+          if (!EntropyIceAvatarService.restoreControlEffect(
+              player, savedEffect, savedAvatarState)) {
+            log.warn("Could not restore entropy ice avatar for {}", player.getUUID());
+          }
+        } catch (RuntimeException exception) {
+          log.warn("Could not restore entropy ice avatar for {}", player.getUUID(), exception);
+        }
+        continue;
+      }
+
       boolean alreadyActive = player.hasEffect(savedEffect.getEffect());
       try {
         player.addEffect(new MobEffectInstance(savedEffect));
         if (!alreadyActive && player.hasEffect(savedEffect.getEffect())) {
-          if (savedEffect.is(EIDEffects.ENTROPY_ICE_AVATAR_EFFECT)) {
-            player.setData(EIDAttachments.ENTROPY_ICE_AVATAR_DAMAGE, snapshot.avatarDamage());
-            player.removeData(EIDAttachments.ENTROPY_ICE_AVATAR_ONHURT);
-          } else if (savedEffect.is(EIDEffects.TIMELINE_EFFECT)) {
+          if (savedEffect.is(EIDEffects.TIMELINE_EFFECT)) {
             TimelineEffect.restoreFromSnapshot(
                 player, snapshot.effectCompanions().timelineStoredStacks());
           } else if (savedEffect.is(EIDEffects.ENTROPY_ICE_STORM_EFFECT)) {

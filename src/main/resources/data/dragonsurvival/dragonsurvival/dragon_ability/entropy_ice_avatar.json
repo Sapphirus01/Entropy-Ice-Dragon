@@ -8,13 +8,13 @@
                         {
                             "effect_type":"dragonsurvival:potion",
                             "potion": {
-                                "effects": "entropy_ice_dragon:entropy_ice_avatar",
+                                "effects": "entropy_ice_dragon:entropy_ice_avatar_cast",
                                 "amplifier": {
                                     "type": "linear",
                                     "base": 0, 
                                     "per_level_above_first": 1
                                 },
-                                "duration": 600,
+                                "duration": 1,
                                 "effect_particles": false,
                                 "show_icon": false
                             }

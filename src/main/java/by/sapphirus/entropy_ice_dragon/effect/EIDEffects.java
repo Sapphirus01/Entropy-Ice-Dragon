@@ -92,6 +92,10 @@ public class EIDEffects {
       MOB_EFFECTS.register(
           "entropy_ice_avatar",
           () -> new EntropyIceAvatarEffect(MobEffectCategory.BENEFICIAL, 0x6495ED));
+  public static final Holder<MobEffect> ENTROPY_ICE_AVATAR_CAST_EFFECT =
+      MOB_EFFECTS.register(
+          "entropy_ice_avatar_cast",
+          () -> new EntropyIceAvatarCastEffect(MobEffectCategory.BENEFICIAL, 0x6495ED));
   // 注册“时间线”效果
   public static final Holder<MobEffect> TIMELINE_EFFECT =
       MOB_EFFECTS.register(

@@ -3,6 +3,7 @@ package by.sapphirus.entropy_ice_dragon.event;
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.attachment.EIDAttachments;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
+import by.sapphirus.entropy_ice_dragon.service.EntropyIceAvatarService;
 import by.sapphirus.entropy_ice_dragon.service.EntropyReverseScaleService;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
@@ -26,14 +27,8 @@ public final class AttachmentLifecycleEvent {
 
     if (player instanceof ServerPlayer serverPlayer) {
       EntropyReverseScaleService.reconcileAvailablePlayer(serverPlayer);
+      EntropyIceAvatarService.reconcileAvailablePlayer(serverPlayer);
     }
-
-    // Remove stale values written by older versions before these attachments became transient.
-    player.removeData(EIDAttachments.ENTROPY_ICE_AVATAR_ENTROPY_ICE_AMPLIFIER);
-    if (!player.hasEffect(EIDEffects.ENTROPY_ICE_AVATAR_EFFECT)) {
-      player.removeData(EIDAttachments.ENTROPY_ICE_AVATAR_DAMAGE);
-    }
-    player.removeData(EIDAttachments.ENTROPY_ICE_AVATAR_ONHURT);
 
     if (!player.hasEffect(EIDEffects.TIMELINE_EFFECT)) {
       player.removeData(EIDAttachments.ENTROPY_ICE_TIMELINE_ENTROPY_ICE_AMPLIFIER);
@@ -52,6 +47,14 @@ public final class AttachmentLifecycleEvent {
   public static void onPlayerChangedDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
     if (event.getEntity() instanceof ServerPlayer player) {
       EntropyReverseScaleService.reconcileAvailablePlayer(player);
+      EntropyIceAvatarService.reconcileAvailablePlayer(player);
+    }
+  }
+
+  @SubscribeEvent
+  public static void onPlayerLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+    if (event.getEntity() instanceof ServerPlayer player) {
+      EntropyIceAvatarService.onPlayerLogout(player);
     }
   }
 
@@ -63,9 +66,11 @@ public final class AttachmentLifecycleEvent {
     }
     if (event.isWasDeath()) {
       EntropyReverseScaleService.clearDeathClone(original, clone);
+      EntropyIceAvatarService.clearDeathClone(original, clone);
     } else {
       // NeoForge copies all serializable attachments for non-death clones before LOWEST handlers.
       EntropyReverseScaleService.reconcileAvailablePlayer(clone);
+      EntropyIceAvatarService.reconcileAvailablePlayer(clone);
     }
   }
 
@@ -73,14 +78,18 @@ public final class AttachmentLifecycleEvent {
   public static void onPlayerDeath(LivingDeathEvent event) {
     if (!event.isCanceled() && event.getEntity() instanceof ServerPlayer player) {
       EntropyReverseScaleService.onPlayerDeath(player);
+      EntropyIceAvatarService.onPlayerDeath(player);
     }
   }
 
   @SubscribeEvent
   public static void onPlayerPostTick(PlayerTickEvent.Post event) {
-    if (event.getEntity() instanceof ServerPlayer player
-        && EntropyReverseScaleService.hasPendingRestore(player)) {
-      EntropyReverseScaleService.processPendingRestore(player);
+    if (event.getEntity() instanceof ServerPlayer player) {
+      // A rollback must install its archived avatar before a same-tick removal can settle.
+      if (EntropyReverseScaleService.hasPendingRestore(player)) {
+        EntropyReverseScaleService.processPendingRestore(player);
+      }
+      EntropyIceAvatarService.onPlayerPostTick(player);
     }
   }
 }

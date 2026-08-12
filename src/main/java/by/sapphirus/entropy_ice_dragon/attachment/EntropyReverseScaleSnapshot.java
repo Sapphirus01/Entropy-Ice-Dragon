@@ -187,8 +187,12 @@ public record EntropyReverseScaleSnapshot(
 
   /** Minimum audited state needed to reconstruct effects whose behavior is not self-contained. */
   public record EffectCompanionState(
-      int timelineStoredStacks, int stormStoredStacks, boolean stormOnAttack) {
-    public static final EffectCompanionState EMPTY = new EffectCompanionState(0, 0, false);
+      int timelineStoredStacks,
+      int stormStoredStacks,
+      boolean stormOnAttack,
+      EntropyIceAvatarState avatarState) {
+    public static final EffectCompanionState EMPTY =
+        new EffectCompanionState(0, 0, false, EntropyIceAvatarState.EMPTY);
 
     private static final Codec<EffectCompanionState> CODEC =
         RecordCodecBuilder.create(
@@ -203,11 +207,21 @@ public record EntropyReverseScaleSnapshot(
                             .forGetter(EffectCompanionState::stormStoredStacks),
                         Codec.BOOL
                             .fieldOf("storm_on_attack")
-                            .forGetter(EffectCompanionState::stormOnAttack))
+                            .forGetter(EffectCompanionState::stormOnAttack),
+                        EntropyIceAvatarState.CODEC
+                            .optionalFieldOf("avatar_state", EntropyIceAvatarState.EMPTY)
+                            .forGetter(EffectCompanionState::avatarState))
                     .apply(instance, EffectCompanionState::new));
 
+    public EffectCompanionState {
+      avatarState = avatarState == null ? EntropyIceAvatarState.EMPTY : avatarState;
+    }
+
     private static boolean isValid(EffectCompanionState state) {
-      return state != null && state.timelineStoredStacks >= 0 && state.stormStoredStacks >= 0;
+      return state != null
+          && state.timelineStoredStacks >= 0
+          && state.stormStoredStacks >= 0
+          && (!state.avatarState.valid() || EntropyIceAvatarState.isValid(state.avatarState));
     }
   }
 

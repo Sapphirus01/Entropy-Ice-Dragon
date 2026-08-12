@@ -84,20 +84,32 @@ public class EIDAttachments {
                           EntropyReverseScaleSnapshot.CODEC, EntropyReverseScaleSnapshot::valid)
                       .build());
 
-  // 熵冰化身
-  // 存储熵冰等级
+  // 熵冰化身统一持久状态。它不向客户端同步，也不在普通死亡时复制。
+  public static final Supplier<AttachmentType<EntropyIceAvatarState>> ENTROPY_ICE_AVATAR_STATE =
+      ATTACHMENT_TYPES.register(
+          "entropy_ice_avatar_state",
+          () ->
+              AttachmentType.builder(() -> EntropyIceAvatarState.EMPTY)
+                  .serialize(EntropyIceAvatarState.CODEC, EntropyIceAvatarState::valid)
+                  .build());
+
+  // 客户端只需要低/高熵视觉区间；累计伤害、计时和生命周期阶段保持服务端私有。
+  public static final Supplier<AttachmentType<Boolean>> ENTROPY_ICE_AVATAR_HIGH_ENTROPY =
+      ATTACHMENT_TYPES.register(
+          "entropy_ice_avatar_high_entropy",
+          () -> AttachmentType.builder(() -> false).sync(ByteBufCodecs.BOOL).build());
+
+  // 0.18.4 及更早版本的兼容注册 ID。新业务只迁移读取，不再写入。
   public static final Supplier<AttachmentType<Integer>> ENTROPY_ICE_AVATAR_ENTROPY_ICE_AMPLIFIER =
       ATTACHMENT_TYPES.register(
           "entropy_ice_avatar_entropy_ice_amplifier",
           () -> AttachmentType.builder(() -> 0).serialize(Codec.INT, value -> false).build());
 
-  // 存储伤害
   public static final Supplier<AttachmentType<Float>> ENTROPY_ICE_AVATAR_DAMAGE =
       ATTACHMENT_TYPES.register(
           "entropy_ice_avatar_damage",
           () -> AttachmentType.builder(() -> 0f).serialize(Codec.FLOAT).build());
 
-  // 造成伤害标记
   public static final Supplier<AttachmentType<Boolean>> ENTROPY_ICE_AVATAR_ONHURT =
       ATTACHMENT_TYPES.register(
           "entropy_ice_avatar_onhurt",

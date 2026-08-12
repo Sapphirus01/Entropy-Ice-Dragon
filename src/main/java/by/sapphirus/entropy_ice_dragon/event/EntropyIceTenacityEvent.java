@@ -1,6 +1,7 @@
 package by.sapphirus.entropy_ice_dragon.event;
 
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
+import by.sapphirus.entropy_ice_dragon.damagetype.EIDDamageTypes;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.EventPriority;
@@ -15,6 +16,11 @@ public class EntropyIceTenacityEvent {
     if (!event.getEntity().level().isClientSide
         && event.getEntity() instanceof Player player
         && player.hasEffect(EIDEffects.ENTROPY_ICE_TENACITY_EFFECT)) {
+      var damageTypeKey = event.getSource().typeHolder().unwrapKey();
+      if (damageTypeKey.isPresent()
+          && damageTypeKey.get().equals(EIDDamageTypes.ENTROPY_ICE_AVATAR)) {
+        return;
+      }
       float currentDamage = event.getNewDamage();
       if (!(currentDamage > 0.0F)) {
         return;

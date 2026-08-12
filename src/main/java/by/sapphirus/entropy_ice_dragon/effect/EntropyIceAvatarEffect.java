@@ -1,7 +1,7 @@
 package by.sapphirus.entropy_ice_dragon.effect;
 
-import by.sapphirus.entropy_ice_dragon.service.EntropyIceStackService;
-import by.sapphirus.entropy_ice_dragon.utils.EntityUtil;
+import by.sapphirus.entropy_ice_dragon.service.EntropyIceAvatarService;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
@@ -14,18 +14,15 @@ public class EntropyIceAvatarEffect extends MobEffect {
   }
 
   @Override
-  public boolean applyEffectTick(@NotNull LivingEntity livingEntity, int ignored) {
-    if (livingEntity.level().isClientSide || EntityUtil.entityIsNotPlayer(livingEntity)) {
-      return false;
+  public boolean applyEffectTick(@NotNull LivingEntity livingEntity, int ignoredAmplifier) {
+    if (livingEntity instanceof ServerPlayer player) {
+      return EntropyIceAvatarService.tick(player);
     }
-
-    var player = EntityUtil.getPlayerFromLivingEntity(livingEntity);
-    EntropyIceStackService.addStacks(player, 1);
     return true;
   }
 
   @Override
-  public boolean shouldApplyEffectTickThisTick(int duration, int amplifier) {
-    return duration % 120 - ((amplifier) * 20) == 0;
+  public boolean shouldApplyEffectTickThisTick(int ignoredDuration, int ignoredAmplifier) {
+    return true;
   }
 }
