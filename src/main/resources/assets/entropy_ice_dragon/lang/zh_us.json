@@ -11,5 +11,7 @@
   "dragon_ability.dragonsurvival.entropy_ice_area.desc": "站立释放熵减领域，减速、伤害敌人并降低护甲；潜行释放熵增领域，加速自己和友方并提升护甲。",
   "death.attack.entropy_ice_dragon.entropy_ice_avatar": "你被积累的伤痛击碎了",
   "death.attack.entropy_ice_dragon.entropy_ice_area": "%1$s被冻结在熵冰领域的时序之外",
-  "death.attack.entropy_ice_dragon.entropy_ice_area.player": "%1$s被冻结在%2$s的熵冰领域中"
+  "death.attack.entropy_ice_dragon.entropy_ice_area.player": "%1$s被冻结在%2$s的熵冰领域中",
+  "death.attack.entropy_ice_dragon.entropy_ice_storm_chaos": "%1$s被熵冰风暴中的熵乱撕碎了",
+  "death.attack.entropy_ice_dragon.entropy_ice_storm_chaos.player": "%1$s被%2$s的熵乱冰锥风暴撕碎了"
 }

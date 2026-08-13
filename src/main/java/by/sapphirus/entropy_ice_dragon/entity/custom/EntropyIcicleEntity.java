@@ -79,10 +79,7 @@ public class EntropyIcicleEntity extends AbstractArrow {
   }
 
   private EntropyIcicleEntity(
-      ServerLevel level,
-      LivingEntity owner,
-      Vec3 spawnPosition,
-      GameplaySource gameplaySource) {
+      ServerLevel level, LivingEntity owner, Vec3 spawnPosition, GameplaySource gameplaySource) {
     super(
         EIDEntities.ENTROPY_ICICLE.get(),
         owner,
@@ -99,10 +96,7 @@ public class EntropyIcicleEntity extends AbstractArrow {
   }
 
   public static boolean spawn(
-      ServerLevel level,
-      LivingEntity owner,
-      Vec3 spawnPosition,
-      GameplaySource gameplaySource) {
+      ServerLevel level, LivingEntity owner, Vec3 spawnPosition, GameplaySource gameplaySource) {
     if (level == null
         || owner == null
         || gameplaySource == null
@@ -221,7 +215,9 @@ public class EntropyIcicleEntity extends AbstractArrow {
     if (owner instanceof Player player) {
       Vec3 targetPosition = getTargetedEntityOrBlockPosition(player, TARGETING_DISTANCE);
       Vec3 targetedDirection =
-          targetPosition == null ? null : normalizeDirection(targetPosition.subtract(this.position()));
+          targetPosition == null
+              ? null
+              : normalizeDirection(targetPosition.subtract(this.position()));
       if (targetedDirection != null) {
         return targetedDirection;
       }
@@ -421,7 +417,7 @@ public class EntropyIcicleEntity extends AbstractArrow {
   }
 
   private float calculateDamage(LivingEntity target) {
-    if (getGameplaySource() != GameplaySource.CONDENSATION_CHAOS) {
+    if (getVisualVariant() != VisualVariant.CHAOS) {
       return NORMAL_DAMAGE;
     }
     float maxHealth = target.getMaxHealth();
@@ -435,16 +431,23 @@ public class EntropyIcicleEntity extends AbstractArrow {
   }
 
   private void spawnGrowthParticles(ServerLevel level) {
+    boolean chaos = getVisualVariant() == VisualVariant.CHAOS;
+    int dustCount = chaos || (this.tickCount & 3) != 0 ? 1 : 2;
     level.sendParticles(
-        particleDust(), this.getX(), this.getY(), this.getZ(), 1, 0.2, 0.2, 0.2, 0.0);
-    level.sendParticles(
-        secondaryParticle(), this.getX(), this.getY(), this.getZ(), 1, 0.18, 0.18, 0.18, 0.01);
+        particleDust(), this.getX(), this.getY(), this.getZ(), dustCount, 0.2, 0.2, 0.2, 0.0);
+    if (chaos || (this.tickCount & 3) == 0) {
+      level.sendParticles(
+          secondaryParticle(), this.getX(), this.getY(), this.getZ(), 1, 0.18, 0.18, 0.18, 0.01);
+    }
   }
 
   private void spawnTrailParticles(ServerLevel level) {
+    boolean chaos = getVisualVariant() == VisualVariant.CHAOS;
+    int dustCount = chaos || (this.tickCount & 1) != 0 ? 1 : 2;
     level.sendParticles(
-        particleDust(), this.getX(), this.getY(), this.getZ(), 1, 0.05, 0.05, 0.05, 0.0);
-    if ((this.tickCount & 1) == 0) {
+        particleDust(), this.getX(), this.getY(), this.getZ(), dustCount, 0.05, 0.05, 0.05, 0.0);
+    int secondaryInterval = chaos ? 2 : 4;
+    if (this.tickCount % secondaryInterval == 0) {
       level.sendParticles(
           secondaryParticle(), this.getX(), this.getY(), this.getZ(), 1, 0.04, 0.04, 0.04, 0.0);
     }
@@ -475,10 +478,27 @@ public class EntropyIcicleEntity extends AbstractArrow {
             SoundSource.PLAYERS,
             1.0F,
             1.0F);
+        boolean chaos = getVisualVariant() == VisualVariant.CHAOS;
         serverLevel.sendParticles(
-            particleDust(), this.getX(), this.getY(), this.getZ(), 12, 0.3, 0.3, 0.3, 0.04);
+            particleDust(),
+            this.getX(),
+            this.getY(),
+            this.getZ(),
+            chaos ? 12 : 16,
+            0.3,
+            0.3,
+            0.3,
+            0.04);
         serverLevel.sendParticles(
-            secondaryParticle(), this.getX(), this.getY(), this.getZ(), 8, 0.3, 0.3, 0.3, 0.05);
+            secondaryParticle(),
+            this.getX(),
+            this.getY(),
+            this.getZ(),
+            chaos ? 8 : 4,
+            0.3,
+            0.3,
+            0.3,
+            0.05);
       }
     } finally {
       this.discard();
@@ -582,7 +602,8 @@ public class EntropyIcicleEntity extends AbstractArrow {
   public enum GameplaySource {
     CONDENSATION_NORMAL(VisualVariant.NORMAL, EIDDamageTypes.ENTROPY_ICICLE_CONDENSATION_NORMAL),
     CONDENSATION_CHAOS(VisualVariant.CHAOS, EIDDamageTypes.ENTROPY_ICICLE_CONDENSATION_CHAOS),
-    STORM(VisualVariant.NORMAL, EIDDamageTypes.ENTROPY_ICE_STORM);
+    STORM(VisualVariant.NORMAL, EIDDamageTypes.ENTROPY_ICE_STORM),
+    STORM_CHAOS(VisualVariant.CHAOS, EIDDamageTypes.ENTROPY_ICICLE_CONDENSATION_CHAOS);
 
     private final VisualVariant visualVariant;
     private final net.minecraft.resources.ResourceKey<DamageType> damageType;

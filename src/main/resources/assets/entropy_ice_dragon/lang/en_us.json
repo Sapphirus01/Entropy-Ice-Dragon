@@ -328,6 +328,8 @@
   "death.attack.entropy_ice_dragon.entropy_ice_avatar": "You were crashed by accumulated hurt",
   "death.attack.entropy_ice_dragon.entropy_ice_storm": "Entropy ice storm destroyed you",
   "death.attack.entropy_ice_dragon.entropy_ice_storm.player": "%1$s was destroyed by %2$s's entropy ice storm",
+  "death.attack.entropy_ice_dragon.entropy_ice_storm_chaos": "%1$s was unraveled by a chaos entropy ice storm",
+  "death.attack.entropy_ice_dragon.entropy_ice_storm_chaos.player": "%1$s was unraveled by %2$s's chaos entropy ice storm",
   "death.attack.entropy_ice_dragon.entropy_icicle_condensation_normal": "%1$s was pierced by condensed entropy ice",
   "death.attack.entropy_ice_dragon.entropy_icicle_condensation_normal.player": "%1$s was pierced by %2$s's condensed entropy ice",
   "death.attack.entropy_ice_dragon.entropy_icicle_condensation_chaos": "%1$s was unraveled by a condensed chaos icicle",

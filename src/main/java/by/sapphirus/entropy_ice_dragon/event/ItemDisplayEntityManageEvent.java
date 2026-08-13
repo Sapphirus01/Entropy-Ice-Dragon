@@ -2,9 +2,9 @@ package by.sapphirus.entropy_ice_dragon.event;
 
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
-import by.sapphirus.entropy_ice_dragon.effect.EntropyIceStormEffect;
 import by.sapphirus.entropy_ice_dragon.effect.ExileEffect;
 import by.sapphirus.entropy_ice_dragon.entity.custom.*;
+import by.sapphirus.entropy_ice_dragon.service.EntropyIceStormService;
 import by.sapphirus.entropy_ice_dragon.service.EntropyIceTimelineService;
 import by.sapphirus.entropy_ice_dragon.service.EntropyReverseScaleService;
 import net.minecraft.server.level.ServerPlayer;
@@ -37,7 +37,7 @@ public class ItemDisplayEntityManageEvent {
       return;
     }
     if (player.hasEffect(EIDEffects.ENTROPY_ICE_STORM_EFFECT)) {
-      EntropyIceStormEffect.rebuildDisplays(player);
+      EntropyIceStormService.reconcileDisplays(player);
     }
     if (player.hasEffect(EIDEffects.ENTROPY_ICE_SCALE_EFFECT)) {
       EntropyReverseScaleService.reconcileDisplay(player);
@@ -52,6 +52,7 @@ public class ItemDisplayEntityManageEvent {
   public static void onPlayerChangedDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
     if (event.getEntity() instanceof ServerPlayer player) {
       OrbitingEntropyIceScaleItemDisplayManager.getInstance().destroy(player);
+      EntropyIceStormService.reconcileDisplays(player);
       EntropyReverseScaleService.reconcileDisplay(player);
       EntropyIceTimelineService.reconcileDisplays(player);
     }
@@ -62,8 +63,11 @@ public class ItemDisplayEntityManageEvent {
     if (event.getEntity() instanceof ServerPlayer player) {
       OrbitingEntropyIceScaleItemDisplayManager.getInstance().destroy(player);
       if (!event.isWasDeath()) {
+        EntropyIceStormService.reconcileDisplays(player);
         EntropyReverseScaleService.reconcileDisplay(player);
         EntropyIceTimelineService.reconcileDisplays(player);
+      } else {
+        OrbitingEntropyIcicleItemDisplayManager.getInstance().destroyAllForPlayer(player.getUUID());
       }
     }
   }
@@ -71,6 +75,7 @@ public class ItemDisplayEntityManageEvent {
   @SubscribeEvent(priority = EventPriority.LOWEST)
   public static void onPlayerDeath(LivingDeathEvent event) {
     if (!event.isCanceled() && event.getEntity() instanceof ServerPlayer player) {
+      OrbitingEntropyIcicleItemDisplayManager.getInstance().destroyAllForPlayer(player.getUUID());
       OrbitingEntropyIceScaleItemDisplayManager.getInstance().destroy(player);
       OrbitingMirrorImageItemDisplayManager.getInstance().destroyAllForPlayer(player.getUUID());
     }

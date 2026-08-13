@@ -191,10 +191,12 @@ public record EntropyReverseScaleSnapshot(
       EntropyIceTimelineState timelineState,
       int stormStoredStacks,
       boolean stormOnAttack,
+      boolean stormChaosEnabled,
+      int stormAttackCooldownTicks,
       EntropyIceAvatarState avatarState) {
     public static final EffectCompanionState EMPTY =
         new EffectCompanionState(
-            0, EntropyIceTimelineState.EMPTY, 0, false, EntropyIceAvatarState.EMPTY);
+            0, EntropyIceTimelineState.EMPTY, 0, false, false, -1, EntropyIceAvatarState.EMPTY);
 
     private static final Codec<EffectCompanionState> CODEC =
         RecordCodecBuilder.create(
@@ -213,6 +215,12 @@ public record EntropyReverseScaleSnapshot(
                         Codec.BOOL
                             .fieldOf("storm_on_attack")
                             .forGetter(EffectCompanionState::stormOnAttack),
+                        Codec.BOOL
+                            .optionalFieldOf("storm_chaos_enabled", false)
+                            .forGetter(EffectCompanionState::stormChaosEnabled),
+                        Codec.intRange(-1, 20)
+                            .optionalFieldOf("storm_attack_cooldown_ticks", -1)
+                            .forGetter(EffectCompanionState::stormAttackCooldownTicks),
                         EntropyIceAvatarState.CODEC
                             .optionalFieldOf("avatar_state", EntropyIceAvatarState.EMPTY)
                             .forGetter(EffectCompanionState::avatarState))
@@ -228,6 +236,8 @@ public record EntropyReverseScaleSnapshot(
           && state.timelineStoredStacks >= 0
           && (!state.timelineState.valid() || EntropyIceTimelineState.isValid(state.timelineState))
           && state.stormStoredStacks >= 0
+          && state.stormAttackCooldownTicks >= -1
+          && state.stormAttackCooldownTicks <= 20
           && (!state.avatarState.valid() || EntropyIceAvatarState.isValid(state.avatarState));
     }
   }

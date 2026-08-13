@@ -1,9 +1,11 @@
 package by.sapphirus.entropy_ice_dragon.entity.custom;
 
+import by.sapphirus.entropy_ice_dragon.item.EIDItems;
 import java.util.Optional;
 import java.util.UUID;
 import lombok.extern.slf4j.Slf4j;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -20,6 +22,11 @@ import org.joml.Vector3f;
 
 @Slf4j
 public class OrbitingEntropyIcicleItemDisplayEntity extends Display.ItemDisplay {
+  private static final DustParticleOptions NORMAL_DUST =
+      new DustParticleOptions(new Vector3f(0.38F, 0.78F, 1.0F), 0.7F);
+  private static final DustParticleOptions CHAOS_DUST =
+      new DustParticleOptions(new Vector3f(0.24F, 0.05F, 0.34F), 0.7F);
+
   // 标序号的是消除延迟的客户端同步设置，它将“在每一tick服务端计算位置，设置位置，服务端把位置同步给客户端”的工作流改为“服务端将轨道参数同步给客户端，在每一tick客户端计算位置，设置位置”，有效消除了网络延迟
   // 1.添加Entity Data字段，这些字段会通过网络同步到所有的客户端，客户端通过唯一ID获取字段对应值
   // 存储目标玩家的UUID
@@ -53,8 +60,6 @@ public class OrbitingEntropyIcicleItemDisplayEntity extends Display.ItemDisplay 
   // 累加状态 - 这些变量每tick都会增加 - 成员变量
   // 2.添加客户端独立计算用的变量
   private float clientAngle = 0; // 当前角度
-  private int clientAddParticleTimer = 0;
-  private static final int ADD_PARTICLE_INTERVAL = 4;
 
   // 服务端距离检查相关
   private int serverDistanceCheckTimer = 0;
@@ -128,16 +133,33 @@ public class OrbitingEntropyIcicleItemDisplayEntity extends Display.ItemDisplay 
             center.y + direction.y * radius,
             center.z + direction.z * radius);
 
-    // 添加粒子效果(4tick添加一次，防止粒子效果过多)
-    this.clientAddParticleTimer++;
-    if (this.clientAddParticleTimer >= ADD_PARTICLE_INTERVAL) {
-      this.level()
-          .addParticle(ParticleTypes.END_ROD, this.getX(), this.getY(), this.getZ(), 0, 0, 0);
-    }
+    spawnTrailParticles();
 
     this.setPos(newPos.x, newPos.y, newPos.z);
 
     this.lookAt(EntityAnchorArgument.Anchor.EYES, center);
+  }
+
+  private void spawnTrailParticles() {
+    boolean chaos = getDisplayItem().getItem() == EIDItems.ENTROPY_CHAOS_ICICLE.get();
+    this.level()
+        .addParticle(
+            chaos ? CHAOS_DUST : NORMAL_DUST, this.getX(), this.getY(), this.getZ(), 0, 0, 0);
+    if (!chaos && (this.tickCount & 1) == 0) {
+      this.level().addParticle(NORMAL_DUST, this.getX(), this.getY(), this.getZ(), 0, 0, 0);
+    }
+    int secondaryInterval = chaos ? 2 : 4;
+    if (this.tickCount % secondaryInterval == 0) {
+      this.level()
+          .addParticle(
+              chaos ? ParticleTypes.PORTAL : ParticleTypes.SNOWFLAKE,
+              this.getX(),
+              this.getY(),
+              this.getZ(),
+              0,
+              0,
+              0);
+    }
   }
 
   // 新增服务端tick逻辑，只检查玩家存活，不设置位置

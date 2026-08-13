@@ -120,12 +120,21 @@ public final class EntropyReverseScaleService {
         player.hasEffect(EIDEffects.ENTROPY_ICE_STORM_EFFECT)
             ? player.getExistingDataOrNull(EIDAttachments.ENTROPY_ICE_STORM_ONATTACK)
             : null;
+    boolean stormChaosEnabled =
+        player.hasEffect(EIDEffects.ENTROPY_ICE_STORM_EFFECT)
+            && EntropyIceStormService.chaosEnabled(player);
+    int stormAttackCooldownTicks =
+        player.hasEffect(EIDEffects.ENTROPY_ICE_STORM_EFFECT)
+            ? EntropyIceStormService.remainingAttackCooldownTicks(player)
+            : -1;
     EffectCompanionState effectCompanions =
         new EffectCompanionState(
             normalizeStoredStacks(timelineStoredStacks),
             timelineState,
             normalizeStoredStacks(stormStoredStacks),
             Boolean.TRUE.equals(stormOnAttack),
+            stormChaosEnabled,
+            stormAttackCooldownTicks,
             avatarState);
 
     return EntropyReverseScaleSnapshot.anchored(
@@ -456,7 +465,9 @@ public final class EntropyReverseScaleService {
             EntropyIceStormEffect.restoreFromSnapshot(
                 player,
                 snapshot.effectCompanions().stormStoredStacks(),
-                snapshot.effectCompanions().stormOnAttack());
+                snapshot.effectCompanions().stormOnAttack(),
+                snapshot.effectCompanions().stormChaosEnabled(),
+                snapshot.effectCompanions().stormAttackCooldownTicks());
           }
         }
       } catch (RuntimeException exception) {

@@ -143,6 +143,18 @@ public class EIDAttachments {
           "entropy_ice_storm_entropy_ice_count",
           () -> AttachmentType.builder(() -> 0).serialize(Codec.INT).build());
 
+  // 本轮风暴是否使用施法前 entropy >= 10 的混合模式。仅服务端持久化。
+  public static final Supplier<AttachmentType<Boolean>> ENTROPY_ICE_STORM_CHAOS_ENABLED =
+      ATTACHMENT_TYPES.register(
+          "entropy_ice_storm_chaos_enabled",
+          () -> AttachmentType.builder(() -> false).serialize(Codec.BOOL).build());
+
+  // 下一次允许成功发射的服务端游戏时间。旧 ONATTACK ID 保留，仅用于迁移读取。
+  public static final Supplier<AttachmentType<Long>> ENTROPY_ICE_STORM_NEXT_ATTACK_GAME_TIME =
+      ATTACHMENT_TYPES.register(
+          "entropy_ice_storm_next_attack_game_time",
+          () -> AttachmentType.builder(() -> 0L).serialize(Codec.LONG).build());
+
   // 熵冰领域
   // 存储位置
   public static final Supplier<AttachmentType<Vec3>> ENTROPY_ICE_IREA_POS =

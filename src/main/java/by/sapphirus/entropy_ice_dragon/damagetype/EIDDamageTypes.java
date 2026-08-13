@@ -16,6 +16,10 @@ public class EIDDamageTypes {
   public static final ResourceKey<DamageType> ENTROPY_ICE_STORM =
       ResourceKey.create(Registries.DAMAGE_TYPE, Entropy_ice_dragon.addonId("entropy_ice_storm"));
 
+  public static final ResourceKey<DamageType> ENTROPY_ICE_STORM_CHAOS =
+      ResourceKey.create(
+          Registries.DAMAGE_TYPE, Entropy_ice_dragon.addonId("entropy_ice_storm_chaos"));
+
   public static final ResourceKey<DamageType> ENTROPY_ICICLE_CONDENSATION_NORMAL =
       ResourceKey.create(
           Registries.DAMAGE_TYPE, Entropy_ice_dragon.addonId("entropy_icicle_condensation_normal"));

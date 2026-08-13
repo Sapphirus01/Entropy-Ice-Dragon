@@ -2,8 +2,8 @@ package by.sapphirus.entropy_ice_dragon.event;
 
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.attachment.EIDAttachments;
-import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
 import by.sapphirus.entropy_ice_dragon.service.EntropyIceAvatarService;
+import by.sapphirus.entropy_ice_dragon.service.EntropyIceStormService;
 import by.sapphirus.entropy_ice_dragon.service.EntropyIceTimelineService;
 import by.sapphirus.entropy_ice_dragon.service.EntropyReverseScaleService;
 import net.minecraft.server.level.ServerPlayer;
@@ -30,11 +30,7 @@ public final class AttachmentLifecycleEvent {
       EntropyReverseScaleService.reconcileAvailablePlayer(serverPlayer);
       EntropyIceAvatarService.reconcileAvailablePlayer(serverPlayer);
       EntropyIceTimelineService.reconcileAvailablePlayer(serverPlayer);
-    }
-
-    if (!player.hasEffect(EIDEffects.ENTROPY_ICE_STORM_EFFECT)) {
-      player.removeData(EIDAttachments.ENTROPY_ICE_STORM_ONATTACK);
-      player.removeData(EIDAttachments.ENTROPY_ICE_STORM_ENTROPY_ICE_COUNT);
+      EntropyIceStormService.reconcileAvailablePlayer(serverPlayer);
     }
 
     player.removeData(EIDAttachments.ENTROPY_ORDER_MISSILE_AMPLIFIER);
@@ -47,6 +43,7 @@ public final class AttachmentLifecycleEvent {
       EntropyReverseScaleService.reconcileAvailablePlayer(player);
       EntropyIceAvatarService.reconcileAvailablePlayer(player);
       EntropyIceTimelineService.reconcileAvailablePlayer(player);
+      EntropyIceStormService.reconcileAvailablePlayer(player);
     }
   }
 
@@ -68,11 +65,13 @@ public final class AttachmentLifecycleEvent {
       EntropyReverseScaleService.clearDeathClone(original, clone);
       EntropyIceAvatarService.clearDeathClone(original, clone);
       EntropyIceTimelineService.clearDeathClone(original, clone);
+      EntropyIceStormService.clearDeathClone(original, clone);
     } else {
       // NeoForge copies all serializable attachments for non-death clones before LOWEST handlers.
       EntropyReverseScaleService.reconcileAvailablePlayer(clone);
       EntropyIceAvatarService.reconcileAvailablePlayer(clone);
       EntropyIceTimelineService.reconcileAvailablePlayer(clone);
+      EntropyIceStormService.reconcileAvailablePlayer(clone);
     }
   }
 
@@ -82,6 +81,7 @@ public final class AttachmentLifecycleEvent {
       EntropyReverseScaleService.onPlayerDeath(player);
       EntropyIceAvatarService.onPlayerDeath(player);
       EntropyIceTimelineService.onPlayerDeath(player);
+      EntropyIceStormService.clearState(player);
     }
   }
 

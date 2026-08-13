@@ -10,7 +10,7 @@
                             "potion": {
                                 "effects": "entropy_ice_dragon:entropy_ice_storm",
                                 "amplifier": 0,
-                                "duration": 600
+                                "duration": 1200
                             }
                         }
                     ],
