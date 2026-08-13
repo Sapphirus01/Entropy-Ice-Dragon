@@ -243,6 +243,12 @@
   "item.entropy_ice_dragon.entropy_ice_dragon": "Entropy Ice Dragon",
   "item.entropy_ice_dragon.test": "Test",
   "item.entropy_ice_dragon.entropy_ice_projectile": "Entropy Ice Projectile",
+  "item.entropy_ice_dragon.entropy_icicle": "Entropy Icicle",
+  "item.entropy_ice_dragon.entropy_chaos_icicle": "Entropy Chaos Icicle",
+
+  "sounds.entropy_ice_dragon.entropy_icicle_generation": "Entropy icicle forms",
+  "sounds.entropy_ice_dragon.entropy_icicle_shoot": "Entropy icicle launches",
+  "sounds.entropy_ice_dragon.entropy_icicle_hit": "Entropy icicle shatters",
 
   "creativetab.entropy_ice_dragon.entropy_ice_dragon_items": "Entropy Ice Dragon Items",
 
@@ -321,10 +327,16 @@
 
   "death.attack.entropy_ice_dragon.entropy_ice_avatar": "You were crashed by accumulated hurt",
   "death.attack.entropy_ice_dragon.entropy_ice_storm": "Entropy ice storm destroyed you",
+  "death.attack.entropy_ice_dragon.entropy_ice_storm.player": "%1$s was destroyed by %2$s's entropy ice storm",
+  "death.attack.entropy_ice_dragon.entropy_icicle_condensation_normal": "%1$s was pierced by condensed entropy ice",
+  "death.attack.entropy_ice_dragon.entropy_icicle_condensation_normal.player": "%1$s was pierced by %2$s's condensed entropy ice",
+  "death.attack.entropy_ice_dragon.entropy_icicle_condensation_chaos": "%1$s was unraveled by a condensed chaos icicle",
+  "death.attack.entropy_ice_dragon.entropy_icicle_condensation_chaos.player": "%1$s was unraveled by %2$s's condensed chaos icicle",
   "death.attack.entropy_ice_dragon.entropy_chaos": "%1$s was unraveled by entropy chaos",
   "death.attack.entropy_ice_dragon.entropy_chaos.player": "%1$s was unraveled by %2$s's entropy chaos",
   "death.attack.entropy_ice_dragon.entropy_ice_area": "%1$s was frozen out of time by an entropy-ice area",
   "death.attack.entropy_ice_dragon.entropy_ice_area.player": "%1$s was frozen out of time by %2$s's entropy-ice area",
 
-  "entity.mccourse.entropy_icicle": "Entropy Icicle"
+  "entity.mccourse.entropy_icicle": "Entropy Icicle",
+  "entity.entropy_ice_dragon.entropy_icicle": "Entropy Icicle"
 }

@@ -70,7 +70,7 @@ public final class EntropyIceTimelineService {
     int consumedStacks = EntropyIceStackService.getStacks(player);
     double entropy = EntropyAttachmentHandler.getEntropy(player);
     boolean highEntropy = entropy >= HIGH_ENTROPY_THRESHOLD;
-    int projectionCount = calculateProjectionCount(consumedStacks);
+    int projectionCount = calculateProjectionCount(consumedStacks, highEntropy);
     List<TimelineProjectionState> projections = createInitialProjections(player, projectionCount);
     EntropyIceTimelineState candidate =
         EntropyIceTimelineState.active(highEntropy, consumedStacks, projections);
@@ -490,8 +490,13 @@ public final class EntropyIceTimelineService {
 
   /** Projection count excludes the real body and is defensively capped only for corrupt data. */
   public static int calculateProjectionCount(int consumedStacks) {
+    return calculateProjectionCount(consumedStacks, false);
+  }
+
+  public static int calculateProjectionCount(int consumedStacks, boolean highEntropy) {
     long normalizedStacks = Math.max(0L, (long) consumedStacks);
-    long projectionCount = 4L + normalizedStacks / 2L;
+    long baseProjectionCount = 4L + normalizedStacks / 2L;
+    long projectionCount = highEntropy ? baseProjectionCount * 3L / 2L : baseProjectionCount;
     return (int) Math.min(projectionCount, (long) MAX_PROJECTIONS);
   }
 

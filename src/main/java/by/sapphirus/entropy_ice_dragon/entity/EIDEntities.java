@@ -19,6 +19,8 @@ public class EIDEntities {
           () ->
               EntityType.Builder.<EntropyIcicleEntity>of(EntropyIcicleEntity::new, MobCategory.MISC)
                   .sized(0.5f, 1.15f)
+                  .clientTrackingRange(8)
+                  .updateInterval(1)
                   .build("entropy_icicle"));
 
   // 注册随机绕转熵冰锥展示实体类

@@ -4,9 +4,10 @@ import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.attachment.EIDAttachments;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
 import by.sapphirus.entropy_ice_dragon.entity.custom.EntropyIcicleEntity;
+import by.sapphirus.entropy_ice_dragon.entity.custom.EntropyIcicleEntity.GameplaySource;
 import by.sapphirus.entropy_ice_dragon.network.LeftClickEmptyPayload;
 import by.sapphirus.entropy_ice_dragon.service.ExileService;
-import java.util.concurrent.ThreadLocalRandom;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -59,7 +60,7 @@ public class EntropyIceStormEvent {
   // 统一左键点击的逻辑
   private static void onLeftClick(Level level, Player player) {
     // 只在服务端生成弹射物
-    if (level.isClientSide) {
+    if (!(level instanceof ServerLevel serverLevel)) {
       return;
     }
 
@@ -72,14 +73,14 @@ public class EntropyIceStormEvent {
       int storedStacks =
           Math.max(0, player.getData(EIDAttachments.ENTROPY_ICE_STORM_ENTROPY_ICE_COUNT));
       int count = storedStacks / 2 + 2;
-      int randomCount = ThreadLocalRandom.current().nextInt(count) + 2;
-      spawnRandomProjectile(level, player, randomCount);
+      int randomCount = serverLevel.getRandom().nextInt(count) + 2;
+      spawnRandomProjectile(serverLevel, player, randomCount);
       player.setData(EIDAttachments.ENTROPY_ICE_STORM_ONATTACK, false);
     }
   }
 
   // 随机生成弹射物方法
-  private static void spawnRandomProjectile(Level level, Player player, int count) {
+  private static void spawnRandomProjectile(ServerLevel level, Player player, int count) {
     // 扇形角度和半径
     float fanAngel = 180f;
     float radius = 6f;
@@ -94,26 +95,23 @@ public class EntropyIceStormEvent {
 
     for (int i = 0; i < count; i++) {
       // 在扇形角度范围内随机
-      double randomAngle =
-          minAngle + (ThreadLocalRandom.current().nextDouble() * (maxAngle - minAngle));
+      double randomAngle = minAngle + level.getRandom().nextDouble() * (maxAngle - minAngle);
 
       // 在半径范围内随机
-      double randomRadius = radius * ThreadLocalRandom.current().nextDouble();
+      double randomRadius = radius * level.getRandom().nextDouble();
 
       double offsetX = Math.sin(randomAngle) * randomRadius;
       double offsetZ = Math.cos(randomAngle) * randomRadius;
 
       // 高度可以随机微调
-      double randomYOffset = ThreadLocalRandom.current().nextDouble() - 0.5; // ±0.5格的高度变化
+      double randomYOffset = level.getRandom().nextDouble() - 0.5; // ±0.5格的高度变化
 
       double spawnX = player.getX() + offsetX;
       double spawnY = player.getY() + player.getEyeHeight() + randomYOffset;
       double spawnZ = player.getZ() + offsetZ;
 
-      // 生成
-      EntropyIcicleEntity projectile =
-          new EntropyIcicleEntity(player, level, spawnX, spawnY, spawnZ);
-      level.addFreshEntity(projectile);
+      EntropyIcicleEntity.spawn(
+          level, player, new Vec3(spawnX, spawnY, spawnZ), GameplaySource.STORM);
     }
   }
 }

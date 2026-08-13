@@ -17,8 +17,9 @@ public class EntropyIceTenacityEvent {
         && event.getEntity() instanceof Player player
         && player.hasEffect(EIDEffects.ENTROPY_ICE_TENACITY_EFFECT)) {
       var damageTypeKey = event.getSource().typeHolder().unwrapKey();
-      if (damageTypeKey.isPresent()
-          && damageTypeKey.get().equals(EIDDamageTypes.ENTROPY_ICE_AVATAR)) {
+      if ((damageTypeKey.isPresent()
+              && damageTypeKey.get().equals(EIDDamageTypes.ENTROPY_ICE_AVATAR))
+          || EIDDamageTypes.isCondensationChaosIcicle(event.getSource())) {
         return;
       }
       float currentDamage = event.getNewDamage();

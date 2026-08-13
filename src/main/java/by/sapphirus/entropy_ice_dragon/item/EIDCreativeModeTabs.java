@@ -27,6 +27,7 @@ public class EIDCreativeModeTabs {
                         output.accept(EIDItems.ENTROPY_ICE_DRAGON);
                         output.accept(EIDItems.TEST);
                         output.accept(EIDItems.ENTROPY_ICICLE);
+                        output.accept(EIDItems.ENTROPY_CHAOS_ICICLE);
                       }))
                   .build());
 

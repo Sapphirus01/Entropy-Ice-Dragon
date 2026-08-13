@@ -2,6 +2,7 @@ package by.sapphirus.entropy_ice_dragon.event;
 
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.attachment.EntropyAttachmentHandler;
+import by.sapphirus.entropy_ice_dragon.damagetype.EIDDamageTypes;
 import by.sapphirus.entropy_ice_dragon.service.EntropyIceStackService;
 import by.sapphirus.entropy_ice_dragon.utils.EntityUtil;
 import by.sapphirus.entropy_ice_dragon.utils.PlayerUtil;
@@ -21,6 +22,9 @@ public class EntropyIcePowerEvent {
   @SubscribeEvent(priority = EventPriority.HIGHEST)
   public static void onAttack(LivingDamageEvent.Pre event) {
     if (event.getEntity().level().isClientSide) {
+      return;
+    }
+    if (EIDDamageTypes.isCondensationChaosIcicle(event.getSource())) {
       return;
     }
 

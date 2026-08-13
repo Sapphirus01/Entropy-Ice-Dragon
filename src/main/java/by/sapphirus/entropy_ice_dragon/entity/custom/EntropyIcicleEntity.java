@@ -1,310 +1,612 @@
 package by.sapphirus.entropy_ice_dragon.entity.custom;
 
+import by.sapphirus.entropy_ice_dragon.damagetype.EIDDamageTypes;
 import by.sapphirus.entropy_ice_dragon.entity.EIDEntities;
 import by.sapphirus.entropy_ice_dragon.item.EIDItems;
 import by.sapphirus.entropy_ice_dragon.sound.EIDSounds;
-import java.util.List;
-import java.util.Optional;
+import net.minecraft.core.Holder;
+import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.*;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
+import org.joml.Vector3f;
 
+/** Shared server-authoritative projectile for condensation items and entropy ice storm. */
 public class EntropyIcicleEntity extends AbstractArrow {
-  // 设置旋转和触地补偿
-  private float rotation;
-  public Vec2 groundedOffset = new Vec2(0, 0);
+  private static final String VISUAL_VARIANT_TAG = "VisualVariant";
+  private static final String GAMEPLAY_SOURCE_TAG = "GameplaySource";
+  private static final String GROWTH_REMAINING_TAG = "GrowthRemaining";
+  private static final String DIRECTION_X_TAG = "DirectionX";
+  private static final String DIRECTION_Y_TAG = "DirectionY";
+  private static final String DIRECTION_Z_TAG = "DirectionZ";
+  private static final String LAUNCH_X_TAG = "LaunchX";
+  private static final String LAUNCH_Y_TAG = "LaunchY";
+  private static final String LAUNCH_Z_TAG = "LaunchZ";
+  private static final String HAS_LAUNCHED_TAG = "HasLaunched";
 
-  // 设置弹射物被召唤时的生长参数
-  private int growthTicks = 0;
-  private static final int MAX_GROWTH_TICK = 30;
-  private boolean isGrowing = true;
+  private static final int MAX_GROWTH_TICKS = 30;
+  private static final double MAX_DISTANCE = 80.0;
+  private static final double TARGETING_DISTANCE = 128.0;
+  private static final float SPEED = 1.2F;
+  private static final float NORMAL_DAMAGE = 10.0F;
+  private static final double CHAOS_MAX_HEALTH_FRACTION = 0.07;
+  private static final double MIN_DIRECTION_LENGTH_SQR = 1.0E-12;
 
-  // 发射位置和最大飞行距离
+  private static final DustParticleOptions NORMAL_DUST =
+      new DustParticleOptions(new Vector3f(0.38F, 0.78F, 1.0F), 0.7F);
+  private static final DustParticleOptions CHAOS_DUST =
+      new DustParticleOptions(new Vector3f(0.24F, 0.05F, 0.34F), 0.7F);
+
+  private static final EntityDataAccessor<Byte> VISUAL_VARIANT =
+      SynchedEntityData.defineId(EntropyIcicleEntity.class, EntityDataSerializers.BYTE);
+  private static final EntityDataAccessor<Byte> GAMEPLAY_SOURCE =
+      SynchedEntityData.defineId(EntropyIcicleEntity.class, EntityDataSerializers.BYTE);
+  private static final EntityDataAccessor<Integer> GROWTH_REMAINING =
+      SynchedEntityData.defineId(EntropyIcicleEntity.class, EntityDataSerializers.INT);
+
+  private float renderingRotation;
   private Vec3 launchPosition;
-  private static final double MAX_DISTANCE = 80;
+  private Vec3 launchDirection = new Vec3(0.0, 0.0, 1.0);
+  private boolean hasLaunched = true;
 
-  // MC实体系统的注册构造方法
   public EntropyIcicleEntity(EntityType<? extends AbstractArrow> entityType, Level level) {
     super(entityType, level);
+    configureProjectile();
   }
 
-  // 可指定发射者的构造方法
-  public EntropyIcicleEntity(LivingEntity shooter, Level level) {
+  private EntropyIcicleEntity(
+      ServerLevel level,
+      LivingEntity owner,
+      Vec3 spawnPosition,
+      GameplaySource gameplaySource) {
     super(
         EIDEntities.ENTROPY_ICICLE.get(),
-        shooter,
+        owner,
         level,
-        new ItemStack(EIDItems.ENTROPY_ICICLE.get()),
-        null); // 这里的物品是拾起弹射物时获得的物品
+        new ItemStack(gameplaySource.visualVariant().item()),
+        null);
+    configureProjectile();
+    this.setPos(spawnPosition);
+    this.launchPosition = spawnPosition;
+    this.hasLaunched = false;
+    this.entityData.set(VISUAL_VARIANT, gameplaySource.visualVariant().serializedId());
+    this.entityData.set(GAMEPLAY_SOURCE, gameplaySource.serializedId());
+    this.entityData.set(GROWTH_REMAINING, MAX_GROWTH_TICKS);
   }
 
-  // 可指定生成位置的构造方法
-  public EntropyIcicleEntity(Level level, double x, double y, double z) {
-    super(EIDEntities.ENTROPY_ICICLE.get(), level);
-    this.setPos(x, y, z);
+  public static boolean spawn(
+      ServerLevel level,
+      LivingEntity owner,
+      Vec3 spawnPosition,
+      GameplaySource gameplaySource) {
+    if (level == null
+        || owner == null
+        || gameplaySource == null
+        || owner.level() != level
+        || !owner.isAlive()
+        || owner.isRemoved()
+        || owner.isSpectator()
+        || !isFinitePosition(spawnPosition)) {
+      return false;
+    }
+
+    EntropyIcicleEntity projectile =
+        new EntropyIcicleEntity(level, owner, spawnPosition, gameplaySource);
+    if (!level.addFreshEntity(projectile)) {
+      return false;
+    }
+    level.playSound(
+        null,
+        spawnPosition.x,
+        spawnPosition.y,
+        spawnPosition.z,
+        EIDSounds.ENTROPY_ICICLE_GENERATION.get(),
+        SoundSource.PLAYERS,
+        1.0F,
+        1.0F);
+    return true;
   }
 
-  // 可指定生成位置和发射者的构造方法
-  public EntropyIcicleEntity(LivingEntity shooter, Level level, double x, double y, double z) {
-    super(
-        EIDEntities.ENTROPY_ICICLE.get(),
-        shooter,
-        level,
-        new ItemStack(EIDItems.ENTROPY_ICICLE.get()),
-        null); // 这里的物品是拾起弹射物时获得的物品
-    this.setPos(x, y, z);
+  private void configureProjectile() {
+    this.pickup = Pickup.DISALLOWED;
   }
 
-  // 记录添加到世界时的位置作为发射点
   @Override
-  public void onAddedToLevel() {
-    super.onAddedToLevel();
-    this.launchPosition = this.position();
-    this.playSound(EIDSounds.ENTROPY_ICICLE_GENERATION.get(), 3f, 1f);
-    this.setSoundEvent(EIDSounds.ENTROPY_ICICLE_HIT.get());
+  public void setOwner(Entity owner) {
+    super.setOwner(owner);
+    this.pickup = Pickup.DISALLOWED;
   }
 
-  // tick()方法
+  @Override
+  protected void defineSynchedData(SynchedEntityData.Builder builder) {
+    super.defineSynchedData(builder);
+    builder.define(VISUAL_VARIANT, VisualVariant.NORMAL.serializedId());
+    builder.define(GAMEPLAY_SOURCE, GameplaySource.STORM.serializedId());
+    builder.define(GROWTH_REMAINING, 0);
+  }
+
   @Override
   public void tick() {
-    // 处理生长阶段
-    if (this.isGrowing) {
-      this.growthTicks++;
-
-      if (!this.level().isClientSide) {
-        this.level().broadcastEntityEvent(this, (byte) 4); // 广播生长事件给服务端
+    if (!(this.level() instanceof ServerLevel serverLevel)) {
+      if (isGrowing()) {
+        this.baseTick();
+      } else {
+        super.tick();
       }
+      return;
+    }
 
-      // 生长完成后，准备发射
-      if (this.growthTicks >= MAX_GROWTH_TICK) {
-        this.isGrowing = false;
-        this.growthTicks = MAX_GROWTH_TICK;
+    LivingEntity owner = getValidOwner();
+    if (owner == null) {
+      finish(false);
+      return;
+    }
 
-        // 生长完成后正常飞行
-        if (this.getOwner() instanceof LivingEntity shooter) {
-          this.shootTowardsLookTarget(shooter);
-        }
+    int growthRemaining = this.entityData.get(GROWTH_REMAINING);
+    if (growthRemaining > 0) {
+      if ((this.tickCount & 1) == 0) {
+        spawnGrowthParticles(serverLevel);
       }
-
-      // 生长期间不调用父类的tick（不移动）
+      this.entityData.set(GROWTH_REMAINING, growthRemaining - 1);
       this.baseTick();
-    } else {
-      // 添加飞行拖尾粒子
-      if (!this.level().isClientSide && !this.isGrounded()) {
-        this.level().broadcastEntityEvent(this, (byte) 5); // 广播飞行事件给服务端
-      }
+      return;
+    }
 
-      if (this.launchPosition != null) {
-        double distance = this.position().distanceTo(this.launchPosition);
-        if (distance > MAX_DISTANCE && !this.level().isClientSide) {
-          this.level().broadcastEntityEvent(this, (byte) 6); // 广播消失事件给服务端
-          this.discard();
-        }
-      }
-      super.tick();
+    if (!this.hasLaunched && !launch(serverLevel, owner)) {
+      finish(false);
+      return;
+    }
+    if (this.hasLaunched && normalizeDirection(this.getDeltaMovement()) == null) {
+      finish(false);
+      return;
+    }
+    if (!isFinitePosition(this.launchPosition)
+        || !isFinitePosition(this.position())
+        || this.position().distanceToSqr(this.launchPosition) > MAX_DISTANCE * MAX_DISTANCE) {
+      finish(true);
+      return;
+    }
+    spawnTrailParticles(serverLevel);
+    super.tick();
+    if (!this.isRemoved() && this.inGround) {
+      finish(true);
     }
   }
 
-  // 玩家碰到弹射物实体后，获得对应物品
+  private boolean launch(ServerLevel level, LivingEntity owner) {
+    Vec3 direction = resolveLaunchDirection(owner);
+    if (direction == null) {
+      return false;
+    }
+    this.launchDirection = direction;
+    this.hasLaunched = true;
+    this.shoot(direction.x, direction.y, direction.z, SPEED, 0.0F);
+    level.playSound(
+        null,
+        this.getX(),
+        this.getY(),
+        this.getZ(),
+        EIDSounds.ENTROPY_ICICLE_SHOOT.get(),
+        SoundSource.PLAYERS,
+        1.0F,
+        0.95F + level.random.nextFloat() * 0.1F);
+    return true;
+  }
+
+  private Vec3 resolveLaunchDirection(LivingEntity owner) {
+    if (owner instanceof Player player) {
+      Vec3 targetPosition = getTargetedEntityOrBlockPosition(player, TARGETING_DISTANCE);
+      Vec3 targetedDirection =
+          targetPosition == null ? null : normalizeDirection(targetPosition.subtract(this.position()));
+      if (targetedDirection != null) {
+        return targetedDirection;
+      }
+    }
+
+    Vec3 currentLookDirection = normalizeDirection(owner.getLookAngle());
+    return currentLookDirection != null
+        ? currentLookDirection
+        : normalizeDirection(this.launchDirection);
+  }
+
+  private Vec3 getTargetedEntityOrBlockPosition(Player player, double maxDistance) {
+    Vec3 eyePosition = player.getEyePosition();
+    Vec3 viewDirection = normalizeDirection(player.getLookAngle());
+    if (!isFinitePosition(eyePosition) || viewDirection == null) {
+      return null;
+    }
+
+    Vec3 fullRay = viewDirection.scale(maxDistance);
+    Vec3 rayEnd = eyePosition.add(fullRay);
+    HitResult blockHit =
+        player
+            .level()
+            .clip(
+                new ClipContext(
+                    eyePosition,
+                    rayEnd,
+                    ClipContext.Block.OUTLINE,
+                    ClipContext.Fluid.NONE,
+                    player));
+    Vec3 visibleRayEnd =
+        blockHit.getType() == HitResult.Type.BLOCK ? blockHit.getLocation() : rayEnd;
+
+    AABB searchBox = player.getBoundingBox().expandTowards(fullRay).inflate(1.0);
+    EntityHitResult entityHit =
+        ProjectileUtil.getEntityHitResult(
+            player,
+            eyePosition,
+            visibleRayEnd,
+            searchBox,
+            entity ->
+                entity instanceof LivingEntity livingEntity
+                    && livingEntity.isAlive()
+                    && !livingEntity.isRemoved()
+                    && !livingEntity.isSpectator()
+                    && livingEntity.canBeHitByProjectile(),
+            eyePosition.distanceToSqr(visibleRayEnd));
+    return entityHit == null ? visibleRayEnd : entityHit.getLocation();
+  }
+
+  @Override
+  protected boolean canHitEntity(Entity target) {
+    return super.canHitEntity(target)
+        && target != this.getOwner()
+        && !target.isSpectator()
+        && target instanceof LivingEntity livingTarget
+        && livingTarget.isAlive()
+        && !livingTarget.isRemoved();
+  }
+
+  @Override
+  protected void onHitEntity(@NotNull EntityHitResult result) {
+    if (!(this.level() instanceof ServerLevel serverLevel)) {
+      return;
+    }
+    Entity owner = this.getOwner();
+    if (!(result.getEntity() instanceof LivingEntity target)
+        || target == owner
+        || !target.isAlive()
+        || target.isRemoved()
+        || target.isSpectator()
+        || (owner instanceof Player playerOwner
+            && target instanceof Player targetPlayer
+            && !playerOwner.canHarmPlayer(targetPlayer))) {
+      finish(false);
+      return;
+    }
+
+    float damage = calculateDamage(target);
+    try {
+      if (Float.isFinite(damage) && damage > 0.0F) {
+        Holder<DamageType> damageType =
+            serverLevel
+                .registryAccess()
+                .registryOrThrow(Registries.DAMAGE_TYPE)
+                .getHolderOrThrow(getGameplaySource().damageType());
+        target.hurt(new DamageSource(damageType, this, owner), damage);
+      }
+    } finally {
+      finish(true);
+    }
+  }
+
+  @Override
+  protected void onHitBlock(@NotNull BlockHitResult result) {
+    if (this.level() instanceof ServerLevel serverLevel) {
+      var blockState = serverLevel.getBlockState(result.getBlockPos());
+      try {
+        blockState.onProjectileHit(serverLevel, blockState, result, this);
+      } finally {
+        finish(true);
+      }
+    }
+  }
+
+  @Override
+  public void playerTouch(@NotNull Player player) {
+    // Condensed icicles are never recoverable projectiles.
+  }
+
+  @Override
+  public void addAdditionalSaveData(@NotNull CompoundTag tag) {
+    super.addAdditionalSaveData(tag);
+    tag.putString(VISUAL_VARIANT_TAG, getVisualVariant().name());
+    tag.putString(GAMEPLAY_SOURCE_TAG, getGameplaySource().name());
+    tag.putInt(GROWTH_REMAINING_TAG, this.entityData.get(GROWTH_REMAINING));
+    tag.putDouble(DIRECTION_X_TAG, this.launchDirection.x);
+    tag.putDouble(DIRECTION_Y_TAG, this.launchDirection.y);
+    tag.putDouble(DIRECTION_Z_TAG, this.launchDirection.z);
+    if (this.launchPosition != null) {
+      tag.putDouble(LAUNCH_X_TAG, this.launchPosition.x);
+      tag.putDouble(LAUNCH_Y_TAG, this.launchPosition.y);
+      tag.putDouble(LAUNCH_Z_TAG, this.launchPosition.z);
+    }
+    tag.putBoolean(HAS_LAUNCHED_TAG, this.hasLaunched);
+  }
+
+  @Override
+  public void readAdditionalSaveData(@NotNull CompoundTag tag) {
+    super.readAdditionalSaveData(tag);
+    GameplaySource gameplaySource = readGameplaySource(tag);
+    VisualVariant visualVariant = readVisualVariant(tag);
+    if (visualVariant != gameplaySource.visualVariant()) {
+      visualVariant = gameplaySource.visualVariant();
+    }
+    this.entityData.set(GAMEPLAY_SOURCE, gameplaySource.serializedId());
+    this.entityData.set(VISUAL_VARIANT, visualVariant.serializedId());
+
+    int growthRemaining =
+        tag.contains(GROWTH_REMAINING_TAG, Tag.TAG_ANY_NUMERIC)
+            ? Math.clamp(tag.getInt(GROWTH_REMAINING_TAG), 0, MAX_GROWTH_TICKS)
+            : 0;
+    this.launchDirection = readDirection(tag);
+    this.launchPosition = readLaunchPosition(tag);
+    this.hasLaunched =
+        tag.contains(HAS_LAUNCHED_TAG, Tag.TAG_BYTE) ? tag.getBoolean(HAS_LAUNCHED_TAG) : true;
+    this.entityData.set(GROWTH_REMAINING, this.hasLaunched ? 0 : growthRemaining);
+    this.pickup = Pickup.DISALLOWED;
+  }
+
+  @Override
+  protected double getDefaultGravity() {
+    return 0.0;
+  }
+
   @Override
   protected @NotNull ItemStack getDefaultPickupItem() {
     return new ItemStack(EIDItems.ENTROPY_ICICLE.get());
   }
 
-  // 击中实体后执行的逻辑
-  @Override
-  protected void onHitEntity(@NotNull EntityHitResult result) {
-    this.playSound(EIDSounds.ENTROPY_ICICLE_HIT.get(), 3f, 1f);
-    super.onHitEntity(result);
-    Entity entity = result.getEntity();
-    // 重置无敌帧
-    if (entity instanceof LivingEntity livingEntity) {
-      livingEntity.invulnerableTime = 0;
-    }
-    entity.hurt(this.damageSources().thrown(this, this.getOwner()), 10);
-
-    if (!this.level().isClientSide) {
-      this.level().broadcastEntityEvent(this, (byte) 6); // 广播消失事件给服务端
-      this.discard();
-    }
+  public VisualVariant getVisualVariant() {
+    return VisualVariant.fromSerializedId(this.entityData.get(VISUAL_VARIANT));
   }
 
-  // 击中方块后执行的逻辑
-  @Override
-  protected void onHitBlock(@NotNull BlockHitResult result) {
-    this.playSound(EIDSounds.ENTROPY_ICICLE_HIT.get(), 3f, 1f);
-    super.onHitBlock(result);
-    // 记录击中地面时的旋转角度
-    if (this.groundedOffset == null) {
-      this.groundedOffset = new Vec2(this.getXRot(), this.getYRot());
-    }
-
-    if (!this.level().isClientSide) {
-      this.level().broadcastEntityEvent(this, (byte) 6); // 广播消失事件给服务端
-      this.discard();
-    }
+  public GameplaySource getGameplaySource() {
+    return GameplaySource.fromSerializedId(this.entityData.get(GAMEPLAY_SOURCE));
   }
 
-  // 重力设置
-  @Override
-  protected double getDefaultGravity() {
-    return 0.0; // 无重力
-  }
-
-  // 在客户端播放各种粒子效果
-  @Override
-  public void handleEntityEvent(byte id) {
-    if (id == 4) {
-      for (int i = 0; i < 1; i++) {
-        double offsetX = (random.nextDouble() - 0.5) * 0.4;
-        double offsetY = (random.nextDouble() - 0.5) * 0.4;
-        double offsetZ = (random.nextDouble() - 0.5) * 0.4;
-
-        this.level()
-            .addParticle(
-                ParticleTypes.SNOWFLAKE,
-                this.getX() + offsetX,
-                this.getY() + offsetY,
-                this.getZ() + offsetZ,
-                0,
-                0,
-                0);
-      }
-    } else if (id == 5) {
-      this.level()
-          .addParticle(ParticleTypes.END_ROD, this.getX(), this.getY(), this.getZ(), 0, 0, 0);
-
-    } else if (id == 6) {
-      // 击中效果
-      for (int i = 0; i < 20; i++) {
-        this.level()
-            .addParticle(
-                ParticleTypes.SNOWFLAKE,
-                this.getX(),
-                this.getY(),
-                this.getZ(),
-                (random.nextDouble() - 0.5) * 0.5,
-                (random.nextDouble() - 0.5) * 0.5,
-                (random.nextDouble() - 0.5) * 0.5);
-      }
-    } else {
-      super.handleEntityEvent(id);
-    }
-  }
-
-  // 获取渲染旋转
-  public float getRenderingRotation() {
-    this.rotation += 0.5f;
-    if (this.rotation >= 360) {
-      this.rotation = 0;
-    }
-    return this.rotation;
-  }
-
-  // 获取是否碰到方块
-  public boolean isGrounded() {
-    return this.inGround;
-  }
-
-  // 设置发射方向和速度
-  public void shootTowardsLookTarget(LivingEntity shooter) {
-    if (shooter instanceof Player player) {
-      Vec3 targetPos = getTargetedEntityOrBlockPos(player, 128);
-      Vec3 direction =
-          targetPos.subtract(this.position()).normalize(); // subtract 坐标相减，normalize 单位化
-      this.shoot(
-          direction.x, direction.y, direction.z, 1.2f, 0); // 设置弹射物的速度向量(x轴方向分量，y轴方向分量，z轴方向分量，速度，散布)
-    } else {
-      Vec3 lookAngle = shooter.getLookAngle();
-      this.shoot(lookAngle.x, lookAngle.y, lookAngle.z, 2f, 0);
-      this.setOwner(shooter);
-    }
-  }
-
-  // 获取当前缩放比例
-  public float getScale() {
-    if (this.isGrowing) {
-      return 0.1f + (0.9f * ((float) growthTicks / MAX_GROWTH_TICK));
-    }
-    return 1.0f;
-  }
-
-  // 获取是否正在生长
   public boolean isGrowing() {
-    return this.isGrowing;
+    return this.entityData.get(GROWTH_REMAINING) > 0;
   }
 
-  // 获取生长进度
-  public float getGrowthProgress() {
-    return (float) this.growthTicks / MAX_GROWTH_TICK;
+  public float getScale() {
+    int remaining = this.entityData.get(GROWTH_REMAINING);
+    if (remaining <= 0) {
+      return 1.0F;
+    }
+    float progress = 1.0F - (float) remaining / MAX_GROWTH_TICKS;
+    return 0.1F + 0.9F * progress;
   }
 
-  // 射线检测，以获得玩家准星所对实体或方块位置
-  private Vec3 getTargetedEntityOrBlockPos(Player player, double maxDistance) {
-    // 获得射线检测终点位置
-    Vec3 eyePos = player.getEyePosition();
-    Vec3 lookAngle = player.getLookAngle(); // 这是个单位向量
-    Vec3 endPos =
-        eyePos.add(lookAngle.x * maxDistance, lookAngle.y * maxDistance, lookAngle.z * maxDistance);
+  public float getRenderingRotation() {
+    this.renderingRotation = (this.renderingRotation + 2.5F) % 360.0F;
+    return this.renderingRotation;
+  }
 
-    // 先检测实体
-    // 实体检测没有直接的接口，所以我们以沿着视线方向的扩展区域为搜索区域，获取所有实体
-    // 创建搜索区域
-    AABB searchBox =
-        player
-            .getBoundingBox()
-            .expandTowards(lookAngle.scale(maxDistance)) // 柱体区域的高沿视角方向，长度为最大距离
-            .inflate(1); // 半径为1
+  private LivingEntity getValidOwner() {
+    Entity owner = this.getOwner();
+    if (owner instanceof LivingEntity livingOwner
+        && livingOwner.isAlive()
+        && !livingOwner.isRemoved()
+        && !livingOwner.isSpectator()
+        && livingOwner.level() == this.level()) {
+      return livingOwner;
+    }
+    return null;
+  }
 
-    // 使用 Level 中的 getEntities 方法获取区域内所有实体
-    List<Entity> candidates =
-        player
-            .level()
-            .getEntities(
-                player,
-                searchBox,
-                entity -> {
-                  return entity instanceof LivingEntity;
-                });
+  private float calculateDamage(LivingEntity target) {
+    if (getGameplaySource() != GameplaySource.CONDENSATION_CHAOS) {
+      return NORMAL_DAMAGE;
+    }
+    float maxHealth = target.getMaxHealth();
+    if (!Float.isFinite(maxHealth) || maxHealth <= 0.0F) {
+      return NORMAL_DAMAGE;
+    }
+    double damage = (double) maxHealth * CHAOS_MAX_HEALTH_FRACTION;
+    return Double.isFinite(damage)
+        ? (float) Math.max(NORMAL_DAMAGE, Math.min(damage, (double) Float.MAX_VALUE))
+        : NORMAL_DAMAGE;
+  }
 
-    // 找出最近的被射线击中的实体位置
-    double closestDistance = Double.MAX_VALUE;
-    Optional<Vec3> targetPoint = Optional.empty();
+  private void spawnGrowthParticles(ServerLevel level) {
+    level.sendParticles(
+        particleDust(), this.getX(), this.getY(), this.getZ(), 1, 0.2, 0.2, 0.2, 0.0);
+    level.sendParticles(
+        secondaryParticle(), this.getX(), this.getY(), this.getZ(), 1, 0.18, 0.18, 0.18, 0.01);
+  }
 
-    for (Entity entity : candidates) {
-      // 使用 AABB 自带的 clip 方法计算射线交点
-      Optional<Vec3> hitPoint =
-          entity.getBoundingBox().clip(eyePos, endPos); // 指定射线起点和终点，对单一实体进行的射线检测
-      if (hitPoint.isPresent()) {
-        double distance = hitPoint.get().distanceTo(eyePos);
-        if (distance < closestDistance) {
-          closestDistance = distance;
-          targetPoint = hitPoint;
-        }
+  private void spawnTrailParticles(ServerLevel level) {
+    level.sendParticles(
+        particleDust(), this.getX(), this.getY(), this.getZ(), 1, 0.05, 0.05, 0.05, 0.0);
+    if ((this.tickCount & 1) == 0) {
+      level.sendParticles(
+          secondaryParticle(), this.getX(), this.getY(), this.getZ(), 1, 0.04, 0.04, 0.04, 0.0);
+    }
+  }
+
+  private ParticleOptions particleDust() {
+    return getVisualVariant() == VisualVariant.CHAOS ? CHAOS_DUST : NORMAL_DUST;
+  }
+
+  private ParticleOptions secondaryParticle() {
+    return getVisualVariant() == VisualVariant.CHAOS
+        ? ParticleTypes.PORTAL
+        : ParticleTypes.SNOWFLAKE;
+  }
+
+  private void finish(boolean showImpact) {
+    if (!(this.level() instanceof ServerLevel serverLevel) || this.isRemoved()) {
+      return;
+    }
+    try {
+      if (showImpact) {
+        serverLevel.playSound(
+            null,
+            this.getX(),
+            this.getY(),
+            this.getZ(),
+            EIDSounds.ENTROPY_ICICLE_HIT.get(),
+            SoundSource.PLAYERS,
+            1.0F,
+            1.0F);
+        serverLevel.sendParticles(
+            particleDust(), this.getX(), this.getY(), this.getZ(), 12, 0.3, 0.3, 0.3, 0.04);
+        serverLevel.sendParticles(
+            secondaryParticle(), this.getX(), this.getY(), this.getZ(), 8, 0.3, 0.3, 0.3, 0.05);
+      }
+    } finally {
+      this.discard();
+    }
+  }
+
+  private Vec3 readDirection(CompoundTag tag) {
+    if (hasNumericVector(tag, DIRECTION_X_TAG, DIRECTION_Y_TAG, DIRECTION_Z_TAG)) {
+      Vec3 direction =
+          new Vec3(
+              tag.getDouble(DIRECTION_X_TAG),
+              tag.getDouble(DIRECTION_Y_TAG),
+              tag.getDouble(DIRECTION_Z_TAG));
+      Vec3 normalized = normalizeDirection(direction);
+      if (normalized != null) {
+        return normalized;
       }
     }
-    if (targetPoint.isPresent()) {
-      return targetPoint.get();
+    Vec3 movementDirection = normalizeDirection(this.getDeltaMovement());
+    return movementDirection == null ? new Vec3(0.0, 0.0, 1.0) : movementDirection;
+  }
+
+  private Vec3 readLaunchPosition(CompoundTag tag) {
+    if (hasNumericVector(tag, LAUNCH_X_TAG, LAUNCH_Y_TAG, LAUNCH_Z_TAG)) {
+      Vec3 savedPosition =
+          new Vec3(
+              tag.getDouble(LAUNCH_X_TAG),
+              tag.getDouble(LAUNCH_Y_TAG),
+              tag.getDouble(LAUNCH_Z_TAG));
+      if (isFinitePosition(savedPosition)) {
+        return savedPosition;
+      }
+    }
+    return this.position();
+  }
+
+  private static boolean hasNumericVector(CompoundTag tag, String xKey, String yKey, String zKey) {
+    return tag.contains(xKey, Tag.TAG_ANY_NUMERIC)
+        && tag.contains(yKey, Tag.TAG_ANY_NUMERIC)
+        && tag.contains(zKey, Tag.TAG_ANY_NUMERIC);
+  }
+
+  private static Vec3 normalizeDirection(Vec3 direction) {
+    if (!isFinitePosition(direction)) {
+      return null;
+    }
+    double lengthSqr = direction.lengthSqr();
+    if (!Double.isFinite(lengthSqr) || lengthSqr <= MIN_DIRECTION_LENGTH_SQR) {
+      return null;
+    }
+    Vec3 normalized = direction.normalize();
+    return isFinitePosition(normalized) ? normalized : null;
+  }
+
+  private static boolean isFinitePosition(Vec3 position) {
+    return position != null
+        && Double.isFinite(position.x)
+        && Double.isFinite(position.y)
+        && Double.isFinite(position.z);
+  }
+
+  private static VisualVariant readVisualVariant(CompoundTag tag) {
+    if (tag.contains(VISUAL_VARIANT_TAG, Tag.TAG_STRING)) {
+      try {
+        return VisualVariant.valueOf(tag.getString(VISUAL_VARIANT_TAG));
+      } catch (IllegalArgumentException ignored) {
+        // Use the safe default below.
+      }
+    }
+    return VisualVariant.NORMAL;
+  }
+
+  private static GameplaySource readGameplaySource(CompoundTag tag) {
+    if (tag.contains(GAMEPLAY_SOURCE_TAG, Tag.TAG_STRING)) {
+      try {
+        return GameplaySource.valueOf(tag.getString(GAMEPLAY_SOURCE_TAG));
+      } catch (IllegalArgumentException ignored) {
+        // Use the legacy-compatible safe default below.
+      }
+    }
+    return GameplaySource.STORM;
+  }
+
+  public enum VisualVariant {
+    NORMAL,
+    CHAOS;
+
+    private byte serializedId() {
+      return (byte) ordinal();
     }
 
-    // 没有实体，再检测方块
-    ClipContext context =
-        new ClipContext(eyePos, endPos, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, player);
-
-    BlockHitResult blockHitResult = player.level().clip(context); // 指定起点和终点，检测并返回离起点最近的方块
-
-    if (blockHitResult.getType() == HitResult.Type.BLOCK) {
-      return blockHitResult.getLocation();
+    private static VisualVariant fromSerializedId(byte id) {
+      return id >= 0 && id < values().length ? values()[id] : NORMAL;
     }
 
-    return endPos;
+    private net.minecraft.world.item.Item item() {
+      return this == CHAOS ? EIDItems.ENTROPY_CHAOS_ICICLE.get() : EIDItems.ENTROPY_ICICLE.get();
+    }
+  }
+
+  public enum GameplaySource {
+    CONDENSATION_NORMAL(VisualVariant.NORMAL, EIDDamageTypes.ENTROPY_ICICLE_CONDENSATION_NORMAL),
+    CONDENSATION_CHAOS(VisualVariant.CHAOS, EIDDamageTypes.ENTROPY_ICICLE_CONDENSATION_CHAOS),
+    STORM(VisualVariant.NORMAL, EIDDamageTypes.ENTROPY_ICE_STORM);
+
+    private final VisualVariant visualVariant;
+    private final net.minecraft.resources.ResourceKey<DamageType> damageType;
+
+    GameplaySource(
+        VisualVariant visualVariant, net.minecraft.resources.ResourceKey<DamageType> damageType) {
+      this.visualVariant = visualVariant;
+      this.damageType = damageType;
+    }
+
+    private byte serializedId() {
+      return (byte) ordinal();
+    }
+
+    private VisualVariant visualVariant() {
+      return visualVariant;
+    }
+
+    private net.minecraft.resources.ResourceKey<DamageType> damageType() {
+      return damageType;
+    }
+
+    private static GameplaySource fromSerializedId(byte id) {
+      return id >= 0 && id < values().length ? values()[id] : STORM;
+    }
   }
 }

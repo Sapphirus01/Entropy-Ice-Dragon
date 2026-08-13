@@ -34,7 +34,9 @@ public class MagicResistanceEvent {
     }
 
     var damageTypeKey = event.getSource().typeHolder().unwrapKey();
-    if (damageTypeKey.isEmpty() || damageTypeKey.get().equals(EIDDamageTypes.ENTROPY_ICE_AVATAR)) {
+    if (damageTypeKey.isEmpty()
+        || damageTypeKey.get().equals(EIDDamageTypes.ENTROPY_ICE_AVATAR)
+        || EIDDamageTypes.isCondensationChaosIcicle(event.getSource())) {
       return;
     }
 

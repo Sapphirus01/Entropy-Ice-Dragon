@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "entropy_ice_dragon:entropy_chaos",
+    "entropy_ice_dragon:entropy_icicle_condensation_chaos",
     "entropy_ice_dragon:entropy_ice_avatar"
   ]
 }

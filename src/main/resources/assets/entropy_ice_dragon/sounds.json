@@ -8,7 +8,10 @@
   "entropy_icicle_shoot": {
     "subtitle": "sounds.entropy_ice_dragon.entropy_icicle_shoot",
     "sounds": [
-      "entropy_ice_dragon:entropy_icicle_shoot"
+      {
+        "name": "minecraft:entity.arrow.shoot",
+        "type": "event"
+      }
     ]
   },
   "entropy_icicle_hit": {

@@ -23,8 +23,9 @@ public class EntropyBalanceLawEvent {
       return;
     }
     var damageTypeKey = event.getSource().typeHolder().unwrapKey();
-    if (damageTypeKey.isPresent()
-        && damageTypeKey.get().equals(EIDDamageTypes.ENTROPY_ICE_AVATAR)) {
+    if ((damageTypeKey.isPresent()
+            && damageTypeKey.get().equals(EIDDamageTypes.ENTROPY_ICE_AVATAR))
+        || EIDDamageTypes.isCondensationChaosIcicle(event.getSource())) {
       return;
     }
 

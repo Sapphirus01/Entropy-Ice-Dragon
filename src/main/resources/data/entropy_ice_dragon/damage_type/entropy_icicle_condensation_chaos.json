@@ -1,0 +1,7 @@
+{
+  "exhaustion": 0.1,
+  "message_id": "entropy_ice_dragon.entropy_icicle_condensation_chaos",
+  "scaling": "never",
+  "effects": "freezing",
+  "death_message_type": "default"
+}

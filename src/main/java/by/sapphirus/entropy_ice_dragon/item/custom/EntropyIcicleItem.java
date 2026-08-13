@@ -1,7 +1,8 @@
 package by.sapphirus.entropy_ice_dragon.item.custom;
 
 import by.sapphirus.entropy_ice_dragon.entity.custom.EntropyIcicleEntity;
-import java.util.concurrent.ThreadLocalRandom;
+import by.sapphirus.entropy_ice_dragon.entity.custom.EntropyIcicleEntity.GameplaySource;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -12,67 +13,69 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 public class EntropyIcicleItem extends Item {
-  public EntropyIcicleItem(Properties properties) {
+  private final GameplaySource gameplaySource;
+  private final int minimumProjectiles;
+  private final int maximumProjectiles;
+
+  public EntropyIcicleItem(
+      Properties properties,
+      GameplaySource gameplaySource,
+      int minimumProjectiles,
+      int maximumProjectiles) {
     super(properties);
+    if (minimumProjectiles <= 0 || maximumProjectiles < minimumProjectiles) {
+      throw new IllegalArgumentException("Invalid entropy icicle volley bounds");
+    }
+    this.gameplaySource = gameplaySource;
+    this.minimumProjectiles = minimumProjectiles;
+    this.maximumProjectiles = maximumProjectiles;
   }
 
-  // 使用物品时的逻辑
   @Override
   public InteractionResultHolder<ItemStack> use(
-      Level level, Player player, InteractionHand usedhand) {
-    ItemStack itemStack = player.getItemInHand(usedhand);
-    // level.playSound(null, player.getX(),player.getY(), player.getZ(),
-    // EIDSounds.ENTROPY_ICICLE_GENERATION.get(), SoundSource.NEUTRAL, 0.5f, 0.4f /
-    // (level.getRandom().nextFloat() * 0.4f * 0.8f));
-    if (!level.isClientSide) {
-      spawnRandomProjectile(level, player, 3);
-
-      player.awardStat(Stats.ITEM_USED.get(this));
+      Level level, Player player, InteractionHand usedHand) {
+    ItemStack itemStack = player.getItemInHand(usedHand);
+    if (!(level instanceof ServerLevel serverLevel)) {
+      return InteractionResultHolder.sidedSuccess(itemStack, true);
     }
 
-    if (!player.getAbilities().instabuild) {
+    int spawned = spawnRandomProjectiles(serverLevel, player);
+    if (spawned <= 0) {
+      return InteractionResultHolder.fail(itemStack);
+    }
+
+    if (!player.hasInfiniteMaterials()) {
       itemStack.shrink(1);
     }
-
-    return InteractionResultHolder.sidedSuccess(itemStack, level.isClientSide());
+    player.awardStat(Stats.ITEM_USED.get(this));
+    return InteractionResultHolder.sidedSuccess(itemStack, false);
   }
 
-  // 随机生成弹射物方法
-  private void spawnRandomProjectile(Level level, Player player, int count) {
-    // 扇形角度和半径
-    float fanAngel = 180f;
-    float radius = 6f;
+  private int spawnRandomProjectiles(ServerLevel level, Player player) {
+    int count =
+        this.minimumProjectiles
+            + level.getRandom().nextInt(this.maximumProjectiles - this.minimumProjectiles + 1);
+    float fanAngle = 180.0F;
+    float radius = 6.0F;
+    Vec3 placementDirection = player.getLookAngle();
+    double baseYaw = Math.atan2(placementDirection.x, placementDirection.z);
+    double minimumAngle = baseYaw - Math.toRadians(fanAngle / 2.0F);
+    double maximumAngle = baseYaw + Math.toRadians(fanAngle / 2.0F);
+    int spawned = 0;
 
-    // 获取玩家的看向方向
-    Vec3 lookAngle = player.getLookAngle();
-    double baseYaw = Math.atan2(lookAngle.x, lookAngle.z); // 转换为弧度
-
-    // 计算扇形范围
-    double minAngle = baseYaw - Math.toRadians(fanAngel / 2);
-    double maxAngle = baseYaw + Math.toRadians(fanAngel / 2);
-
-    for (int i = 0; i < count; i++) {
-      // 在扇形角度范围内随机
+    for (int index = 0; index < count; index++) {
       double randomAngle =
-          minAngle + (ThreadLocalRandom.current().nextDouble() * (maxAngle - minAngle));
+          minimumAngle + level.getRandom().nextDouble() * (maximumAngle - minimumAngle);
+      double randomRadius = radius * level.getRandom().nextDouble();
+      double spawnX = player.getX() + Math.sin(randomAngle) * randomRadius;
+      double spawnY = player.getY() + player.getEyeHeight() + level.getRandom().nextDouble() - 0.5;
+      double spawnZ = player.getZ() + Math.cos(randomAngle) * randomRadius;
 
-      // 在半径范围内随机
-      double randomRadius = radius * ThreadLocalRandom.current().nextDouble();
-
-      double offsetX = Math.sin(randomAngle) * randomRadius;
-      double offsetZ = Math.cos(randomAngle) * randomRadius;
-
-      // 高度可以随机微调
-      double randomYOffset = ThreadLocalRandom.current().nextDouble() - 0.5; // ±0.5格的高度变化
-
-      double spawnX = player.getX() + offsetX;
-      double spawnY = player.getY() + player.getEyeHeight() + randomYOffset;
-      double spawnZ = player.getZ() + offsetZ;
-
-      // 生成
-      EntropyIcicleEntity projectile =
-          new EntropyIcicleEntity(player, level, spawnX, spawnY, spawnZ);
-      level.addFreshEntity(projectile);
+      if (EntropyIcicleEntity.spawn(
+          level, player, new Vec3(spawnX, spawnY, spawnZ), this.gameplaySource)) {
+        spawned++;
+      }
     }
+    return spawned;
   }
 }

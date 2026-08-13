@@ -1,6 +1,6 @@
 {
     "exhaustion": 0.1,
-    "message_id": "entropy_ice_dragon:entropy_ice_storm",
+    "message_id": "entropy_ice_dragon.entropy_ice_storm",
     "scaling": "never",
     "effects": "hurt",
     "death_message_type": "default"
