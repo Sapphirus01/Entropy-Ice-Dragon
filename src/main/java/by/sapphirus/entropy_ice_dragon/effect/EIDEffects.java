@@ -109,6 +109,10 @@ public class EIDEffects {
       MOB_EFFECTS.register(
           "entropy_ice_storm",
           () -> new EntropyIceStormEffect(MobEffectCategory.BENEFICIAL, 0x6495ED));
+  public static final Holder<MobEffect> ENTROPY_RIFT_LEAP_CAST_EFFECT =
+      MOB_EFFECTS.register(
+          "entropy_rift_leap_cast",
+          () -> new EntropyRiftLeapCastEffect(MobEffectCategory.BENEFICIAL, 0x6495ED));
   // 注册“熵冰领域”施法触发与两种长期控制效果
   public static final Holder<MobEffect> ENTROPY_ICE_AREA_CAST_EFFECT =
       MOB_EFFECTS.register(

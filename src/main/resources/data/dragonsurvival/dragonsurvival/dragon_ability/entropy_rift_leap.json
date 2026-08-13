@@ -1,0 +1,69 @@
+{
+    "actions": [
+        {
+            "target_selection": {
+                "target_type": "dragonsurvival:self",
+                "applied_effects": {
+                    "entity_effect": [
+                        {
+                            "effect_type": "dragonsurvival:potion",
+                            "potion": {
+                                "effects": "entropy_ice_dragon:entropy_rift_leap_cast",
+                                "amplifier": {
+                                    "type": "linear",
+                                    "base": 0,
+                                    "per_level_above_first": 1
+                                },
+                                "duration": 1,
+                                "effect_particles": false,
+                                "show_icon": false
+                            }
+                        }
+                    ],
+                    "targeting_mode": "all"
+                }
+            }
+        }
+    ],
+    "activation": {
+        "activation_type": "dragonsurvival:simple",
+        "animations": {
+            "start_and_charging": {
+                "animation_key": "cast_self_buff",
+                "layer": "BASE",
+                "locks_neck": false,
+                "locks_tail": false,
+                "transition_length": 5
+            }
+        },
+        "cast_time": 10,
+        "cooldown": 200,
+        "initial_mana_cost": 2
+    },
+    "icon": {
+        "texture_entries": [
+            {
+                "from_level": 0,
+                "texture_resource": "test"
+            }
+        ]
+    },
+    "upgrade": {
+        "upgrade_type": "dragonsurvival:dragon_growth",
+        "growth_requirement": {
+            "type": "lookup",
+            "values": [
+                0,
+                25,
+                40,
+                60
+            ],
+            "fallback": {
+                "type": "minecraft:linear",
+                "base": 15.0,
+                "per_level_above_first": 15.0
+            }
+        },
+        "maximum_level": 4
+    }
+}
