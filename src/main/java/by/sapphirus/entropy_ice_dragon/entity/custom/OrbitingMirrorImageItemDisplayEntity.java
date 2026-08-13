@@ -132,6 +132,10 @@ public class OrbitingMirrorImageItemDisplayEntity extends Display.ItemDisplay {
     Vec3 position = owner.position().add(this.clientRelativePosition);
     this.setOldPosAndRot();
     this.setPos(position.x, position.y, position.z);
+    this.yRotO = owner.yRotO;
+    this.xRotO = owner.xRotO;
+    this.setYRot(owner.getYRot());
+    this.setXRot(owner.getXRot());
   }
 
   private void tickClientParticles() {

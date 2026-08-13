@@ -70,7 +70,7 @@ public final class EntropyIceTimelineService {
     int consumedStacks = EntropyIceStackService.getStacks(player);
     double entropy = EntropyAttachmentHandler.getEntropy(player);
     boolean highEntropy = entropy >= HIGH_ENTROPY_THRESHOLD;
-    int projectionCount = calculateProjectionCount(consumedStacks, highEntropy);
+    int projectionCount = calculateProjectionCount(consumedStacks);
     List<TimelineProjectionState> projections = createInitialProjections(player, projectionCount);
     EntropyIceTimelineState candidate =
         EntropyIceTimelineState.active(highEntropy, consumedStacks, projections);
@@ -173,11 +173,11 @@ public final class EntropyIceTimelineService {
       return false;
     }
 
-    int selectedTarget = player.getRandom().nextInt(state.remainingProjectionCount() + 1);
-    if (selectedTarget == 0) {
-      return false;
+    int selectedProjection = player.getRandom().nextInt(state.remainingProjectionCount());
+    if (!breakProjection(player, state, selectedProjection)) {
+      log.warn("Could not consume an entropy ice timeline projection for {}", player.getUUID());
     }
-    return breakProjection(player, state, selectedTarget - 1);
+    return true;
   }
 
   /** Runs at LivingDamageEvent.Pre LOWEST, after project-owned damage reductions. */
@@ -489,10 +489,9 @@ public final class EntropyIceTimelineService {
   }
 
   /** Projection count excludes the real body and is defensively capped only for corrupt data. */
-  public static int calculateProjectionCount(int consumedStacks, boolean highEntropy) {
+  public static int calculateProjectionCount(int consumedStacks) {
     long normalizedStacks = Math.max(0L, (long) consumedStacks);
-    long baseProjectionCount = 1L + normalizedStacks / 2L;
-    long projectionCount = highEntropy ? (baseProjectionCount * 3L + 1L) / 2L : baseProjectionCount;
+    long projectionCount = 4L + normalizedStacks / 2L;
     return (int) Math.min(projectionCount, (long) MAX_PROJECTIONS);
   }
 
@@ -662,7 +661,7 @@ public final class EntropyIceTimelineService {
     if (control == null || !control.is(EIDEffects.TIMELINE_EFFECT)) {
       return EntropyIceTimelineState.EMPTY;
     }
-    int projectionCount = calculateProjectionCount(storedStacks, false);
+    int projectionCount = calculateProjectionCount(storedStacks);
     long legacySeed =
         player.getUUID().getMostSignificantBits()
             ^ Long.rotateLeft(player.getUUID().getLeastSignificantBits(), 17)
