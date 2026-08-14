@@ -1,5 +1,6 @@
 package by.sapphirus.entropy_ice_dragon.attachment;
 
+import by.sapphirus.entropy_ice_dragon.service.EntropyIceStackService;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -103,7 +104,9 @@ public record EntropyReverseScaleSnapshot(
 
   public EntropyReverseScaleSnapshot {
     mobEffects =
-        mobEffects == null ? List.of() : mobEffects.stream().map(MobEffectInstance::new).toList();
+        mobEffects == null
+            ? List.of()
+            : mobEffects.stream().map(EntropyIceStackService::copyForStorage).toList();
     effectCompanions = effectCompanions == null ? EffectCompanionState.EMPTY : effectCompanions;
   }
 
@@ -227,6 +230,8 @@ public record EntropyReverseScaleSnapshot(
                     .apply(instance, EffectCompanionState::new));
 
     public EffectCompanionState {
+      timelineStoredStacks = EntropyIceStackService.clampStacks(timelineStoredStacks);
+      stormStoredStacks = EntropyIceStackService.clampStacks(stormStoredStacks);
       timelineState = timelineState == null ? EntropyIceTimelineState.EMPTY : timelineState;
       avatarState = avatarState == null ? EntropyIceAvatarState.EMPTY : avatarState;
     }

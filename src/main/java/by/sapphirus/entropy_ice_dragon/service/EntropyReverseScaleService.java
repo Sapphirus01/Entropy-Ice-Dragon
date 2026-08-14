@@ -457,6 +457,15 @@ public final class EntropyReverseScaleService {
         continue;
       }
 
+      if (savedEffect.is(EIDEffects.ENTROPY_ICE_EFFECT)) {
+        try {
+          EntropyIceStackService.restoreStacksFromEffect(player, savedEffect);
+        } catch (RuntimeException exception) {
+          log.warn("Could not restore entropy ice stacks for {}", player.getUUID(), exception);
+        }
+        continue;
+      }
+
       boolean alreadyActive = player.hasEffect(savedEffect.getEffect());
       try {
         player.addEffect(new MobEffectInstance(savedEffect));
@@ -511,7 +520,7 @@ public final class EntropyReverseScaleService {
   }
 
   private static int normalizeStoredStacks(Integer stacks) {
-    return stacks == null ? 0 : Math.max(0, stacks);
+    return stacks == null ? 0 : EntropyIceStackService.clampStacks(stacks);
   }
 
   private static EntropyReverseScaleSnapshot existingSnapshot(ServerPlayer player) {

@@ -37,20 +37,11 @@
         ]
     },
     "upgrade": {
-        "upgrade_type": "dragonsurvival:dragon_growth",
-        "growth_requirement": {
-            "type": "minecraft:lookup",
-            "values": [
-                0,
-                25,
-                40,
-                60
-            ],
-            "fallback": {
-                "type": "minecraft:linear",
-                "base": 15.0,
-                "per_level_above_first": 15.0
-            }
+        "upgrade_type": "dragonsurvival:experience_points",
+        "experience_cost": {
+            "type": "minecraft:linear",
+            "base": 36,
+            "per_level_above_first": 36
         },
         "maximum_level": 4
     }

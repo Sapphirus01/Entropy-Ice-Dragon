@@ -1,9 +1,11 @@
 package by.sapphirus.entropy_ice_dragon.attachment;
 
-import by.sapphirus.entropy_ice_dragon.attribute.EIDAttributes;
+import by.dragonsurvivalteam.dragonsurvival.registry.attachments.MagicData;
+import by.dragonsurvivalteam.dragonsurvival.registry.dragon.ability.DragonAbility;
+import by.dragonsurvivalteam.dragonsurvival.registry.dragon.ability.DragonAbilityInstance;
+import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import java.util.Objects;
-import java.util.Optional;
-import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.player.Player;
 
 public final class EntropyAttachmentHandler {
@@ -12,6 +14,9 @@ public final class EntropyAttachmentHandler {
   public static final double LOW_ENTROPY_LIMIT = 6.0;
   public static final double BASE_CORE_THRESHOLD = 12.0;
   public static final double MAX_CORE_THRESHOLD = 19.0;
+  private static final ResourceKey<DragonAbility> ENTROPY_ICE_CORE_ABILITY =
+      ResourceKey.create(
+          DragonAbility.REGISTRY, Entropy_ice_dragon.dragonSurvivalId("entropy_ice_core"));
 
   private EntropyAttachmentHandler() {}
 
@@ -81,15 +86,15 @@ public final class EntropyAttachmentHandler {
     return getEntropy(player) >= value;
   }
 
+  /**
+   * Derives the threshold from the ability level so legacy serialized attribute bases cannot pin
+   * it.
+   */
   public static double getCoreThreshold(Player player) {
-    double value =
-        Optional.ofNullable(player.getAttribute(EIDAttributes.ENTROPY_ICE_CORE))
-            .map(AttributeInstance::getValue)
-            .orElse(BASE_CORE_THRESHOLD);
-    if (!Double.isFinite(value)) {
-      return BASE_CORE_THRESHOLD;
-    }
-    return Math.clamp(value, BASE_CORE_THRESHOLD, MAX_CORE_THRESHOLD);
+    DragonAbilityInstance ability =
+        MagicData.getData(Objects.requireNonNull(player)).getAbility(ENTROPY_ICE_CORE_ABILITY);
+    int level = ability == null ? DragonAbilityInstance.MIN_LEVEL : ability.level();
+    return Math.clamp(BASE_CORE_THRESHOLD + level, BASE_CORE_THRESHOLD, MAX_CORE_THRESHOLD);
   }
 
   private static ChangeResult writeEntropy(

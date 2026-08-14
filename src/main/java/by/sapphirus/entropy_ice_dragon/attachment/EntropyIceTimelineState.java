@@ -1,5 +1,6 @@
 package by.sapphirus.entropy_ice_dragon.attachment;
 
+import by.sapphirus.entropy_ice_dragon.service.EntropyIceStackService;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -85,6 +86,7 @@ public record EntropyIceTimelineState(
       BASE_CODEC.comapFlatMap(EntropyIceTimelineState::validateDecoded, state -> state);
 
   public EntropyIceTimelineState {
+    consumedStacks = EntropyIceStackService.clampStacks(consumedStacks);
     projections = projections == null ? List.of() : List.copyOf(projections);
   }
 

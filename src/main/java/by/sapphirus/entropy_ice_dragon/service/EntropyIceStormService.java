@@ -189,7 +189,9 @@ public final class EntropyIceStormService {
       boolean legacyStormOnAttack,
       boolean chaosEnabled,
       int attackCooldownTicks) {
-    player.setData(EIDAttachments.ENTROPY_ICE_STORM_ENTROPY_ICE_COUNT, Math.max(0, storedStacks));
+    player.setData(
+        EIDAttachments.ENTROPY_ICE_STORM_ENTROPY_ICE_COUNT,
+        EntropyIceStackService.clampStacks(storedStacks));
     player.setData(EIDAttachments.ENTROPY_ICE_STORM_CHAOS_ENABLED, chaosEnabled);
     player.removeData(EIDAttachments.ENTROPY_ICE_STORM_ONATTACK);
     int remainingTicks =
@@ -236,6 +238,10 @@ public final class EntropyIceStormService {
         player.getExistingDataOrNull(EIDAttachments.ENTROPY_ICE_STORM_ENTROPY_ICE_COUNT);
     if (storedStacks == null || storedStacks < 0) {
       return false;
+    }
+    int normalizedStacks = EntropyIceStackService.clampStacks(storedStacks);
+    if (normalizedStacks != storedStacks) {
+      player.setData(EIDAttachments.ENTROPY_ICE_STORM_ENTROPY_ICE_COUNT, normalizedStacks);
     }
 
     if (!player.hasData(EIDAttachments.ENTROPY_ICE_STORM_CHAOS_ENABLED)) {

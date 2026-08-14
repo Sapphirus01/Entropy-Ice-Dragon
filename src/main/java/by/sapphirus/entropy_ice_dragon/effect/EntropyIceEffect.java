@@ -2,6 +2,7 @@ package by.sapphirus.entropy_ice_dragon.effect;
 
 import by.dragonsurvivalteam.dragonsurvival.registry.DSAttributes;
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
+import by.sapphirus.entropy_ice_dragon.service.EntropyIceStackService;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
@@ -31,6 +32,9 @@ public class EntropyIceEffect extends MobEffect {
 
   @Override
   public boolean applyEffectTick(LivingEntity livingEntity, int amplifier) {
+    if (!livingEntity.level().isClientSide) {
+      EntropyIceStackService.normalizeStacks(livingEntity);
+    }
     return true;
   }
 

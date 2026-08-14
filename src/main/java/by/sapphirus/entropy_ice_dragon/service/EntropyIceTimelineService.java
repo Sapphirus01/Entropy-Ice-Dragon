@@ -360,7 +360,7 @@ public final class EntropyIceTimelineService {
       state =
           createLegacyState(
               player,
-              legacyStacks == null ? 0 : Math.max(0, legacyStacks),
+              legacyStacks == null ? 0 : EntropyIceStackService.clampStacks(legacyStacks),
               player.getEffect(EIDEffects.TIMELINE_EFFECT));
       if (!EntropyIceTimelineState.isValid(state)) {
         removeControlForTerminalTransition(player);
@@ -463,7 +463,7 @@ public final class EntropyIceTimelineService {
     if (savedEffect == null || !savedEffect.is(EIDEffects.TIMELINE_EFFECT)) {
       return EntropyIceTimelineState.EMPTY;
     }
-    return createLegacyState(player, Math.max(0, storedStacks), savedEffect);
+    return createLegacyState(player, EntropyIceStackService.clampStacks(storedStacks), savedEffect);
   }
 
   public static void onPlayerLogout(ServerPlayer player) {
@@ -494,7 +494,7 @@ public final class EntropyIceTimelineService {
   }
 
   public static int calculateProjectionCount(int consumedStacks, boolean highEntropy) {
-    long normalizedStacks = Math.max(0L, (long) consumedStacks);
+    long normalizedStacks = EntropyIceStackService.clampStacks(consumedStacks);
     long baseProjectionCount = 4L + normalizedStacks / 2L;
     long projectionCount = highEntropy ? baseProjectionCount * 3L / 2L : baseProjectionCount;
     return (int) Math.min(projectionCount, (long) MAX_PROJECTIONS);
@@ -686,7 +686,10 @@ public final class EntropyIceTimelineService {
     Integer legacyStacks =
         player.getExistingDataOrNull(EIDAttachments.ENTROPY_ICE_TIMELINE_ENTROPY_ICE_AMPLIFIER);
     state =
-        createLegacyState(player, legacyStacks == null ? 0 : Math.max(0, legacyStacks), control);
+        createLegacyState(
+            player,
+            legacyStacks == null ? 0 : EntropyIceStackService.clampStacks(legacyStacks),
+            control);
     if (EntropyIceTimelineState.isValid(state)) {
       storeState(player, state);
       clearLegacyAttachment(player);

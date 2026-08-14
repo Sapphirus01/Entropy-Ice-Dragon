@@ -32,6 +32,58 @@
                     "targeting_mode": "allies_and_self"
                 }
             }
+        },
+        {
+            "target_selection": {
+                "target_type": "dragonsurvival:self",
+                "applied_effects": {
+                    "entity_effect": [
+                        {
+                            "effect_type": "dragonsurvival:potion",
+                            "potion": {
+                                "effects": "minecraft:regeneration",
+                                "amplifier": 0,
+                                "duration": 200,
+                                "effect_particles": false,
+                                "show_icon": true
+                            }
+                        }
+                    ],
+                    "targeting_mode": "allies_and_self",
+                    "target_conditions": {
+                        "condition": "minecraft:all_of",
+                        "terms": [
+                            {
+                                "condition": "minecraft:entity_properties",
+                                "entity": "this",
+                                "predicate": {
+                                    "type_specific": {
+                                        "type": "dragonsurvival:dragon_predicate",
+                                        "ability_levels": [
+                                            {
+                                                "ability": "dragonsurvival:entropy_ice_core",
+                                                "level": 7
+                                            }
+                                        ]
+                                    }
+                                }
+                            },
+                            {
+                                "condition": "minecraft:inverted",
+                                "term": {
+                                    "condition": "minecraft:entity_properties",
+                                    "entity": "this",
+                                    "predicate": {
+                                        "effects": {
+                                            "minecraft:regeneration": {}
+                                        }
+                                    }
+                                }
+                            }
+                        ]
+                    }
+                }
+            }
         }
     ],
     "activation": {

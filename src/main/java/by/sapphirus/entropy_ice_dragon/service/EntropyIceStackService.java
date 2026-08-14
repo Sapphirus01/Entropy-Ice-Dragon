@@ -6,6 +6,8 @@ import net.minecraft.world.entity.LivingEntity;
 
 /** Converts the entropy-ice effect amplifier to and from player-facing stack counts. */
 public final class EntropyIceStackService {
+  public static final int MAXIMUM_STACKS = 40;
+
   private static final int INFINITE_DURATION = -1;
   private static final boolean AMBIENT = false;
   private static final boolean SHOW_PARTICLES = true;
@@ -14,7 +16,14 @@ public final class EntropyIceStackService {
   private EntropyIceStackService() {}
 
   public static int getStacks(LivingEntity entity) {
-    MobEffectInstance instance = entity.getEffect(EIDEffects.ENTROPY_ICE_EFFECT);
+    return clampStacks(getRawStacks(entity));
+  }
+
+  private static int getRawStacks(LivingEntity entity) {
+    return getRawStacks(entity.getEffect(EIDEffects.ENTROPY_ICE_EFFECT));
+  }
+
+  private static int getRawStacks(MobEffectInstance instance) {
     if (instance == null) {
       return 0;
     }
@@ -23,17 +32,59 @@ public final class EntropyIceStackService {
         : Math.max(0, instance.getAmplifier() + 1);
   }
 
+  public static int clampStacks(int stacks) {
+    return Math.clamp(stacks, 0, getMaximumStacks());
+  }
+
+  /** Replaces a legacy over-limit effect on the logical server without touching normal stacks. */
+  public static int normalizeStacks(LivingEntity entity) {
+    int rawStacks = getRawStacks(entity);
+    int normalizedStacks = clampStacks(rawStacks);
+    if (entity.level().isClientSide || rawStacks == normalizedStacks) {
+      return normalizedStacks;
+    }
+    return setStacks(entity, normalizedStacks);
+  }
+
+  /** Restores an archived entropy-ice effect through the same bounded stack conversion. */
+  public static int restoreStacksFromEffect(LivingEntity entity, MobEffectInstance archivedEffect) {
+    if (archivedEffect == null || !archivedEffect.is(EIDEffects.ENTROPY_ICE_EFFECT)) {
+      return getStacks(entity);
+    }
+    return setStacks(entity, getRawStacks(archivedEffect));
+  }
+
+  /** Copies an effect for persistent storage, bounding legacy entropy-ice amplifiers. */
+  public static MobEffectInstance copyForStorage(MobEffectInstance effect) {
+    if (effect == null || !effect.is(EIDEffects.ENTROPY_ICE_EFFECT)) {
+      return effect == null ? null : new MobEffectInstance(effect);
+    }
+
+    int rawStacks = getRawStacks(effect);
+    int normalizedStacks = clampStacks(rawStacks);
+    if (normalizedStacks == rawStacks) {
+      return new MobEffectInstance(effect);
+    }
+    return new MobEffectInstance(
+        effect.getEffect(),
+        effect.getDuration(),
+        normalizedStacks - 1,
+        effect.isAmbient(),
+        effect.isVisible(),
+        effect.showIcon());
+  }
+
   public static boolean hasAtLeast(LivingEntity entity, int stacks) {
     return stacks >= 0 && getStacks(entity) >= stacks;
   }
 
   public static int setStacks(LivingEntity entity, int stacks) {
-    int normalizedStacks = Math.clamp(stacks, 0, getMaximumStacks());
+    int normalizedStacks = clampStacks(stacks);
     if (entity.level().isClientSide) {
       return getStacks(entity);
     }
 
-    if (normalizedStacks == getStacks(entity)) {
+    if (normalizedStacks == getRawStacks(entity)) {
       return normalizedStacks;
     }
 
@@ -82,8 +133,7 @@ public final class EntropyIceStackService {
     return previousStacks;
   }
 
-  /** No gameplay maximum is currently specified; this only protects integer arithmetic. */
   public static int getMaximumStacks() {
-    return Integer.MAX_VALUE;
+    return MAXIMUM_STACKS;
   }
 }
