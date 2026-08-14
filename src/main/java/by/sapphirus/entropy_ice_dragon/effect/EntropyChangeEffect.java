@@ -5,8 +5,6 @@ import by.sapphirus.entropy_ice_dragon.attribute.EIDAttributes;
 import by.sapphirus.entropy_ice_dragon.utils.BiomeUtil;
 import by.sapphirus.entropy_ice_dragon.utils.EntityUtil;
 import java.util.Optional;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -14,9 +12,17 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
 import org.jetbrains.annotations.NotNull;
 
 public class EntropyChangeEffect extends MobEffect {
+  private static final double HOT_BIOME_ENTROPY_CHANGE = 0.1;
+  private static final double EXTREME_HEAT_ENTROPY_CHANGE = 0.2;
+  private static final double COLD_BIOME_ENTROPY_CHANGE = -0.1;
+  private static final double BLUE_ICE_ENTROPY_CHANGE = -0.2;
+  private static final double ENTROPY_TO_ORDER_REDUCTION_PER_LEVEL = 0.02;
+
   // 注册
   public EntropyChangeEffect(MobEffectCategory category, int color) {
     super(category, color);
@@ -29,13 +35,6 @@ public class EntropyChangeEffect extends MobEffect {
     }
 
     var player = EntityUtil.getPlayerFromLivingEntity(livingEntity);
-    Optional<ResourceLocation> biomeResourceLocationOpt =
-        livingEntity
-            .level()
-            .getBiome(livingEntity.blockPosition())
-            .unwrapKey()
-            .map(ResourceKey::location);
-
     double entropyToOrder =
         Optional.ofNullable(livingEntity.getAttribute(EIDAttributes.ENTROPY_TO_ORDER))
             .map(AttributeInstance::getValue)
@@ -47,8 +46,7 @@ public class EntropyChangeEffect extends MobEffect {
     // 熵冰归序
     applyEntropyToOrder(player, entropy, entropyToOrder);
     // 熵变
-    biomeResourceLocationOpt.ifPresent(
-        biomeResourceLocation -> increaseEntropy(player, biomeResourceLocation, entropyToOrder));
+    applyNaturalEntropyChange(player, entropyToOrder);
     return true;
   }
 
@@ -72,30 +70,41 @@ public class EntropyChangeEffect extends MobEffect {
     }
   }
 
-  private void increaseEntropy(
-      Player player, ResourceLocation biomeResourceLocation, double entropyToOrder) {
-    if (BiomeUtil.isTropicalBiome(biomeResourceLocation)) {
-      increaseEntropyInTropicalBiome(player, entropyToOrder);
+  private void applyNaturalEntropyChange(Player player, double entropyToOrder) {
+    double deltaEntropy = getNaturalEntropyDelta(player, entropyToOrder);
+    if (deltaEntropy != 0.0) {
+      EntropyAttachmentHandler.addEntropy(player, deltaEntropy);
     }
-    if (BiomeUtil.isPolarBiome(biomeResourceLocation)) {
-      increaseEntropyInPolarBiome(player);
+  }
+
+  private double getNaturalEntropyDelta(Player player, double entropyToOrder) {
+    Level level = player.level();
+    if (level.dimension().equals(Level.NETHER)) {
+      return reducePositiveEntropyChange(EXTREME_HEAT_ENTROPY_CHANGE, entropyToOrder);
     }
+    if (level.dimension().equals(Level.END)) {
+      return COLD_BIOME_ENTROPY_CHANGE;
+    }
+    if (player.isInLava() || player.isOnFire()) {
+      return reducePositiveEntropyChange(EXTREME_HEAT_ENTROPY_CHANGE, entropyToOrder);
+    }
+    if (level.getBlockState(player.getBlockPosBelowThatAffectsMyMovement()).is(Blocks.BLUE_ICE)) {
+      return BLUE_ICE_ENTROPY_CHANGE;
+    }
+
+    return switch (BiomeUtil.classifyClimate(level.getBiome(player.blockPosition()).value())) {
+      case HOT -> reducePositiveEntropyChange(HOT_BIOME_ENTROPY_CHANGE, entropyToOrder);
+      case COLD -> COLD_BIOME_ENTROPY_CHANGE;
+      case TEMPERATE -> 0.0;
+    };
+  }
+
+  private double reducePositiveEntropyChange(double baseChange, double entropyToOrder) {
+    return Math.max(0.0, baseChange - ENTROPY_TO_ORDER_REDUCTION_PER_LEVEL * entropyToOrder);
   }
 
   @Override
   public boolean shouldApplyEffectTickThisTick(int duration, int amplifier) {
     return duration % 20 == 0;
-  }
-
-  // 热带群系熵增
-  public void increaseEntropyInTropicalBiome(Player player, double entropyToOrder) {
-    double deltaEntropy = 0.1 - 0.02 * entropyToOrder;
-    EntropyAttachmentHandler.addEntropy(player, deltaEntropy);
-  }
-
-  // 寒带群系熵减
-  public void increaseEntropyInPolarBiome(Player player) {
-    double deltaEntropy = -0.1;
-    EntropyAttachmentHandler.addEntropy(player, deltaEntropy);
   }
 }

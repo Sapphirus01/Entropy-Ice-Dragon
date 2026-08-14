@@ -64,81 +64,26 @@
                     ],
                     "targeting_mode": "allies_and_self",
                     "target_conditions": {
-                        "condition": "any_of",
+                        "condition": "minecraft:any_of",
                         "terms": [
                             {
-                                "condition": "entity_properties",
+                                "condition": "minecraft:entity_properties",
                                 "entity": "this",
                                 "predicate": {
                                     "stepping_on": {
                                         "block": {
-                                            "blocks":"ice"
+                                            "blocks": "#entropy_ice_dragon:entropy_ice_mana_sources"
                                         }
                                     }
                                 }
                             },
                             {
-                                "condition": "entity_properties",
-                                "entity": "this",
-                                "predicate": {
-                                    "stepping_on": {
-                                        "block": {
-                                            "blocks":"packed_ice"
-                                        }
-                                    }
-                                }
-                            },
-                            {
-                                "condition": "entity_properties",
-                                "entity": "this",
-                                "predicate": {
-                                    "stepping_on": {
-                                        "block": {
-                                            "blocks":"blue_ice"
-                                        }
-                                    }
-                                }
-                            },
-                            {
-                                "condition": "entity_properties",
+                                "condition": "minecraft:entity_properties",
                                 "entity": "this",
                                 "predicate": {
                                     "location": {
                                         "block": {
-                                            "blocks": "snow"
-                                        }
-                                    }
-                                }
-                            },
-                            {
-                                "condition": "entity_properties",
-                                "entity": "this",
-                                "predicate": {
-                                    "stepping_on": {
-                                        "block": {
-                                            "blocks": "snow_block"
-                                        }
-                                    }
-                                }
-                            },
-                            {
-                                "condition": "entity_properties",
-                                "entity": "this",
-                                "predicate": {
-                                    "location": {
-                                        "block": {
-                                            "blocks": "powder_snow"
-                                        }
-                                    }
-                                }
-                            },
-                            {
-                                "condition": "entity_properties",
-                                "entity": "this",
-                                "predicate": {
-                                    "location": {
-                                        "block": {
-                                            "blocks": "powder_snow_cauldron"
+                                            "blocks": "#entropy_ice_dragon:entropy_ice_mana_sources"
                                         }
                                     }
                                 }
