@@ -40,7 +40,7 @@
         "texture_entries": [
             {
                 "from_level": 0,
-                "texture_resource": "test"
+                "texture_resource": "entropy_ice_dragon:abilities/entropy_ice_fallback"
             }
         ]
     },
