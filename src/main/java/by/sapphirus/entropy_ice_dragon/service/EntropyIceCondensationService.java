@@ -2,6 +2,7 @@ package by.sapphirus.entropy_ice_dragon.service;
 
 import by.sapphirus.entropy_ice_dragon.attachment.EntropyAttachmentHandler;
 import by.sapphirus.entropy_ice_dragon.item.EIDItems;
+import by.sapphirus.entropy_ice_dragon.sound.EIDSoundscapes;
 import by.sapphirus.entropy_ice_dragon.utils.PlayerUtil;
 import com.mojang.logging.LogUtils;
 import net.minecraft.server.level.ServerPlayer;
@@ -50,6 +51,7 @@ public final class EntropyIceCondensationService {
       }
 
       giveOrDrop(player, new ItemStack(outputItem, outputCount));
+      EIDSoundscapes.playCrystalForm(player.serverLevel(), player.position(), chaos);
       return true;
     } catch (RuntimeException exception) {
       LOGGER.error("Entropy ice condensation failed for player {}", player.getUUID(), exception);

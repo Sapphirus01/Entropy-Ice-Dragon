@@ -14,7 +14,7 @@ public class EntropyOrderMissileModel extends EntityModel<EntropyOrderMissileEnt
   // This layer location should be baked with EntityRendererProvider.Context in the entity renderer
   // and passed into this model's constructor
   public static final ModelLayerLocation LAYER_LOCATION =
-      new ModelLayerLocation(Entropy_ice_dragon.addonId("entropy_icicle"), "main");
+      new ModelLayerLocation(Entropy_ice_dragon.addonId("entropy_order_missile"), "main");
   private final ModelPart bb_main;
 
   public EntropyOrderMissileModel(ModelPart root) {
@@ -30,8 +30,12 @@ public class EntropyOrderMissileModel extends EntityModel<EntropyOrderMissileEnt
             "bb_main",
             CubeListBuilder.create()
                 .texOffs(2, 7)
-                .addBox(-2.0F, -4.0F, -2.0F, 4.0F, 4.0F, 4.0F, new CubeDeformation(0.0F)),
-            PartPose.offset(0.0F, 24.0F, 0.0F));
+                .addBox(-1.5F, -4.0F, -1.5F, 3.0F, 8.0F, 3.0F, new CubeDeformation(0.0F))
+                .texOffs(4, 0)
+                .addBox(-1.0F, -6.0F, -1.0F, 2.0F, 2.0F, 2.0F, new CubeDeformation(0.0F))
+                .texOffs(4, 0)
+                .addBox(-1.0F, 4.0F, -1.0F, 2.0F, 2.0F, 2.0F, new CubeDeformation(0.0F)),
+            PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, (float) (Math.PI * 0.5), 0.0F, 0.0F));
 
     return LayerDefinition.create(meshdefinition, 16, 16);
   }

@@ -3,7 +3,7 @@ package by.sapphirus.entropy_ice_dragon.entity.custom;
 import by.sapphirus.entropy_ice_dragon.damagetype.EIDDamageTypes;
 import by.sapphirus.entropy_ice_dragon.entity.EIDEntities;
 import by.sapphirus.entropy_ice_dragon.item.EIDItems;
-import by.sapphirus.entropy_ice_dragon.sound.EIDSounds;
+import by.sapphirus.entropy_ice_dragon.sound.EIDSoundscapes;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleOptions;
@@ -15,7 +15,6 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.Entity;
@@ -113,15 +112,8 @@ public class EntropyIcicleEntity extends AbstractArrow {
     if (!level.addFreshEntity(projectile)) {
       return false;
     }
-    level.playSound(
-        null,
-        spawnPosition.x,
-        spawnPosition.y,
-        spawnPosition.z,
-        EIDSounds.ENTROPY_ICICLE_GENERATION.get(),
-        SoundSource.PLAYERS,
-        1.0F,
-        1.0F);
+    EIDSoundscapes.playIcicleGeneration(
+        level, spawnPosition, gameplaySource.visualVariant() == VisualVariant.CHAOS);
     return true;
   }
 
@@ -199,14 +191,10 @@ public class EntropyIcicleEntity extends AbstractArrow {
     this.launchDirection = direction;
     this.hasLaunched = true;
     this.shoot(direction.x, direction.y, direction.z, SPEED, 0.0F);
-    level.playSound(
-        null,
-        this.getX(),
-        this.getY(),
-        this.getZ(),
-        EIDSounds.ENTROPY_ICICLE_SHOOT.get(),
-        SoundSource.PLAYERS,
-        1.0F,
+    EIDSoundscapes.playIcicleShoot(
+        level,
+        this.position(),
+        getVisualVariant() == VisualVariant.CHAOS,
         0.95F + level.random.nextFloat() * 0.1F);
     return true;
   }
@@ -469,16 +457,8 @@ public class EntropyIcicleEntity extends AbstractArrow {
     }
     try {
       if (showImpact) {
-        serverLevel.playSound(
-            null,
-            this.getX(),
-            this.getY(),
-            this.getZ(),
-            EIDSounds.ENTROPY_ICICLE_HIT.get(),
-            SoundSource.PLAYERS,
-            1.0F,
-            1.0F);
         boolean chaos = getVisualVariant() == VisualVariant.CHAOS;
+        EIDSoundscapes.playIcicleHit(serverLevel, this.position(), chaos);
         serverLevel.sendParticles(
             particleDust(),
             this.getX(),

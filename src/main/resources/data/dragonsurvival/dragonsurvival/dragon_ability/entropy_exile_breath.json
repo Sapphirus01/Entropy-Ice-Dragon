@@ -29,13 +29,23 @@
                         {
                             "effect_type": "dragonsurvival:breath_particles",
                             "main_particle": {
-                                "type": "minecraft:dragon_breath"
+                                "type": "entropy_ice_dragon:entropy_exile_breath"
                             },
                             "secondary_particle": {
-                                "type": "minecraft:dragon_breath"
+                                "type": "entropy_ice_dragon:entropy_exile_breath"
                             },
                             "speed_per_growth": 0.02,
                             "spread": 0.02
+                        },
+                        {
+                            "effect_type": "dragonsurvival:potion",
+                            "potion": {
+                                "effects": "entropy_ice_dragon:entropy_exile_breath_control",
+                                "amplifier": 0,
+                                "duration": 2,
+                                "effect_particles": false,
+                                "show_icon": false
+                            }
                         },
                         {
                             "effect_type": "dragonsurvival:run_function",

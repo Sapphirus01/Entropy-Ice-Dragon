@@ -20,5 +20,11 @@
 				"down": {"uv": [4, 0, 0, 2], "texture": "#0"}
 			}
 		}
+	],
+	"overrides": [
+		{
+			"predicate": {"custom_model_data": 1},
+			"model": "entropy_ice_dragon:item/entropy_ice_scale"
+		}
 	]
 }

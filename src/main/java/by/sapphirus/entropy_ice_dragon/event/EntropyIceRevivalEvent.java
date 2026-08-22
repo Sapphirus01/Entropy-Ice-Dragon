@@ -4,19 +4,27 @@ import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.attachment.EIDAttachments;
 import by.sapphirus.entropy_ice_dragon.attachment.EntropyAttachmentHandler;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
+import by.sapphirus.entropy_ice_dragon.item.EIDItems;
 import by.sapphirus.entropy_ice_dragon.service.TimeStopService;
 import by.sapphirus.entropy_ice_dragon.utils.PlayerUtil;
 import java.util.List;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.core.particles.ItemParticleOption;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.protocol.game.ClientboundEntityEventPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomModelData;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import org.joml.Vector3f;
 
 @EventBusSubscriber(modid = Entropy_ice_dragon.MODID)
 public class EntropyIceRevivalEvent {
@@ -49,9 +57,28 @@ public class EntropyIceRevivalEvent {
 
       player.setData(EIDAttachments.ENTROPY_ICE_REVIVAL_TIMER, 12000);
       player.setData(EIDAttachments.ENTROPY_ICE_REVIVAL_IS_CUSTOM_REVIVAL, true);
+      spawnRevivalBurst(player);
       player.connection.send(new ClientboundEntityEventPacket(player, (byte) 35));
       // Network order lets the animation observe true before the server synchronizes false.
       player.setData(EIDAttachments.ENTROPY_ICE_REVIVAL_IS_CUSTOM_REVIVAL, false);
     }
+  }
+
+  private static void spawnRevivalBurst(ServerPlayer player) {
+    double y = player.getY() + player.getBbHeight() * 0.55;
+    DustParticleOptions dust = new DustParticleOptions(new Vector3f(0.48F, 0.84F, 1.0F), 1.0F);
+    ItemStack scale = EIDItems.ENTROPY_ICICLE.get().getDefaultInstance();
+    scale.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(1));
+    ItemParticleOption scaleFragments = new ItemParticleOption(ParticleTypes.ITEM, scale);
+    player
+        .serverLevel()
+        .sendParticles(dust, player.getX(), y, player.getZ(), 42, 0.9, 0.7, 0.9, 0.12);
+    player
+        .serverLevel()
+        .sendParticles(
+            ParticleTypes.SNOWFLAKE, player.getX(), y, player.getZ(), 28, 0.85, 0.65, 0.85, 0.11);
+    player
+        .serverLevel()
+        .sendParticles(scaleFragments, player.getX(), y, player.getZ(), 14, 0.75, 0.55, 0.75, 0.16);
   }
 }

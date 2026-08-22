@@ -36,6 +36,7 @@ public class OrbitingMirrorImageItemDisplayEntity extends Display.ItemDisplay {
       new DustParticleOptions(new Vector3f(0.42F, 0.28F, 0.92F), 0.65F);
   private static final int PARTICLE_INTERVAL_TICKS = 6;
   private static final double CLIENT_RELATIVE_LERP = 0.35;
+  private static final double VISUAL_VERTICAL_OFFSET = -0.6;
 
   private int clientParticleTimer;
   private boolean clientPositionInitialized;
@@ -129,13 +130,14 @@ public class OrbitingMirrorImageItemDisplayEntity extends Display.ItemDisplay {
           this.clientRelativePosition.lerp(targetRelative, CLIENT_RELATIVE_LERP);
     }
 
-    Vec3 position = owner.position().add(this.clientRelativePosition);
+    Vec3 position =
+        owner.position().add(this.clientRelativePosition).add(0.0, VISUAL_VERTICAL_OFFSET, 0.0);
     this.setOldPosAndRot();
     this.setPos(position.x, position.y, position.z);
     this.yRotO = owner.yRotO;
-    this.xRotO = owner.xRotO;
+    this.xRotO = 0.0F;
     this.setYRot(owner.getYRot());
-    this.setXRot(owner.getXRot());
+    this.setXRot(0.0F);
   }
 
   private void tickClientParticles() {

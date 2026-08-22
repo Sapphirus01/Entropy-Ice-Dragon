@@ -3,7 +3,6 @@ package by.sapphirus.entropy_ice_dragon.entity.custom;
 import by.sapphirus.entropy_ice_dragon.attachment.EntropyIceTimelineState;
 import by.sapphirus.entropy_ice_dragon.attachment.TimelineProjectionState;
 import by.sapphirus.entropy_ice_dragon.entity.EIDEntities;
-import by.sapphirus.entropy_ice_dragon.item.EIDItems;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -66,7 +65,7 @@ public final class OrbitingMirrorImageItemDisplayManager {
       Vec3 position = player.position().add(projection.relativePosition());
       display.setPos(position.x, position.y, position.z);
       display.setYRot(player.getYRot());
-      display.setXRot(player.getXRot());
+      display.setXRot(0.0F);
       display.setDeltaMovement(Vec3.ZERO);
     }
 
@@ -140,13 +139,12 @@ public final class OrbitingMirrorImageItemDisplayManager {
     OrbitingMirrorImageItemDisplayEntity display =
         new OrbitingMirrorImageItemDisplayEntity(
             EIDEntities.ORBITING_MIRROR_IMAGE_ITEM_DISPLAY.get(), level);
-    display.setDisplayItem(EIDItems.ENTROPY_ICICLE.get().getDefaultInstance());
     display.configure(
         player.getUUID(), projection.projectionIndex(), highEntropy, projection.relativePosition());
     Vec3 position = player.position().add(projection.relativePosition());
     display.setPos(position.x, position.y, position.z);
     display.setYRot(player.getYRot());
-    display.setXRot(player.getXRot());
+    display.setXRot(0.0F);
     return level.addFreshEntity(display) ? display : null;
   }
 }

@@ -7,6 +7,7 @@ import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
 import by.sapphirus.entropy_ice_dragon.entity.EIDEntities;
 import by.sapphirus.entropy_ice_dragon.item.EIDItems;
 import by.sapphirus.entropy_ice_dragon.service.TimeStopService;
+import by.sapphirus.entropy_ice_dragon.sound.EIDSoundscapes;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -160,6 +161,8 @@ public class EntropyOrderMissileEntity extends AbstractArrow {
     Vec3 direction = owner.getLookAngle();
     this.shoot(direction.x, direction.y, direction.z, (float) this.speed, 0.0F);
     this.hasLaunched = true;
+    EIDSoundscapes.playOrderMissileLaunch(
+        serverLevel, this.position(), this.entropyRange == EntropyRange.ABOVE_CORE);
   }
 
   @Override
@@ -412,6 +415,8 @@ public class EntropyOrderMissileEntity extends AbstractArrow {
       return;
     }
     if (showImpact) {
+      EIDSoundscapes.playOrderMissileImpact(
+          this.level(), this.position(), this.entropyRange == EntropyRange.ABOVE_CORE);
       this.level().broadcastEntityEvent(this, (byte) 6);
     }
     cleanupDisplays();

@@ -8,10 +8,14 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomModelData;
 import net.minecraft.world.phys.Vec3;
 
 /** Idempotent lifecycle coordinator for the derived entropy-scale visuals. */
@@ -20,6 +24,7 @@ public final class OrbitingEntropyIceScaleItemDisplayManager {
       new OrbitingEntropyIceScaleItemDisplayManager();
   private static final double RADIUS = 3.2;
   private static final double SPEED = 0.15;
+  private static final double HEIGHT_RAISE_FRACTION = 0.3;
 
   public static OrbitingEntropyIceScaleItemDisplayManager getInstance() {
     return INSTANCE;
@@ -89,8 +94,7 @@ public final class OrbitingEntropyIceScaleItemDisplayManager {
             EIDEntities.ORBITING_ENTROPY_ICE_SCALE_ITEM_DISPLAY.get(), player.serverLevel());
     configure(display, player, index, count);
     Vec3 startOffset = startOffset(index, count).scale(0.25);
-    Vec3 startPosition =
-        player.position().add(0.0, player.getEyeHeight() * 0.75, 0.0).add(startOffset);
+    Vec3 startPosition = orbitCenter(player).add(startOffset);
     display.setPos(startPosition);
     player.serverLevel().addFreshEntity(display);
     return display;
@@ -99,7 +103,9 @@ public final class OrbitingEntropyIceScaleItemDisplayManager {
   private void configure(
       OrbitingEntropyIceScaleItemDisplayEntity display, ServerPlayer player, int index, int count) {
     double angleStep = Math.PI * 2.0 / count;
-    display.setDisplayItem(EIDItems.ENTROPY_ICICLE.get().getDefaultInstance());
+    ItemStack scaleItem = EIDItems.ENTROPY_ICICLE.get().getDefaultInstance();
+    scaleItem.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(1));
+    display.setDisplayItem(scaleItem);
     display.setTargetPlayer(player);
     display.setOrbit(
         new Vec3(0.0, 1.0, 0.0),
@@ -112,6 +118,12 @@ public final class OrbitingEntropyIceScaleItemDisplayManager {
   private static Vec3 startOffset(int index, int count) {
     double angle = Math.PI * 2.0 * (index + 1) / count;
     return new Vec3(Math.sin(angle), 0.0, Math.cos(angle)).normalize();
+  }
+
+  public static Vec3 orbitCenter(Player player) {
+    return player
+        .position()
+        .add(0.0, player.getEyeHeight() * 0.75 + player.getBbHeight() * HEIGHT_RAISE_FRACTION, 0.0);
   }
 
   private static List<OrbitingEntropyIceScaleItemDisplayEntity> findDisplays(

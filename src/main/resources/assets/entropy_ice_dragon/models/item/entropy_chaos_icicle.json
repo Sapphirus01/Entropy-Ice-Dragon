@@ -1,3 +1,7 @@
 {
-  "parent": "entropy_ice_dragon:item/entropy_icicle"
+  "parent": "entropy_ice_dragon:item/entropy_icicle",
+  "textures": {
+    "0": "minecraft:block/amethyst_block",
+    "particle": "minecraft:block/amethyst_block"
+  }
 }

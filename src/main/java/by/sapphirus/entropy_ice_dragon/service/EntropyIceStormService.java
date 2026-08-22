@@ -10,6 +10,7 @@ import by.sapphirus.entropy_ice_dragon.entity.custom.EntropyIcicleEntity;
 import by.sapphirus.entropy_ice_dragon.entity.custom.EntropyIcicleEntity.GameplaySource;
 import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingEntropyIcicleItemDisplayManager;
 import by.sapphirus.entropy_ice_dragon.item.EIDItems;
+import by.sapphirus.entropy_ice_dragon.sound.EIDSoundscapes;
 import by.sapphirus.entropy_ice_dragon.utils.PlayerUtil;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
@@ -18,6 +19,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.player.Player;
@@ -81,13 +83,18 @@ public final class EntropyIceStormService {
     player.setData(
         EIDAttachments.ENTROPY_ICE_STORM_NEXT_ATTACK_GAME_TIME, player.serverLevel().getGameTime());
     rebuildDisplays(player);
+    EIDSoundscapes.playStormStart(player.serverLevel(), player.position(), chaosEnabled);
   }
 
   public static void applyDamagePulse(ServerPlayer player, int amplifier) {
-    if (!isUsablePlayer(player)
-        || !player.hasEffect(EIDEffects.ENTROPY_ICE_STORM_EFFECT)
-        || !ensurePersistentState(player)) {
+    MobEffectInstance stormEffect = player.getEffect(EIDEffects.ENTROPY_ICE_STORM_EFFECT);
+    if (!isUsablePlayer(player) || stormEffect == null || !ensurePersistentState(player)) {
       return;
+    }
+
+    if (Math.floorMod(stormEffect.getDuration(), 60) == 0) {
+      EIDSoundscapes.playStormAmbient(
+          player.serverLevel(), player.position(), chaosEnabled(player));
     }
 
     double scaleRoot = Math.sqrt(Math.max(0.0, player.getScale()));

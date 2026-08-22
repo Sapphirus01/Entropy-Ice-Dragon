@@ -2,7 +2,6 @@ package by.sapphirus.entropy_ice_dragon;
 
 import by.sapphirus.entropy_ice_dragon.attachment.EIDAttachments;
 import by.sapphirus.entropy_ice_dragon.attribute.EIDAttributes;
-import by.sapphirus.entropy_ice_dragon.client.particle.FadeInSnowflakeParticle;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
 import by.sapphirus.entropy_ice_dragon.entity.EIDEntities;
 import by.sapphirus.entropy_ice_dragon.item.EIDCreativeModeTabs;
@@ -11,12 +10,10 @@ import by.sapphirus.entropy_ice_dragon.network.LeftClickEmptyPayload;
 import by.sapphirus.entropy_ice_dragon.particle.EIDParticles;
 import by.sapphirus.entropy_ice_dragon.sound.EIDSounds;
 import net.minecraft.resources.ResourceLocation;
-import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
@@ -51,18 +48,6 @@ public class Entropy_ice_dragon {
 
     // 将延迟注册添加到事件线路中完成模组声音注册
     EIDSounds.register(modEventBus);
-  }
-
-  // You can use EventBusSubscriber to automatically register all static methods in the class
-  // annotated with @SubscribeEvent
-  @EventBusSubscriber(modid = MODID, value = Dist.CLIENT)
-  public static class ClientModEvents {
-    @SubscribeEvent
-    public static void registerParticleProviders(RegisterParticleProvidersEvent event) {
-      // 注册粒子对应的工厂（Provider）
-      event.registerSpriteSet(
-          EIDParticles.FADE_IN_SNOWFLAKE.get(), FadeInSnowflakeParticle.Provider::new);
-    }
   }
 
   // 注册网络包

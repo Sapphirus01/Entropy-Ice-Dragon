@@ -1,15 +1,22 @@
 package by.sapphirus.entropy_ice_dragon.service;
 
+import by.dragonsurvivalteam.dragonsurvival.common.capability.DragonStateProvider;
+import by.dragonsurvivalteam.dragonsurvival.registry.attachments.MovementData;
 import by.dragonsurvivalteam.dragonsurvival.registry.dragon.ability.targeting.TargetingMode;
 import by.sapphirus.entropy_ice_dragon.attachment.EntropyAttachmentHandler;
 import by.sapphirus.entropy_ice_dragon.damagetype.EIDDamageTypes;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
+import by.sapphirus.entropy_ice_dragon.entity.EIDEntities;
+import by.sapphirus.entropy_ice_dragon.entity.custom.EntropyAreaDragonProjectionEntity;
+import by.sapphirus.entropy_ice_dragon.entity.custom.EntropyLivingProjectionEntity;
+import by.sapphirus.entropy_ice_dragon.sound.EIDSoundscapes;
 import by.sapphirus.entropy_ice_dragon.utils.PlayerUtil;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
@@ -29,13 +36,17 @@ import org.joml.Vector3f;
 public final class EntropyIceAreaService {
   private static final int LEVEL_COUNT = 4;
   private static final int BAND_COUNT = 3;
-  private static final int SCAN_INTERVAL_TICKS = 5;
+  private static final int REDUCTION_SCAN_INTERVAL_TICKS = 4;
+  private static final int INCREASE_SCAN_INTERVAL_TICKS = 2;
+  private static final int ACCELERATION_PROJECTION_INTERVAL_TICKS = 6;
   private static final int TARGET_EFFECT_DURATION_TICKS = 15;
-  private static final int DAMAGE_INTERVAL_TICKS = 20;
+  private static final int DAMAGE_INTERVAL_TICKS = 32;
+  private static final float DAMAGE_INTERVAL_SECONDS = DAMAGE_INTERVAL_TICKS / 20.0F;
   private static final int STACK_INTERVAL_TICKS = 100;
-  private static final int PARTICLE_INTERVAL_TICKS = 10;
-  private static final int SHELL_PARTICLE_COUNT = 30;
-  private static final int FLOW_PARTICLE_COUNT = 6;
+  private static final int PARTICLE_INTERVAL_TICKS = 5;
+  private static final int COLORED_PARTICLE_COUNT = 48;
+  private static final int FROST_PARTICLE_COUNT = 12;
+  private static final int ACCENT_PARTICLE_COUNT = 6;
   private static final double ENTROPY_GAIN = 5.0;
   private static final double[] BASE_RADIUS = {8.0, 12.0, 16.0, 20.0};
   private static final int[] DURATION_TICKS = {200, 400, 600, 800};
@@ -43,8 +54,6 @@ public final class EntropyIceAreaService {
   private static final double[] BASE_SPEED = {0.15, 0.30, 0.45, 0.60};
   private static final double[] BASE_ARMOR = {2.0, 4.0, 6.0, 8.0};
   private static final double GOLDEN_ANGLE = Math.PI * (3.0 - Math.sqrt(5.0));
-  private static final Vec3[] ICOSAHEDRON_VERTICES = createIcosahedronVertices();
-  private static final List<int[]> ICOSAHEDRON_EDGES = createIcosahedronEdges();
   private static final List<AreaEffectProfile> REDUCTION_TARGET_PROFILES =
       buildTargetProfiles(Mode.REDUCTION);
   private static final List<AreaEffectProfile> INCREASE_TARGET_PROFILES =
@@ -72,6 +81,7 @@ public final class EntropyIceAreaService {
             false,
             false,
             true));
+    EIDSoundscapes.playAreaExpand(caster.serverLevel(), caster.position(), mode == Mode.INCREASE);
   }
 
   /**
@@ -104,8 +114,16 @@ public final class EntropyIceAreaService {
     if (elapsedTicks % STACK_INTERVAL_TICKS == 0) {
       EntropyIceStackService.addStacks(caster, 1);
     }
-    if (elapsedTicks % SCAN_INTERVAL_TICKS == 0) {
-      scan(serverPlayer, mode, profile, elapsedTicks % DAMAGE_INTERVAL_TICKS == 0);
+    int scanIntervalTicks =
+        mode == Mode.REDUCTION ? REDUCTION_SCAN_INTERVAL_TICKS : INCREASE_SCAN_INTERVAL_TICKS;
+    if (elapsedTicks % scanIntervalTicks == 0) {
+      boolean damagePulse =
+          mode == Mode.REDUCTION
+              && elapsedTicks >= REDUCTION_SCAN_INTERVAL_TICKS
+              && (elapsedTicks - REDUCTION_SCAN_INTERVAL_TICKS) % DAMAGE_INTERVAL_TICKS == 0;
+      boolean accelerationProjectionPulse =
+          mode == Mode.INCREASE && elapsedTicks % ACCELERATION_PROJECTION_INTERVAL_TICKS == 0;
+      scan(serverPlayer, mode, profile, damagePulse, accelerationProjectionPulse);
     }
     return true;
   }
@@ -173,8 +191,13 @@ public final class EntropyIceAreaService {
     return targetProfile(Mode.INCREASE, targetAmplifier).increaseArmor();
   }
 
+  /** Client visual lookup for a synchronized target-effect amplifier. */
+  public static EntropyBand targetEntropyBand(Mode mode, int targetAmplifier) {
+    return targetProfile(mode, targetAmplifier).band();
+  }
+
   public static int particlesPerEmission() {
-    return SHELL_PARTICLE_COUNT + FLOW_PARTICLE_COUNT;
+    return COLORED_PARTICLE_COUNT + FROST_PARTICLE_COUNT + ACCENT_PARTICLE_COUNT;
   }
 
   private static AreaEffectProfile profile(int skillIndex, EntropyBand band) {
@@ -204,7 +227,11 @@ public final class EntropyIceAreaService {
   }
 
   private static void scan(
-      ServerPlayer caster, Mode mode, AreaEffectProfile profile, boolean damagePulse) {
+      ServerPlayer caster,
+      Mode mode,
+      AreaEffectProfile profile,
+      boolean damagePulse,
+      boolean accelerationProjectionPulse) {
     ServerLevel level = caster.serverLevel();
     Vec3 center = caster.position();
     double radius = profile.radius();
@@ -216,10 +243,11 @@ public final class EntropyIceAreaService {
             center.x + radius,
             center.y + radius,
             center.z + radius);
-    DamageSource damageSource = damagePulse && mode == Mode.REDUCTION ? areaDamage(caster) : null;
-
     if (mode == Mode.INCREASE) {
       applyTargetEffect(caster, mode, profile);
+      if (accelerationProjectionPulse) {
+        spawnAccelerationProjection(caster, profile);
+      }
     }
 
     for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, bounds)) {
@@ -230,10 +258,179 @@ public final class EntropyIceAreaService {
       }
 
       applyTargetEffect(target, mode, profile);
-      if (damageSource != null) {
-        target.hurt(damageSource, (float) profile.reductionDamage());
+      if (damagePulse && mode == Mode.REDUCTION) {
+        spawnReductionProjection(caster, target, profile);
+      } else if (mode == Mode.INCREASE && accelerationProjectionPulse) {
+        spawnAccelerationProjection(target, profile);
       }
     }
+  }
+
+  private static void spawnReductionProjection(
+      ServerPlayer caster, LivingEntity target, AreaEffectProfile profile) {
+    ServerLevel level = caster.serverLevel();
+    double angle = level.random.nextDouble() * Math.PI * 2.0;
+    double horizontalRadius = 2.5 + level.random.nextDouble() * 1.5;
+    double verticalOffset = 4.0 + level.random.nextDouble() * 1.5;
+    Vec3 start =
+        target
+            .position()
+            .add(
+                Math.cos(angle) * horizontalRadius,
+                target.getBbHeight() * 0.5 + verticalOffset,
+                Math.sin(angle) * horizontalRadius);
+    EntropyAreaDragonProjectionEntity projection =
+        EIDEntities.ENTROPY_AREA_DRAGON_PROJECTION.get().create(level);
+    if (projection == null) {
+      completeReductionStrike(
+          caster,
+          target,
+          (float) (profile.reductionDamage() * DAMAGE_INTERVAL_SECONDS),
+          profile.band());
+      return;
+    }
+
+    projection.configure(
+        caster,
+        target,
+        profile.band(),
+        start,
+        (float) (profile.reductionDamage() * DAMAGE_INTERVAL_SECONDS));
+    if (!level.addFreshEntity(projection)) {
+      completeReductionStrike(
+          caster,
+          target,
+          (float) (profile.reductionDamage() * DAMAGE_INTERVAL_SECONDS),
+          profile.band());
+    }
+  }
+
+  /** Captures one stationary world-space silhouette just behind a moving accelerated target. */
+  private static void spawnAccelerationProjection(LivingEntity target, AreaEffectProfile profile) {
+    if (!(target.level() instanceof ServerLevel level)) {
+      return;
+    }
+
+    Vec3 movement = target.getDeltaMovement();
+    Vec3 knownMovement = target.getKnownMovement();
+    if (knownMovement.lengthSqr() > movement.lengthSqr()) {
+      movement = knownMovement;
+    }
+    if (target.onGround()) {
+      movement = new Vec3(movement.x, 0.0, movement.z);
+    }
+    if (movement.lengthSqr() < 2.5E-4) {
+      float walkSpeed = target.walkAnimation.speed(1.0F);
+      if (walkSpeed < 0.02F) {
+        return;
+      }
+      double yaw = Math.toRadians(target.yBodyRot);
+      movement = new Vec3(-Math.sin(yaw), 0.0, Math.cos(yaw)).scale(walkSpeed);
+    }
+
+    double trailingDistance = Math.clamp(target.getBbWidth() * 0.16, 0.14, 0.48);
+    Vec3 fixedPosition = target.position().subtract(movement.normalize().scale(trailingDistance));
+    EntropyLivingProjectionEntity projection =
+        EIDEntities.ENTROPY_LIVING_PROJECTION.get().create(level);
+    if (projection == null) {
+      return;
+    }
+    float capturedYaw = target.yBodyRot;
+    if (target instanceof Player player && DragonStateProvider.isDragon(player)) {
+      capturedYaw = (float) MovementData.getData(player).bodyYaw;
+    }
+    projection.configureAcceleration(target, profile.band(), fixedPosition, capturedYaw);
+    level.addFreshEntity(projection);
+  }
+
+  /** Applies the server-authoritative hit only after its diving projection has faded. */
+  public static void completeReductionStrike(
+      ServerPlayer caster, LivingEntity target, float damage, EntropyBand band) {
+    if (!isValidCaster(caster)
+        || target.level() != caster.level()
+        || !target.isAlive()
+        || target.isRemoved()
+        || ExileService.isExiled(target)
+        || !isTargetForMode(caster, target, Mode.REDUCTION)) {
+      return;
+    }
+    if (target.hurt(areaDamage(caster), damage)) {
+      Vec3 impactPosition =
+          target.position().add(0.0, Math.max(0.35, target.getBbHeight() * 0.48), 0.0);
+      EIDSoundscapes.playReductionStrikeImpact(caster.serverLevel(), impactPosition, band);
+      spawnReductionStrikeImpactParticles(caster.serverLevel(), target, impactPosition, band);
+    }
+  }
+
+  /** Frost and entropy contract into the struck target before a short crystalline rupture. */
+  private static void spawnReductionStrikeImpactParticles(
+      ServerLevel level, LivingEntity target, Vec3 center, EntropyBand band) {
+    DustParticleOptions dust = new DustParticleOptions(band.particleColor, 0.82F);
+    double ringRadius =
+        Math.clamp(Math.max(target.getBbWidth() * 0.82, target.getBbHeight() * 0.28), 0.68, 1.8);
+    double verticalRadius = Math.clamp(target.getBbHeight() * 0.34, 0.28, 1.2);
+    double phase = level.random.nextDouble() * Math.PI * 2.0;
+    for (int index = 0; index < 8; index++) {
+      double angle = phase + index * Math.PI * 0.25;
+      Vec3 particlePosition =
+          center.add(
+              Math.cos(angle) * ringRadius,
+              Math.sin(angle * 2.0 + phase) * verticalRadius,
+              Math.sin(angle) * ringRadius);
+      Vec3 inward = center.subtract(particlePosition).normalize();
+      level.sendParticles(
+          dust,
+          particlePosition.x,
+          particlePosition.y,
+          particlePosition.z,
+          0,
+          inward.x,
+          inward.y,
+          inward.z,
+          0.16);
+      ParticleOptions temporalFrost =
+          index % 2 == 0 ? ParticleTypes.SNOWFLAKE : ParticleTypes.REVERSE_PORTAL;
+      level.sendParticles(
+          temporalFrost,
+          particlePosition.x,
+          particlePosition.y,
+          particlePosition.z,
+          0,
+          inward.x,
+          inward.y,
+          inward.z,
+          index % 2 == 0 ? 0.13 : 0.10);
+    }
+    level.sendParticles(
+        ParticleTypes.SNOWFLAKE,
+        center.x,
+        center.y,
+        center.z,
+        10,
+        ringRadius * 0.28,
+        verticalRadius * 0.35,
+        ringRadius * 0.28,
+        0.055);
+    level.sendParticles(
+        ParticleTypes.CLOUD,
+        center.x,
+        center.y,
+        center.z,
+        5,
+        ringRadius * 0.22,
+        verticalRadius * 0.24,
+        ringRadius * 0.22,
+        0.035);
+    level.sendParticles(
+        ParticleTypes.ELECTRIC_SPARK,
+        center.x,
+        center.y,
+        center.z,
+        4,
+        ringRadius * 0.18,
+        verticalRadius * 0.20,
+        ringRadius * 0.18,
+        0.07);
   }
 
   private static boolean isSpatiallyValidTarget(
@@ -358,122 +555,122 @@ public final class EntropyIceAreaService {
     Vec3 center =
         new Vec3(caster.getX(), caster.getY() + caster.getBbHeight() * 0.5, caster.getZ());
     DustParticleOptions dust =
-        new DustParticleOptions(profile.band().particleColor, mode == Mode.REDUCTION ? 0.8F : 0.9F);
+        new DustParticleOptions(
+            profile.band().particleColor, mode == Mode.REDUCTION ? 0.95F : 1.0F);
+    ParticleOptions accent = accentParticle(profile.band());
     if (mode == Mode.REDUCTION) {
-      spawnReductionParticles(caster, center, profile.radius(), dust, elapsedTicks);
+      spawnReductionParticles(caster, center, profile.radius(), dust, accent, elapsedTicks);
     } else {
-      spawnIncreaseParticles(caster, center, profile.radius(), dust, elapsedTicks);
+      spawnIncreaseParticles(caster, center, profile.radius(), dust, accent, elapsedTicks);
     }
   }
 
   private static void spawnReductionParticles(
-      Player caster, Vec3 center, double radius, DustParticleOptions dust, int elapsedTicks) {
+      Player caster,
+      Vec3 center,
+      double radius,
+      DustParticleOptions dust,
+      ParticleOptions accent,
+      int elapsedTicks) {
     double phase = elapsedTicks * 0.035;
-    for (int index = 0; index < SHELL_PARTICLE_COUNT; index++) {
-      double y = 1.0 - 2.0 * (index + 0.5) / SHELL_PARTICLE_COUNT;
+    for (int index = 0; index < COLORED_PARTICLE_COUNT; index++) {
+      double y = 1.0 - 2.0 * (index + 0.5) / COLORED_PARTICLE_COUNT;
       double horizontal = Math.sqrt(Math.max(0.0, 1.0 - y * y));
       double angle = index * GOLDEN_ANGLE + phase;
       Vec3 direction = new Vec3(Math.cos(angle) * horizontal, y, Math.sin(angle) * horizontal);
-      Vec3 position = center.add(direction.scale(radius));
-      Vec3 velocity = direction.scale(-0.055);
+      double radiusFraction =
+          0.28 + 0.72 * positiveFraction(index * 0.754877666 + elapsedTicks * 0.013);
+      Vec3 position = center.add(direction.scale(radius * radiusFraction));
+      Vec3 velocity = direction.scale(-0.045 * (0.65 + radiusFraction));
       caster
           .level()
           .addParticle(
               dust, position.x, position.y, position.z, velocity.x, velocity.y, velocity.z);
-    }
-
-    for (int index = 0; index < FLOW_PARTICLE_COUNT; index++) {
-      double angle = phase + index * (Math.PI * 2.0) / FLOW_PARTICLE_COUNT;
-      Vec3 direction =
-          new Vec3(Math.cos(angle), (index % 3 - 1) * 0.35, Math.sin(angle)).normalize();
-      Vec3 position = center.add(direction.scale(radius * 0.75));
-      Vec3 velocity = direction.scale(-0.09);
-      caster
-          .level()
-          .addParticle(
-              ParticleTypes.SNOWFLAKE,
-              position.x,
-              position.y,
-              position.z,
-              velocity.x,
-              velocity.y,
-              velocity.z);
+      if (index % (COLORED_PARTICLE_COUNT / FROST_PARTICLE_COUNT) == 0) {
+        caster
+            .level()
+            .addParticle(
+                ParticleTypes.SNOWFLAKE,
+                position.x,
+                position.y,
+                position.z,
+                velocity.x * 1.2,
+                velocity.y * 1.2,
+                velocity.z * 1.2);
+      }
+      if (index % (COLORED_PARTICLE_COUNT / ACCENT_PARTICLE_COUNT) == 0) {
+        caster
+            .level()
+            .addParticle(
+                accent,
+                position.x,
+                position.y,
+                position.z,
+                velocity.x * 0.75,
+                velocity.y * 0.75,
+                velocity.z * 0.75);
+      }
     }
   }
 
   private static void spawnIncreaseParticles(
-      Player caster, Vec3 center, double radius, DustParticleOptions dust, int elapsedTicks) {
-    double phase = elapsedTicks / (double) PARTICLE_INTERVAL_TICKS * 0.173;
-    for (int index = 0; index < ICOSAHEDRON_EDGES.size(); index++) {
-      int[] edge = ICOSAHEDRON_EDGES.get(index);
-      Vec3 start = ICOSAHEDRON_VERTICES[edge[0]];
-      Vec3 end = ICOSAHEDRON_VERTICES[edge[1]];
-      double interpolation = positiveFraction(phase + index * 0.6180339887498948);
-      Vec3 position =
-          center.add(start.scale(1.0 - interpolation).add(end.scale(interpolation)).scale(radius));
-      caster.level().addParticle(dust, position.x, position.y, position.z, 0.0, 0.0, 0.0);
-    }
-
-    for (int index = 0; index < FLOW_PARTICLE_COUNT; index++) {
-      Vec3 direction = ICOSAHEDRON_VERTICES[(index * 2 + elapsedTicks / 10) % 12];
-      Vec3 position = center.add(direction.scale(radius * 0.15));
-      Vec3 velocity = direction.scale(0.10);
+      Player caster,
+      Vec3 center,
+      double radius,
+      DustParticleOptions dust,
+      ParticleOptions accent,
+      int elapsedTicks) {
+    double phase = elapsedTicks * 0.045;
+    for (int index = 0; index < COLORED_PARTICLE_COUNT; index++) {
+      double y = 1.0 - 2.0 * (index + 0.5) / COLORED_PARTICLE_COUNT;
+      double horizontal = Math.sqrt(Math.max(0.0, 1.0 - y * y));
+      double angle = index * GOLDEN_ANGLE - phase;
+      Vec3 direction = new Vec3(Math.cos(angle) * horizontal, y, Math.sin(angle) * horizontal);
+      double radiusFraction =
+          0.12 + 0.48 * positiveFraction(index * 0.618033989 + elapsedTicks * 0.017);
+      Vec3 position = center.add(direction.scale(radius * radiusFraction));
+      Vec3 velocity = direction.scale(0.055 * (0.8 + radiusFraction));
       caster
           .level()
           .addParticle(
-              ParticleTypes.SNOWFLAKE,
-              position.x,
-              position.y,
-              position.z,
-              velocity.x,
-              velocity.y,
-              velocity.z);
+              dust, position.x, position.y, position.z, velocity.x, velocity.y, velocity.z);
+      if (index % (COLORED_PARTICLE_COUNT / FROST_PARTICLE_COUNT) == 0) {
+        caster
+            .level()
+            .addParticle(
+                ParticleTypes.SNOWFLAKE,
+                position.x,
+                position.y,
+                position.z,
+                velocity.x * 1.15,
+                velocity.y * 1.15,
+                velocity.z * 1.15);
+      }
+      if (index % (COLORED_PARTICLE_COUNT / ACCENT_PARTICLE_COUNT) == 0) {
+        caster
+            .level()
+            .addParticle(
+                accent,
+                position.x,
+                position.y,
+                position.z,
+                velocity.x * 0.8,
+                velocity.y * 0.8,
+                velocity.z * 0.8);
+      }
     }
+  }
+
+  private static ParticleOptions accentParticle(EntropyBand band) {
+    return switch (band) {
+      case LOW -> ParticleTypes.ELECTRIC_SPARK;
+      case NORMAL -> ParticleTypes.SCULK_SOUL;
+      case HIGH -> ParticleTypes.REVERSE_PORTAL;
+    };
   }
 
   private static double positiveFraction(double value) {
     return value - Math.floor(value);
-  }
-
-  private static Vec3[] createIcosahedronVertices() {
-    double phi = (1.0 + Math.sqrt(5.0)) / 2.0;
-    return new Vec3[] {
-      new Vec3(0.0, -1.0, -phi).normalize(),
-      new Vec3(0.0, -1.0, phi).normalize(),
-      new Vec3(0.0, 1.0, -phi).normalize(),
-      new Vec3(0.0, 1.0, phi).normalize(),
-      new Vec3(-1.0, -phi, 0.0).normalize(),
-      new Vec3(-1.0, phi, 0.0).normalize(),
-      new Vec3(1.0, -phi, 0.0).normalize(),
-      new Vec3(1.0, phi, 0.0).normalize(),
-      new Vec3(-phi, 0.0, -1.0).normalize(),
-      new Vec3(phi, 0.0, -1.0).normalize(),
-      new Vec3(-phi, 0.0, 1.0).normalize(),
-      new Vec3(phi, 0.0, 1.0).normalize()
-    };
-  }
-
-  private static List<int[]> createIcosahedronEdges() {
-    double shortestDistance = Double.POSITIVE_INFINITY;
-    for (int first = 0; first < ICOSAHEDRON_VERTICES.length; first++) {
-      for (int second = first + 1; second < ICOSAHEDRON_VERTICES.length; second++) {
-        shortestDistance =
-            Math.min(
-                shortestDistance,
-                ICOSAHEDRON_VERTICES[first].distanceToSqr(ICOSAHEDRON_VERTICES[second]));
-      }
-    }
-
-    List<int[]> edges = new ArrayList<>(SHELL_PARTICLE_COUNT);
-    for (int first = 0; first < ICOSAHEDRON_VERTICES.length; first++) {
-      for (int second = first + 1; second < ICOSAHEDRON_VERTICES.length; second++) {
-        double distance = ICOSAHEDRON_VERTICES[first].distanceToSqr(ICOSAHEDRON_VERTICES[second]);
-        if (Math.abs(distance - shortestDistance) < 1.0E-6) {
-          edges.add(new int[] {first, second});
-        }
-      }
-    }
-    return List.copyOf(edges);
   }
 
   public enum Mode {
@@ -482,9 +679,9 @@ public final class EntropyIceAreaService {
   }
 
   public enum EntropyBand {
-    LOW(1.5, 2.0, 0.5, 0.5, new Vector3f(0.25F, 0.85F, 1.0F)),
-    NORMAL(1.0, 1.0, 1.5, 1.0, new Vector3f(0.45F, 0.35F, 1.0F)),
-    HIGH(0.5, 0.5, 2.0, 1.5, new Vector3f(1.0F, 0.2F, 0.55F));
+    LOW(1.5, 2.0, 0.5, 0.5, new Vector3f(0.58F, 0.90F, 1.0F)),
+    NORMAL(1.0, 1.0, 1.5, 1.0, new Vector3f(0.18F, 0.42F, 0.90F)),
+    HIGH(0.5, 0.5, 2.0, 1.5, new Vector3f(0.42F, 0.08F, 0.62F));
 
     private final double reductionDamageMultiplier;
     private final double reductionArmorMultiplier;

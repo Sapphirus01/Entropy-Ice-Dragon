@@ -9,6 +9,7 @@ import by.sapphirus.entropy_ice_dragon.attachment.TimelineProjectionState;
 import by.sapphirus.entropy_ice_dragon.damagetype.EIDDamageTypes;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
 import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingMirrorImageItemDisplayManager;
+import by.sapphirus.entropy_ice_dragon.sound.EIDSoundscapes;
 import by.sapphirus.entropy_ice_dragon.utils.PlayerUtil;
 import java.util.ArrayList;
 import java.util.List;
@@ -23,8 +24,6 @@ import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -45,6 +44,8 @@ public final class EntropyIceTimelineService {
 
   private static final double ADULT_GROWTH = 40.0;
   private static final double SAFE_SEARCH_RADIUS = 3.0;
+  private static final double PROJECTION_VISUAL_VERTICAL_OFFSET = -0.6;
+  private static final double MINIMUM_OWNER_SEPARATION = 2.25;
   private static final DustParticleOptions LOW_DUST =
       new DustParticleOptions(new Vector3f(0.38F, 0.78F, 1.0F), 0.9F);
   private static final DustParticleOptions HIGH_DUST =
@@ -115,6 +116,7 @@ public final class EntropyIceTimelineService {
       EntropyAttachmentHandler.addEntropy(player, ENTROPY_GAIN);
       OrbitingMirrorImageItemDisplayManager.getInstance().reconcile(player, candidate);
       spawnCastParticles(player, candidate);
+      EIDSoundscapes.playTimelineFreeze(player.serverLevel(), player.position(), highEntropy);
       clearLegacyAttachment(player);
       return true;
     } catch (RuntimeException exception) {
@@ -724,15 +726,13 @@ public final class EntropyIceTimelineService {
         player
             .position()
             .add(
-                Math.cos(projectionIndex * 2.399963229728653) * 1.25,
+                Math.cos(projectionIndex * 2.399963229728653) * 2.75,
                 0.0,
-                Math.sin(projectionIndex * 2.399963229728653) * 1.25);
+                Math.sin(projectionIndex * 2.399963229728653) * 2.75);
     if (isSafePlayerPosition(player, deterministicFallback)) {
       return deterministicFallback;
     }
-    // The logical projection remains recoverable even if the owner is temporarily suffocating.
-    // Escape selection independently rejects this fallback until it becomes safe.
-    return player.position();
+    return null;
   }
 
   private static boolean isSafePlayerPosition(ServerPlayer player, Vec3 position) {
@@ -743,8 +743,14 @@ public final class EntropyIceTimelineService {
       return false;
     }
     ServerLevel level = player.serverLevel();
+    double horizontalSeparationSqr = position.subtract(player.position()).horizontalDistanceSqr();
+    double requiredSeparation = Math.max(MINIMUM_OWNER_SEPARATION, player.getBbWidth() * 0.9);
+    if (horizontalSeparationSqr < requiredSeparation * requiredSeparation) {
+      return false;
+    }
     BlockPos blockPos = BlockPos.containing(position);
     AABB movedBounds = player.getBoundingBox().move(position.subtract(player.position()));
+    AABB visualBounds = movedBounds.move(0.0, PROJECTION_VISUAL_VERTICAL_OFFSET, 0.0);
     BlockPos minimumCorner = BlockPos.containing(movedBounds.minX, position.y, movedBounds.minZ);
     BlockPos maximumCorner = BlockPos.containing(movedBounds.maxX, position.y, movedBounds.maxZ);
     BlockPos minimumXMaximumZ = BlockPos.containing(movedBounds.minX, position.y, movedBounds.maxZ);
@@ -756,10 +762,11 @@ public final class EntropyIceTimelineService {
         || !isChunkLoaded(level, maximumCorner)
         || !isChunkLoaded(level, minimumXMaximumZ)
         || !isChunkLoaded(level, maximumXMinimumZ)
-        || !level.getWorldBorder().isWithinBounds(movedBounds)) {
+        || !level.getWorldBorder().isWithinBounds(movedBounds)
+        || !level.getWorldBorder().isWithinBounds(visualBounds)) {
       return false;
     }
-    return level.noCollision(player, movedBounds);
+    return level.noCollision(player, movedBounds) && level.noCollision(player, visualBounds);
   }
 
   private static boolean isSafeEscapePosition(ServerPlayer player, Vec3 position) {
@@ -858,27 +865,48 @@ public final class EntropyIceTimelineService {
   }
 
   private static void spawnProjectionBreak(ServerLevel level, Vec3 position, boolean highEntropy) {
-    level.playSound(
-        null,
-        position.x,
-        position.y,
-        position.z,
-        SoundEvents.GLASS_BREAK,
-        SoundSource.BLOCKS,
-        0.85F,
-        0.9F + level.random.nextFloat() * 0.2F);
+    EIDSoundscapes.playTimelineShatter(level, position, 0.9F + level.random.nextFloat() * 0.2F);
+    Vec3 visualPosition = position.add(0.0, PROJECTION_VISUAL_VERTICAL_OFFSET + 0.25, 0.0);
     level.sendParticles(
         highEntropy ? HIGH_DUST : LOW_DUST,
-        position.x,
-        position.y + 0.25,
-        position.z,
-        6,
-        0.25,
-        0.35,
-        0.25,
-        0.04);
+        visualPosition.x,
+        visualPosition.y,
+        visualPosition.z,
+        12,
+        0.32,
+        0.45,
+        0.32,
+        0.055);
     level.sendParticles(
-        ParticleTypes.SNOWFLAKE, position.x, position.y + 0.25, position.z, 4, 0.3, 0.4, 0.3, 0.05);
+        ParticleTypes.SNOWFLAKE,
+        visualPosition.x,
+        visualPosition.y,
+        visualPosition.z,
+        6,
+        0.38,
+        0.5,
+        0.38,
+        0.065);
+    level.sendParticles(
+        ParticleTypes.END_ROD,
+        visualPosition.x,
+        visualPosition.y,
+        visualPosition.z,
+        4,
+        0.28,
+        0.4,
+        0.28,
+        0.035);
+    level.sendParticles(
+        highEntropy ? ParticleTypes.REVERSE_PORTAL : ParticleTypes.ELECTRIC_SPARK,
+        visualPosition.x,
+        visualPosition.y,
+        visualPosition.z,
+        4,
+        0.3,
+        0.42,
+        0.3,
+        0.04);
   }
 
   private static void spawnEscapePath(

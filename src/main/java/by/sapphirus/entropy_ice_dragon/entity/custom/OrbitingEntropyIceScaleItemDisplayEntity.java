@@ -111,7 +111,7 @@ public class OrbitingEntropyIceScaleItemDisplayEntity extends Display.ItemDispla
     Vector3f offsetData = this.entityData.get(DATA_START_OFFSET);
     Vec3 axis = new Vec3(axisData.x, axisData.y, axisData.z);
     Vec3 startOffset = new Vec3(offsetData.x, offsetData.y, offsetData.z);
-    Vec3 center = target.position().add(0.0, target.getEyeHeight() * 0.75, 0.0);
+    Vec3 center = OrbitingEntropyIceScaleItemDisplayManager.orbitCenter(target);
     Vec3 direction =
         rotateAroundAxis(
             startOffset,
@@ -152,7 +152,7 @@ public class OrbitingEntropyIceScaleItemDisplayEntity extends Display.ItemDispla
       return;
     }
 
-    Vec3 center = target.position().add(0.0, target.getEyeHeight() * 0.75, 0.0);
+    Vec3 center = OrbitingEntropyIceScaleItemDisplayManager.orbitCenter(target);
     this.setPos(center.x, center.y, center.z);
     if (isReturning()) {
       if (++this.serverReturnTicks >= RETURN_TICKS) {

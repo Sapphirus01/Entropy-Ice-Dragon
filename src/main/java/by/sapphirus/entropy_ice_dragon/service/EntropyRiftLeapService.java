@@ -2,6 +2,7 @@ package by.sapphirus.entropy_ice_dragon.service;
 
 import by.sapphirus.entropy_ice_dragon.attachment.EntropyAttachmentHandler;
 import by.sapphirus.entropy_ice_dragon.attachment.EntropyAttachmentHandler.EntropyRange;
+import by.sapphirus.entropy_ice_dragon.sound.EIDSoundscapes;
 import by.sapphirus.entropy_ice_dragon.utils.PlayerUtil;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -93,7 +94,13 @@ public final class EntropyRiftLeapService {
 
     applyRiftForces(player, origin, destination, radius);
     spawnParticles(player.serverLevel(), origin, destination, player.getBbHeight());
+    playRiftSounds(player.serverLevel(), origin, destination);
     return true;
+  }
+
+  private static void playRiftSounds(ServerLevel level, Vec3 origin, Vec3 destination) {
+    EIDSoundscapes.playRiftOpen(level, origin);
+    EIDSoundscapes.playRiftClose(level, destination);
   }
 
   private static Vec3 findAimedPosition(

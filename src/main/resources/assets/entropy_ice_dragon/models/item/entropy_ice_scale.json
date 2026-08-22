@@ -1,0 +1,15 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/prismarine_shard"
+  },
+  "display": {
+    "fixed": {
+      "rotation": [0, 180, 0],
+      "scale": [1.35, 1.35, 1.35]
+    },
+    "ground": {
+      "scale": [0.9, 0.9, 0.9]
+    }
+  }
+}

@@ -10,6 +10,7 @@ import by.sapphirus.entropy_ice_dragon.attachment.EntropyReverseScaleSnapshot.Ph
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
 import by.sapphirus.entropy_ice_dragon.effect.EntropyIceStormEffect;
 import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingEntropyIceScaleItemDisplayManager;
+import by.sapphirus.entropy_ice_dragon.sound.EIDSoundscapes;
 import by.sapphirus.entropy_ice_dragon.utils.PlayerUtil;
 import java.util.List;
 import java.util.Set;
@@ -88,6 +89,7 @@ public final class EntropyReverseScaleService {
       return;
     }
     OrbitingEntropyIceScaleItemDisplayManager.getInstance().reconcile(player, amplifier);
+    EIDSoundscapes.playReverseScaleRecord(player.serverLevel(), player.position());
   }
 
   /** Captures all rollback fields before the control effect is applied. */
@@ -233,6 +235,7 @@ public final class EntropyReverseScaleService {
         log.warn(
             "Skipped invalid health restore for {}: maxHealth={}", player.getUUID(), maximumHealth);
       }
+      EIDSoundscapes.playReverseScaleRestore(player.serverLevel(), player.position());
     } catch (RuntimeException exception) {
       log.error("Entropy reverse scale restore failed for {}", player.getUUID(), exception);
     } finally {
@@ -509,6 +512,7 @@ public final class EntropyReverseScaleService {
         && !effect.is(EIDEffects.ENTROPY_ICE_AREA_CAST_EFFECT)
         && !effect.is(EIDEffects.ENTROPY_ICE_AVATAR_CAST_EFFECT)
         && !effect.is(EIDEffects.ENTROPY_ICE_TIMELINE_CAST_EFFECT)
+        && !effect.is(EIDEffects.ENTROPY_EXILE_BREATH_CONTROL_EFFECT)
         && !effect.is(EIDEffects.ENTROPY_ORDER_MISSILE_EFFECT)
         && !effect.is(EIDEffects.ENTROPY_ICE_CONDENSATION_EFFECT);
   }

@@ -8,13 +8,13 @@
                         {
                             "effect_type": "dragonsurvival:breath_particles",
                             "main_particle": {
-                                "type": "minecraft:enchant"
+                                "type": "entropy_ice_dragon:entropy_chaos_breath"
                             },
                             "secondary_particle": {
-                                "type": "minecraft:enchant"
+                                "type": "entropy_ice_dragon:entropy_chaos_breath"
                             },
-                            "speed_per_growth": 0.02,
-                            "spread": 0.03
+                            "speed_per_growth": 0.024,
+                            "spread": 0.040
                         },
                         {
                             "effect_type":"dragonsurvival:potion",

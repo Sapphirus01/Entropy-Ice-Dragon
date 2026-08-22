@@ -17,8 +17,8 @@ public record TimelineProjectionState(
   public static final int MAX_MOTION_PHASE_TICKS = 24_000;
   public static final double MAX_RELATIVE_DISTANCE = 16.0;
   public static final double MAX_SPEED = 0.1;
-  public static final double MIN_ORBIT_RADIUS = 1.4;
-  public static final double MAX_ORBIT_RADIUS = 3.4;
+  public static final double MIN_ORBIT_RADIUS = 2.6;
+  public static final double MAX_ORBIT_RADIUS = 4.6;
   public static final double MIN_HEIGHT_OFFSET = 0.55;
   public static final double MAX_HEIGHT_OFFSET = 1.55;
 

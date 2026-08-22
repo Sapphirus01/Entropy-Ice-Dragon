@@ -8,7 +8,7 @@ import net.minecraft.world.phys.Vec3;
 public record EntropyBreathCone(
     Vec3 origin, Vec3 direction, double range, double tangentHalfAngle, AABB bounds) {
   /** The documented range is the cone's axial height; widening must not extend that height. */
-  public static final double FULL_ANGLE_DEGREES = 80.0;
+  public static final double FULL_ANGLE_DEGREES = 58.0;
 
   private static final double HALF_ANGLE_RADIANS = Math.toRadians(FULL_ANGLE_DEGREES / 2.0);
   private static final double TANGENT_HALF_ANGLE = Math.tan(HALF_ANGLE_RADIANS);

@@ -4,12 +4,16 @@ import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.attachment.EntropyAttachmentHandler;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
 import by.sapphirus.entropy_ice_dragon.utils.PlayerUtil;
+import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import org.joml.Vector3f;
 
 @EventBusSubscriber(modid = Entropy_ice_dragon.MODID)
 public class LowEntropyResistanceEvent {
@@ -35,6 +39,33 @@ public class LowEntropyResistanceEvent {
     if (EntropyAttachmentHandler.getEntropy(player) < threshold) {
       event.setCanceled(true);
       player.clearFire();
+      if (player instanceof ServerPlayer serverPlayer) {
+        double y = player.getY() + player.getBbHeight() * 0.5;
+        serverPlayer
+            .serverLevel()
+            .sendParticles(
+                new DustParticleOptions(new Vector3f(0.72F, 0.94F, 1.0F), 0.8F),
+                player.getX(),
+                y,
+                player.getZ(),
+                12,
+                player.getBbWidth() * 0.55,
+                player.getBbHeight() * 0.35,
+                player.getBbWidth() * 0.55,
+                0.06);
+        serverPlayer
+            .serverLevel()
+            .sendParticles(
+                ParticleTypes.SNOWFLAKE,
+                player.getX(),
+                y,
+                player.getZ(),
+                7,
+                player.getBbWidth() * 0.45,
+                player.getBbHeight() * 0.3,
+                player.getBbWidth() * 0.45,
+                0.04);
+      }
     }
   }
 }

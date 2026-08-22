@@ -2,6 +2,7 @@ package by.sapphirus.entropy_ice_dragon.service;
 
 import by.sapphirus.entropy_ice_dragon.attachment.EntropyAttachmentHandler;
 import by.sapphirus.entropy_ice_dragon.damagetype.EIDDamageTypes;
+import by.sapphirus.entropy_ice_dragon.sound.EIDSoundscapes;
 import by.sapphirus.entropy_ice_dragon.utils.PlayerUtil;
 import java.util.HashMap;
 import java.util.Map;
@@ -43,17 +44,24 @@ public final class EntropyChaosBreathService {
       EntropyTimeAccelerationService.stop(player.getUUID());
       session = new BreathSession(gameTime, gameTime + PULSE_INTERVAL_TICKS);
       SESSIONS.put(player.getUUID(), session);
+      EIDSoundscapes.playChaosBreathStart(level, player.position());
     }
     session.lastControllerTick = gameTime;
 
     double entropy = EntropyAttachmentHandler.getEntropy(player);
     BreathParameters parameters = parameters(skillIndex, entropy);
+    if (session.entropyBand != null && session.entropyBand != parameters.band()) {
+      EIDSoundscapes.playEntropyStateShift(
+          level, player.position(), parameters.band().ordinal() > session.entropyBand.ordinal());
+    }
+    session.entropyBand = parameters.band();
     EntropyBreathCone cone = EntropyBreathCone.fromPlayer(player, parameters.range());
     EntropyTimeAccelerationService.tick(
         player, cone, parameters.processingAcceleration(), parameters.cropAcceleration());
 
     if (gameTime >= session.nextPulseTick) {
       session.nextPulseTick = gameTime + PULSE_INTERVAL_TICKS;
+      EIDSoundscapes.playChaosBreathAmbient(level, player.position());
       damageTargets(player, cone, parameters.damage());
       EntropyAttachmentHandler.subtractEntropy(player, ENTROPY_COST_PER_PULSE);
     }
@@ -163,6 +171,7 @@ public final class EntropyChaosBreathService {
   private static final class BreathSession {
     private long lastControllerTick;
     private long nextPulseTick;
+    private EntropyBand entropyBand;
 
     private BreathSession(long lastControllerTick, long nextPulseTick) {
       this.lastControllerTick = lastControllerTick;

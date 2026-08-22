@@ -1,11 +1,33 @@
 package by.sapphirus.entropy_ice_dragon.entity.client;
 
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.DisplayRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.world.entity.Display;
 
 public class OrbitingEntropyOrderMissileItemDisplayRenderer
     extends DisplayRenderer.ItemDisplayRenderer {
+  private static final float MODEL_SCALE = 1.5F;
+
   public OrbitingEntropyOrderMissileItemDisplayRenderer(EntityRendererProvider.Context context) {
     super(context);
+  }
+
+  @Override
+  public void renderInner(
+      Display.ItemDisplay entity,
+      Display.ItemDisplay.ItemRenderState renderState,
+      PoseStack poseStack,
+      MultiBufferSource bufferSource,
+      int packedLight,
+      float partialTick) {
+    poseStack.pushPose();
+    try {
+      poseStack.scale(MODEL_SCALE, MODEL_SCALE, MODEL_SCALE);
+      super.renderInner(entity, renderState, poseStack, bufferSource, packedLight, partialTick);
+    } finally {
+      poseStack.popPose();
+    }
   }
 }

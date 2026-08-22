@@ -71,6 +71,10 @@ public class EIDEffects {
   // 注册“放逐”效果
   public static final Holder<MobEffect> EXILE_EFFECT =
       MOB_EFFECTS.register("exile", () -> new ExileEffect(MobEffectCategory.HARMFUL, 0x6495ED));
+  public static final Holder<MobEffect> ENTROPY_EXILE_BREATH_CONTROL_EFFECT =
+      MOB_EFFECTS.register(
+          "entropy_exile_breath_control",
+          () -> new EntropyExileBreathControlEffect(MobEffectCategory.BENEFICIAL, 0x6495ED));
   // 注册“熵冰”效果
   public static final Holder<MobEffect> ENTROPY_ICE_EFFECT =
       MOB_EFFECTS.register(

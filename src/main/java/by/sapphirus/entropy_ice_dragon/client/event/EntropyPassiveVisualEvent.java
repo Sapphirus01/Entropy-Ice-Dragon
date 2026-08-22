@@ -1,0 +1,308 @@
+package by.sapphirus.entropy_ice_dragon.client.event;
+
+import by.dragonsurvivalteam.dragonsurvival.registry.attachments.MagicData;
+import by.dragonsurvivalteam.dragonsurvival.registry.dragon.ability.DragonAbility;
+import by.dragonsurvivalteam.dragonsurvival.server.handlers.ServerFlightHandler;
+import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
+import by.sapphirus.entropy_ice_dragon.attachment.EntropyAttachmentHandler;
+import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
+import by.sapphirus.entropy_ice_dragon.service.EntropyIceStackService;
+import by.sapphirus.entropy_ice_dragon.utils.PlayerUtil;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import org.joml.Vector3f;
+
+/** Bounded client presentation for passive entropy-ice abilities and species state. */
+@EventBusSubscriber(modid = Entropy_ice_dragon.MODID, value = Dist.CLIENT)
+public final class EntropyPassiveVisualEvent {
+  private static final ResourceKey<DragonAbility> MAGIC_ABILITY = abilityKey("entropy_ice_magic");
+  private static final ResourceKey<DragonAbility> CORE_ABILITY = abilityKey("entropy_ice_core");
+  private static final ResourceKey<DragonAbility> ORDER_ABILITY = abilityKey("entropy_to_order");
+  private static final ResourceKey<DragonAbility> CLAW_ABILITY =
+      abilityKey("entropy_ice_claw_and_teeth");
+  private static final ResourceKey<DragonAbility> WINGS_ABILITY = abilityKey("entropy_ice_wings");
+  private static final ResourceKey<DragonAbility> SPIN_ABILITY = abilityKey("entropy_ice_spin");
+  private static final TagKey<Block> MANA_SOURCES =
+      TagKey.create(Registries.BLOCK, Entropy_ice_dragon.addonId("entropy_ice_mana_sources"));
+
+  private static final DustParticleOptions LOW_DUST =
+      new DustParticleOptions(new Vector3f(0.72F, 0.94F, 1.0F), 0.55F);
+  private static final DustParticleOptions MEDIUM_DUST =
+      new DustParticleOptions(new Vector3f(0.16F, 0.42F, 0.88F), 0.58F);
+  private static final DustParticleOptions HIGH_DUST =
+      new DustParticleOptions(new Vector3f(0.42F, 0.06F, 0.60F), 0.62F);
+
+  private EntropyPassiveVisualEvent() {}
+
+  @SubscribeEvent
+  public static void onClientTick(ClientTickEvent.Post event) {
+    Minecraft minecraft = Minecraft.getInstance();
+    ClientLevel level = minecraft.level;
+    Player observer = minecraft.player;
+    if (level == null || observer == null || minecraft.isPaused()) {
+      return;
+    }
+
+    for (Player player : level.players()) {
+      if (!isVisibleEntropyDragon(player, observer)) {
+        continue;
+      }
+      double entropy = EntropyAttachmentHandler.getEntropy(player);
+      spawnEntropyState(level, player, entropy);
+      spawnCoreWarning(level, player, entropy);
+      spawnEntropyIceOrbit(level, player, entropy);
+      spawnManaAbsorption(level, player);
+      spawnOrderFeedback(level, player, entropy);
+      spawnClawTrail(level, player, entropy);
+      spawnFlightTrail(level, player, entropy);
+      spawnSpinTrail(level, player, entropy);
+    }
+  }
+
+  private static void spawnEntropyState(ClientLevel level, Player player, double entropy) {
+    DustParticleOptions dust = dustForEntropy(player, entropy);
+    Vec3 center = bodyCenter(player);
+    double coreThreshold = EntropyAttachmentHandler.getCoreThreshold(player);
+    if (entropy < 6.0 && player.tickCount % 20 == 0) {
+      spawnRadialMotion(level, center, dust, player.tickCount * 0.17, 0.9, true);
+    } else if (entropy < coreThreshold && player.tickCount % 26 == 0) {
+      spawnRadialMotion(level, center, dust, player.tickCount * 0.13, 0.65, false);
+    } else if (player.tickCount % 8 == 0) {
+      spawnRadialMotion(level, center, dust, player.tickCount * 0.21, 0.75, false);
+      spawnRadialMotion(level, center, HIGH_DUST, player.tickCount * 0.21 + Math.PI, 0.95, false);
+    }
+
+    if ((entropy < 7.0 || entropy > 15.0) && player.tickCount % 30 == 0) {
+      boolean inward = entropy < 7.0;
+      for (int index = 0; index < 6; index++) {
+        spawnRadialMotion(
+            level, center, inward ? LOW_DUST : HIGH_DUST, index * Math.PI / 3.0, 1.05, inward);
+      }
+    }
+  }
+
+  private static void spawnCoreWarning(ClientLevel level, Player player, double entropy) {
+    if (!hasAbility(player, CORE_ABILITY)) {
+      return;
+    }
+    double distance = EntropyAttachmentHandler.getCoreThreshold(player) - entropy;
+    if (distance > 4.0) {
+      return;
+    }
+    int interval = Math.clamp(5 + (int) Math.ceil(Math.max(0.0, distance) * 5.0), 5, 25);
+    if (player.tickCount % interval != 0) {
+      return;
+    }
+    Vec3 chest = bodyCenter(player).add(0.0, player.getBbHeight() * 0.12, 0.0);
+    double angle = player.tickCount * 0.37;
+    level.addParticle(
+        HIGH_DUST,
+        chest.x,
+        chest.y,
+        chest.z,
+        Math.cos(angle) * 0.025,
+        0.012,
+        Math.sin(angle) * 0.025);
+  }
+
+  private static void spawnEntropyIceOrbit(ClientLevel level, Player player, double entropy) {
+    int stacks = EntropyIceStackService.getStacks(player);
+    if (stacks <= 0 || player.tickCount % 4 != 0) {
+      return;
+    }
+    DustParticleOptions dust = dustForEntropy(player, entropy);
+    int count = Math.clamp(1 + stacks / 6, 1, 7);
+    double radius = Math.max(0.55, player.getBbWidth() * 0.65);
+    for (int index = 0; index < count; index++) {
+      double angle = player.tickCount * 0.10 + index * Math.PI * 2.0 / count;
+      double y = player.getY() + player.getBbHeight() * (0.28 + (index % 3) * 0.2);
+      level.addParticle(
+          dust,
+          player.getX() + Math.cos(angle) * radius,
+          y,
+          player.getZ() + Math.sin(angle) * radius,
+          0.0,
+          0.005,
+          0.0);
+      if (stacks >= 20 && (index & 1) == 0) {
+        double outerAngle = -player.tickCount * 0.075 + index * Math.PI * 2.0 / count;
+        level.addParticle(
+            dust,
+            player.getX() + Math.cos(outerAngle) * radius * 1.45,
+            player.getY() + player.getBbHeight() * (0.38 + (index % 2) * 0.28),
+            player.getZ() + Math.sin(outerAngle) * radius * 1.45,
+            0.0,
+            0.006,
+            0.0);
+      }
+    }
+  }
+
+  private static void spawnManaAbsorption(ClientLevel level, Player player) {
+    if (!hasAbility(player, MAGIC_ABILITY) || player.tickCount % 6 != 0) {
+      return;
+    }
+    BlockPos below = player.getBlockPosBelowThatAffectsMyMovement();
+    if (!level.getBlockState(below).is(MANA_SOURCES)
+        && !level.getBlockState(player.blockPosition()).is(MANA_SOURCES)) {
+      return;
+    }
+    double angle = player.tickCount * 0.31;
+    Vec3 start =
+        new Vec3(
+            player.getX() + Math.cos(angle) * 0.55,
+            player.getY() + 0.08,
+            player.getZ() + Math.sin(angle) * 0.55);
+    Vec3 velocity = bodyCenter(player).subtract(start).normalize().scale(0.045);
+    level.addParticle(LOW_DUST, start.x, start.y, start.z, velocity.x, velocity.y, velocity.z);
+    level.addParticle(
+        ParticleTypes.SNOWFLAKE, start.x, start.y, start.z, velocity.x, velocity.y, velocity.z);
+  }
+
+  private static void spawnOrderFeedback(ClientLevel level, Player player, double entropy) {
+    if (!hasAbility(player, ORDER_ABILITY) || player.tickCount % 34 != 0) {
+      return;
+    }
+    var ability = MagicData.getData(player).getAbility(ORDER_ABILITY);
+    int skillLevel = ability == null ? 0 : Math.clamp(ability.level(), 0, 4);
+    int threshold = 2 + 2 * skillLevel;
+    if (entropy < threshold || entropy >= 20.0 - threshold) {
+      boolean ordered = entropy < threshold;
+      Vec3 center = bodyCenter(player);
+      for (int index = 0; index < 5; index++) {
+        spawnRadialMotion(
+            level, center, ordered ? LOW_DUST : HIGH_DUST, index * Math.PI * 0.4, 0.8, ordered);
+      }
+    }
+  }
+
+  private static void spawnClawTrail(ClientLevel level, Player player, double entropy) {
+    if (!hasAbility(player, CLAW_ABILITY) || !player.swinging || player.swingTime != 1) {
+      return;
+    }
+    Vec3 look = player.getLookAngle();
+    Vec3 side = new Vec3(-look.z, 0.0, look.x).normalize();
+    Vec3 center = bodyCenter(player).add(look.scale(Math.max(0.8, player.getBbWidth())));
+    for (int index = -2; index <= 2; index++) {
+      Vec3 position = center.add(side.scale(index * 0.18)).add(0.0, index * 0.08, 0.0);
+      level.addParticle(
+          dustForEntropy(player, entropy),
+          position.x,
+          position.y,
+          position.z,
+          look.x * 0.04,
+          look.y * 0.04,
+          look.z * 0.04);
+    }
+  }
+
+  private static void spawnFlightTrail(ClientLevel level, Player player, double entropy) {
+    if (!hasAbility(player, WINGS_ABILITY)
+        || (!ServerFlightHandler.isFlying(player) && !ServerFlightHandler.isGliding(player))
+        || player.tickCount % 3 != 0) {
+      return;
+    }
+    Vec3 movement = player.getDeltaMovement();
+    Vec3 horizontal = new Vec3(movement.x, 0.0, movement.z);
+    if (horizontal.lengthSqr() < 1.0E-6) {
+      Vec3 look = player.getLookAngle();
+      horizontal = new Vec3(look.x, 0.0, look.z);
+    }
+    if (horizontal.lengthSqr() < 1.0E-6) {
+      return;
+    }
+    Vec3 back = horizontal.normalize().scale(-0.75);
+    Vec3 side =
+        new Vec3(-back.z, 0.0, back.x)
+            .normalize()
+            .scale(Math.max(0.55, player.getBbWidth() * 0.55));
+    Vec3 center = bodyCenter(player).add(back).add(0.0, player.getBbHeight() * 0.08, 0.0);
+    for (int sign : new int[] {-1, 1}) {
+      Vec3 position = center.add(side.scale(sign));
+      level.addParticle(
+          dustForEntropy(player, entropy),
+          position.x,
+          position.y,
+          position.z,
+          back.x * 0.035,
+          -0.01,
+          back.z * 0.035);
+    }
+  }
+
+  private static void spawnSpinTrail(ClientLevel level, Player player, double entropy) {
+    if (!hasAbility(player, SPIN_ABILITY) || !ServerFlightHandler.isSpin(player)) {
+      return;
+    }
+    double radius = Math.max(0.65, player.getBbWidth() * 0.75);
+    double baseAngle = player.tickCount * 0.75;
+    for (int index = 0; index < 3; index++) {
+      double angle = baseAngle + index * Math.PI * 2.0 / 3.0;
+      level.addParticle(
+          dustForEntropy(player, entropy),
+          player.getX() + Math.cos(angle) * radius,
+          player.getY() + player.getBbHeight() * (0.32 + index * 0.18),
+          player.getZ() + Math.sin(angle) * radius,
+          -Math.sin(angle) * 0.07,
+          0.0,
+          Math.cos(angle) * 0.07);
+    }
+  }
+
+  private static void spawnRadialMotion(
+      ClientLevel level,
+      Vec3 center,
+      DustParticleOptions dust,
+      double angle,
+      double radius,
+      boolean inward) {
+    Vec3 position =
+        center.add(Math.cos(angle) * radius, Math.sin(angle * 0.7) * 0.3, Math.sin(angle) * radius);
+    Vec3 direction = inward ? center.subtract(position) : position.subtract(center);
+    if (direction.lengthSqr() > 1.0E-8) {
+      direction = direction.normalize().scale(0.035);
+    }
+    level.addParticle(
+        dust, position.x, position.y, position.z, direction.x, direction.y, direction.z);
+  }
+
+  private static Vec3 bodyCenter(Player player) {
+    return player.position().add(0.0, player.getBbHeight() * 0.5, 0.0);
+  }
+
+  private static DustParticleOptions dustForEntropy(Player player, double entropy) {
+    if (entropy < 6.0) {
+      return LOW_DUST;
+    }
+    return entropy < EntropyAttachmentHandler.getCoreThreshold(player) ? MEDIUM_DUST : HIGH_DUST;
+  }
+
+  private static boolean hasAbility(Player player, ResourceKey<DragonAbility> key) {
+    return MagicData.getData(player).getAbility(key) != null;
+  }
+
+  private static ResourceKey<DragonAbility> abilityKey(String path) {
+    return ResourceKey.create(DragonAbility.REGISTRY, Entropy_ice_dragon.dragonSurvivalId(path));
+  }
+
+  private static boolean isVisibleEntropyDragon(Player player, Player observer) {
+    return player.isAlive()
+        && !player.isRemoved()
+        && !player.isInvisibleTo(observer)
+        && !player.hasEffect(EIDEffects.EXILE_EFFECT)
+        && PlayerUtil.playerIsEntropyIceDragon(player);
+  }
+}

@@ -22,17 +22,19 @@ public final class ExileRenderEvent {
   @SubscribeEvent(priority = EventPriority.HIGHEST)
   public static void onRenderPlayer(RenderPlayerEvent.Pre event) {
     if (isExiled(event.getEntity())) {
-      // Dragon Survival renders its GeckoLib dragon from this event at normal priority.
+      // Projection entities replace both the vanilla player body and Dragon Survival's dragon.
       event.setCanceled(true);
     }
   }
 
   @SubscribeEvent(priority = EventPriority.HIGHEST)
   public static void onRenderLiving(RenderLivingEvent.Pre<?, ?> event) {
-    if (isExiled(event.getEntity())) {
-      // Cancelling before LivingEntityRenderer pushes the pose also skips every attached layer.
-      event.setCanceled(true);
+    if (!isExiled(event.getEntity())) {
+      return;
     }
+    // Independent projection entities draw the three biological silhouettes. Suppress only the
+    // original body, equipment, eyes, held items, and every other ordinary layer here.
+    event.setCanceled(true);
   }
 
   @SubscribeEvent(priority = EventPriority.LOWEST)

@@ -3,13 +3,16 @@ package by.sapphirus.entropy_ice_dragon.event;
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.damagetype.EIDDamageTypes;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import org.joml.Vector3f;
 
 @EventBusSubscriber(modid = Entropy_ice_dragon.MODID)
 public class MagicResistanceEvent {
@@ -48,6 +51,20 @@ public class MagicResistanceEvent {
     long level = (long) resistance.getAmplifier() + 1L;
     double reduction = Math.clamp(level * REDUCTION_PER_LEVEL, 0.0, MAX_REDUCTION);
     event.setNewDamage(currentDamage * (float) (1.0 - reduction));
+    if (event.getEntity() instanceof ServerPlayer player) {
+      player
+          .serverLevel()
+          .sendParticles(
+              new DustParticleOptions(new Vector3f(0.32F, 0.46F, 0.92F), 0.65F),
+              player.getX(),
+              player.getY() + player.getBbHeight() * 0.55,
+              player.getZ(),
+              6,
+              player.getBbWidth() * 0.45,
+              player.getBbHeight() * 0.3,
+              player.getBbWidth() * 0.45,
+              0.025);
+    }
   }
 
   private static boolean isMagicDamage(ResourceKey<DamageType> key) {

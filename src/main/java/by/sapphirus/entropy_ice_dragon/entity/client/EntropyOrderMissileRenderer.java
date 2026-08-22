@@ -15,11 +15,13 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
 public class EntropyOrderMissileRenderer extends EntityRenderer<EntropyOrderMissileEntity> {
-  private EntropyIcicleModel model;
+  private static final float MODEL_SCALE = 1.5F;
+  private final EntropyOrderMissileModel model;
 
   public EntropyOrderMissileRenderer(EntityRendererProvider.Context context) {
     super(context);
-    this.model = new EntropyIcicleModel(context.bakeLayer(EntropyIcicleModel.LAYER_LOCATION));
+    this.model =
+        new EntropyOrderMissileModel(context.bakeLayer(EntropyOrderMissileModel.LAYER_LOCATION));
   }
 
   @Override
@@ -42,19 +44,16 @@ public class EntropyOrderMissileRenderer extends EntityRenderer<EntropyOrderMiss
 
         // 应用 偏航(绕Y轴旋转) 和 俯仰(绕X轴旋转)
         poseStack.mulPose(Axis.YP.rotationDegrees((float) Math.toDegrees(yaw)));
-        poseStack.mulPose(Axis.XP.rotationDegrees((float) Math.toDegrees(pitch)));
+        poseStack.mulPose(Axis.XP.rotationDegrees((float) -Math.toDegrees(pitch)));
 
         // 然后绕前进方向（现在是Z轴）旋转
         poseStack.mulPose(Axis.ZP.rotationDegrees(entity.getRenderingRotation() * 5f));
-
-        // 调整位置
-        poseStack.translate(0, -1.0f, 0);
       }
     } else {
       poseStack.mulPose(Axis.YP.rotationDegrees(entity.groundedOffset.y));
       poseStack.mulPose(Axis.XP.rotationDegrees(entity.groundedOffset.x));
-      poseStack.translate(0, -1.0f, 0);
     }
+    poseStack.scale(MODEL_SCALE, MODEL_SCALE, MODEL_SCALE);
 
     VertexConsumer vertexConsumer =
         ItemRenderer.getFoilBufferDirect(
@@ -67,6 +66,7 @@ public class EntropyOrderMissileRenderer extends EntityRenderer<EntropyOrderMiss
   @Override
   public @NotNull ResourceLocation getTextureLocation(
       @NotNull EntropyOrderMissileEntity entropyOrderMissileEntity) {
-    return Entropy_ice_dragon.addonId("textures/entity/entropy_icicle/entropy_icicle.png");
+    return Entropy_ice_dragon.addonId(
+        "textures/entity/entropy_order_missile/entropy_order_missile.png");
   }
 }

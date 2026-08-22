@@ -5,6 +5,8 @@ import by.sapphirus.entropy_ice_dragon.attribute.EIDAttributes;
 import by.sapphirus.entropy_ice_dragon.utils.BiomeUtil;
 import by.sapphirus.entropy_ice_dragon.utils.EntityUtil;
 import java.util.Optional;
+import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -15,6 +17,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import org.jetbrains.annotations.NotNull;
+import org.joml.Vector3f;
 
 public class EntropyChangeEffect extends MobEffect {
   private static final double HOT_BIOME_ENTROPY_CHANGE = 0.1;
@@ -29,6 +32,10 @@ public class EntropyChangeEffect extends MobEffect {
   private static final int REFRESHED_VANILLA_EFFECT_DURATION_TICKS = 200;
   private static final int RESISTANCE_AMPLIFIER = 1;
   private static final int STRENGTH_AMPLIFIER = 3;
+  private static final DustParticleOptions NATURAL_DECREASE_DUST =
+      new DustParticleOptions(new Vector3f(0.58F, 0.88F, 1.0F), 0.65F);
+  private static final DustParticleOptions NATURAL_INCREASE_DUST =
+      new DustParticleOptions(new Vector3f(0.48F, 0.10F, 0.70F), 0.65F);
 
   // 注册
   public EntropyChangeEffect(MobEffectCategory category, int color) {
@@ -114,7 +121,34 @@ public class EntropyChangeEffect extends MobEffect {
   private void applyNaturalEntropyChange(Player player, int entropyToOrderLevel) {
     double deltaEntropy = getNaturalEntropyDelta(player, entropyToOrderLevel);
     if (deltaEntropy != 0.0) {
-      EntropyAttachmentHandler.addEntropy(player, deltaEntropy);
+      EntropyAttachmentHandler.ChangeResult change =
+          EntropyAttachmentHandler.addEntropy(player, deltaEntropy);
+      if (change.actualDelta() != 0.0 && player instanceof ServerPlayer serverPlayer) {
+        spawnNaturalEntropyParticles(serverPlayer, change.actualDelta());
+      }
+    }
+  }
+
+  private void spawnNaturalEntropyParticles(ServerPlayer player, double deltaEntropy) {
+    var level = player.serverLevel();
+    var center = player.position().add(0.0, Math.max(0.5, player.getBbHeight() * 0.55), 0.0);
+    boolean decreasing = deltaEntropy < 0.0;
+    var dust = decreasing ? NATURAL_DECREASE_DUST : NATURAL_INCREASE_DUST;
+    int count = decreasing ? 4 : 5;
+    for (int index = 0; index < count; index++) {
+      double angle = level.random.nextDouble() * Math.PI * 2.0;
+      double radius = 0.65 + level.random.nextDouble() * 0.55;
+      var start =
+          center.add(
+              Math.cos(angle) * radius,
+              (level.random.nextDouble() - 0.5) * player.getBbHeight() * 0.7,
+              Math.sin(angle) * radius);
+      var direction = decreasing ? center.subtract(start) : start.subtract(center);
+      if (direction.lengthSqr() > 1.0E-8) {
+        direction = direction.normalize().scale(0.045);
+      }
+      level.sendParticles(
+          dust, start.x, start.y, start.z, 0, direction.x, direction.y, direction.z, 1.0);
     }
   }
 

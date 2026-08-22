@@ -15,6 +15,7 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
 public class EntropyIcicleRenderer extends EntityRenderer<EntropyIcicleEntity> {
+  private static final float MODEL_SCALE = 1.6F;
   private static final int NORMAL_TINT = 0xFFFFFFFF;
   private static final int CHAOS_TINT = 0xFF71308F;
   private final EntropyIcicleModel model;
@@ -47,8 +48,8 @@ public class EntropyIcicleRenderer extends EntityRenderer<EntropyIcicleEntity> {
       poseStack.mulPose(Axis.YP.rotationDegrees((float) Math.toDegrees(yaw)));
       poseStack.mulPose(Axis.XP.rotationDegrees((float) Math.toDegrees(pitch)));
       poseStack.mulPose(Axis.ZP.rotationDegrees(entity.getRenderingRotation() * 5.0F));
-      poseStack.translate(0, -1.0f, 0);
     }
+    poseStack.scale(MODEL_SCALE, MODEL_SCALE, MODEL_SCALE);
 
     VertexConsumer vertexConsumer =
         ItemRenderer.getFoilBufferDirect(

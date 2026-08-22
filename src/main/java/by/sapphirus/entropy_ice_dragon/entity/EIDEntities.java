@@ -86,6 +86,32 @@ public class EIDEntities {
                       .updateInterval(1)
                       .build("orbiting_mirror_image_item_display"));
 
+  public static final Supplier<EntityType<EntropyAreaDragonProjectionEntity>>
+      ENTROPY_AREA_DRAGON_PROJECTION =
+          ENTITY_TYPES.register(
+              "entropy_area_dragon_projection",
+              () ->
+                  EntityType.Builder.<EntropyAreaDragonProjectionEntity>of(
+                          EntropyAreaDragonProjectionEntity::new, MobCategory.MISC)
+                      .noSave()
+                      .sized(0.05F, 0.05F)
+                      .clientTrackingRange(64)
+                      .updateInterval(1)
+                      .build("entropy_area_dragon_projection"));
+
+  public static final Supplier<EntityType<EntropyLivingProjectionEntity>>
+      ENTROPY_LIVING_PROJECTION =
+          ENTITY_TYPES.register(
+              "entropy_living_projection",
+              () ->
+                  EntityType.Builder.<EntropyLivingProjectionEntity>of(
+                          EntropyLivingProjectionEntity::new, MobCategory.MISC)
+                      .noSave()
+                      .sized(0.05F, 0.05F)
+                      .clientTrackingRange(64)
+                      .updateInterval(1)
+                      .build("entropy_living_projection"));
+
   public static void register(IEventBus eventBus) {
     ENTITY_TYPES.register(eventBus);
   }

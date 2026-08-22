@@ -2,14 +2,17 @@
   "entropy_icicle_generation": {
     "subtitle": "sounds.entropy_ice_dragon.entropy_icicle_generation",
     "sounds": [
-      "entropy_ice_dragon:entropy_icicle_generation"
+      {
+        "name": "minecraft:block.amethyst_block.chime",
+        "type": "event"
+      }
     ]
   },
   "entropy_icicle_shoot": {
     "subtitle": "sounds.entropy_ice_dragon.entropy_icicle_shoot",
     "sounds": [
       {
-        "name": "minecraft:entity.arrow.shoot",
+        "name": "minecraft:item.trident.throw",
         "type": "event"
       }
     ]
@@ -17,7 +20,155 @@
   "entropy_icicle_hit": {
     "subtitle": "sounds.entropy_ice_dragon.entropy_icicle_hit",
     "sounds": [
-      "entropy_ice_dragon:entropy_icicle_hit"
+      {
+        "name": "minecraft:block.amethyst_cluster.hit",
+        "type": "event"
+      }
+    ]
+  },
+  "entropy_order_missile_launch": {
+    "subtitle": "sounds.entropy_ice_dragon.entropy_order_missile_launch",
+    "sounds": [
+      {
+        "name": "minecraft:entity.shulker.shoot",
+        "type": "event"
+      }
+    ]
+  },
+  "entropy_order_missile_impact": {
+    "subtitle": "sounds.entropy_ice_dragon.entropy_order_missile_impact",
+    "sounds": [
+      {
+        "name": "minecraft:entity.warden.sonic_boom",
+        "type": "event"
+      }
+    ]
+  },
+  "timeline_freeze": {
+    "subtitle": "sounds.entropy_ice_dragon.timeline_freeze",
+    "sounds": [
+      {
+        "name": "minecraft:block.conduit.activate",
+        "type": "event"
+      }
+    ]
+  },
+  "timeline_shatter": {
+    "subtitle": "sounds.entropy_ice_dragon.timeline_shatter",
+    "sounds": [
+      {
+        "name": "minecraft:block.glass.break",
+        "type": "event"
+      }
+    ]
+  },
+  "rift_open": {
+    "subtitle": "sounds.entropy_ice_dragon.rift_open",
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.teleport",
+        "type": "event"
+      }
+    ]
+  },
+  "rift_close": {
+    "subtitle": "sounds.entropy_ice_dragon.rift_close",
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.teleport",
+        "type": "event"
+      }
+    ]
+  },
+  "entropy_ice_area_expand": {
+    "subtitle": "sounds.entropy_ice_dragon.entropy_ice_area_expand",
+    "sounds": [
+      {
+        "name": "minecraft:block.beacon.activate",
+        "type": "event"
+      }
+    ]
+  },
+  "entropy_crystal_form": {
+    "subtitle": "sounds.entropy_ice_dragon.entropy_crystal_form",
+    "sounds": [
+      {
+        "name": "minecraft:block.amethyst_block.chime",
+        "type": "event"
+      }
+    ]
+  },
+  "entropy_ice_avatar_shell": {
+    "subtitle": "sounds.entropy_ice_dragon.entropy_ice_avatar_shell",
+    "sounds": [
+      {
+        "name": "minecraft:block.conduit.activate",
+        "type": "event"
+      }
+    ]
+  },
+  "entropy_ice_avatar_settle": {
+    "subtitle": "sounds.entropy_ice_dragon.entropy_ice_avatar_settle",
+    "sounds": [
+      {
+        "name": "entropy_ice_dragon:ice_shatter_3",
+        "volume": 0.85,
+        "pitch": 0.8
+      }
+    ]
+  },
+  "entropy_reverse_scale_record": {
+    "subtitle": "sounds.entropy_ice_dragon.entropy_reverse_scale_record",
+    "sounds": [
+      {
+        "name": "minecraft:item.lodestone_compass.lock",
+        "type": "event"
+      }
+    ]
+  },
+  "entropy_reverse_scale_restore": {
+    "subtitle": "sounds.entropy_ice_dragon.entropy_reverse_scale_restore",
+    "sounds": [
+      {
+        "name": "minecraft:block.respawn_anchor.deplete",
+        "type": "event"
+      }
+    ]
+  },
+  "entropy_chaos_breath_start": {
+    "subtitle": "sounds.entropy_ice_dragon.entropy_chaos_breath_start",
+    "sounds": [
+      {
+        "name": "minecraft:entity.breeze.wind_burst",
+        "type": "event"
+      }
+    ]
+  },
+  "entropy_exile_breath_start": {
+    "subtitle": "sounds.entropy_ice_dragon.entropy_exile_breath_start",
+    "sounds": [
+      {
+        "name": "minecraft:block.conduit.ambient.short",
+        "type": "event"
+      }
+    ]
+  },
+  "entropy_ice_storm_start": {
+    "subtitle": "sounds.entropy_ice_dragon.entropy_ice_storm_start",
+    "sounds": [
+      {
+        "name": "minecraft:entity.breeze.wind_burst",
+        "type": "event"
+      }
+    ]
+  },
+  "entropy_state_shift": {
+    "subtitle": "sounds.entropy_ice_dragon.entropy_state_shift",
+    "sounds": [
+      {
+        "name": "minecraft:block.beacon.power_select",
+        "type": "event"
+      }
     ]
   }
 }

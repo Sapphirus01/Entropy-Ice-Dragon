@@ -4,6 +4,10 @@ import by.dragonsurvivalteam.dragonsurvival.common.capability.DragonStateProvide
 import by.dragonsurvivalteam.dragonsurvival.registry.attachments.MagicData;
 import by.dragonsurvivalteam.dragonsurvival.server.containers.DragonContainer;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
+import by.sapphirus.entropy_ice_dragon.entity.EIDEntities;
+import by.sapphirus.entropy_ice_dragon.entity.custom.EntropyLivingProjectionEntity;
+import java.util.List;
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.protocol.game.ClientboundRemoveMobEffectPacket;
 import net.minecraft.network.protocol.game.ClientboundUpdateMobEffectPacket;
@@ -22,12 +26,16 @@ import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.phys.Vec3;
+import org.joml.Vector3f;
 
 /** Server-authoritative lifecycle and isolation state for the exile effect. */
 public final class ExileService {
   private static final int PARTICLE_INTERVAL_TICKS = 4;
   private static final int AGGRO_RECONCILE_INTERVAL_TICKS = 20;
+  private static final int PROJECTION_RECONCILE_INTERVAL_TICKS = 10;
   private static final double AGGRO_CLEAR_RADIUS = 64.0;
+  private static final DustParticleOptions EXILE_FROST_DUST =
+      new DustParticleOptions(new Vector3f(0.42F, 0.76F, 1.0F), 0.6F);
 
   private ExileService() {}
 
@@ -45,6 +53,7 @@ public final class ExileService {
       onControlAcquired(target);
     }
     stopWorldInteraction(target);
+    ensureExileProjections(target);
     syncEffectToTracking(target);
   }
 
@@ -63,6 +72,9 @@ public final class ExileService {
     }
     EntityControlStateService.maintain(target);
     stopWorldInteraction(target);
+    if (target.tickCount % PROJECTION_RECONCILE_INTERVAL_TICKS == 0) {
+      ensureExileProjections(target);
+    }
     if (target instanceof ServerPlayer player
         && target.tickCount % AGGRO_RECONCILE_INTERVAL_TICKS == 0) {
       clearNearbyAggro(player);
@@ -296,30 +308,119 @@ public final class ExileService {
       return;
     }
 
-    Vec3 forward = target.getLookAngle();
-    if (forward.lengthSqr() < 1.0E-6) {
-      forward = new Vec3(0.0, 0.0, 1.0);
-    } else {
-      forward = forward.normalize();
-    }
     // Exiled mobs use a zero-height collision box; players retain normal block collision so they
     // can walk and jump, while their entity collision is disabled by the collision Mixin.
-    Vec3 center = target.position().add(0.0, target.getEyeHeight() * 0.65, 0.0);
-    for (double offset : new double[] {-0.55, 0.0, 0.55}) {
-      Vec3 position = center.add(forward.scale(offset));
-      level.sendParticles(
-          ParticleTypes.SNOWFLAKE, position.x, position.y, position.z, 2, 0.18, 0.28, 0.18, 0.01);
-      level.sendParticles(
-          ParticleTypes.REVERSE_PORTAL,
-          position.x,
-          position.y,
-          position.z,
-          1,
-          0.12,
-          0.2,
-          0.12,
-          0.01);
+    double sourceHeight =
+        target instanceof Player
+            ? target.getEyeHeight()
+            : target.getType().getDimensions().height() * 0.85;
+    double visualHeight = Math.max(0.35, sourceHeight * 0.62);
+    double verticalSpread = Math.clamp(sourceHeight * 0.28, 0.18, 0.58);
+    List<EntropyLivingProjectionEntity> projections = exileProjections(level, target);
+    if (projections.isEmpty()) {
+      emitExileFog(level, target.position().add(0.0, visualHeight, 0.0), verticalSpread);
+      return;
     }
+    for (EntropyLivingProjectionEntity projection : projections) {
+      Vec3 position = projection.position().add(0.0, visualHeight, 0.0);
+      emitExileFog(level, position, verticalSpread);
+    }
+  }
+
+  private static void emitExileFog(ServerLevel level, Vec3 position, double verticalSpread) {
+    level.sendParticles(
+        ParticleTypes.SNOWFLAKE,
+        position.x,
+        position.y,
+        position.z,
+        2,
+        0.22,
+        verticalSpread,
+        0.22,
+        0.012);
+    level.sendParticles(
+        ParticleTypes.CLOUD,
+        position.x,
+        position.y,
+        position.z,
+        1,
+        0.18,
+        verticalSpread * 0.7,
+        0.18,
+        0.008);
+    level.sendParticles(
+        EXILE_FROST_DUST,
+        position.x,
+        position.y,
+        position.z,
+        1,
+        0.2,
+        verticalSpread * 0.85,
+        0.2,
+        0.006);
+  }
+
+  /**
+   * Keeps three independently tracked visual carriers alive. Unlike the original render-event pass,
+   * these carriers still enter the renderer when the exiled mob itself has a zero-sized collision
+   * and culling box.
+   */
+  private static void ensureExileProjections(LivingEntity target) {
+    if (!(target.level() instanceof ServerLevel level) || !isExiled(target)) {
+      return;
+    }
+
+    boolean[] present = new boolean[3];
+    List<EntropyLivingProjectionEntity> nearby = exileProjections(level, target);
+    double forwardOffset;
+    double sideOffset;
+    double verticalOffset;
+    if (nearby.isEmpty()) {
+      double visualWidth =
+          target instanceof Player ? target.getBbWidth() : target.getType().getDimensions().width();
+      double visualHeight =
+          target instanceof Player
+              ? target.getEyeHeight()
+              : target.getType().getDimensions().height() * 0.85;
+      double separation = Math.clamp(visualWidth * 0.48, 0.52, 1.35);
+      forwardOffset = separation * (0.85 + level.random.nextDouble() * 0.30);
+      sideOffset =
+          separation
+              * (0.25 + level.random.nextDouble() * 0.35)
+              * (level.random.nextBoolean() ? 1.0 : -1.0);
+      verticalOffset =
+          Math.clamp(visualHeight * 0.18, 0.18, 0.78)
+              * (0.70 + level.random.nextDouble() * 0.30)
+              * (level.random.nextBoolean() ? 1.0 : -1.0);
+    } else {
+      EntropyLivingProjectionEntity offsetSource = nearby.getFirst();
+      forwardOffset = offsetSource.exileForwardOffset();
+      sideOffset = offsetSource.exileSideOffset();
+      verticalOffset = offsetSource.exileVerticalOffset();
+    }
+    for (EntropyLivingProjectionEntity projection : nearby) {
+      present[projection.projectionIndex()] = true;
+    }
+
+    for (int index = 0; index < present.length; index++) {
+      if (present[index]) {
+        continue;
+      }
+      EntropyLivingProjectionEntity projection =
+          EIDEntities.ENTROPY_LIVING_PROJECTION.get().create(level);
+      if (projection != null) {
+        projection.configureExile(target, index, forwardOffset, sideOffset, verticalOffset);
+        level.addFreshEntity(projection);
+      }
+    }
+  }
+
+  private static List<EntropyLivingProjectionEntity> exileProjections(
+      ServerLevel level, LivingEntity target) {
+    return level.getEntitiesOfClass(
+        EntropyLivingProjectionEntity.class,
+        target.getBoundingBox().inflate(4.0),
+        projection -> projection.isExileProjectionFor(target.getUUID()));
   }
 
   private static void syncEffectToTracking(LivingEntity target) {

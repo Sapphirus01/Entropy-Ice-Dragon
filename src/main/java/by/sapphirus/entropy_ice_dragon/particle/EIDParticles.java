@@ -14,6 +14,10 @@ public class EIDParticles {
 
   public static final DeferredHolder<ParticleType<?>, SimpleParticleType> FADE_IN_SNOWFLAKE =
       PARTICLE_TYPES.register("fade_in_snowflake", () -> new SimpleParticleType(false));
+  public static final DeferredHolder<ParticleType<?>, SimpleParticleType> ENTROPY_CHAOS_BREATH =
+      PARTICLE_TYPES.register("entropy_chaos_breath", () -> new SimpleParticleType(false));
+  public static final DeferredHolder<ParticleType<?>, SimpleParticleType> ENTROPY_EXILE_BREATH =
+      PARTICLE_TYPES.register("entropy_exile_breath", () -> new SimpleParticleType(false));
 
   public static void register(IEventBus eventBus) {
     PARTICLE_TYPES.register(eventBus);

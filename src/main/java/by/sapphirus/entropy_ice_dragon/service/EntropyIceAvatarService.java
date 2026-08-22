@@ -9,6 +9,8 @@ import by.sapphirus.entropy_ice_dragon.attachment.EntropyIceAvatarState;
 import by.sapphirus.entropy_ice_dragon.attachment.EntropyIceAvatarState.Phase;
 import by.sapphirus.entropy_ice_dragon.damagetype.EIDDamageTypes;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
+import by.sapphirus.entropy_ice_dragon.sound.EIDSounds;
+import by.sapphirus.entropy_ice_dragon.sound.EIDSoundscapes;
 import by.sapphirus.entropy_ice_dragon.utils.PlayerUtil;
 import java.util.Set;
 import java.util.UUID;
@@ -16,6 +18,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.player.Player;
@@ -68,6 +71,8 @@ public final class EntropyIceAvatarService {
                 true));
     if (!applied && !player.hasEffect(EIDEffects.ENTROPY_ICE_AVATAR_EFFECT)) {
       clearState(player);
+    } else {
+      EIDSoundscapes.playAvatarShell(player.serverLevel(), player.position(), highEntropy);
     }
   }
 
@@ -322,6 +327,18 @@ public final class EntropyIceAvatarService {
     if (!player.isAlive() || player.isRemoved()) {
       return;
     }
+
+    player
+        .serverLevel()
+        .playSound(
+            null,
+            player.getX(),
+            player.getY(),
+            player.getZ(),
+            EIDSounds.ENTROPY_ICE_AVATAR_SETTLE.get(),
+            SoundSource.PLAYERS,
+            0.85F,
+            state.highEntropy() ? 0.72F : 0.9F);
 
     double reduction =
         BASE_REDUCTION_PER_LEVEL
