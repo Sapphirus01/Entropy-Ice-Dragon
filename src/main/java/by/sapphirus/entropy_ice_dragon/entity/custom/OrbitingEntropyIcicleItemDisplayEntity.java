@@ -205,6 +205,13 @@ public class OrbitingEntropyIcicleItemDisplayEntity extends Display.ItemDisplay 
     }
   }
 
+  public Player getTargetPlayer() {
+    return this.entityData
+        .get(DATA_TARGET_PLAYER_UUID)
+        .map(this.level()::getPlayerByUUID)
+        .orElse(null);
+  }
+
   // 设置要展示的物品(通过getSlot(0).set来设置展示物品)
   public void setDisplayItem(ItemStack itemStack) {
     this.getSlot(0).set(itemStack);

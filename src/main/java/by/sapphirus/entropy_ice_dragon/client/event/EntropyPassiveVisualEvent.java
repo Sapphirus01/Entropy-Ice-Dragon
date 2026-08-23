@@ -124,7 +124,9 @@ public final class EntropyPassiveVisualEvent {
       return;
     }
     DustParticleOptions dust = dustForEntropy(player, entropy);
-    int count = Math.clamp(1 + stacks / 6, 1, 7);
+    int maximumStacks = EntropyIceStackService.getMaximumStacks();
+    int count = Math.clamp(1 + stacks * 6 / maximumStacks, 1, 7);
+    int outerOrbitThreshold = (maximumStacks + 1) / 2;
     double radius = Math.max(0.55, player.getBbWidth() * 0.65);
     for (int index = 0; index < count; index++) {
       double angle = player.tickCount * 0.10 + index * Math.PI * 2.0 / count;
@@ -137,7 +139,7 @@ public final class EntropyPassiveVisualEvent {
           0.0,
           0.005,
           0.0);
-      if (stacks >= 20 && (index & 1) == 0) {
+      if (stacks >= outerOrbitThreshold && (index & 1) == 0) {
         double outerAngle = -player.tickCount * 0.075 + index * Math.PI * 2.0 / count;
         level.addParticle(
             dust,

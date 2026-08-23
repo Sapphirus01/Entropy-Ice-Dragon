@@ -46,6 +46,7 @@ public final class EntropyIceTimelineService {
   private static final double SAFE_SEARCH_RADIUS = 3.0;
   private static final double PROJECTION_VISUAL_VERTICAL_OFFSET = -0.6;
   private static final double MINIMUM_OWNER_SEPARATION = 2.25;
+  private static final double MAXIMUM_PROJECTION_SPACING_SCALE = 2.25;
   private static final DustParticleOptions LOW_DUST =
       new DustParticleOptions(new Vector3f(0.38F, 0.78F, 1.0F), 0.9F);
   private static final DustParticleOptions HIGH_DUST =
@@ -497,7 +498,7 @@ public final class EntropyIceTimelineService {
 
   public static int calculateProjectionCount(int consumedStacks, boolean highEntropy) {
     long normalizedStacks = EntropyIceStackService.clampStacks(consumedStacks);
-    long baseProjectionCount = 4L + normalizedStacks / 2L;
+    long baseProjectionCount = 4L + normalizedStacks;
     long projectionCount = highEntropy ? baseProjectionCount * 3L / 2L : baseProjectionCount;
     return (int) Math.min(projectionCount, (long) MAX_PROJECTIONS);
   }
@@ -590,7 +591,7 @@ public final class EntropyIceTimelineService {
     for (int index = 0; index < projectionCount; index++) {
       long visualSeed = mixSeed(baseSeed, index);
       int phaseTicks = index % TimelineProjectionState.MAX_MOTION_PHASE_TICKS;
-      Vec3 desiredRelative = TimelineProjectionState.orbitRelativePosition(visualSeed, phaseTicks);
+      Vec3 desiredRelative = projectionRelativePosition(player, visualSeed, phaseTicks);
       Vec3 safePosition =
           findSafeProjectionPosition(
               player, player.position().add(desiredRelative), index, baseSeed + index);
@@ -612,8 +613,7 @@ public final class EntropyIceTimelineService {
       ServerPlayer player, TimelineProjectionState projection) {
     int phaseTicks =
         (projection.motionPhaseTicks() + 1) % TimelineProjectionState.MAX_MOTION_PHASE_TICKS;
-    Vec3 desiredRelative =
-        TimelineProjectionState.orbitRelativePosition(projection.visualSeed(), phaseTicks);
+    Vec3 desiredRelative = projectionRelativePosition(player, projection.visualSeed(), phaseTicks);
     Vec3 safe =
         findSafeProjectionPosition(
             player,
@@ -635,8 +635,8 @@ public final class EntropyIceTimelineService {
         new ArrayList<>(savedState.remainingProjectionCount());
     for (TimelineProjectionState projection : savedState.projections()) {
       Vec3 desiredRelative =
-          TimelineProjectionState.orbitRelativePosition(
-              projection.visualSeed(), projection.motionPhaseTicks());
+          projectionRelativePosition(
+              player, projection.visualSeed(), projection.motionPhaseTicks());
       Vec3 safe =
           findSafeProjectionPosition(
               player,
@@ -722,17 +722,32 @@ public final class EntropyIceTimelineService {
       }
     }
 
+    double fallbackRadius = 2.75 * projectionSpacingScale(player);
     Vec3 deterministicFallback =
         player
             .position()
             .add(
-                Math.cos(projectionIndex * 2.399963229728653) * 2.75,
+                Math.cos(projectionIndex * 2.399963229728653) * fallbackRadius,
                 0.0,
-                Math.sin(projectionIndex * 2.399963229728653) * 2.75);
+                Math.sin(projectionIndex * 2.399963229728653) * fallbackRadius);
     if (isSafePlayerPosition(player, deterministicFallback)) {
       return deterministicFallback;
     }
     return null;
+  }
+
+  private static Vec3 projectionRelativePosition(
+      ServerPlayer player, long visualSeed, int motionPhaseTicks) {
+    return TimelineProjectionState.orbitRelativePosition(visualSeed, motionPhaseTicks)
+        .scale(projectionSpacingScale(player));
+  }
+
+  private static double projectionSpacingScale(ServerPlayer player) {
+    double spacingScale = Math.sqrt(Math.max(0.0, player.getScale()));
+    if (!Double.isFinite(spacingScale) || spacingScale <= 1.0) {
+      return 1.0;
+    }
+    return Math.min(spacingScale, MAXIMUM_PROJECTION_SPACING_SCALE);
   }
 
   private static boolean isSafePlayerPosition(ServerPlayer player, Vec3 position) {

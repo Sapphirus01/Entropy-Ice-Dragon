@@ -34,7 +34,7 @@ public final class EntropyIceCondensationService {
 
     int skillLevel = abilityAmplifier + 1;
     double entropySnapshot = EntropyAttachmentHandler.getEntropy(player);
-    int roll = player.getRandom().nextInt(skillLevel + 1) + 1;
+    int roll = player.getRandom().nextInt(skillLevel + 1) + 2;
     boolean chaos = entropySnapshot >= CHAOS_ENTROPY_THRESHOLD;
     int outputCount = chaos ? Math.max(1, roll / 2) : roll;
     Item outputItem = chaos ? EIDItems.ENTROPY_CHAOS_ICICLE.get() : EIDItems.ENTROPY_ICICLE.get();

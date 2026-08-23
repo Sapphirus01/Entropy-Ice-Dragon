@@ -160,8 +160,8 @@ public final class EntropyIceStormService {
     }
 
     int storedStacks = player.getData(EIDAttachments.ENTROPY_ICE_STORM_ENTROPY_ICE_COUNT);
-    int upperBound = 2 + Math.floorDiv(storedStacks, 5);
-    int count = level.getRandom().nextInt(upperBound) + 1;
+    int upperBound = 2 + Math.floorDiv(storedStacks, 3);
+    int count = level.getRandom().nextInt(upperBound) + 3;
     int spawned = spawnVolley(level, player, count);
     if (spawned <= 0) {
       return false;

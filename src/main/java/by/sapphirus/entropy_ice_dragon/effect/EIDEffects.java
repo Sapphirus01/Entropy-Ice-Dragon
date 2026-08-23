@@ -84,6 +84,11 @@ public class EIDEffects {
       MOB_EFFECTS.register(
           "entropy_ice_power",
           () -> new EntropyIcePowerEffect(MobEffectCategory.BENEFICIAL, 0x6495ED));
+  // 注册“熵衡之律”常驻标记与高熵魔力恢复协调效果
+  public static final Holder<MobEffect> ENTROPY_BALANCE_LAW_EFFECT =
+      MOB_EFFECTS.register(
+          "entropy_balance_law",
+          () -> new EntropyBalanceLawEffect(MobEffectCategory.NEUTRAL, 0x6495ED));
   // 注册“熵变”效果
   public static final Holder<MobEffect> ENTROPY_CHANGE_EFFECT =
       MOB_EFFECTS.register(

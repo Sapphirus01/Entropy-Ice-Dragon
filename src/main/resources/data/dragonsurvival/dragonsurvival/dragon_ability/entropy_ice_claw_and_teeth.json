@@ -22,6 +22,15 @@
                                             },
                                             "attribute": "generic.attack_speed",
                                             "operation": "add_multiplied_total"
+                                        },
+                                        {
+                                            "amount": {
+                                                "type": "minecraft:linear",
+                                                "base": 0.025,
+                                                "per_level_above_first": 0.025
+                                            },
+                                            "attribute": "generic.movement_speed",
+                                            "operation": "add_multiplied_total"
                                         }
                                     ]
                                 }

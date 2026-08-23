@@ -6,7 +6,7 @@ import net.minecraft.world.entity.LivingEntity;
 
 /** Converts the entropy-ice effect amplifier to and from player-facing stack counts. */
 public final class EntropyIceStackService {
-  public static final int MAXIMUM_STACKS = 40;
+  public static final int MAXIMUM_STACKS = 20;
 
   private static final int INFINITE_DURATION = -1;
   private static final boolean AMBIENT = false;

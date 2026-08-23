@@ -1,6 +1,8 @@
 package by.sapphirus.entropy_ice_dragon.client.particle;
 
 import by.sapphirus.entropy_ice_dragon.attachment.EntropyAttachmentHandler;
+import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
+import by.sapphirus.entropy_ice_dragon.utils.PlayerUtil;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
@@ -11,9 +13,9 @@ import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.world.entity.player.Player;
 import org.jetbrains.annotations.NotNull;
 
-/** A translucent breath mote whose color follows the nearest caster's synchronized entropy. */
+/** A translucent breath mote whose color follows the active caster's synchronized entropy. */
 public final class EntropyChaosBreathParticle extends TextureSheetParticle {
-  private static final double CASTER_SEARCH_RADIUS = 8.0;
+  private static final double CASTER_SEARCH_RADIUS = 48.0;
 
   private final SpriteSet sprites;
   private final float targetRed;
@@ -41,7 +43,7 @@ public final class EntropyChaosBreathParticle extends TextureSheetParticle {
     this.quadSize = 0.13F + this.random.nextFloat() * 0.12F;
     this.alpha = 0.78F;
 
-    Player caster = level.getNearestPlayer(x, y, z, CASTER_SEARCH_RADIUS, false);
+    Player caster = findCaster(level, x, y, z);
     float[] color =
         colorForEntropy(caster == null ? 0.0 : EntropyAttachmentHandler.getEntropy(caster));
     float brightness = 0.9F + this.random.nextFloat() * 0.1F;
@@ -81,6 +83,37 @@ public final class EntropyChaosBreathParticle extends TextureSheetParticle {
   @Override
   public @NotNull ParticleRenderType getRenderType() {
     return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
+  }
+
+  private static Player findCaster(ClientLevel level, double x, double y, double z) {
+    double maximumDistanceSqr = CASTER_SEARCH_RADIUS * CASTER_SEARCH_RADIUS;
+    Player nearestCaster = null;
+    double nearestDistanceSqr = maximumDistanceSqr;
+    Player nearestActiveCaster = null;
+    double nearestActiveDistanceSqr = maximumDistanceSqr;
+
+    for (Player candidate : level.players()) {
+      if (!candidate.isAlive()
+          || candidate.isRemoved()
+          || candidate.isSpectator()
+          || !PlayerUtil.playerIsEntropyIceDragon(candidate)) {
+        continue;
+      }
+      double distanceSqr = candidate.distanceToSqr(x, y, z);
+      if (!Double.isFinite(distanceSqr) || distanceSqr > maximumDistanceSqr) {
+        continue;
+      }
+      if (distanceSqr < nearestDistanceSqr) {
+        nearestCaster = candidate;
+        nearestDistanceSqr = distanceSqr;
+      }
+      if (candidate.hasEffect(EIDEffects.ENTROPY_TIME_EFFECT)
+          && distanceSqr < nearestActiveDistanceSqr) {
+        nearestActiveCaster = candidate;
+        nearestActiveDistanceSqr = distanceSqr;
+      }
+    }
+    return nearestActiveCaster != null ? nearestActiveCaster : nearestCaster;
   }
 
   private static float[] colorForEntropy(double entropy) {
