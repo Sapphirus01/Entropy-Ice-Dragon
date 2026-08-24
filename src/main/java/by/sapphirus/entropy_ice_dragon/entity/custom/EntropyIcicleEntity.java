@@ -46,8 +46,10 @@ public class EntropyIcicleEntity extends AbstractArrow {
   private static final String LAUNCH_Y_TAG = "LaunchY";
   private static final String LAUNCH_Z_TAG = "LaunchZ";
   private static final String HAS_LAUNCHED_TAG = "HasLaunched";
+  private static final String FLIGHT_TICKS_TAG = "FlightTicks";
 
   private static final int MAX_GROWTH_TICKS = 30;
+  private static final int MAX_FLIGHT_TICKS = 120;
   private static final double MAX_DISTANCE = 80.0;
   private static final double TARGETING_DISTANCE = 128.0;
   private static final float SPEED = 1.2F;
@@ -71,6 +73,7 @@ public class EntropyIcicleEntity extends AbstractArrow {
   private Vec3 launchPosition;
   private Vec3 launchDirection = new Vec3(0.0, 0.0, 1.0);
   private boolean hasLaunched = true;
+  private int flightTicks;
 
   public EntropyIcicleEntity(EntityType<? extends AbstractArrow> entityType, Level level) {
     super(entityType, level);
@@ -154,6 +157,7 @@ public class EntropyIcicleEntity extends AbstractArrow {
 
     int growthRemaining = this.entityData.get(GROWTH_REMAINING);
     if (growthRemaining > 0) {
+      this.flightTicks = 0;
       if ((this.tickCount & 1) == 0) {
         spawnGrowthParticles(serverLevel);
       }
@@ -178,7 +182,14 @@ public class EntropyIcicleEntity extends AbstractArrow {
     }
     spawnTrailParticles(serverLevel);
     super.tick();
-    if (!this.isRemoved() && this.inGround) {
+    if (this.isRemoved()) {
+      return;
+    }
+    if (this.inGround) {
+      finish(true);
+      return;
+    }
+    if (this.hasLaunched && ++this.flightTicks >= MAX_FLIGHT_TICKS) {
       finish(true);
     }
   }
@@ -190,6 +201,7 @@ public class EntropyIcicleEntity extends AbstractArrow {
     }
     this.launchDirection = direction;
     this.hasLaunched = true;
+    this.flightTicks = 0;
     this.shoot(direction.x, direction.y, direction.z, SPEED, 0.0F);
     EIDSoundscapes.playIcicleShoot(
         level,
@@ -331,6 +343,7 @@ public class EntropyIcicleEntity extends AbstractArrow {
       tag.putDouble(LAUNCH_Z_TAG, this.launchPosition.z);
     }
     tag.putBoolean(HAS_LAUNCHED_TAG, this.hasLaunched);
+    tag.putInt(FLIGHT_TICKS_TAG, Math.clamp(this.flightTicks, 0, MAX_FLIGHT_TICKS));
   }
 
   @Override
@@ -352,6 +365,10 @@ public class EntropyIcicleEntity extends AbstractArrow {
     this.launchPosition = readLaunchPosition(tag);
     this.hasLaunched =
         tag.contains(HAS_LAUNCHED_TAG, Tag.TAG_BYTE) ? tag.getBoolean(HAS_LAUNCHED_TAG) : true;
+    this.flightTicks =
+        this.hasLaunched && tag.contains(FLIGHT_TICKS_TAG, Tag.TAG_ANY_NUMERIC)
+            ? Math.clamp(tag.getInt(FLIGHT_TICKS_TAG), 0, MAX_FLIGHT_TICKS)
+            : 0;
     this.entityData.set(GROWTH_REMAINING, this.hasLaunched ? 0 : growthRemaining);
     this.pickup = Pickup.DISALLOWED;
   }
@@ -359,6 +376,11 @@ public class EntropyIcicleEntity extends AbstractArrow {
   @Override
   protected double getDefaultGravity() {
     return 0.0;
+  }
+
+  @Override
+  protected float getWaterInertia() {
+    return 0.99F;
   }
 
   @Override

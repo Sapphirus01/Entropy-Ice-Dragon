@@ -17,6 +17,9 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
@@ -37,6 +40,9 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
 public class EntropyOrderMissileEntity extends AbstractArrow {
+  private static final EntityDataAccessor<Long> DATA_ORBIT_EPOCH =
+      SynchedEntityData.defineId(EntropyOrderMissileEntity.class, EntityDataSerializers.LONG);
+
   private static final String ABILITY_AMPLIFIER_TAG = "AbilityAmplifier";
   private static final String ENTROPY_SNAPSHOT_TAG = "EntropySnapshot";
   private static final String ENTROPY_RANGE_TAG = "EntropyRange";
@@ -44,8 +50,10 @@ public class EntropyOrderMissileEntity extends AbstractArrow {
   private static final String LAUNCH_Y_TAG = "LaunchY";
   private static final String LAUNCH_Z_TAG = "LaunchZ";
   private static final String HAS_LAUNCHED_TAG = "HasLaunched";
+  private static final String FLIGHT_TICKS_TAG = "FlightTicks";
   private static final String DISPLAY_PROJECTILE_UUID_TAG = "DisplayProjectileUuid";
 
+  private static final int MAX_FLIGHT_TICKS = 120;
   private static final double MAX_DISTANCE = 80.0;
   private static final double NORMAL_SPEED = 2.5;
   private static final double HIGH_ENTROPY_SPEED = 3.75;
@@ -57,6 +65,7 @@ public class EntropyOrderMissileEntity extends AbstractArrow {
   private double speed = NORMAL_SPEED;
   private Vec3 launchPosition;
   private boolean hasLaunched;
+  private int flightTicks;
   private UUID displayProjectileUuid;
   private boolean cleanupStarted;
   public Vec2 groundedOffset = Vec2.ZERO;
@@ -117,6 +126,12 @@ public class EntropyOrderMissileEntity extends AbstractArrow {
   }
 
   @Override
+  protected void defineSynchedData(SynchedEntityData.Builder builder) {
+    super.defineSynchedData(builder);
+    builder.define(DATA_ORBIT_EPOCH, 0L);
+  }
+
+  @Override
   public void onAddedToLevel() {
     super.onAddedToLevel();
     if (this.level().isClientSide || this.hasLaunched) {
@@ -140,6 +155,8 @@ public class EntropyOrderMissileEntity extends AbstractArrow {
     if (this.displayProjectileUuid == null) {
       this.displayProjectileUuid = this.getUUID();
     }
+    this.flightTicks = 0;
+    this.entityData.set(DATA_ORBIT_EPOCH, serverLevel.getGameTime());
 
     Vec3 targetPos = getTargetedEntityOrBlockPos(owner, MAX_DISTANCE);
     double distance = targetPos.distanceTo(owner.getEyePosition());
@@ -177,6 +194,7 @@ public class EntropyOrderMissileEntity extends AbstractArrow {
       tag.putDouble(LAUNCH_Z_TAG, this.launchPosition.z);
     }
     tag.putBoolean(HAS_LAUNCHED_TAG, this.hasLaunched);
+    tag.putInt(FLIGHT_TICKS_TAG, Math.clamp(this.flightTicks, 0, MAX_FLIGHT_TICKS));
     tag.putUUID(
         DISPLAY_PROJECTILE_UUID_TAG,
         this.displayProjectileUuid == null ? this.getUUID() : this.displayProjectileUuid);
@@ -205,6 +223,11 @@ public class EntropyOrderMissileEntity extends AbstractArrow {
     // Legacy saves did not carry this flag. Treat them as already launched to avoid duplicate fire.
     this.hasLaunched =
         tag.contains(HAS_LAUNCHED_TAG, Tag.TAG_BYTE) ? tag.getBoolean(HAS_LAUNCHED_TAG) : true;
+    this.flightTicks =
+        this.hasLaunched && tag.contains(FLIGHT_TICKS_TAG, Tag.TAG_ANY_NUMERIC)
+            ? Math.clamp(tag.getInt(FLIGHT_TICKS_TAG), 0, MAX_FLIGHT_TICKS)
+            : 0;
+    this.entityData.set(DATA_ORBIT_EPOCH, this.level().getGameTime() - this.flightTicks);
     this.displayProjectileUuid =
         tag.hasUUID(DISPLAY_PROJECTILE_UUID_TAG)
             ? tag.getUUID(DISPLAY_PROJECTILE_UUID_TAG)
@@ -228,6 +251,12 @@ public class EntropyOrderMissileEntity extends AbstractArrow {
       }
     }
     super.tick();
+    if (!this.level().isClientSide && !this.isRemoved() && this.hasLaunched) {
+      this.flightTicks = Math.min(MAX_FLIGHT_TICKS, this.flightTicks + 1);
+      if (this.flightTicks >= MAX_FLIGHT_TICKS) {
+        finish(true);
+      }
+    }
   }
 
   @Override
@@ -306,6 +335,11 @@ public class EntropyOrderMissileEntity extends AbstractArrow {
   }
 
   @Override
+  protected float getWaterInertia() {
+    return 0.99F;
+  }
+
+  @Override
   protected @NotNull ItemStack getDefaultPickupItem() {
     return new ItemStack(EIDItems.ENTROPY_ICICLE.get());
   }
@@ -320,6 +354,11 @@ public class EntropyOrderMissileEntity extends AbstractArrow {
       this.rotation = 0.0F;
     }
     return this.rotation;
+  }
+
+  public long getOrbitElapsedTicks() {
+    long elapsedTicks = this.level().getGameTime() - this.entityData.get(DATA_ORBIT_EPOCH);
+    return Math.min(MAX_FLIGHT_TICKS, Math.max(0L, elapsedTicks));
   }
 
   private LivingEntity getValidOwner() {

@@ -70,8 +70,6 @@ public class OrbitingEntropyOrderMissileItemDisplayEntity extends Display.ItemDi
   private int missingTargetTicks;
   private int serverDistanceCheckTimer;
   private int clientAddParticleTimer;
-  private float clientAngle;
-  private double radius = INITIAL_RADIUS;
 
   public OrbitingEntropyOrderMissileItemDisplayEntity(EntityType<?> entityType, Level level) {
     super(entityType, level);
@@ -179,20 +177,19 @@ public class OrbitingEntropyOrderMissileItemDisplayEntity extends Display.ItemDi
       return;
     }
 
-    float safeTime = Math.max(1.0F, this.entityData.get(DATA_TIME));
-    this.radius = Math.max(0.0, this.radius - INITIAL_RADIUS / safeTime);
-    this.clientAngle += this.entityData.get(DATA_SPEED);
-    if (this.clientAngle > Math.PI * 2.0) {
-      this.clientAngle -= (float) (Math.PI * 2.0);
-    }
+    EntropyOrderMissileEntity projectile = projectiles.getFirst();
+    double elapsedTicks = projectile.getOrbitElapsedTicks();
+    double safeTime = Math.max(1.0F, this.entityData.get(DATA_TIME));
+    double radius = INITIAL_RADIUS * Math.max(0.0, 1.0 - elapsedTicks / safeTime);
+    double angle = this.entityData.get(DATA_SPEED) * elapsedTicks;
 
     Vector3f axisVector = this.entityData.get(DATA_AXIS);
     Vector3f offsetVector = this.entityData.get(DATA_START_OFFSET);
     Vec3 syncedAxis = new Vec3(axisVector.x, axisVector.y, axisVector.z);
     Vec3 syncedOffset = new Vec3(offsetVector.x, offsetVector.y, offsetVector.z);
-    Vec3 center = projectiles.getFirst().position();
-    Vec3 direction = rotateAroundAxis(syncedOffset, syncedAxis, this.clientAngle);
-    Vec3 newPos = center.add(direction.scale(this.radius));
+    Vec3 center = projectile.position();
+    Vec3 direction = rotateAroundAxis(syncedOffset, syncedAxis, angle);
+    Vec3 newPos = center.add(direction.scale(radius));
 
     this.clientAddParticleTimer++;
     if (this.clientAddParticleTimer >= ADD_PARTICLE_INTERVAL) {
