@@ -3,6 +3,7 @@ package by.sapphirus.entropy_ice_dragon.client.gui.hud;
 import by.dragonsurvivalteam.dragonsurvival.common.capability.DragonStateProvider;
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.attachment.EntropyAttachmentHandler;
+import by.sapphirus.entropy_ice_dragon.service.EntropyIceStackService;
 import by.sapphirus.entropy_ice_dragon.utils.PlayerUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -16,12 +17,16 @@ public class EntropyHud {
   private static final int ICON_SIZE = 9;
   private static final int ICON_SPACING = 8;
   private static final int ICON_COUNT = 10;
+  private static final int HUD_ROW_HEIGHT = 10;
   private static final int FULL_FRAME_U = 0;
-  private static final int LEGACY_HALF_FRAME_U = 9;
-  private static final int HALF_FILLED_WIDTH = 5;
+  private static final int HALF_FRAME_U = 9;
   private static final int EMPTY_FRAME_U = 18;
   private static final int TEXTURE_WIDTH = 27;
   private static final int TEXTURE_HEIGHT = 9;
+  private static final ResourceLocation ENTROPY_TEXTURE =
+      Entropy_ice_dragon.addonId("textures/gui/custom/entropy.png");
+  private static final ResourceLocation ENTROPY_ICE_TEXTURE =
+      Entropy_ice_dragon.addonId("textures/gui/custom/entropy_ice.png");
 
   // 属性类型常量
   public static final String MANA_TYPE = "mana";
@@ -45,16 +50,13 @@ public class EntropyHud {
       return;
     }
 
-    double entropy = getEntropyValue(player);
+    int entropyLevel = Mth.clamp((int) Math.round(getEntropyValue(player)), 0, ICON_COUNT * 2);
+    int entropyIceStacks = Mth.clamp(EntropyIceStackService.getStacks(player), 0, ICON_COUNT * 2);
     int rightHeight = Minecraft.getInstance().gui.rightHeight;
-    if (entropy >= 0) {
-      renderEntropyBar(
-          graphics,
-          entropy,
-          Entropy_ice_dragon.addonId("textures/gui/custom/entropy.png"),
-          rightHeight);
-      rightHeight += 10;
-    }
+    renderBar(graphics, player, entropyLevel, ENTROPY_TEXTURE, rightHeight, entropyLevel > 17);
+    rightHeight += HUD_ROW_HEIGHT;
+    renderBar(graphics, player, entropyIceStacks, ENTROPY_ICE_TEXTURE, rightHeight, false);
+    rightHeight += HUD_ROW_HEIGHT;
 
     // 更新原版HUD高度偏移
     Minecraft.getInstance().gui.rightHeight = rightHeight;
@@ -78,7 +80,7 @@ public class EntropyHud {
       if (i * 2 + 1 < foodLevel) {
         uOffset = FULL_FRAME_U; // 满
       } else if (i * 2 + 1 == foodLevel) {
-        uOffset = LEGACY_HALF_FRAME_U; // 半满
+        uOffset = HALF_FRAME_U; // 半满
       } else {
         uOffset = EMPTY_FRAME_U; // 空
       }
@@ -98,47 +100,35 @@ public class EntropyHud {
     }
   }
 
-  private static void renderEntropyBar(
-      GuiGraphics graphics, double entropy, ResourceLocation texture, int rightHeight) {
+  private static void renderBar(
+      GuiGraphics graphics,
+      LocalPlayer player,
+      int level,
+      ResourceLocation texture,
+      int rightHeight,
+      boolean shake) {
     // 计算图标位置（屏幕右侧，类似饥饿条位置）
     int left = Minecraft.getInstance().getWindow().getGuiScaledWidth() / 2 + 91;
     int top = Minecraft.getInstance().getWindow().getGuiScaledHeight() - rightHeight;
 
-    // 将熵值四舍五入到最近的整数
-    int entropyLevel = (int) Math.round(entropy);
-
     // 渲染10个图标，每个图标代表2熵值
     for (int i = 0; i < ICON_COUNT; ++i) {
-      int visualSlot = ICON_COUNT - 1 - i;
       // 计算当前图标代表的熵值范围
-      int minEntropyForFull = (i * 2) + 2; // 需要这个值才能显示满图标
-      int halfEntropy = (i * 2) + 1; // 显示半满图标的熵值
+      int minimumForFull = (i * 2) + 2; // 需要这个值才能显示满图标
+      int halfValue = (i * 2) + 1; // 显示半满图标的熵值
 
-      // 抖动效果：熵值低于4时抖动
+      // 抖动效果由调用方按当前数值控制
       int offset = 0;
-      if (entropyLevel < 4 && Minecraft.getInstance().player.tickCount % 10 < 5) {
-        offset = Minecraft.getInstance().player.level().random.nextInt(3) - 1;
+      if (shake && player.tickCount % 10 < 5) {
+        offset = player.level().random.nextInt(3) - 1;
       }
 
-      int x = left - visualSlot * ICON_SPACING - ICON_SIZE;
+      int x = left - i * ICON_SPACING - ICON_SIZE;
       int y = top + offset;
-      if (entropyLevel >= minEntropyForFull) {
+      if (level >= minimumForFull) {
         blitIconFrame(graphics, texture, x, y, FULL_FRAME_U);
-      } else if (entropyLevel == halfEntropy) {
-        // 先保留完整空轮廓，再仅用完整帧左侧覆盖填充区域。
-        blitIconFrame(graphics, texture, x, y, EMPTY_FRAME_U);
-        graphics.blit(
-            texture,
-            x,
-            y,
-            HALF_FILLED_WIDTH,
-            ICON_SIZE,
-            FULL_FRAME_U,
-            0,
-            HALF_FILLED_WIDTH,
-            ICON_SIZE,
-            TEXTURE_WIDTH,
-            TEXTURE_HEIGHT);
+      } else if (level == halfValue) {
+        blitIconFrame(graphics, texture, x, y, HALF_FRAME_U);
       } else {
         blitIconFrame(graphics, texture, x, y, EMPTY_FRAME_U);
       }
