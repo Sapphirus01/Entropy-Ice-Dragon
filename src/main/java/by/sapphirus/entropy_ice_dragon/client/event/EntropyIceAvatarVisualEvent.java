@@ -245,7 +245,6 @@ public final class EntropyIceAvatarVisualEvent {
     private AvatarShellDragonRenderer(EntityRendererProvider.Context context) {
       super(context, DragonSurvivalClient.DRAGON_MODEL);
       this.shadowRadius = 0.0F;
-      this.shouldRenderLayers = false;
       this.getRenderLayers().clear();
     }
 
