@@ -1,0 +1,43 @@
+{
+  "schema_version": 4,
+  "status": "applied_pending_in_game_validation",
+  "baseline_commit": "a87bcaea5e4842d52f15ada5cd0ef5f21f9a9d71",
+  "revision": "r4",
+  "target": {
+    "minecraft": "1.21.1",
+    "neoforge": "21.1.218",
+    "dragon_survival": "2.0.51",
+    "dragon_survival_artifact_sha256": "B16904B6F5CC4ACDD6BC96FEDF9FA3A1C88575C67305D7CF6898C322676305FD"
+  },
+  "changes": {
+    "icicle_growing_aim": "server raycast to the live player crosshair every growth tick",
+    "icicle_launch_aim": "independent fresh server raycast on the launch tick",
+    "icicle_visual_direction": "synchronized VECTOR3 updated during growth and locked at launch",
+    "icicle_model_pose": "unchanged +Z tip and corrected negative pitch",
+    "icicle_iframe_reset": "unchanged LivingIncomingDamageEvent direct-entity rule for every EntropyIcicleEntity gameplay source",
+    "order_fragment_radius": "shared monotonic smoothstep from 2.0 to 0.55",
+    "order_fragment_server_tracking": "server and client use the same epoch, normalized orbit basis, angle and radius",
+    "scale_palette": {
+      "average_saturation_r3": 0.784,
+      "average_saturation_r4": 0.881,
+      "average_alpha_r3": 176.7,
+      "average_alpha_r4": 190.8,
+      "cobalt_mid": "#0758D6",
+      "purple_mid": "#821ED4"
+    }
+  },
+  "root_causes": {
+    "frozen_icicle_aim": "constructor-time visual direction was reused as the launch direction",
+    "order_fragment_radial_oscillation": "server periodically sent the projectile center while the client predicted an orbit, so Display.lerpTo repeatedly pulled fragments inward"
+  },
+  "unchanged_gameplay": [
+    "normal and chaos icicle damage",
+    "projectile and storm-volley invulnerability-frame reset",
+    "projectile speed and growth duration",
+    "icicle model geometry and forward axis",
+    "collision dimensions",
+    "order missile damage and flight speed"
+  ],
+  "dependency_changes": false,
+  "build_or_game_run": false
+}

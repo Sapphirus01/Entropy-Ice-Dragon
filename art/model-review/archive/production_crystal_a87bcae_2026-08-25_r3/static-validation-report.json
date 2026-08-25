@@ -1,0 +1,20 @@
+{
+    "generated_on":  "2026-08-25T21:58:41+08:00",
+    "passed":  true,
+    "item_models":  4,
+    "texture_atlases":  7,
+    "projectile_pitch_corrected":  true,
+    "growing_direction_synchronized":  true,
+    "orbit_scale_ratio":  0.6,
+    "order_fragment_final_radius":  0.55,
+    "translucent_rendering":  true,
+    "normal_item_height":  13,
+    "chaos_item_height":  15.75,
+    "normal_item_width":  9,
+    "chaos_item_width":  7.5,
+    "order_fragment_height":  11,
+    "errors":  [
+
+               ],
+    "build_or_game_run":  false
+}

@@ -68,6 +68,8 @@ public class EntropyIcicleEntity extends AbstractArrow {
       SynchedEntityData.defineId(EntropyIcicleEntity.class, EntityDataSerializers.BYTE);
   private static final EntityDataAccessor<Integer> GROWTH_REMAINING =
       SynchedEntityData.defineId(EntropyIcicleEntity.class, EntityDataSerializers.INT);
+  private static final EntityDataAccessor<Vector3f> VISUAL_DIRECTION =
+      SynchedEntityData.defineId(EntropyIcicleEntity.class, EntityDataSerializers.VECTOR3);
 
   private float renderingRotation;
   private Vec3 launchPosition;
@@ -136,6 +138,7 @@ public class EntropyIcicleEntity extends AbstractArrow {
     builder.define(VISUAL_VARIANT, VisualVariant.NORMAL.serializedId());
     builder.define(GAMEPLAY_SOURCE, GameplaySource.STORM.serializedId());
     builder.define(GROWTH_REMAINING, 0);
+    builder.define(VISUAL_DIRECTION, new Vector3f(0.0F, 0.0F, 1.0F));
   }
 
   @Override
@@ -158,6 +161,10 @@ public class EntropyIcicleEntity extends AbstractArrow {
     int growthRemaining = this.entityData.get(GROWTH_REMAINING);
     if (growthRemaining > 0) {
       this.flightTicks = 0;
+      Vec3 visualDirection = resolveLaunchDirection(owner);
+      if (visualDirection != null) {
+        setLaunchDirection(visualDirection);
+      }
       if ((this.tickCount & 1) == 0) {
         spawnGrowthParticles(serverLevel);
       }
@@ -199,7 +206,7 @@ public class EntropyIcicleEntity extends AbstractArrow {
     if (direction == null) {
       return false;
     }
-    this.launchDirection = direction;
+    setLaunchDirection(direction);
     this.hasLaunched = true;
     this.flightTicks = 0;
     this.shoot(direction.x, direction.y, direction.z, SPEED, 0.0F);
@@ -362,6 +369,7 @@ public class EntropyIcicleEntity extends AbstractArrow {
             ? Math.clamp(tag.getInt(GROWTH_REMAINING_TAG), 0, MAX_GROWTH_TICKS)
             : 0;
     this.launchDirection = readDirection(tag);
+    syncVisualDirection();
     this.launchPosition = readLaunchPosition(tag);
     this.hasLaunched =
         tag.contains(HAS_LAUNCHED_TAG, Tag.TAG_BYTE) ? tag.getBoolean(HAS_LAUNCHED_TAG) : true;
@@ -407,6 +415,16 @@ public class EntropyIcicleEntity extends AbstractArrow {
     }
     float progress = 1.0F - (float) remaining / MAX_GROWTH_TICKS;
     return 0.1F + 0.9F * progress;
+  }
+
+  public Vec3 getVisualDirection() {
+    Vector3f direction = this.entityData.get(VISUAL_DIRECTION);
+    Vec3 normalized = normalizeDirection(new Vec3(direction.x, direction.y, direction.z));
+    if (normalized != null) {
+      return normalized;
+    }
+    Vec3 movementDirection = normalizeDirection(this.getDeltaMovement());
+    return movementDirection == null ? new Vec3(0.0, 0.0, 1.0) : movementDirection;
   }
 
   public float getRenderingRotation() {
@@ -535,6 +553,24 @@ public class EntropyIcicleEntity extends AbstractArrow {
       }
     }
     return this.position();
+  }
+
+  private void setLaunchDirection(Vec3 direction) {
+    Vec3 normalized = normalizeDirection(direction);
+    if (normalized == null) {
+      return;
+    }
+    this.launchDirection = normalized;
+    syncVisualDirection();
+  }
+
+  private void syncVisualDirection() {
+    this.entityData.set(
+        VISUAL_DIRECTION,
+        new Vector3f(
+            (float) this.launchDirection.x,
+            (float) this.launchDirection.y,
+            (float) this.launchDirection.z));
   }
 
   private static boolean hasNumericVector(CompoundTag tag, String xKey, String yKey, String zKey) {

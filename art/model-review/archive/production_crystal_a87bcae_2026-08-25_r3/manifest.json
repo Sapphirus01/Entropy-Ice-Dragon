@@ -1,0 +1,39 @@
+{
+  "schema_version": 3,
+  "status": "applied_pending_in_game_validation",
+  "baseline_commit": "a87bcaea5e4842d52f15ada5cd0ef5f21f9a9d71",
+  "revision": "r3",
+  "target": {
+    "minecraft": "1.21.1",
+    "neoforge": "21.1.218",
+    "dragon_survival": "2.0.51",
+    "renderer": "project-owned ModelPart and Display.ItemDisplay pipelines"
+  },
+  "changes": {
+    "crystal_palette": "outer ice blue, inner cobalt blue, central OC-tail-crystal purple",
+    "entity_render_type": "minecraft entity translucent with 0xE6FFFFFF vertex tint",
+    "item_render_type": "minecraft:translucent through NeoForge model JSON",
+    "texture_alpha_range": "partial alpha preserved across seven model atlases",
+    "orbit_icicle_orientation": "origin-anchored positive-speed tangent with +Y item-tip correction",
+    "order_fragment_model": "dedicated short multi-faceted polyhedron via custom_model_data 2",
+    "order_fragment_scale": 1.25,
+    "order_fragment_final_radius": 0.55,
+    "order_fragment_convergence": "smoothstep from radius 2.0 to nonzero final radius",
+    "normal_item_bounds": {"width": 9.0, "height": 13.0},
+    "chaos_item_bounds": {"width": 7.5, "height": 15.75},
+    "order_fragment_bounds": {"width": 7.0, "height": 11.0, "depth": 7.0}
+  },
+  "root_causes": {
+    "orbit_icicle_broadside": "EYES anchor added item-display eye height to a position-relative tangent target",
+    "order_fragment_twitch": "orbit radius reached zero while lookAt targeted the same center point, degenerating orientation and overlapping meshes"
+  },
+  "unchanged_gameplay": [
+    "damage",
+    "projectile_speed",
+    "growth_duration",
+    "entity_collision_dimensions",
+    "ability level scaling"
+  ],
+  "dependency_changes": false,
+  "build_or_game_run": false
+}

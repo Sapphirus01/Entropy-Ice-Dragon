@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "status": "applied_pending_in_game_validation",
+  "baseline_commit": "a87bcaea5e4842d52f15ada5cd0ef5f21f9a9d71",
+  "target": {
+    "minecraft": "1.21.1",
+    "neoforge": "21.1.218",
+    "dragon_survival": "2.0.51"
+  },
+  "selection": {
+    "default_style": "style_c_temporal",
+    "ability_overrides": {
+      "entropy_balance_law": "style_b_crystal",
+      "entropy_chaos_breath": "style_c_temporal",
+      "entropy_ice_core": "style_a_official",
+      "entropy_ice_magic": "style_c_temporal",
+      "entropy_reverse_scale": "style_c_temporal"
+    },
+    "deferred_no_consumer": {
+      "entropy_corroded_core": "style_b_crystal"
+    }
+  },
+  "installed_png": {
+    "ability_icons": 94,
+    "visible_effect_icons": 10,
+    "non_dragon_misc_ui": 12,
+    "total": 116
+  },
+  "unchanged_existing_hud": [
+    "assets/entropy_ice_dragon/textures/gui/custom/entropy.png",
+    "assets/entropy_ice_dragon/textures/gui/custom/entropy_ice.png"
+  ],
+  "excluded": [
+    "altar_banner",
+    "ability_bar",
+    "dragon_soul",
+    "stage_icons"
+  ],
+  "production_contract": {
+    "ability_icons": "assets/entropy_ice_dragon/textures/gui/sprites/abilities/<ability>_<level>.png",
+    "effect_icons": "assets/entropy_ice_dragon/textures/mob_effect/<effect>.png",
+    "candidate_suffixes_removed": true,
+    "upstream_global_assets_overridden": false
+  }
+}
+

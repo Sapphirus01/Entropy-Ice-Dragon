@@ -1,0 +1,283 @@
+{
+  "schema_version": 2,
+  "manifest_kind": "entropy_ice_dragon_full_ui_art_review",
+  "phase": "full_four_style_review",
+  "generated_on": "2026-08-25",
+  "review_status": "production_selection_applied_pending_in_game_validation",
+  "baseline": {
+    "git_commit": "a87bcaea5e4842d52f15ada5cd0ef5f21f9a9d71",
+    "git_commit_short": "a87bcae",
+    "git_subject": "Complete Entropy and Entropy Ice buff's hud",
+    "minecraft_version": "1.21.1",
+    "neoforge_version": "21.1.218",
+    "java_version": 21,
+    "pack_format": 48,
+    "addon_namespace": "entropy_ice_dragon"
+  },
+  "dragon_survival_contract": {
+    "role": "authoritative canvas, resource-consumer and state-mapping contract; upstream assets are inspection references only and are not copied",
+    "declared_dependency": "curse.maven:dragons-survival-420799:7296733",
+    "cursemaven_project_id": "420799",
+    "cursemaven_file_id": "7296733",
+    "resolved_mod_version": "2.0.51",
+    "resolved_jar": "C:\\Users\\Administrator\\.gradle\\caches\\modules-2\\files-2.1\\curse.maven\\dragons-survival-420799\\7296733\\996ecb9bfaed07eca7d8ac8cc74a98a1fcd5cdef\\dragons-survival-420799-7296733.jar",
+    "resolved_jar_sha256": "B16904B6F5CC4ACDD6BC96FEDF9FA3A1C88575C67305D7CF6898C322676305FD",
+    "nearby_source_checkout_version": "2.0.61",
+    "nearby_source_matches_resolved_jar": false,
+    "authority_rule": "The resolved 2.0.51 JAR is authoritative; the mismatched 2.0.61 checkout must not be used for patch-level facts."
+  },
+  "review_guardrails": {
+    "candidate_root": "art/ui-review",
+    "packaged_resource_root": "src/main/resources",
+    "review_only": true,
+    "selected_style_id": "style_c_temporal_default",
+    "selected_asset_overrides": {
+      "entropy_balance_law": "style_b_crystal",
+      "entropy_ice_core": "style_a_official",
+      "entropy_corroded_core_deferred": "style_b_crystal"
+    },
+    "formal_resource_integration_authorized": true,
+    "formal_resource_replacement_authorized": true,
+    "gameplay_or_json_integration_authorized": true,
+    "candidate_assets_must_not_be_packaged": true,
+    "production_resource_changes_in_this_phase": 141,
+    "next_gate": "Validate resource reload, ability level icons, effect icons and misc species UI in IntelliJ IDEA; excluded dragon-bearing assets remain unchanged."
+  },
+  "ordinary_entropy_ice_dragon_identity": {
+    "authority": "the user's latest ordinary Entropy Ice Dragon pixel reference, not the ornate first-dragon OC",
+    "anatomy": [
+      "traditional side-view Western quadruped dragon",
+      "long blocky wedge muzzle with one cyan eye",
+      "two or three cyan ice horn and crest clusters",
+      "short thick neck, cobalt horizontal torso and four blocky legs",
+      "one clearly folded bat wing and an upward-curled long tail"
+    ],
+    "palette": {
+      "body": "dark cobalt and royal blue",
+      "ice_structure": "cyan, pale cyan and white",
+      "gold_structure": "throat, chest, belly armour, wing root, joints and tail band",
+      "gold_target_of_dragon_foreground": "8-12%; acceptable review band 6-14%",
+      "magenta_rule": "not part of the base body; reserved for entropy nuclei, high-entropy cracks and skill mechanics"
+    },
+    "avoid": [
+      "frontal crest-only emblems",
+      "mirrored twin dragons",
+      "nontraditional cat, horse, mascot, Eastern-dragon or generic monster heads",
+      "jewellery, filigree, continuous gold tracery or ornate first-OC decoration",
+      "per-scale noise and excessive horns or spikes"
+    ]
+  },
+  "styles": [
+    {
+      "id": "style_a_official",
+      "label": "官方原生型",
+      "direction": "DS-native block silhouettes, moderate structural density and restrained highlights",
+      "directory": "art/ui-review/style_a_official",
+      "png_count": 128,
+      "selected": false
+    },
+    {
+      "id": "style_b_crystal",
+      "label": "熵冰晶体型",
+      "direction": "fractured ice facets, ordered lattice, compressed cores and narrow cyan highlights",
+      "directory": "art/ui-review/style_b_crystal",
+      "png_count": 128,
+      "selected": false
+    },
+    {
+      "id": "style_c_temporal",
+      "label": "时序动态型",
+      "direction": "temporal arcs, offset projections, forked timelines and entropy-state contrast",
+      "directory": "art/ui-review/style_c_temporal",
+      "png_count": 128,
+      "selected": false
+    },
+    {
+      "id": "style_d_heraldic",
+      "label": "龙魂纹章型",
+      "direction": "traditional Western-dragon anatomy arranged as compact heraldic structures with restrained structural gold",
+      "directory": "art/ui-review/style_d_heraldic",
+      "png_count": 128,
+      "selected": false
+    }
+  ],
+  "counts": {
+    "style_count": 4,
+    "ability_family_count": 23,
+    "ability_png_per_style": 94,
+    "visible_effect_family_count": 10,
+    "visible_effect_png_per_style": 10,
+    "misc_family_count": 9,
+    "misc_png_per_style": 23,
+    "conditional_penalty_family_count": 1,
+    "conditional_penalty_png_per_style": 1,
+    "candidate_png_per_style": 128,
+    "candidate_png_total": 512,
+    "contact_sheet_count": 43,
+    "contact_sheet_formula": "23 abilities + 10 visible effects + 9 misc families + 1 conditional penalty",
+    "locked_existing_hud_png_not_duplicated": 2
+  },
+  "file_naming": {
+    "ability": "<ability_id>_<style_id>_level_<N>_32x32.png",
+    "effect": "<effect_id>_<style_id>_state_visible_18x18.png",
+    "misc": "<asset_id>_<style_id>_<state>_<width>x<height>.png",
+    "penalty": "entropy_corroded_core_<style_id>_state_concept_32x32.png"
+  },
+  "ability_inventory": [
+    {"id": "entropy_order_missile", "maximum_level": 4, "states": [0, 1, 2, 3, 4], "png_per_style": 5},
+    {"id": "entropy_reverse_scale", "maximum_level": 4, "states": [0, 1, 2, 3, 4], "png_per_style": 5},
+    {"id": "entropy_exile_breath", "maximum_level": 1, "states": [0, 1], "png_per_style": 2},
+    {"id": "natural_entropy_change", "maximum_level": 1, "states": [0, 1], "png_per_style": 2},
+    {"id": "entropy_balance_law", "maximum_level": 1, "states": [0, 1], "png_per_style": 2},
+    {"id": "entropy_ice_magic", "maximum_level": 10, "states": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "png_per_style": 11},
+    {"id": "entropy_ice_core", "maximum_level": 7, "states": [0, 1, 2, 3, 4, 5, 6, 7], "png_per_style": 8},
+    {"id": "entropy_to_order", "maximum_level": 4, "states": [0, 1, 2, 3, 4], "png_per_style": 5},
+    {"id": "entropy_ice_claw_and_teeth", "maximum_level": 4, "states": [0, 1, 2, 3, 4], "png_per_style": 5},
+    {"id": "entropy_ice_wings", "maximum_level": 1, "states": [0, 1], "png_per_style": 2},
+    {"id": "entropy_ice_spin", "maximum_level": 1, "states": [0, 1], "png_per_style": 2},
+    {"id": "entropy_ice_avatar", "maximum_level": 4, "states": [0, 1, 2, 3, 4], "png_per_style": 5},
+    {"id": "entropy_ice_timeline", "maximum_level": 1, "states": [0, 1], "png_per_style": 2},
+    {"id": "entropy_ice_area", "maximum_level": 4, "states": [0, 1, 2, 3, 4], "png_per_style": 5},
+    {"id": "entropy_ice_storm", "maximum_level": 1, "states": [0, 1], "png_per_style": 2},
+    {"id": "entropy_rift_leap", "maximum_level": 4, "states": [0, 1, 2, 3, 4], "png_per_style": 5},
+    {"id": "entropy_ice_condensation", "maximum_level": 4, "states": [0, 1, 2, 3, 4], "png_per_style": 5},
+    {"id": "entropy_ice_revival", "maximum_level": 1, "states": [0, 1], "png_per_style": 2},
+    {"id": "entropy_ice_power", "maximum_level": 1, "states": [0, 1], "png_per_style": 2},
+    {"id": "entropy_ice_tenacity", "maximum_level": 1, "states": [0, 1], "png_per_style": 2},
+    {"id": "magic_resistance", "maximum_level": 4, "states": [0, 1, 2, 3, 4], "png_per_style": 5},
+    {"id": "low_entropy_resistance", "maximum_level": 4, "states": [0, 1, 2, 3, 4], "png_per_style": 5},
+    {"id": "entropy_chaos_breath", "maximum_level": 4, "states": [0, 1, 2, 3, 4], "png_per_style": 5}
+  ],
+  "ability_rules": {
+    "canvas": "32x32 RGBA",
+    "level_zero": "grayscale and structurally reduced",
+    "learned_levels": "stable semantic anchor with a clearly larger silhouette or large structure added at every adjacent level",
+    "minimum_raw_pixel_delta": 40,
+    "minimum_foreground_shape_delta": {
+      "maximum_level_1": 20,
+      "maximum_level_4": 12,
+      "maximum_level_7_or_10": 8
+    }
+  },
+  "visible_effect_inventory": [
+    "entropy_ice_scale",
+    "entropy_ice_avatar_effect",
+    "timeline_effect",
+    "entropy_ice_storm_effect",
+    "entropy_reduction_area_effect",
+    "entropy_increase_area_effect",
+    "time_stop",
+    "time_slow",
+    "time_acceleration",
+    "entropy_ice"
+  ],
+  "visible_effect_rules": {
+    "canvas": "18x18 RGBA",
+    "state": "visible",
+    "entropy_ice_anchor": "derived from the approved fractured diagonal 9x9 HUD crystal rather than a generic star"
+  },
+  "misc_inventory": [
+    {"id": "cast_bar", "canvas": "196x47", "states": ["frame"], "png_per_style": 1, "contract": "one continuous reclining side-view dragon; x=78..113/y=3..38 transparent; x=2..192/y=41..44 uniform and clear"},
+    {"id": "mana", "canvas": "9x9", "states": ["full", "reserved", "recovery", "empty"], "png_per_style": 4},
+    {"id": "growth_crystal", "canvas": "8x16", "states": ["empty", "full"], "png_per_style": 2, "paired_alpha_required": true},
+    {"id": "growth_arrow", "canvas": "12x16", "states": ["left_main", "left_hover", "right_main", "right_hover"], "png_per_style": 4, "paired_alpha_required": true},
+    {"id": "stage_icons", "canvas": "20x20", "states": ["newborn_main", "newborn_hover", "young_main", "young_hover", "adult_main", "adult_hover", "ancient_main", "ancient_hover"], "png_per_style": 8, "contract": "side-profile heads with increasing size and crest complexity; each main/hover pair shares alpha"},
+    {"id": "altar_banner", "canvas": "49x294", "states": ["hover_top_49x147", "normal_bottom_49x147"], "png_per_style": 1, "contract": "side-profile head, neck and part of one folded wing; identical top/bottom alpha; lower half grayscale"},
+    {"id": "food_sprites", "canvas": "256x256", "states": ["fixed_ds_atlas"], "png_per_style": 1, "contract": "14 non-empty 9x9 cells at x=0..125/y=0..8; cells 4/5, 6/7, 8/9 and 10/11 are full/half pairs with full opaque count greater than half; all pixels outside the fixed top row are transparent"},
+    {"id": "food_tooltip_icons", "canvas": "27x18", "states": ["fixed_3x2_grid"], "png_per_style": 1},
+    {"id": "entropy_ice_dragon_soul", "canvas": "16x16", "states": ["default"], "png_per_style": 1, "contract": "side-profile long muzzle, folded wing and fractured core; not a gemstone or frontal crest"}
+  ],
+  "conditional_penalty": {
+    "id": "entropy_corroded_core",
+    "canvas": "32x32",
+    "state": "concept",
+    "png_per_style": 1,
+    "review_only": true,
+    "wired_to_gameplay": false,
+    "semantic_anchor": "collapsed core lattice with deep-purple cracks, weakness, fatigue and wither pressure"
+  },
+  "locked_existing_hud": [
+    {"id": "entropy_hud", "path": "src/main/resources/assets/entropy_ice_dragon/textures/gui/custom/entropy.png", "canvas": "27x9", "status": "existing_locked_not_duplicated"},
+    {"id": "entropy_ice_hud", "path": "src/main/resources/assets/entropy_ice_dragon/textures/gui/custom/entropy_ice.png", "canvas": "27x9", "status": "existing_locked_not_duplicated"}
+  ],
+  "contact_sheets": {
+    "directory": "art/ui-review/contact_sheets",
+    "count": 43,
+    "files": [
+      "altar_banner_contact_sheet.png",
+      "cast_bar_contact_sheet.png",
+      "entropy_balance_law_contact_sheet.png",
+      "entropy_chaos_breath_contact_sheet.png",
+      "entropy_corroded_core_contact_sheet.png",
+      "entropy_exile_breath_contact_sheet.png",
+      "entropy_ice_area_contact_sheet.png",
+      "entropy_ice_avatar_contact_sheet.png",
+      "entropy_ice_avatar_effect_contact_sheet.png",
+      "entropy_ice_claw_and_teeth_contact_sheet.png",
+      "entropy_ice_condensation_contact_sheet.png",
+      "entropy_ice_contact_sheet.png",
+      "entropy_ice_core_contact_sheet.png",
+      "entropy_ice_dragon_soul_contact_sheet.png",
+      "entropy_ice_magic_contact_sheet.png",
+      "entropy_ice_power_contact_sheet.png",
+      "entropy_ice_revival_contact_sheet.png",
+      "entropy_ice_scale_contact_sheet.png",
+      "entropy_ice_spin_contact_sheet.png",
+      "entropy_ice_storm_contact_sheet.png",
+      "entropy_ice_storm_effect_contact_sheet.png",
+      "entropy_ice_tenacity_contact_sheet.png",
+      "entropy_ice_timeline_contact_sheet.png",
+      "entropy_ice_wings_contact_sheet.png",
+      "entropy_increase_area_effect_contact_sheet.png",
+      "entropy_order_missile_contact_sheet.png",
+      "entropy_reduction_area_effect_contact_sheet.png",
+      "entropy_reverse_scale_contact_sheet.png",
+      "entropy_rift_leap_contact_sheet.png",
+      "entropy_to_order_contact_sheet.png",
+      "food_sprites_contact_sheet.png",
+      "food_tooltip_icons_contact_sheet.png",
+      "growth_arrow_contact_sheet.png",
+      "growth_crystal_contact_sheet.png",
+      "low_entropy_resistance_contact_sheet.png",
+      "magic_resistance_contact_sheet.png",
+      "mana_contact_sheet.png",
+      "natural_entropy_change_contact_sheet.png",
+      "stage_icons_contact_sheet.png",
+      "time_acceleration_contact_sheet.png",
+      "time_slow_contact_sheet.png",
+      "time_stop_contact_sheet.png",
+      "timeline_effect_contact_sheet.png"
+    ]
+  },
+  "tooling": {
+    "style_generators": [
+      "art/ui-review/tools/generate_style_a.ps1",
+      "art/ui-review/tools/generate_style_b.ps1",
+      "art/ui-review/tools/generate_style_c.ps1",
+      "art/ui-review/tools/generate_style_d.ps1"
+    ],
+    "contact_sheet_generator": "art/ui-review/tools/generate_contact_sheets.ps1",
+    "static_validator": "art/ui-review/tools/validate_full_suite.ps1",
+    "validation_report": "art/ui-review/validation-report.json",
+    "generation_method": "imagegen concept exploration followed by deterministic exact-size hard-edge PowerShell pixel redraw",
+    "runtime_build_or_game_required_for_candidate_generation": false
+  },
+  "archive": {
+    "initial_phase_root": "art/ui-review/archive/phase1_initial_review_a87bcae_2026-08-25",
+    "immutable": true,
+    "purpose": "preserve the interrupted initial 38-PNG-per-style review for comparison; it is not part of the current 512-PNG count"
+  },
+  "review_outputs": {
+    "style_directories": [
+      "art/ui-review/style_a_official",
+      "art/ui-review/style_b_crystal",
+      "art/ui-review/style_c_temporal",
+      "art/ui-review/style_d_heraldic"
+    ],
+    "candidate_png_per_style": 128,
+    "candidate_png_total": 512,
+    "contact_sheet_total": 43,
+    "selected_style_id": "style_c_temporal_default_with_explicit_overrides",
+    "formal_integration_performed": true
+  }
+}

@@ -1,0 +1,2615 @@
+﻿{
+    "schema_version":  2,
+    "review_root":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\ui-review",
+    "generated_on":  "2026-08-25T14:45:35+08:00",
+    "expected_styles":  4,
+    "expected_png_per_style":  128,
+    "expected_png_total":  512,
+    "actual_png_total":  512,
+    "cross_style_duplicate_hash_groups":  0,
+    "styles":  [
+                   {
+                       "style":  "style_a_official",
+                       "expected_png":  128,
+                       "actual_png":  128,
+                       "unique_rgba_colors":  40,
+                       "partial_alpha_pixels":  0,
+                       "duplicate_hash_groups":  0,
+                       "food_atlas_contract":  {
+                                                   "slot_opaque_pixels":  [
+                                                                              18,
+                                                                              16,
+                                                                              10,
+                                                                              32,
+                                                                              35,
+                                                                              22,
+                                                                              28,
+                                                                              16,
+                                                                              32,
+                                                                              17,
+                                                                              27,
+                                                                              13,
+                                                                              21,
+                                                                              24
+                                                                          ],
+                                                   "outside_top_row_opaque_pixels":  0,
+                                                   "full_half_pairs":  [
+                                                                           {
+                                                                               "full_cell":  4,
+                                                                               "half_cell":  5,
+                                                                               "full_opaque_pixels":  35,
+                                                                               "half_opaque_pixels":  22,
+                                                                               "passed":  true
+                                                                           },
+                                                                           {
+                                                                               "full_cell":  6,
+                                                                               "half_cell":  7,
+                                                                               "full_opaque_pixels":  28,
+                                                                               "half_opaque_pixels":  16,
+                                                                               "passed":  true
+                                                                           },
+                                                                           {
+                                                                               "full_cell":  8,
+                                                                               "half_cell":  9,
+                                                                               "full_opaque_pixels":  32,
+                                                                               "half_opaque_pixels":  17,
+                                                                               "passed":  true
+                                                                           },
+                                                                           {
+                                                                               "full_cell":  10,
+                                                                               "half_cell":  11,
+                                                                               "full_opaque_pixels":  27,
+                                                                               "half_opaque_pixels":  13,
+                                                                               "passed":  true
+                                                                           }
+                                                                       ]
+                                               },
+                       "identity_gold_metrics":  {
+                                                     "cast_bar":  {
+                                                                      "opaque_pixels":  3705,
+                                                                      "gold_pixels":  472,
+                                                                      "gold_percent":  12.74
+                                                                  },
+                                                     "altar_banner_hover":  {
+                                                                                "opaque_pixels":  3205,
+                                                                                "gold_pixels":  294,
+                                                                                "gold_percent":  9.17
+                                                                            },
+                                                     "soul":  {
+                                                                  "opaque_pixels":  126,
+                                                                  "gold_pixels":  12,
+                                                                  "gold_percent":  9.52
+                                                              },
+                                                     "ancient_stage_hover":  {
+                                                                                 "opaque_pixels":  191,
+                                                                                 "gold_pixels":  24,
+                                                                                 "gold_percent":  12.57
+                                                                             }
+                                                 },
+                       "level_transitions":  [
+                                                 {
+                                                     "ability":  "entropy_order_missile",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  33,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_order_missile",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  120,
+                                                     "shape_mask_delta":  26,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_order_missile",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  132,
+                                                     "shape_mask_delta":  137,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_order_missile",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  85,
+                                                     "shape_mask_delta":  70,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_reverse_scale",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  208,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_reverse_scale",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  82,
+                                                     "shape_mask_delta":  42,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_reverse_scale",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  95,
+                                                     "shape_mask_delta":  73,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_reverse_scale",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  45,
+                                                     "shape_mask_delta":  33,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_exile_breath",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  175,
+                                                     "minimum_shape_delta":  20,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "natural_entropy_change",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  160,
+                                                     "minimum_shape_delta":  20,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_balance_law",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  199,
+                                                     "minimum_shape_delta":  20,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_magic",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  43,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_magic",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  130,
+                                                     "shape_mask_delta":  23,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_magic",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  80,
+                                                     "shape_mask_delta":  30,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_magic",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  81,
+                                                     "shape_mask_delta":  102,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_magic",
+                                                     "transition":  "4-5",
+                                                     "raw_pixel_delta":  71,
+                                                     "shape_mask_delta":  31,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_magic",
+                                                     "transition":  "5-6",
+                                                     "raw_pixel_delta":  67,
+                                                     "shape_mask_delta":  9,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_magic",
+                                                     "transition":  "6-7",
+                                                     "raw_pixel_delta":  67,
+                                                     "shape_mask_delta":  10,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_magic",
+                                                     "transition":  "7-8",
+                                                     "raw_pixel_delta":  61,
+                                                     "shape_mask_delta":  33,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_magic",
+                                                     "transition":  "8-9",
+                                                     "raw_pixel_delta":  158,
+                                                     "shape_mask_delta":  26,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_magic",
+                                                     "transition":  "9-10",
+                                                     "raw_pixel_delta":  130,
+                                                     "shape_mask_delta":  89,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_core",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  189,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_core",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  99,
+                                                     "shape_mask_delta":  177,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_core",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  52,
+                                                     "shape_mask_delta":  163,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_core",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  66,
+                                                     "shape_mask_delta":  175,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_core",
+                                                     "transition":  "4-5",
+                                                     "raw_pixel_delta":  89,
+                                                     "shape_mask_delta":  168,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_core",
+                                                     "transition":  "5-6",
+                                                     "raw_pixel_delta":  81,
+                                                     "shape_mask_delta":  50,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_core",
+                                                     "transition":  "6-7",
+                                                     "raw_pixel_delta":  164,
+                                                     "shape_mask_delta":  159,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_to_order",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  74,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_to_order",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  170,
+                                                     "shape_mask_delta":  61,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_to_order",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  219,
+                                                     "shape_mask_delta":  224,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_to_order",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  141,
+                                                     "shape_mask_delta":  185,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_claw_and_teeth",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  195,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_claw_and_teeth",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  84,
+                                                     "shape_mask_delta":  28,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_claw_and_teeth",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  115,
+                                                     "shape_mask_delta":  128,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_claw_and_teeth",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  61,
+                                                     "shape_mask_delta":  181,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_wings",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  88,
+                                                     "minimum_shape_delta":  20,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_spin",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  162,
+                                                     "minimum_shape_delta":  20,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_avatar",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  42,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_avatar",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  137,
+                                                     "shape_mask_delta":  79,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_avatar",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  59,
+                                                     "shape_mask_delta":  22,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_avatar",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  179,
+                                                     "shape_mask_delta":  224,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_timeline",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  78,
+                                                     "minimum_shape_delta":  20,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_area",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  48,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_area",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  152,
+                                                     "shape_mask_delta":  47,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_area",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  168,
+                                                     "shape_mask_delta":  192,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_area",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  111,
+                                                     "shape_mask_delta":  182,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_storm",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  125,
+                                                     "minimum_shape_delta":  20,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_rift_leap",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  53,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_rift_leap",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  86,
+                                                     "shape_mask_delta":  27,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_rift_leap",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  127,
+                                                     "shape_mask_delta":  68,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_rift_leap",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  64,
+                                                     "shape_mask_delta":  22,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_condensation",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  31,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_condensation",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  102,
+                                                     "shape_mask_delta":  198,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_condensation",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  110,
+                                                     "shape_mask_delta":  126,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_condensation",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  55,
+                                                     "shape_mask_delta":  169,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_revival",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  122,
+                                                     "minimum_shape_delta":  20,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_power",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  254,
+                                                     "minimum_shape_delta":  20,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_tenacity",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  98,
+                                                     "minimum_shape_delta":  20,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "magic_resistance",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  137,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "magic_resistance",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  174,
+                                                     "shape_mask_delta":  149,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "magic_resistance",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  80,
+                                                     "shape_mask_delta":  68,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "magic_resistance",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  57,
+                                                     "shape_mask_delta":  41,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "low_entropy_resistance",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  119,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "low_entropy_resistance",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  115,
+                                                     "shape_mask_delta":  95,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "low_entropy_resistance",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  153,
+                                                     "shape_mask_delta":  74,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "low_entropy_resistance",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  93,
+                                                     "shape_mask_delta":  196,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_chaos_breath",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  130,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_chaos_breath",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  99,
+                                                     "shape_mask_delta":  105,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_chaos_breath",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  132,
+                                                     "shape_mask_delta":  51,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_chaos_breath",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  44,
+                                                     "shape_mask_delta":  21,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 }
+                                             ]
+                   },
+                   {
+                       "style":  "style_b_crystal",
+                       "expected_png":  128,
+                       "actual_png":  128,
+                       "unique_rgba_colors":  39,
+                       "partial_alpha_pixels":  0,
+                       "duplicate_hash_groups":  0,
+                       "food_atlas_contract":  {
+                                                   "slot_opaque_pixels":  [
+                                                                              40,
+                                                                              25,
+                                                                              6,
+                                                                              38,
+                                                                              22,
+                                                                              14,
+                                                                              38,
+                                                                              20,
+                                                                              33,
+                                                                              14,
+                                                                              23,
+                                                                              12,
+                                                                              27,
+                                                                              28
+                                                                          ],
+                                                   "outside_top_row_opaque_pixels":  0,
+                                                   "full_half_pairs":  [
+                                                                           {
+                                                                               "full_cell":  4,
+                                                                               "half_cell":  5,
+                                                                               "full_opaque_pixels":  22,
+                                                                               "half_opaque_pixels":  14,
+                                                                               "passed":  true
+                                                                           },
+                                                                           {
+                                                                               "full_cell":  6,
+                                                                               "half_cell":  7,
+                                                                               "full_opaque_pixels":  38,
+                                                                               "half_opaque_pixels":  20,
+                                                                               "passed":  true
+                                                                           },
+                                                                           {
+                                                                               "full_cell":  8,
+                                                                               "half_cell":  9,
+                                                                               "full_opaque_pixels":  33,
+                                                                               "half_opaque_pixels":  14,
+                                                                               "passed":  true
+                                                                           },
+                                                                           {
+                                                                               "full_cell":  10,
+                                                                               "half_cell":  11,
+                                                                               "full_opaque_pixels":  23,
+                                                                               "half_opaque_pixels":  12,
+                                                                               "passed":  true
+                                                                           }
+                                                                       ]
+                                               },
+                       "identity_gold_metrics":  {
+                                                     "cast_bar":  {
+                                                                      "opaque_pixels":  3304,
+                                                                      "gold_pixels":  400,
+                                                                      "gold_percent":  12.11
+                                                                  },
+                                                     "altar_banner_hover":  {
+                                                                                "opaque_pixels":  3611,
+                                                                                "gold_pixels":  377,
+                                                                                "gold_percent":  10.44
+                                                                            },
+                                                     "soul":  {
+                                                                  "opaque_pixels":  138,
+                                                                  "gold_pixels":  18,
+                                                                  "gold_percent":  13.04
+                                                              },
+                                                     "ancient_stage_hover":  {
+                                                                                 "opaque_pixels":  159,
+                                                                                 "gold_pixels":  14,
+                                                                                 "gold_percent":  8.81
+                                                                             }
+                                                 },
+                       "level_transitions":  [
+                                                 {
+                                                     "ability":  "entropy_order_missile",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  42,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_order_missile",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  57,
+                                                     "shape_mask_delta":  57,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_order_missile",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  64,
+                                                     "shape_mask_delta":  211,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_order_missile",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  82,
+                                                     "shape_mask_delta":  33,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_reverse_scale",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  287,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_reverse_scale",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  60,
+                                                     "shape_mask_delta":  29,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_reverse_scale",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  81,
+                                                     "shape_mask_delta":  19,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_reverse_scale",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  81,
+                                                     "shape_mask_delta":  35,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_exile_breath",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  37,
+                                                     "minimum_shape_delta":  20,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "natural_entropy_change",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  241,
+                                                     "minimum_shape_delta":  20,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_balance_law",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  43,
+                                                     "minimum_shape_delta":  20,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_magic",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  72,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_magic",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  51,
+                                                     "shape_mask_delta":  33,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_magic",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  70,
+                                                     "shape_mask_delta":  217,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_magic",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  40,
+                                                     "shape_mask_delta":  19,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_magic",
+                                                     "transition":  "4-5",
+                                                     "raw_pixel_delta":  41,
+                                                     "shape_mask_delta":  21,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_magic",
+                                                     "transition":  "5-6",
+                                                     "raw_pixel_delta":  53,
+                                                     "shape_mask_delta":  49,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_magic",
+                                                     "transition":  "6-7",
+                                                     "raw_pixel_delta":  53,
+                                                     "shape_mask_delta":  285,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_magic",
+                                                     "transition":  "7-8",
+                                                     "raw_pixel_delta":  88,
+                                                     "shape_mask_delta":  334,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_magic",
+                                                     "transition":  "8-9",
+                                                     "raw_pixel_delta":  101,
+                                                     "shape_mask_delta":  39,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_magic",
+                                                     "transition":  "9-10",
+                                                     "raw_pixel_delta":  150,
+                                                     "shape_mask_delta":  231,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_core",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  42,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_core",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  107,
+                                                     "shape_mask_delta":  107,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_core",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  59,
+                                                     "shape_mask_delta":  183,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_core",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  53,
+                                                     "shape_mask_delta":  50,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_core",
+                                                     "transition":  "4-5",
+                                                     "raw_pixel_delta":  81,
+                                                     "shape_mask_delta":  195,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_core",
+                                                     "transition":  "5-6",
+                                                     "raw_pixel_delta":  105,
+                                                     "shape_mask_delta":  57,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_core",
+                                                     "transition":  "6-7",
+                                                     "raw_pixel_delta":  164,
+                                                     "shape_mask_delta":  59,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_to_order",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  59,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_to_order",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  111,
+                                                     "shape_mask_delta":  105,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_to_order",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  129,
+                                                     "shape_mask_delta":  112,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_to_order",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  123,
+                                                     "shape_mask_delta":  96,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_claw_and_teeth",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  108,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_claw_and_teeth",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  62,
+                                                     "shape_mask_delta":  46,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_claw_and_teeth",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  66,
+                                                     "shape_mask_delta":  227,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_claw_and_teeth",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  81,
+                                                     "shape_mask_delta":  221,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_wings",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  145,
+                                                     "minimum_shape_delta":  20,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_spin",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  147,
+                                                     "minimum_shape_delta":  20,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_avatar",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  255,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_avatar",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  66,
+                                                     "shape_mask_delta":  35,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_avatar",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  53,
+                                                     "shape_mask_delta":  30,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_avatar",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  67,
+                                                     "shape_mask_delta":  51,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_timeline",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  242,
+                                                     "minimum_shape_delta":  20,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_area",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  73,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_area",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  94,
+                                                     "shape_mask_delta":  92,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_area",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  123,
+                                                     "shape_mask_delta":  120,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_area",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  100,
+                                                     "shape_mask_delta":  98,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_storm",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  83,
+                                                     "minimum_shape_delta":  20,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_rift_leap",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  194,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_rift_leap",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  81,
+                                                     "shape_mask_delta":  30,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_rift_leap",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  114,
+                                                     "shape_mask_delta":  183,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_rift_leap",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  89,
+                                                     "shape_mask_delta":  65,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_condensation",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  231,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_condensation",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  121,
+                                                     "shape_mask_delta":  53,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_condensation",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  171,
+                                                     "shape_mask_delta":  115,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_condensation",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  72,
+                                                     "shape_mask_delta":  46,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_revival",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  302,
+                                                     "minimum_shape_delta":  20,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_power",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  167,
+                                                     "minimum_shape_delta":  20,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_tenacity",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  84,
+                                                     "minimum_shape_delta":  20,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "magic_resistance",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  251,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "magic_resistance",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  73,
+                                                     "shape_mask_delta":  68,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "magic_resistance",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  43,
+                                                     "shape_mask_delta":  28,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "magic_resistance",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  76,
+                                                     "shape_mask_delta":  44,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "low_entropy_resistance",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  308,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "low_entropy_resistance",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  85,
+                                                     "shape_mask_delta":  316,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "low_entropy_resistance",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  54,
+                                                     "shape_mask_delta":  46,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "low_entropy_resistance",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  79,
+                                                     "shape_mask_delta":  48,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_chaos_breath",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  112,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_chaos_breath",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  93,
+                                                     "shape_mask_delta":  39,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_chaos_breath",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  58,
+                                                     "shape_mask_delta":  29,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_chaos_breath",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  71,
+                                                     "shape_mask_delta":  21,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 }
+                                             ]
+                   },
+                   {
+                       "style":  "style_c_temporal",
+                       "expected_png":  128,
+                       "actual_png":  128,
+                       "unique_rgba_colors":  42,
+                       "partial_alpha_pixels":  0,
+                       "duplicate_hash_groups":  0,
+                       "food_atlas_contract":  {
+                                                   "slot_opaque_pixels":  [
+                                                                              10,
+                                                                              6,
+                                                                              11,
+                                                                              15,
+                                                                              20,
+                                                                              19,
+                                                                              19,
+                                                                              18,
+                                                                              25,
+                                                                              20,
+                                                                              29,
+                                                                              17,
+                                                                              34,
+                                                                              34
+                                                                          ],
+                                                   "outside_top_row_opaque_pixels":  0,
+                                                   "full_half_pairs":  [
+                                                                           {
+                                                                               "full_cell":  4,
+                                                                               "half_cell":  5,
+                                                                               "full_opaque_pixels":  20,
+                                                                               "half_opaque_pixels":  19,
+                                                                               "passed":  true
+                                                                           },
+                                                                           {
+                                                                               "full_cell":  6,
+                                                                               "half_cell":  7,
+                                                                               "full_opaque_pixels":  19,
+                                                                               "half_opaque_pixels":  18,
+                                                                               "passed":  true
+                                                                           },
+                                                                           {
+                                                                               "full_cell":  8,
+                                                                               "half_cell":  9,
+                                                                               "full_opaque_pixels":  25,
+                                                                               "half_opaque_pixels":  20,
+                                                                               "passed":  true
+                                                                           },
+                                                                           {
+                                                                               "full_cell":  10,
+                                                                               "half_cell":  11,
+                                                                               "full_opaque_pixels":  29,
+                                                                               "half_opaque_pixels":  17,
+                                                                               "passed":  true
+                                                                           }
+                                                                       ]
+                                               },
+                       "identity_gold_metrics":  {
+                                                     "cast_bar":  {
+                                                                      "opaque_pixels":  2633,
+                                                                      "gold_pixels":  280,
+                                                                      "gold_percent":  10.63
+                                                                  },
+                                                     "altar_banner_hover":  {
+                                                                                "opaque_pixels":  4033,
+                                                                                "gold_pixels":  247,
+                                                                                "gold_percent":  6.12
+                                                                            },
+                                                     "soul":  {
+                                                                  "opaque_pixels":  124,
+                                                                  "gold_pixels":  12,
+                                                                  "gold_percent":  9.68
+                                                              },
+                                                     "ancient_stage_hover":  {
+                                                                                 "opaque_pixels":  153,
+                                                                                 "gold_pixels":  12,
+                                                                                 "gold_percent":  7.84
+                                                                             }
+                                                 },
+                       "level_transitions":  [
+                                                 {
+                                                     "ability":  "entropy_order_missile",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  109,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_order_missile",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  68,
+                                                     "shape_mask_delta":  46,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_order_missile",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  65,
+                                                     "shape_mask_delta":  56,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_order_missile",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  46,
+                                                     "shape_mask_delta":  150,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_reverse_scale",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  52,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_reverse_scale",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  68,
+                                                     "shape_mask_delta":  54,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_reverse_scale",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  65,
+                                                     "shape_mask_delta":  59,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_reverse_scale",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  46,
+                                                     "shape_mask_delta":  32,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_exile_breath",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  64,
+                                                     "minimum_shape_delta":  20,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "natural_entropy_change",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  64,
+                                                     "minimum_shape_delta":  20,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_balance_law",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  64,
+                                                     "minimum_shape_delta":  20,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_magic",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  40,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_magic",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  65,
+                                                     "shape_mask_delta":  47,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_magic",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  65,
+                                                     "shape_mask_delta":  54,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_magic",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  46,
+                                                     "shape_mask_delta":  32,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_magic",
+                                                     "transition":  "4-5",
+                                                     "raw_pixel_delta":  59,
+                                                     "shape_mask_delta":  30,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_magic",
+                                                     "transition":  "5-6",
+                                                     "raw_pixel_delta":  69,
+                                                     "shape_mask_delta":  63,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_magic",
+                                                     "transition":  "6-7",
+                                                     "raw_pixel_delta":  60,
+                                                     "shape_mask_delta":  29,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_magic",
+                                                     "transition":  "7-8",
+                                                     "raw_pixel_delta":  87,
+                                                     "shape_mask_delta":  198,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_magic",
+                                                     "transition":  "8-9",
+                                                     "raw_pixel_delta":  77,
+                                                     "shape_mask_delta":  172,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_magic",
+                                                     "transition":  "9-10",
+                                                     "raw_pixel_delta":  62,
+                                                     "shape_mask_delta":  34,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_core",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  40,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_core",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  68,
+                                                     "shape_mask_delta":  277,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_core",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  62,
+                                                     "shape_mask_delta":  43,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_core",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  46,
+                                                     "shape_mask_delta":  30,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_core",
+                                                     "transition":  "4-5",
+                                                     "raw_pixel_delta":  60,
+                                                     "shape_mask_delta":  33,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_core",
+                                                     "transition":  "5-6",
+                                                     "raw_pixel_delta":  69,
+                                                     "shape_mask_delta":  243,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_core",
+                                                     "transition":  "6-7",
+                                                     "raw_pixel_delta":  58,
+                                                     "shape_mask_delta":  24,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_to_order",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  52,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_to_order",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  68,
+                                                     "shape_mask_delta":  116,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_to_order",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  65,
+                                                     "shape_mask_delta":  123,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_to_order",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  46,
+                                                     "shape_mask_delta":  32,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_claw_and_teeth",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  146,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_claw_and_teeth",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  66,
+                                                     "shape_mask_delta":  44,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_claw_and_teeth",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  65,
+                                                     "shape_mask_delta":  55,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_claw_and_teeth",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  46,
+                                                     "shape_mask_delta":  30,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_wings",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  64,
+                                                     "minimum_shape_delta":  20,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_spin",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  64,
+                                                     "minimum_shape_delta":  20,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_avatar",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  52,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_avatar",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  126,
+                                                     "shape_mask_delta":  206,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_avatar",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  66,
+                                                     "shape_mask_delta":  61,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_avatar",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  195,
+                                                     "shape_mask_delta":  123,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_timeline",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  64,
+                                                     "minimum_shape_delta":  20,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_area",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  47,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_area",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  67,
+                                                     "shape_mask_delta":  53,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_area",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  57,
+                                                     "shape_mask_delta":  28,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_area",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  46,
+                                                     "shape_mask_delta":  32,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_storm",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  64,
+                                                     "minimum_shape_delta":  20,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_rift_leap",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  52,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_rift_leap",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  68,
+                                                     "shape_mask_delta":  55,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_rift_leap",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  64,
+                                                     "shape_mask_delta":  40,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_rift_leap",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  44,
+                                                     "shape_mask_delta":  22,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_condensation",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  119,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_condensation",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  68,
+                                                     "shape_mask_delta":  44,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_condensation",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  60,
+                                                     "shape_mask_delta":  40,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_condensation",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  46,
+                                                     "shape_mask_delta":  35,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_revival",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  64,
+                                                     "minimum_shape_delta":  20,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_power",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  39,
+                                                     "minimum_shape_delta":  20,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_tenacity",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  64,
+                                                     "minimum_shape_delta":  20,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "magic_resistance",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  97,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "magic_resistance",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  145,
+                                                     "shape_mask_delta":  100,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "magic_resistance",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  186,
+                                                     "shape_mask_delta":  313,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "magic_resistance",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  81,
+                                                     "shape_mask_delta":  327,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "low_entropy_resistance",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  52,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "low_entropy_resistance",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  175,
+                                                     "shape_mask_delta":  166,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "low_entropy_resistance",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  77,
+                                                     "shape_mask_delta":  59,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "low_entropy_resistance",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  129,
+                                                     "shape_mask_delta":  258,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_chaos_breath",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  38,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_chaos_breath",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  66,
+                                                     "shape_mask_delta":  57,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_chaos_breath",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  62,
+                                                     "shape_mask_delta":  12,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_chaos_breath",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  45,
+                                                     "shape_mask_delta":  32,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 }
+                                             ]
+                   },
+                   {
+                       "style":  "style_d_heraldic",
+                       "expected_png":  128,
+                       "actual_png":  128,
+                       "unique_rgba_colors":  40,
+                       "partial_alpha_pixels":  0,
+                       "duplicate_hash_groups":  0,
+                       "food_atlas_contract":  {
+                                                   "slot_opaque_pixels":  [
+                                                                              25,
+                                                                              22,
+                                                                              22,
+                                                                              47,
+                                                                              43,
+                                                                              26,
+                                                                              31,
+                                                                              17,
+                                                                              29,
+                                                                              25,
+                                                                              33,
+                                                                              20,
+                                                                              35,
+                                                                              33
+                                                                          ],
+                                                   "outside_top_row_opaque_pixels":  0,
+                                                   "full_half_pairs":  [
+                                                                           {
+                                                                               "full_cell":  4,
+                                                                               "half_cell":  5,
+                                                                               "full_opaque_pixels":  43,
+                                                                               "half_opaque_pixels":  26,
+                                                                               "passed":  true
+                                                                           },
+                                                                           {
+                                                                               "full_cell":  6,
+                                                                               "half_cell":  7,
+                                                                               "full_opaque_pixels":  31,
+                                                                               "half_opaque_pixels":  17,
+                                                                               "passed":  true
+                                                                           },
+                                                                           {
+                                                                               "full_cell":  8,
+                                                                               "half_cell":  9,
+                                                                               "full_opaque_pixels":  29,
+                                                                               "half_opaque_pixels":  25,
+                                                                               "passed":  true
+                                                                           },
+                                                                           {
+                                                                               "full_cell":  10,
+                                                                               "half_cell":  11,
+                                                                               "full_opaque_pixels":  33,
+                                                                               "half_opaque_pixels":  20,
+                                                                               "passed":  true
+                                                                           }
+                                                                       ]
+                                               },
+                       "identity_gold_metrics":  {
+                                                     "cast_bar":  {
+                                                                      "opaque_pixels":  3051,
+                                                                      "gold_pixels":  339,
+                                                                      "gold_percent":  11.11
+                                                                  },
+                                                     "altar_banner_hover":  {
+                                                                                "opaque_pixels":  3358,
+                                                                                "gold_pixels":  334,
+                                                                                "gold_percent":  9.95
+                                                                            },
+                                                     "soul":  {
+                                                                  "opaque_pixels":  136,
+                                                                  "gold_pixels":  10,
+                                                                  "gold_percent":  7.35
+                                                              },
+                                                     "ancient_stage_hover":  {
+                                                                                 "opaque_pixels":  177,
+                                                                                 "gold_pixels":  14,
+                                                                                 "gold_percent":  7.91
+                                                                             }
+                                                 },
+                       "level_transitions":  [
+                                                 {
+                                                     "ability":  "entropy_order_missile",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  238,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_order_missile",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  87,
+                                                     "shape_mask_delta":  172,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_order_missile",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  79,
+                                                     "shape_mask_delta":  57,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_order_missile",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  101,
+                                                     "shape_mask_delta":  54,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_reverse_scale",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  265,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_reverse_scale",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  89,
+                                                     "shape_mask_delta":  20,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_reverse_scale",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  88,
+                                                     "shape_mask_delta":  275,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_reverse_scale",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  92,
+                                                     "shape_mask_delta":  265,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_exile_breath",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  253,
+                                                     "minimum_shape_delta":  20,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "natural_entropy_change",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  216,
+                                                     "minimum_shape_delta":  20,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_balance_law",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  287,
+                                                     "minimum_shape_delta":  20,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_magic",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  146,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_magic",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  48,
+                                                     "shape_mask_delta":  40,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_magic",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  95,
+                                                     "shape_mask_delta":  59,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_magic",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  82,
+                                                     "shape_mask_delta":  263,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_magic",
+                                                     "transition":  "4-5",
+                                                     "raw_pixel_delta":  66,
+                                                     "shape_mask_delta":  249,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_magic",
+                                                     "transition":  "5-6",
+                                                     "raw_pixel_delta":  52,
+                                                     "shape_mask_delta":  265,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_magic",
+                                                     "transition":  "6-7",
+                                                     "raw_pixel_delta":  67,
+                                                     "shape_mask_delta":  37,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_magic",
+                                                     "transition":  "7-8",
+                                                     "raw_pixel_delta":  65,
+                                                     "shape_mask_delta":  274,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_magic",
+                                                     "transition":  "8-9",
+                                                     "raw_pixel_delta":  47,
+                                                     "shape_mask_delta":  20,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_magic",
+                                                     "transition":  "9-10",
+                                                     "raw_pixel_delta":  106,
+                                                     "shape_mask_delta":  247,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_core",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  180,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_core",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  98,
+                                                     "shape_mask_delta":  239,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_core",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  72,
+                                                     "shape_mask_delta":  51,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_core",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  94,
+                                                     "shape_mask_delta":  244,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_core",
+                                                     "transition":  "4-5",
+                                                     "raw_pixel_delta":  106,
+                                                     "shape_mask_delta":  205,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_core",
+                                                     "transition":  "5-6",
+                                                     "raw_pixel_delta":  69,
+                                                     "shape_mask_delta":  20,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_core",
+                                                     "transition":  "6-7",
+                                                     "raw_pixel_delta":  133,
+                                                     "shape_mask_delta":  200,
+                                                     "minimum_shape_delta":  8,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_to_order",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  291,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_to_order",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  81,
+                                                     "shape_mask_delta":  28,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_to_order",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  80,
+                                                     "shape_mask_delta":  56,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_to_order",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  93,
+                                                     "shape_mask_delta":  59,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_claw_and_teeth",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  268,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_claw_and_teeth",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  82,
+                                                     "shape_mask_delta":  141,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_claw_and_teeth",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  80,
+                                                     "shape_mask_delta":  38,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_claw_and_teeth",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  98,
+                                                     "shape_mask_delta":  55,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_wings",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  305,
+                                                     "minimum_shape_delta":  20,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_spin",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  267,
+                                                     "minimum_shape_delta":  20,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_avatar",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  190,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_avatar",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  82,
+                                                     "shape_mask_delta":  46,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_avatar",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  93,
+                                                     "shape_mask_delta":  58,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_avatar",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  125,
+                                                     "shape_mask_delta":  82,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_timeline",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  297,
+                                                     "minimum_shape_delta":  20,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_area",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  356,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_area",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  89,
+                                                     "shape_mask_delta":  32,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_area",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  86,
+                                                     "shape_mask_delta":  68,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_area",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  85,
+                                                     "shape_mask_delta":  249,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_storm",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  207,
+                                                     "minimum_shape_delta":  20,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_rift_leap",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  207,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_rift_leap",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  81,
+                                                     "shape_mask_delta":  213,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_rift_leap",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  77,
+                                                     "shape_mask_delta":  28,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_rift_leap",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  84,
+                                                     "shape_mask_delta":  27,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_condensation",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  313,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_condensation",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  87,
+                                                     "shape_mask_delta":  87,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_condensation",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  74,
+                                                     "shape_mask_delta":  171,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_condensation",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  101,
+                                                     "shape_mask_delta":  86,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_revival",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  156,
+                                                     "minimum_shape_delta":  20,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_power",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  267,
+                                                     "minimum_shape_delta":  20,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_ice_tenacity",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  317,
+                                                     "minimum_shape_delta":  20,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "magic_resistance",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  73,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "magic_resistance",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  75,
+                                                     "shape_mask_delta":  74,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "magic_resistance",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  62,
+                                                     "shape_mask_delta":  44,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "magic_resistance",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  168,
+                                                     "shape_mask_delta":  212,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "low_entropy_resistance",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  90,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "low_entropy_resistance",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  126,
+                                                     "shape_mask_delta":  107,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "low_entropy_resistance",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  126,
+                                                     "shape_mask_delta":  92,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "low_entropy_resistance",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  61,
+                                                     "shape_mask_delta":  222,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_chaos_breath",
+                                                     "transition":  "0-1",
+                                                     "raw_pixel_delta":  1024,
+                                                     "shape_mask_delta":  284,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_chaos_breath",
+                                                     "transition":  "1-2",
+                                                     "raw_pixel_delta":  81,
+                                                     "shape_mask_delta":  158,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_chaos_breath",
+                                                     "transition":  "2-3",
+                                                     "raw_pixel_delta":  84,
+                                                     "shape_mask_delta":  27,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 },
+                                                 {
+                                                     "ability":  "entropy_chaos_breath",
+                                                     "transition":  "3-4",
+                                                     "raw_pixel_delta":  88,
+                                                     "shape_mask_delta":  60,
+                                                     "minimum_shape_delta":  12,
+                                                     "passed":  true
+                                                 }
+                                             ]
+                   }
+               ],
+    "errors":  [
+
+               ],
+    "warnings":  [
+
+                 ],
+    "passed":  true
+}

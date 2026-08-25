@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "status": "applied_pending_in_game_validation",
+  "baseline_commit": "a87bcaea5e4842d52f15ada5cd0ef5f21f9a9d71",
+  "target": {
+    "minecraft": "1.21.1",
+    "neoforge": "21.1.218",
+    "renderer": "project-owned ModelPart and Display.ItemDisplay pipelines"
+  },
+  "models": [
+    {
+      "id": "entropy_order_missile",
+      "kind": "entity_model",
+      "texture": "textures/entity/entropy_order_missile/entropy_order_missile.png"
+    },
+    {
+      "id": "entropy_icicle",
+      "kind": "entity_and_item_model",
+      "texture": "textures/entity/entropy_icicle/entropy_icicle.png"
+    },
+    {
+      "id": "entropy_chaos_icicle",
+      "kind": "shared_entity_geometry_with_distinct_texture_and_item_model",
+      "texture": "textures/entity/entropy_icicle/entropy_chaos_icicle.png"
+    },
+    {
+      "id": "entropy_ice_scale",
+      "kind": "item_display_model",
+      "texture": "textures/item/entropy_ice_scale.png"
+    }
+  ],
+  "dependency_changes": false,
+  "gameplay_changes": false,
+  "build_or_game_run": false
+}
+

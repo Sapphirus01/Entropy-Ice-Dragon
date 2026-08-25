@@ -13,6 +13,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -29,6 +30,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomModelData;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
@@ -163,16 +165,12 @@ public class EntropyOrderMissileEntity extends AbstractArrow {
     double flightTime = Math.max(1.0, distance / this.speed);
     int displayCount = this.abilityAmplifier + 1;
     double angleStep = Math.PI * 2.0 / displayCount;
+    ItemStack fragmentStack = EIDItems.ENTROPY_ICICLE.get().getDefaultInstance();
+    fragmentStack.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(2));
     for (int i = 0; i < displayCount; i++) {
       OrbitingEntropyOrderMissileItemDisplayManager.getInstance()
           .createOrbitingItem(
-              owner,
-              this,
-              serverLevel,
-              EIDItems.ENTROPY_ICICLE.get().getDefaultInstance(),
-              0.3,
-              angleStep * i,
-              flightTime);
+              owner, this, serverLevel, fragmentStack.copy(), 0.3, angleStep * i, flightTime);
     }
 
     Vec3 direction = owner.getLookAngle();

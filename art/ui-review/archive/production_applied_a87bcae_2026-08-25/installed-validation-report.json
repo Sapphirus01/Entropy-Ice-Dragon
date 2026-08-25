@@ -1,0 +1,11 @@
+{
+    "generated_on":  "2026-08-25T20:50:27+08:00",
+    "passed":  true,
+    "ability_families":  23,
+    "expected_ability_png":  94,
+    "checked_png":  116,
+    "errors":  [
+
+               ],
+    "excluded_dragon_assets_unchanged":  true
+}

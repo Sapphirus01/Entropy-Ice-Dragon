@@ -1,0 +1,33 @@
+{
+  "schema_version": 2,
+  "status": "applied_pending_in_game_validation",
+  "baseline_commit": "a87bcaea5e4842d52f15ada5cd0ef5f21f9a9d71",
+  "revision": "r2",
+  "target": {
+    "minecraft": "1.21.1",
+    "neoforge": "21.1.218",
+    "dragon_survival": "2.0.51",
+    "renderer": "project-owned ModelPart and Display.ItemDisplay pipelines"
+  },
+  "changes": {
+    "projectile_tip_axis": "+Z",
+    "projectile_pitch": "negative atan2 vertical correction",
+    "growing_direction": "server-resolved crosshair hit synchronized as VECTOR3",
+    "normal_entity_scale": [1.2, 1.2, 1.05],
+    "chaos_entity_scale": [1.05, 1.05, 1.3],
+    "orbit_scale_ratio": 0.6,
+    "orbit_orientation": "positive-speed tangent with +Y item-tip correction",
+    "normal_item_bounds": {"width": 9.0, "height": 13.0},
+    "chaos_item_bounds": {"width": 7.5, "height": 15.75},
+    "scale_palette": "muted monochrome blue-cyan"
+  },
+  "unchanged_gameplay": [
+    "damage",
+    "projectile_speed",
+    "growth_duration",
+    "orbit_radius",
+    "entity_collision_dimensions"
+  ],
+  "dependency_changes": false,
+  "build_or_game_run": false
+}

@@ -137,7 +137,15 @@ public class OrbitingEntropyIcicleItemDisplayEntity extends Display.ItemDisplay 
 
     this.setPos(newPos.x, newPos.y, newPos.z);
 
-    this.lookAt(EntityAnchorArgument.Anchor.EYES, center);
+    Vec3 tangent = axis.cross(direction);
+    if (speed < 0.0F) {
+      tangent = tangent.scale(-1.0);
+    }
+    if (tangent.lengthSqr() > 1.0E-12) {
+      // newPos is the display origin. Using EYES here injects the display entity's eye-height
+      // into an otherwise origin-relative target and can turn the icicle broadside on steep orbits.
+      this.lookAt(EntityAnchorArgument.Anchor.FEET, newPos.add(tangent.normalize()));
+    }
   }
 
   private void spawnTrailParticles() {

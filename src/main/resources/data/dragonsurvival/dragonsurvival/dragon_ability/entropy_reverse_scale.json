@@ -44,7 +44,23 @@
         "texture_entries": [
             {
                 "from_level": 0,
-                "texture_resource": "entropy_ice_dragon:abilities/entropy_ice_fallback"
+                "texture_resource": "entropy_ice_dragon:abilities/entropy_reverse_scale_0"
+            },
+            {
+                "from_level": 1,
+                "texture_resource": "entropy_ice_dragon:abilities/entropy_reverse_scale_1"
+            },
+            {
+                "from_level": 2,
+                "texture_resource": "entropy_ice_dragon:abilities/entropy_reverse_scale_2"
+            },
+            {
+                "from_level": 3,
+                "texture_resource": "entropy_ice_dragon:abilities/entropy_reverse_scale_3"
+            },
+            {
+                "from_level": 4,
+                "texture_resource": "entropy_ice_dragon:abilities/entropy_reverse_scale_4"
             }
         ]
     },

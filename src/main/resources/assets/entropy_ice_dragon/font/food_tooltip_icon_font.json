@@ -1,0 +1,21 @@
+{
+  "providers": [
+    {
+      "type": "space",
+      "advances": {
+        " ": 4,
+        "\u200c": 0
+      }
+    },
+    {
+      "type": "bitmap",
+      "file": "entropy_ice_dragon:icons/food_tooltip_icons.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\uEA01\uEA02\uEA03",
+        "\uEA04\uEA05\uEA06"
+      ]
+    }
+  ]
+}

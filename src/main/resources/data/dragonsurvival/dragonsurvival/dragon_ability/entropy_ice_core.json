@@ -93,7 +93,35 @@
         "texture_entries": [
             {
                 "from_level": 0,
-                "texture_resource": "entropy_ice_dragon:abilities/entropy_ice_fallback"
+                "texture_resource": "entropy_ice_dragon:abilities/entropy_ice_core_0"
+            },
+            {
+                "from_level": 1,
+                "texture_resource": "entropy_ice_dragon:abilities/entropy_ice_core_1"
+            },
+            {
+                "from_level": 2,
+                "texture_resource": "entropy_ice_dragon:abilities/entropy_ice_core_2"
+            },
+            {
+                "from_level": 3,
+                "texture_resource": "entropy_ice_dragon:abilities/entropy_ice_core_3"
+            },
+            {
+                "from_level": 4,
+                "texture_resource": "entropy_ice_dragon:abilities/entropy_ice_core_4"
+            },
+            {
+                "from_level": 5,
+                "texture_resource": "entropy_ice_dragon:abilities/entropy_ice_core_5"
+            },
+            {
+                "from_level": 6,
+                "texture_resource": "entropy_ice_dragon:abilities/entropy_ice_core_6"
+            },
+            {
+                "from_level": 7,
+                "texture_resource": "entropy_ice_dragon:abilities/entropy_ice_core_7"
             }
         ]
     },

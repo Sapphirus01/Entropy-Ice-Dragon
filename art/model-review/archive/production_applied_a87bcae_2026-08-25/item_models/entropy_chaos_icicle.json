@@ -1,0 +1,7 @@
+{
+  "parent": "entropy_ice_dragon:item/entropy_icicle",
+  "textures": {
+    "0": "entropy_ice_dragon:item/entropy_chaos_icicle",
+    "particle": "entropy_ice_dragon:item/entropy_chaos_icicle"
+  }
+}

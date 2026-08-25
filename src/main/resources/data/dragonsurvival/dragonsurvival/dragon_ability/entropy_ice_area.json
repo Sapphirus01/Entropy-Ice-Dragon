@@ -41,14 +41,30 @@
     "cooldown": 600,
     "initial_mana_cost": 6
   },
-  "icon": {
-    "texture_entries": [
-      {
-        "from_level": 0,
-        "texture_resource": "entropy_ice_dragon:abilities/entropy_ice_fallback"
-      }
-    ]
-  },
+    "icon": {
+        "texture_entries": [
+            {
+                "from_level": 0,
+                "texture_resource": "entropy_ice_dragon:abilities/entropy_ice_area_0"
+            },
+            {
+                "from_level": 1,
+                "texture_resource": "entropy_ice_dragon:abilities/entropy_ice_area_1"
+            },
+            {
+                "from_level": 2,
+                "texture_resource": "entropy_ice_dragon:abilities/entropy_ice_area_2"
+            },
+            {
+                "from_level": 3,
+                "texture_resource": "entropy_ice_dragon:abilities/entropy_ice_area_3"
+            },
+            {
+                "from_level": 4,
+                "texture_resource": "entropy_ice_dragon:abilities/entropy_ice_area_4"
+            }
+        ]
+    },
   "upgrade": {
     "upgrade_type": "dragonsurvival:dragon_growth",
     "growth_requirement": {
