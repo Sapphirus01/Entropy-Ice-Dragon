@@ -25,9 +25,6 @@ public final class EntityControlLifecycleEvent {
 
   @SubscribeEvent
   public static void onEntityTick(EntityTickEvent.Post event) {
-    if (event.getEntity() instanceof LivingEntity livingEntity) {
-      ExileService.reconcileDimensions(livingEntity);
-    }
     reconcile(event.getEntity());
   }
 

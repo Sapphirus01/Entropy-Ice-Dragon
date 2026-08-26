@@ -4,16 +4,13 @@ import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.service.ExileService;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.EntityHitResult;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.util.TriState;
 import net.neoforged.neoforge.event.PlayLevelSoundEvent;
-import net.neoforged.neoforge.event.entity.EntityEvent;
 import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
 import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
@@ -51,15 +48,6 @@ public final class ExileEvent {
             && isExiled(hitResult.getEntity());
     if (isExiled(event.getProjectile().getOwner()) || hitExiledEntity) {
       event.setCanceled(true);
-    }
-  }
-
-  @SubscribeEvent(priority = EventPriority.HIGHEST)
-  public static void onEntitySize(EntityEvent.Size event) {
-    Entity entity = event.getEntity();
-    if (entity.isAddedToLevel() && !(entity instanceof Player) && isExiled(entity)) {
-      EntityDimensions current = event.getNewSize();
-      event.setNewSize(EntityDimensions.fixed(0.0F, 0.0F).withEyeHeight(current.eyeHeight()));
     }
   }
 

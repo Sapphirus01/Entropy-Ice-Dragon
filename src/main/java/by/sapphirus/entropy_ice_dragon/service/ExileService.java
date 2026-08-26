@@ -17,7 +17,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.NeutralMob;
@@ -44,7 +43,6 @@ public final class ExileService {
   }
 
   public static void onEffectStarted(LivingEntity target) {
-    reconcileDimensions(target);
     if (target.level().isClientSide) {
       return;
     }
@@ -59,7 +57,6 @@ public final class ExileService {
 
   /** Called every effect tick and by local lifecycle reconciliation. */
   public static void ensureManaged(LivingEntity target) {
-    reconcileDimensions(target);
     if (target.level().isClientSide || !isExiled(target)) {
       return;
     }
@@ -101,7 +98,6 @@ public final class ExileService {
       return;
     }
 
-    reconcileDimensions(target);
     boolean hasEffect = isExiled(target);
     boolean hasController =
         EntityControlStateService.hasController(target, EntityControlStateService.Controller.EXILE);
@@ -115,7 +111,6 @@ public final class ExileService {
 
   /** Reconciles a freshly available entity and republishes its current effect to nearby clients. */
   public static void reconcileAndSync(LivingEntity target) {
-    reconcileDimensions(target);
     if (!target.level().isClientSide && !target.isRemoved() && isExiled(target)) {
       ensureManaged(target);
       syncEffectToTracking(target);
@@ -126,29 +121,6 @@ public final class ExileService {
 
   public static void onEntityDestroyed(LivingEntity target) {
     EntityControlStateService.forget(target);
-  }
-
-  /** Keeps the effect-derived zero mob collision box synchronized on both logical sides. */
-  public static void reconcileDimensions(LivingEntity target) {
-    if (!target.isAddedToLevel() || target.isRemoved()) {
-      return;
-    }
-    boolean shouldHaveZeroDimensions = isExiled(target) && !(target instanceof Player);
-    boolean hasZeroDimensions = target.getBbWidth() == 0.0F && target.getBbHeight() == 0.0F;
-    boolean restoring = !shouldHaveZeroDimensions && hasZeroDimensions;
-    if (shouldHaveZeroDimensions == hasZeroDimensions) {
-      return;
-    }
-
-    EntityDimensions previousDimensions =
-        EntityDimensions.fixed(target.getBbWidth(), target.getBbHeight())
-            .withEyeHeight(target.getEyeHeight());
-    target.refreshDimensions();
-    if (restoring && !target.level().isClientSide && target instanceof Player) {
-      // Mob refresh already performs this clearance search. Player normally skips it, but an
-      // exiled player may have moved into a block while its collision box was absent.
-      target.fudgePositionAfterSizeChange(previousDimensions);
-    }
   }
 
   public static boolean shouldCancelDamage(LivingEntity victim, DamageSource source) {
@@ -308,8 +280,8 @@ public final class ExileService {
       return;
     }
 
-    // Exiled mobs use a zero-height collision box; players retain normal block collision so they
-    // can walk and jump, while their entity collision is disabled by the collision Mixin.
+    // Entity collision is disabled by the collision Mixin without mutating the target's culling
+    // bounds, so use the registered type dimensions for mob visuals.
     double sourceHeight =
         target instanceof Player
             ? target.getEyeHeight()

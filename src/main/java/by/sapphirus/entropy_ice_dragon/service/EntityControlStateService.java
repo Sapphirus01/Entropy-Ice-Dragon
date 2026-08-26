@@ -81,7 +81,7 @@ public final class EntityControlStateService {
 
     boolean controlledNoAiBefore = requiresNoAi(controllers, target);
     boolean controlledNoGravityBefore = requiresNoGravity(controllers, target);
-    boolean controlledInvisibleBefore = requiresInvisible(controllers);
+    boolean controlledInvisibleBefore = hasExileController(controllers);
     boolean controlledSilentBefore = requiresSilent(controllers);
 
     controllers.remove(controllerKey(controller));
@@ -95,7 +95,7 @@ public final class EntityControlStateService {
         && target instanceof Mob mob) {
       mob.setNoGravity(state.getBoolean(ORIGINAL_NO_GRAVITY_TAG));
     }
-    if (controlledInvisibleBefore && !requiresInvisible(controllers)) {
+    if (controlledInvisibleBefore && !hasExileController(controllers)) {
       target.setInvisible(state.getBoolean(ORIGINAL_INVISIBLE_TAG));
     }
     if (controlledSilentBefore && !requiresSilent(controllers)) {
@@ -130,8 +130,11 @@ public final class EntityControlStateService {
         mob.setDeltaMovement(0.0, 0.0, 0.0);
       }
     }
-    if (requiresInvisible(controllers)) {
-      target.setInvisible(true);
+    if (hasExileController(controllers)) {
+      // Exile's client render events suppress the original body. Keeping the synchronized
+      // invisibility flag at its pre-exile value avoids racing that flag against projection
+      // removal, and lets Dragon Survival render the replacement projections for dragon players.
+      target.setInvisible(state.getBoolean(ORIGINAL_INVISIBLE_TAG));
     }
     if (requiresSilent(controllers)) {
       target.setSilent(true);
@@ -227,7 +230,7 @@ public final class EntityControlStateService {
             || hasController(controllers, Controller.EXILE));
   }
 
-  private static boolean requiresInvisible(CompoundTag controllers) {
+  private static boolean hasExileController(CompoundTag controllers) {
     return hasController(controllers, Controller.EXILE);
   }
 
