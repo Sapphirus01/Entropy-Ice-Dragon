@@ -4,6 +4,7 @@ import by.sapphirus.entropy_ice_dragon.entity.EIDEntities;
 import by.sapphirus.entropy_ice_dragon.item.EIDItems;
 import by.sapphirus.entropy_ice_dragon.service.EntropyReverseScaleService;
 import by.sapphirus.entropy_ice_dragon.service.ExileService;
+import by.sapphirus.entropy_ice_dragon.utils.DragonVisualScale;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -110,7 +111,7 @@ public final class OrbitingEntropyIceScaleItemDisplayManager {
     display.setOrbit(
         new Vec3(0.0, 1.0, 0.0),
         startOffset(index, count),
-        RADIUS * Math.sqrt(player.getScale()),
+        RADIUS * DragonVisualScale.reverseScaleOrbitRadiusMultiplier(player),
         SPEED,
         angleStep * 0.7 * (index + 1));
   }
@@ -121,9 +122,10 @@ public final class OrbitingEntropyIceScaleItemDisplayManager {
   }
 
   public static Vec3 orbitCenter(Player player) {
-    return player
-        .position()
-        .add(0.0, player.getEyeHeight() * 0.75 + player.getBbHeight() * HEIGHT_RAISE_FRACTION, 0.0);
+    double verticalOffset =
+        (player.getEyeHeight() * 0.75 + player.getBbHeight() * HEIGHT_RAISE_FRACTION)
+            * DragonVisualScale.reverseScaleCenterHeightMultiplier(player);
+    return player.position().add(0.0, verticalOffset, 0.0);
   }
 
   private static List<OrbitingEntropyIceScaleItemDisplayEntity> findDisplays(

@@ -5,6 +5,7 @@ import by.sapphirus.entropy_ice_dragon.damagetype.EIDDamageTypes;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
 import by.sapphirus.entropy_ice_dragon.item.EIDItems;
 import by.sapphirus.entropy_ice_dragon.sound.EIDSoundscapes;
+import by.sapphirus.entropy_ice_dragon.utils.DragonVisualScale;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ItemParticleOption;
@@ -69,7 +70,7 @@ public class EntropyIceTenacityEvent {
             player.getX(),
             y,
             player.getZ(),
-            dustCount,
+            DragonVisualScale.particleCount(player, dustCount),
             player.getBbWidth() * 0.72,
             player.getBbHeight() * 0.42,
             player.getBbWidth() * 0.72,
@@ -85,7 +86,7 @@ public class EntropyIceTenacityEvent {
             player.getX(),
             y,
             player.getZ(),
-            10 + tier * 6,
+            DragonVisualScale.particleCount(player, 10 + tier * 6),
             player.getBbWidth() * 0.68,
             player.getBbHeight() * 0.4,
             player.getBbWidth() * 0.68,
@@ -100,7 +101,7 @@ public class EntropyIceTenacityEvent {
               player.getX(),
               y,
               player.getZ(),
-              14,
+              DragonVisualScale.particleCount(player, 14),
               player.getBbWidth() * 0.62,
               player.getBbHeight() * 0.36,
               player.getBbWidth() * 0.62,

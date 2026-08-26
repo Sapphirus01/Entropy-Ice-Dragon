@@ -10,6 +10,7 @@ import by.sapphirus.entropy_ice_dragon.damagetype.EIDDamageTypes;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
 import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingMirrorImageItemDisplayManager;
 import by.sapphirus.entropy_ice_dragon.sound.EIDSoundscapes;
+import by.sapphirus.entropy_ice_dragon.utils.DragonVisualScale;
 import by.sapphirus.entropy_ice_dragon.utils.PlayerUtil;
 import java.util.ArrayList;
 import java.util.List;
@@ -47,6 +48,8 @@ public final class EntropyIceTimelineService {
   private static final double PROJECTION_VISUAL_VERTICAL_OFFSET = -0.6;
   private static final double MINIMUM_OWNER_SEPARATION = 2.25;
   private static final double MAXIMUM_PROJECTION_SPACING_SCALE = 2.25;
+  private static final double REFERENCE_PROJECTION_SPACING_SCALE =
+      Math.sqrt(DragonVisualScale.SCALE_AT_GROWTH_120);
   private static final DustParticleOptions LOW_DUST =
       new DustParticleOptions(new Vector3f(0.38F, 0.78F, 1.0F), 0.9F);
   private static final DustParticleOptions HIGH_DUST =
@@ -743,8 +746,10 @@ public final class EntropyIceTimelineService {
   }
 
   private static double projectionSpacingScale(ServerPlayer player) {
-    double spacingScale = Math.sqrt(Math.max(0.0, player.getScale()));
-    if (!Double.isFinite(spacingScale) || spacingScale <= 1.0) {
+    double spacingScale =
+        REFERENCE_PROJECTION_SPACING_SCALE
+            * DragonVisualScale.relativeTo(player, DragonVisualScale.SCALE_AT_GROWTH_120);
+    if (!Double.isFinite(spacingScale) || spacingScale <= 0.0) {
       return 1.0;
     }
     return Math.min(spacingScale, MAXIMUM_PROJECTION_SPACING_SCALE);
@@ -759,7 +764,9 @@ public final class EntropyIceTimelineService {
     }
     ServerLevel level = player.serverLevel();
     double horizontalSeparationSqr = position.subtract(player.position()).horizontalDistanceSqr();
-    double requiredSeparation = Math.max(MINIMUM_OWNER_SEPARATION, player.getBbWidth() * 0.9);
+    double separationScale = projectionSpacingScale(player) / REFERENCE_PROJECTION_SPACING_SCALE;
+    double requiredSeparation =
+        Math.max(MINIMUM_OWNER_SEPARATION * separationScale, player.getBbWidth() * 0.9);
     if (horizontalSeparationSqr < requiredSeparation * requiredSeparation) {
       return false;
     }
@@ -857,25 +864,26 @@ public final class EntropyIceTimelineService {
   private static void spawnCastParticles(ServerPlayer player, EntropyIceTimelineState state) {
     ServerLevel level = player.serverLevel();
     DustParticleOptions dust = state.highEntropy() ? HIGH_DUST : LOW_DUST;
+    double rangeMultiplier = DragonVisualScale.particleRangeMultiplier(player);
     level.sendParticles(
         dust,
         player.getX(),
         player.getY() + player.getBbHeight() * 0.5,
         player.getZ(),
-        Math.min(48, 8 + state.initialProjectionCount()),
-        0.8,
-        0.6,
-        0.8,
+        DragonVisualScale.particleCount(player, Math.min(48, 8 + state.initialProjectionCount())),
+        0.8 * rangeMultiplier,
+        0.6 * rangeMultiplier,
+        0.8 * rangeMultiplier,
         0.03);
     level.sendParticles(
         ParticleTypes.SNOWFLAKE,
         player.getX(),
         player.getY() + player.getBbHeight() * 0.5,
         player.getZ(),
-        Math.min(32, 6 + state.initialProjectionCount()),
-        0.7,
-        0.5,
-        0.7,
+        DragonVisualScale.particleCount(player, Math.min(32, 6 + state.initialProjectionCount())),
+        0.7 * rangeMultiplier,
+        0.5 * rangeMultiplier,
+        0.7 * rangeMultiplier,
         0.025);
   }
 

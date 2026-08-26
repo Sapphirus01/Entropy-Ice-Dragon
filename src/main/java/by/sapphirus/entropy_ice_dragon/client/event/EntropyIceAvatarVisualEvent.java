@@ -8,6 +8,7 @@ import by.dragonsurvivalteam.dragonsurvival.common.entity.DragonEntity;
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
 import by.sapphirus.entropy_ice_dragon.service.EntropyIceAvatarService;
+import by.sapphirus.entropy_ice_dragon.utils.DragonVisualScale;
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -40,6 +41,7 @@ import software.bernie.geckolib.util.Color;
 public final class EntropyIceAvatarVisualEvent {
   private static final int PARTICLE_INTERVAL_TICKS = 4;
   private static final int SHELL_PARTICLE_COUNT = 5;
+  private static final double SHELL_SWAY_FRACTION = 0.125;
   private static final int LOW_OVERLAY_COLOR = 0x243D8DFF;
   private static final int HIGH_OVERLAY_COLOR = 0x286550C8;
   private static final Set<Integer> VISIBLE_AVATARS = new HashSet<>();
@@ -95,7 +97,8 @@ public final class EntropyIceAvatarVisualEvent {
       if (VISIBLE_AVATARS.add(avatar.getId())) {
         spawnActivationBurst(level, avatar, highEntropy);
       }
-      if (avatar.tickCount % PARTICLE_INTERVAL_TICKS == 0) {
+      if (avatar.tickCount % DragonVisualScale.particleInterval(avatar, PARTICLE_INTERVAL_TICKS)
+          == 0) {
         spawnParticleShell(level, avatar, highEntropy);
       }
     }
@@ -128,8 +131,7 @@ public final class EntropyIceAvatarVisualEvent {
       RenderPlayerEvent.Pre event, Player avatar, DragonEntity dragon) {
     boolean highEntropy = EntropyIceAvatarService.isHighEntropyVisual(avatar);
     float phase = (avatar.tickCount + event.getPartialTick()) * 0.30F;
-    double bodySize = Math.max(1.0, avatar.getBbWidth());
-    double amplitude = bodySize * 0.20;
+    double amplitude = avatar.getBbWidth() * SHELL_SWAY_FRACTION;
     double x = Math.sin(phase) * amplitude;
     double z = Math.cos(phase * 0.89F) * amplitude * 0.82;
     Map<String, Vec3> bonePositions = DragonRenderer.BONE_POSITIONS.get(dragon.getId());
@@ -189,12 +191,15 @@ public final class EntropyIceAvatarVisualEvent {
   private static void spawnParticleShell(ClientLevel level, Player avatar, boolean highEntropy) {
     DustParticleOptions dust = highEntropy ? HIGH_DUST : LOW_DUST;
     ParticleOptions accent = highEntropy ? ParticleTypes.REVERSE_PORTAL : ParticleTypes.SNOWFLAKE;
-    double radius = Math.max(0.35, avatar.getBbWidth() * 0.62);
+    double radius =
+        Math.max(
+            0.35 * DragonVisualScale.particleRangeMultiplier(avatar), avatar.getBbWidth() * 0.62);
     double basePhase = avatar.tickCount * 0.11;
+    int particleCount = DragonVisualScale.particleCount(avatar, SHELL_PARTICLE_COUNT);
 
-    for (int index = 0; index < SHELL_PARTICLE_COUNT; index++) {
-      double angle = basePhase + index * Math.PI * 2.0 / SHELL_PARTICLE_COUNT;
-      double heightFraction = 0.18 + index * 0.68 / (SHELL_PARTICLE_COUNT - 1);
+    for (int index = 0; index < particleCount; index++) {
+      double angle = basePhase + index * Math.PI * 2.0 / particleCount;
+      double heightFraction = particleCount == 1 ? 0.52 : 0.18 + index * 0.68 / (particleCount - 1);
       double x = avatar.getX() + Math.cos(angle) * radius;
       double y = avatar.getY() + avatar.getBbHeight() * heightFraction;
       double z = avatar.getZ() + Math.sin(angle) * radius;
@@ -214,9 +219,12 @@ public final class EntropyIceAvatarVisualEvent {
 
   private static void spawnActivationBurst(ClientLevel level, Player avatar, boolean highEntropy) {
     DustParticleOptions dust = highEntropy ? HIGH_DUST : LOW_DUST;
-    double radius = Math.max(0.45, avatar.getBbWidth() * 0.78);
-    for (int index = 0; index < 18; index++) {
-      double angle = index * Math.PI * 2.0 / 18.0;
+    double radius =
+        Math.max(
+            0.45 * DragonVisualScale.particleRangeMultiplier(avatar), avatar.getBbWidth() * 0.78);
+    int particleCount = DragonVisualScale.particleCount(avatar, 18);
+    for (int index = 0; index < particleCount; index++) {
+      double angle = index * Math.PI * 2.0 / particleCount;
       double y = avatar.getY() + avatar.getBbHeight() * (0.18 + (index % 4) * 0.2);
       level.addParticle(
           dust,

@@ -4,6 +4,7 @@ import by.sapphirus.entropy_ice_dragon.damagetype.EIDDamageTypes;
 import by.sapphirus.entropy_ice_dragon.entity.EIDEntities;
 import by.sapphirus.entropy_ice_dragon.item.EIDItems;
 import by.sapphirus.entropy_ice_dragon.sound.EIDSoundscapes;
+import by.sapphirus.entropy_ice_dragon.utils.DragonVisualScale;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleOptions;
@@ -165,7 +166,9 @@ public class EntropyIcicleEntity extends AbstractArrow {
       if (visualDirection != null) {
         setLaunchDirection(visualDirection);
       }
-      if ((this.tickCount & 1) == 0) {
+      if ((this.tickCount & 1) == 0
+          && this.random.nextFloat()
+              < DragonVisualScale.icicleGrowthParticleDensityMultiplier(owner)) {
         spawnGrowthParticles(serverLevel);
       }
       this.entityData.set(GROWTH_REMAINING, growthRemaining - 1);

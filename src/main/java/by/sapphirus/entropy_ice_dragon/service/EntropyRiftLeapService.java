@@ -3,6 +3,7 @@ package by.sapphirus.entropy_ice_dragon.service;
 import by.sapphirus.entropy_ice_dragon.attachment.EntropyAttachmentHandler;
 import by.sapphirus.entropy_ice_dragon.attachment.EntropyAttachmentHandler.EntropyRange;
 import by.sapphirus.entropy_ice_dragon.sound.EIDSoundscapes;
+import by.sapphirus.entropy_ice_dragon.utils.DragonVisualScale;
 import by.sapphirus.entropy_ice_dragon.utils.PlayerUtil;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -93,7 +94,7 @@ public final class EntropyRiftLeapService {
     }
 
     applyRiftForces(player, origin, destination, radius);
-    spawnParticles(player.serverLevel(), origin, destination, player.getBbHeight());
+    spawnParticles(player, origin, destination);
     playRiftSounds(player.serverLevel(), origin, destination);
     return true;
   }
@@ -287,20 +288,26 @@ public final class EntropyRiftLeapService {
     }
   }
 
-  private static void spawnParticles(
-      ServerLevel level, Vec3 origin, Vec3 destination, double playerHeight) {
-    double centerOffset = Math.max(0.5, playerHeight * 0.5);
+  private static void spawnParticles(ServerPlayer player, Vec3 origin, Vec3 destination) {
+    ServerLevel level = player.serverLevel();
+    double centerOffset = Math.max(0.5, player.getBbHeight() * 0.5);
+    double rangeMultiplier = DragonVisualScale.particleRangeMultiplier(player);
     Vec3 startCenter = origin.add(0.0, centerOffset, 0.0);
     Vec3 endCenter = destination.add(0.0, centerOffset, 0.0);
-    spawnRiftShell(level, startCenter, 1.15, START_DUST, true);
-    spawnPath(level, startCenter, endCenter);
-    spawnRiftShell(level, endCenter, 1.4, END_DUST, false);
+    spawnRiftShell(player, startCenter, 1.15 * rangeMultiplier, START_DUST, true);
+    spawnPath(player, startCenter, endCenter);
+    spawnRiftShell(player, endCenter, 1.4 * rangeMultiplier, END_DUST, false);
   }
 
   private static void spawnRiftShell(
-      ServerLevel level, Vec3 center, double radius, DustParticleOptions dust, boolean collapsing) {
+      ServerPlayer player,
+      Vec3 center,
+      double radius,
+      DustParticleOptions dust,
+      boolean collapsing) {
+    ServerLevel level = player.serverLevel();
     int rings = 5;
-    int pointsPerRing = 12;
+    int pointsPerRing = DragonVisualScale.particleCount(player, 12);
     for (int ring = 0; ring < rings; ring++) {
       double latitude = -Math.PI * 0.5 + Math.PI * (ring + 0.5) / rings;
       double horizontalRadius = Math.cos(latitude) * radius;
@@ -318,7 +325,7 @@ public final class EntropyRiftLeapService {
         center.x,
         center.y,
         center.z,
-        24,
+        DragonVisualScale.particleCount(player, 24),
         radius * 0.75,
         radius * 0.75,
         radius * 0.75,
@@ -328,16 +335,21 @@ public final class EntropyRiftLeapService {
         center.x,
         center.y,
         center.z,
-        10,
+        DragonVisualScale.particleCount(player, 10),
         radius * 0.45,
         radius * 0.35,
         radius * 0.45,
         0.01);
   }
 
-  private static void spawnPath(ServerLevel level, Vec3 start, Vec3 end) {
+  private static void spawnPath(ServerPlayer player, Vec3 start, Vec3 end) {
+    ServerLevel level = player.serverLevel();
     double distance = start.distanceTo(end);
-    int segments = Math.clamp((int) Math.ceil(distance * 1.5), 4, 96);
+    int segments =
+        Math.clamp(
+            (int) Math.ceil(distance * 1.5 * DragonVisualScale.particleDensityMultiplier(player)),
+            4,
+            96);
     for (int index = 0; index <= segments; index++) {
       double progress = (double) index / segments;
       Vec3 position = start.lerp(end, progress);

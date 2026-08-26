@@ -2,6 +2,7 @@ package by.sapphirus.entropy_ice_dragon.entity.client;
 
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.entity.custom.EntropyOrderMissileEntity;
+import by.sapphirus.entropy_ice_dragon.utils.DragonVisualScale;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -17,7 +18,7 @@ import org.jetbrains.annotations.NotNull;
 
 public class EntropyOrderMissileRenderer extends EntityRenderer<EntropyOrderMissileEntity> {
   private static final int CRYSTAL_TINT = 0xE6FFFFFF;
-  private static final float MODEL_SCALE = 1.5F;
+  private static final float MODEL_SCALE = 1.7F;
   private final EntropyOrderMissileModel model;
 
   public EntropyOrderMissileRenderer(EntityRendererProvider.Context context) {
@@ -55,7 +56,11 @@ public class EntropyOrderMissileRenderer extends EntityRenderer<EntropyOrderMiss
       poseStack.mulPose(Axis.YP.rotationDegrees(entity.groundedOffset.y));
       poseStack.mulPose(Axis.XP.rotationDegrees(entity.groundedOffset.x));
     }
-    poseStack.scale(MODEL_SCALE, MODEL_SCALE, MODEL_SCALE);
+    float visualScale =
+        MODEL_SCALE
+            * DragonVisualScale.modelRelativeTo(
+                entity.getOwner(), DragonVisualScale.SCALE_AT_GROWTH_50);
+    poseStack.scale(visualScale, visualScale, visualScale);
 
     VertexConsumer vertexConsumer =
         ItemRenderer.getFoilBufferDirect(

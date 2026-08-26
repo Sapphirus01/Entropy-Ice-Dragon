@@ -11,6 +11,7 @@ import by.sapphirus.entropy_ice_dragon.entity.custom.EntropyIcicleEntity.Gamepla
 import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingEntropyIcicleItemDisplayManager;
 import by.sapphirus.entropy_ice_dragon.item.EIDItems;
 import by.sapphirus.entropy_ice_dragon.sound.EIDSoundscapes;
+import by.sapphirus.entropy_ice_dragon.utils.DragonVisualScale;
 import by.sapphirus.entropy_ice_dragon.utils.PlayerUtil;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
@@ -34,6 +35,9 @@ public final class EntropyIceStormService {
   private static final double ENTROPY_GAIN = 10.0;
   private static final int ATTACK_INTERVAL_TICKS = 20;
   private static final int DISPLAY_COUNT = 13;
+  private static final double REFERENCE_PROJECTILE_SPAWN_RADIUS = 6.0;
+  private static final double DISPLAY_RADIUS_AT_GROWTH_70 =
+      Math.sqrt(DragonVisualScale.SCALE_AT_GROWTH_70);
   private static final double INNER_RADIUS_MULTIPLIER = 4.0;
   private static final double OUTER_RADIUS_MULTIPLIER = 7.0;
   private static final float OUTER_NORMAL_DAMAGE = 10.0F;
@@ -399,7 +403,6 @@ public final class EntropyIceStormService {
     RandomSource random = level.getRandom();
     boolean chaosEnabled = player.getData(EIDAttachments.ENTROPY_ICE_STORM_CHAOS_ENABLED);
     float fanAngle = 180.0F;
-    double radius = 6.0;
     Vec3 placementDirection = player.getLookAngle();
     double baseYaw = Math.atan2(placementDirection.x, placementDirection.z);
     double minimumAngle = baseYaw - Math.toRadians(fanAngle / 2.0F);
@@ -408,7 +411,9 @@ public final class EntropyIceStormService {
 
     for (int index = 0; index < count; index++) {
       double randomAngle = minimumAngle + random.nextDouble() * (maximumAngle - minimumAngle);
-      double randomRadius = radius * random.nextDouble();
+      double randomRadius =
+          DragonVisualScale.sampleIcicleSpawnRadius(
+              player, REFERENCE_PROJECTILE_SPAWN_RADIUS, random.nextDouble());
       Vec3 spawnPosition =
           new Vec3(
               player.getX() + Math.sin(randomAngle) * randomRadius,
@@ -441,7 +446,7 @@ public final class EntropyIceStormService {
           (chaosDisplay ? EIDItems.ENTROPY_CHAOS_ICICLE : EIDItems.ENTROPY_ICICLE)
               .get()
               .getDefaultInstance(),
-          (7 + radiusOffset) * Math.sqrt(Math.max(0.0, player.getScale())),
+          (7 + radiusOffset) * DISPLAY_RADIUS_AT_GROWTH_70,
           0.2);
     }
   }

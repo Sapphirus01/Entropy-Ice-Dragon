@@ -1,6 +1,7 @@
 package by.sapphirus.entropy_ice_dragon.entity.client;
 
 import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingEntropyIcicleItemDisplayEntity;
+import by.sapphirus.entropy_ice_dragon.utils.DragonVisualScale;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -44,7 +45,6 @@ public class OrbitingEntropyIcicleItemDisplayRenderer extends DisplayRenderer.It
     if (owner == null || !owner.isAlive() || owner.isRemoved()) {
       return 1.0F;
     }
-    float scale = owner.getScale();
-    return Float.isFinite(scale) && scale > 1.0F ? scale : 1.0F;
+    return DragonVisualScale.icicleModelScale(owner);
   }
 }

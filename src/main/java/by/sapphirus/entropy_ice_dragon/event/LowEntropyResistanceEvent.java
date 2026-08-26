@@ -3,6 +3,7 @@ package by.sapphirus.entropy_ice_dragon.event;
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.attachment.EntropyAttachmentHandler;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
+import by.sapphirus.entropy_ice_dragon.utils.DragonVisualScale;
 import by.sapphirus.entropy_ice_dragon.utils.PlayerUtil;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -48,7 +49,7 @@ public class LowEntropyResistanceEvent {
                 player.getX(),
                 y,
                 player.getZ(),
-                12,
+                DragonVisualScale.particleCount(player, 12),
                 player.getBbWidth() * 0.55,
                 player.getBbHeight() * 0.35,
                 player.getBbWidth() * 0.55,
@@ -60,7 +61,7 @@ public class LowEntropyResistanceEvent {
                 player.getX(),
                 y,
                 player.getZ(),
-                7,
+                DragonVisualScale.particleCount(player, 7),
                 player.getBbWidth() * 0.45,
                 player.getBbHeight() * 0.3,
                 player.getBbWidth() * 0.45,

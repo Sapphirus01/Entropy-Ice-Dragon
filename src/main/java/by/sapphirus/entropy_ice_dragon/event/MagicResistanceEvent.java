@@ -3,6 +3,7 @@ package by.sapphirus.entropy_ice_dragon.event;
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.damagetype.EIDDamageTypes;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
+import by.sapphirus.entropy_ice_dragon.utils.DragonVisualScale;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
@@ -59,7 +60,7 @@ public class MagicResistanceEvent {
               player.getX(),
               player.getY() + player.getBbHeight() * 0.55,
               player.getZ(),
-              6,
+              DragonVisualScale.particleCount(player, 6),
               player.getBbWidth() * 0.45,
               player.getBbHeight() * 0.3,
               player.getBbWidth() * 0.45,

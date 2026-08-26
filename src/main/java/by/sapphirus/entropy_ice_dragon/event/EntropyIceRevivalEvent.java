@@ -6,6 +6,7 @@ import by.sapphirus.entropy_ice_dragon.attachment.EntropyAttachmentHandler;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
 import by.sapphirus.entropy_ice_dragon.item.EIDItems;
 import by.sapphirus.entropy_ice_dragon.service.TimeStopService;
+import by.sapphirus.entropy_ice_dragon.utils.DragonVisualScale;
 import by.sapphirus.entropy_ice_dragon.utils.PlayerUtil;
 import java.util.List;
 import net.minecraft.core.component.DataComponents;
@@ -66,19 +67,46 @@ public class EntropyIceRevivalEvent {
 
   private static void spawnRevivalBurst(ServerPlayer player) {
     double y = player.getY() + player.getBbHeight() * 0.55;
+    double rangeMultiplier = DragonVisualScale.particleRangeMultiplier(player);
     DustParticleOptions dust = new DustParticleOptions(new Vector3f(0.48F, 0.84F, 1.0F), 1.0F);
     ItemStack scale = EIDItems.ENTROPY_ICICLE.get().getDefaultInstance();
     scale.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(1));
     ItemParticleOption scaleFragments = new ItemParticleOption(ParticleTypes.ITEM, scale);
     player
         .serverLevel()
-        .sendParticles(dust, player.getX(), y, player.getZ(), 42, 0.9, 0.7, 0.9, 0.12);
+        .sendParticles(
+            dust,
+            player.getX(),
+            y,
+            player.getZ(),
+            DragonVisualScale.particleCount(player, 42),
+            0.9 * rangeMultiplier,
+            0.7 * rangeMultiplier,
+            0.9 * rangeMultiplier,
+            0.12 * rangeMultiplier);
     player
         .serverLevel()
         .sendParticles(
-            ParticleTypes.SNOWFLAKE, player.getX(), y, player.getZ(), 28, 0.85, 0.65, 0.85, 0.11);
+            ParticleTypes.SNOWFLAKE,
+            player.getX(),
+            y,
+            player.getZ(),
+            DragonVisualScale.particleCount(player, 28),
+            0.85 * rangeMultiplier,
+            0.65 * rangeMultiplier,
+            0.85 * rangeMultiplier,
+            0.11 * rangeMultiplier);
     player
         .serverLevel()
-        .sendParticles(scaleFragments, player.getX(), y, player.getZ(), 14, 0.75, 0.55, 0.75, 0.16);
+        .sendParticles(
+            scaleFragments,
+            player.getX(),
+            y,
+            player.getZ(),
+            DragonVisualScale.particleCount(player, 14),
+            0.75 * rangeMultiplier,
+            0.55 * rangeMultiplier,
+            0.75 * rangeMultiplier,
+            0.16 * rangeMultiplier);
   }
 }

@@ -8,6 +8,7 @@ import by.sapphirus.entropy_ice_dragon.entity.EIDEntities;
 import by.sapphirus.entropy_ice_dragon.item.EIDItems;
 import by.sapphirus.entropy_ice_dragon.service.TimeStopService;
 import by.sapphirus.entropy_ice_dragon.sound.EIDSoundscapes;
+import by.sapphirus.entropy_ice_dragon.utils.DragonVisualScale;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -70,6 +71,7 @@ public class EntropyOrderMissileEntity extends AbstractArrow {
   private int flightTicks;
   private UUID displayProjectileUuid;
   private boolean cleanupStarted;
+  private double clientTrailParticleBudget;
   public Vec2 groundedOffset = Vec2.ZERO;
 
   public EntropyOrderMissileEntity(
@@ -308,10 +310,27 @@ public class EntropyOrderMissileEntity extends AbstractArrow {
   @Override
   public void handleEntityEvent(byte id) {
     if (id == 5) {
-      this.level()
-          .addParticle(ParticleTypes.END_ROD, this.getX(), this.getY(), this.getZ(), 0, 0, 0);
+      this.clientTrailParticleBudget =
+          Math.min(
+              4.0,
+              this.clientTrailParticleBudget
+                  + DragonVisualScale.particleDensityMultiplier(this.getOwner()));
+      int particleCount = (int) this.clientTrailParticleBudget;
+      this.clientTrailParticleBudget -= particleCount;
+      for (int i = 0; i < particleCount; i++) {
+        this.level()
+            .addParticle(
+                ParticleTypes.END_ROD,
+                this.getX(),
+                this.getY(),
+                this.getZ(),
+                (this.random.nextDouble() - 0.5) * 0.015,
+                (this.random.nextDouble() - 0.5) * 0.015,
+                (this.random.nextDouble() - 0.5) * 0.015);
+      }
     } else if (id == 6) {
-      for (int i = 0; i < 20; i++) {
+      int particleCount = DragonVisualScale.particleCount(this.getOwner(), 20);
+      for (int i = 0; i < particleCount; i++) {
         this.level()
             .addParticle(
                 ParticleTypes.SNOWFLAKE,

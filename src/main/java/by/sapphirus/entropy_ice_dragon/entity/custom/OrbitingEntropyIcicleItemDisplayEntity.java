@@ -1,6 +1,7 @@
 package by.sapphirus.entropy_ice_dragon.entity.custom;
 
 import by.sapphirus.entropy_ice_dragon.item.EIDItems;
+import by.sapphirus.entropy_ice_dragon.utils.DragonVisualScale;
 import java.util.Optional;
 import java.util.UUID;
 import lombok.extern.slf4j.Slf4j;
@@ -108,7 +109,9 @@ public class OrbitingEntropyIcicleItemDisplayEntity extends Display.ItemDisplay 
     }
 
     // 从同步数据中读取轨道数据，并将两个向量转成Vec3
-    float radius = this.entityData.get(DATA_RADIUS);
+    float radius =
+        this.entityData.get(DATA_RADIUS)
+            * DragonVisualScale.relativeTo(targetPlayer, DragonVisualScale.SCALE_AT_GROWTH_70);
     float speed = this.entityData.get(DATA_SPEED);
 
     Vector3f axisVector3f = this.entityData.get(DATA_AXIS);

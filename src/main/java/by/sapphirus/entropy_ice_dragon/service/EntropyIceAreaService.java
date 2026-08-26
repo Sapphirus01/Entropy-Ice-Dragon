@@ -10,6 +10,7 @@ import by.sapphirus.entropy_ice_dragon.entity.EIDEntities;
 import by.sapphirus.entropy_ice_dragon.entity.custom.EntropyAreaDragonProjectionEntity;
 import by.sapphirus.entropy_ice_dragon.entity.custom.EntropyLivingProjectionEntity;
 import by.sapphirus.entropy_ice_dragon.sound.EIDSoundscapes;
+import by.sapphirus.entropy_ice_dragon.utils.DragonVisualScale;
 import by.sapphirus.entropy_ice_dragon.utils.PlayerUtil;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -96,7 +97,8 @@ public final class EntropyIceAreaService {
 
     int elapsedTicks = elapsedTicks(profile, controller);
     if (caster.level().isClientSide) {
-      if (elapsedTicks % PARTICLE_INTERVAL_TICKS == 0) {
+      int particleInterval = DragonVisualScale.particleInterval(caster, PARTICLE_INTERVAL_TICKS);
+      if (elapsedTicks % particleInterval == 0) {
         spawnClientParticles(caster, mode, profile, elapsedTicks);
       }
       return true;
@@ -552,6 +554,7 @@ public final class EntropyIceAreaService {
 
   private static void spawnClientParticles(
       Player caster, Mode mode, AreaEffectProfile profile, int elapsedTicks) {
+    // Keep the shell on the gameplay radius; only its visual sampling density follows body size.
     Vec3 center =
         new Vec3(caster.getX(), caster.getY() + caster.getBbHeight() * 0.5, caster.getZ());
     DustParticleOptions dust =
@@ -573,8 +576,17 @@ public final class EntropyIceAreaService {
       ParticleOptions accent,
       int elapsedTicks) {
     double phase = elapsedTicks * 0.035;
-    for (int index = 0; index < COLORED_PARTICLE_COUNT; index++) {
-      double y = 1.0 - 2.0 * (index + 0.5) / COLORED_PARTICLE_COUNT;
+    int coloredParticleCount = DragonVisualScale.particleCount(caster, COLORED_PARTICLE_COUNT);
+    int frostParticleStep =
+        Math.max(
+            1,
+            coloredParticleCount / DragonVisualScale.particleCount(caster, FROST_PARTICLE_COUNT));
+    int accentParticleStep =
+        Math.max(
+            1,
+            coloredParticleCount / DragonVisualScale.particleCount(caster, ACCENT_PARTICLE_COUNT));
+    for (int index = 0; index < coloredParticleCount; index++) {
+      double y = 1.0 - 2.0 * (index + 0.5) / coloredParticleCount;
       double horizontal = Math.sqrt(Math.max(0.0, 1.0 - y * y));
       double angle = index * GOLDEN_ANGLE + phase;
       Vec3 direction = new Vec3(Math.cos(angle) * horizontal, y, Math.sin(angle) * horizontal);
@@ -586,7 +598,7 @@ public final class EntropyIceAreaService {
           .level()
           .addParticle(
               dust, position.x, position.y, position.z, velocity.x, velocity.y, velocity.z);
-      if (index % (COLORED_PARTICLE_COUNT / FROST_PARTICLE_COUNT) == 0) {
+      if (index % frostParticleStep == 0) {
         caster
             .level()
             .addParticle(
@@ -598,7 +610,7 @@ public final class EntropyIceAreaService {
                 velocity.y * 1.2,
                 velocity.z * 1.2);
       }
-      if (index % (COLORED_PARTICLE_COUNT / ACCENT_PARTICLE_COUNT) == 0) {
+      if (index % accentParticleStep == 0) {
         caster
             .level()
             .addParticle(
@@ -621,8 +633,17 @@ public final class EntropyIceAreaService {
       ParticleOptions accent,
       int elapsedTicks) {
     double phase = elapsedTicks * 0.045;
-    for (int index = 0; index < COLORED_PARTICLE_COUNT; index++) {
-      double y = 1.0 - 2.0 * (index + 0.5) / COLORED_PARTICLE_COUNT;
+    int coloredParticleCount = DragonVisualScale.particleCount(caster, COLORED_PARTICLE_COUNT);
+    int frostParticleStep =
+        Math.max(
+            1,
+            coloredParticleCount / DragonVisualScale.particleCount(caster, FROST_PARTICLE_COUNT));
+    int accentParticleStep =
+        Math.max(
+            1,
+            coloredParticleCount / DragonVisualScale.particleCount(caster, ACCENT_PARTICLE_COUNT));
+    for (int index = 0; index < coloredParticleCount; index++) {
+      double y = 1.0 - 2.0 * (index + 0.5) / coloredParticleCount;
       double horizontal = Math.sqrt(Math.max(0.0, 1.0 - y * y));
       double angle = index * GOLDEN_ANGLE - phase;
       Vec3 direction = new Vec3(Math.cos(angle) * horizontal, y, Math.sin(angle) * horizontal);
@@ -634,7 +655,7 @@ public final class EntropyIceAreaService {
           .level()
           .addParticle(
               dust, position.x, position.y, position.z, velocity.x, velocity.y, velocity.z);
-      if (index % (COLORED_PARTICLE_COUNT / FROST_PARTICLE_COUNT) == 0) {
+      if (index % frostParticleStep == 0) {
         caster
             .level()
             .addParticle(
@@ -646,7 +667,7 @@ public final class EntropyIceAreaService {
                 velocity.y * 1.15,
                 velocity.z * 1.15);
       }
-      if (index % (COLORED_PARTICLE_COUNT / ACCENT_PARTICLE_COUNT) == 0) {
+      if (index % accentParticleStep == 0) {
         caster
             .level()
             .addParticle(

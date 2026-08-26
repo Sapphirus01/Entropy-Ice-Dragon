@@ -3,6 +3,7 @@ package by.sapphirus.entropy_ice_dragon.effect;
 import by.sapphirus.entropy_ice_dragon.attachment.EntropyAttachmentHandler;
 import by.sapphirus.entropy_ice_dragon.attribute.EIDAttributes;
 import by.sapphirus.entropy_ice_dragon.utils.BiomeUtil;
+import by.sapphirus.entropy_ice_dragon.utils.DragonVisualScale;
 import by.sapphirus.entropy_ice_dragon.utils.EntityUtil;
 import java.util.Optional;
 import net.minecraft.core.particles.DustParticleOptions;
@@ -131,13 +132,17 @@ public class EntropyChangeEffect extends MobEffect {
 
   private void spawnNaturalEntropyParticles(ServerPlayer player, double deltaEntropy) {
     var level = player.serverLevel();
-    var center = player.position().add(0.0, Math.max(0.5, player.getBbHeight() * 0.55), 0.0);
+    double rangeMultiplier = DragonVisualScale.particleRangeMultiplier(player);
+    var center =
+        player
+            .position()
+            .add(0.0, Math.max(0.5 * rangeMultiplier, player.getBbHeight() * 0.55), 0.0);
     boolean decreasing = deltaEntropy < 0.0;
     var dust = decreasing ? NATURAL_DECREASE_DUST : NATURAL_INCREASE_DUST;
-    int count = decreasing ? 4 : 5;
+    int count = DragonVisualScale.particleCount(player, decreasing ? 4 : 5);
     for (int index = 0; index < count; index++) {
       double angle = level.random.nextDouble() * Math.PI * 2.0;
-      double radius = 0.65 + level.random.nextDouble() * 0.55;
+      double radius = (0.65 + level.random.nextDouble() * 0.55) * rangeMultiplier;
       var start =
           center.add(
               Math.cos(angle) * radius,
@@ -145,7 +150,7 @@ public class EntropyChangeEffect extends MobEffect {
               Math.sin(angle) * radius);
       var direction = decreasing ? center.subtract(start) : start.subtract(center);
       if (direction.lengthSqr() > 1.0E-8) {
-        direction = direction.normalize().scale(0.045);
+        direction = direction.normalize().scale(0.045 * rangeMultiplier);
       }
       level.sendParticles(
           dust, start.x, start.y, start.z, 0, direction.x, direction.y, direction.z, 1.0);

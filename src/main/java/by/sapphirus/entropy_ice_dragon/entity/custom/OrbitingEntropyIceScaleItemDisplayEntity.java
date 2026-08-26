@@ -2,6 +2,7 @@ package by.sapphirus.entropy_ice_dragon.entity.custom;
 
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
 import by.sapphirus.entropy_ice_dragon.service.ExileService;
+import by.sapphirus.entropy_ice_dragon.utils.DragonVisualScale;
 import java.util.Optional;
 import java.util.UUID;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
@@ -133,7 +134,9 @@ public class OrbitingEntropyIceScaleItemDisplayEntity extends Display.ItemDispla
     this.setPos(position.x, position.y, position.z);
     this.lookAt(EntityAnchorArgument.Anchor.EYES, center);
 
-    if (!isReturning() && ++this.clientParticleTimer >= PARTICLE_INTERVAL_TICKS) {
+    if (!isReturning()
+        && ++this.clientParticleTimer
+            >= DragonVisualScale.particleInterval(target, PARTICLE_INTERVAL_TICKS)) {
       this.clientParticleTimer = 0;
       this.level()
           .addParticle(ParticleTypes.DRAGON_BREATH, this.getX(), this.getY(), this.getZ(), 0, 0, 0);
@@ -167,6 +170,11 @@ public class OrbitingEntropyIceScaleItemDisplayEntity extends Display.ItemDispla
 
   public UUID getTargetPlayerUUID() {
     return this.entityData.get(DATA_TARGET_PLAYER_UUID).orElse(null);
+  }
+
+  public Player getTargetPlayer() {
+    UUID playerId = getTargetPlayerUUID();
+    return playerId == null ? null : this.level().getPlayerByUUID(playerId);
   }
 
   public boolean isReturning() {

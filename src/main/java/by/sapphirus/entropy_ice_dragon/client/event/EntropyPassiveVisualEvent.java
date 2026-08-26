@@ -7,6 +7,7 @@ import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.attachment.EntropyAttachmentHandler;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
 import by.sapphirus.entropy_ice_dragon.service.EntropyIceStackService;
+import by.sapphirus.entropy_ice_dragon.utils.DragonVisualScale;
 import by.sapphirus.entropy_ice_dragon.utils.PlayerUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -76,20 +77,37 @@ public final class EntropyPassiveVisualEvent {
     DustParticleOptions dust = dustForEntropy(player, entropy);
     Vec3 center = bodyCenter(player);
     double coreThreshold = EntropyAttachmentHandler.getCoreThreshold(player);
-    if (entropy < 6.0 && player.tickCount % 20 == 0) {
-      spawnRadialMotion(level, center, dust, player.tickCount * 0.17, 0.9, true);
-    } else if (entropy < coreThreshold && player.tickCount % 26 == 0) {
-      spawnRadialMotion(level, center, dust, player.tickCount * 0.13, 0.65, false);
-    } else if (player.tickCount % 8 == 0) {
-      spawnRadialMotion(level, center, dust, player.tickCount * 0.21, 0.75, false);
-      spawnRadialMotion(level, center, HIGH_DUST, player.tickCount * 0.21 + Math.PI, 0.95, false);
+    double rangeMultiplier = DragonVisualScale.particleRangeMultiplier(player);
+    if (entropy < 6.0 && player.tickCount % DragonVisualScale.particleInterval(player, 20) == 0) {
+      spawnRadialMotion(level, center, dust, player.tickCount * 0.17, 0.9 * rangeMultiplier, true);
+    } else if (entropy < coreThreshold
+        && player.tickCount % DragonVisualScale.particleInterval(player, 26) == 0) {
+      spawnRadialMotion(
+          level, center, dust, player.tickCount * 0.13, 0.65 * rangeMultiplier, false);
+    } else if (player.tickCount % DragonVisualScale.particleInterval(player, 8) == 0) {
+      spawnRadialMotion(
+          level, center, dust, player.tickCount * 0.21, 0.75 * rangeMultiplier, false);
+      spawnRadialMotion(
+          level,
+          center,
+          HIGH_DUST,
+          player.tickCount * 0.21 + Math.PI,
+          0.95 * rangeMultiplier,
+          false);
     }
 
-    if ((entropy < 7.0 || entropy > 15.0) && player.tickCount % 30 == 0) {
+    if ((entropy < 7.0 || entropy > 15.0)
+        && player.tickCount % DragonVisualScale.particleInterval(player, 30) == 0) {
       boolean inward = entropy < 7.0;
-      for (int index = 0; index < 6; index++) {
+      int particleCount = DragonVisualScale.particleCount(player, 6);
+      for (int index = 0; index < particleCount; index++) {
         spawnRadialMotion(
-            level, center, inward ? LOW_DUST : HIGH_DUST, index * Math.PI / 3.0, 1.05, inward);
+            level,
+            center,
+            inward ? LOW_DUST : HIGH_DUST,
+            index * Math.PI * 2.0 / particleCount,
+            1.05 * rangeMultiplier,
+            inward);
       }
     }
   }
@@ -102,7 +120,9 @@ public final class EntropyPassiveVisualEvent {
     if (distance > 4.0) {
       return;
     }
-    int interval = Math.clamp(5 + (int) Math.ceil(Math.max(0.0, distance) * 5.0), 5, 25);
+    int interval =
+        DragonVisualScale.particleInterval(
+            player, Math.clamp(5 + (int) Math.ceil(Math.max(0.0, distance) * 5.0), 5, 25));
     if (player.tickCount % interval != 0) {
       return;
     }
@@ -120,14 +140,17 @@ public final class EntropyPassiveVisualEvent {
 
   private static void spawnEntropyIceOrbit(ClientLevel level, Player player, double entropy) {
     int stacks = EntropyIceStackService.getStacks(player);
-    if (stacks <= 0 || player.tickCount % 4 != 0) {
+    if (stacks <= 0 || player.tickCount % DragonVisualScale.particleInterval(player, 4) != 0) {
       return;
     }
     DustParticleOptions dust = dustForEntropy(player, entropy);
     int maximumStacks = EntropyIceStackService.getMaximumStacks();
-    int count = Math.clamp(1 + stacks * 6 / maximumStacks, 1, 7);
+    int count =
+        DragonVisualScale.particleCount(player, Math.clamp(1 + stacks * 6 / maximumStacks, 1, 7));
     int outerOrbitThreshold = (maximumStacks + 1) / 2;
-    double radius = Math.max(0.55, player.getBbWidth() * 0.65);
+    double radius =
+        Math.max(
+            0.55 * DragonVisualScale.particleRangeMultiplier(player), player.getBbWidth() * 0.65);
     for (int index = 0; index < count; index++) {
       double angle = player.tickCount * 0.10 + index * Math.PI * 2.0 / count;
       double y = player.getY() + player.getBbHeight() * (0.28 + (index % 3) * 0.2);
@@ -154,7 +177,8 @@ public final class EntropyPassiveVisualEvent {
   }
 
   private static void spawnManaAbsorption(ClientLevel level, Player player) {
-    if (!hasAbility(player, MAGIC_ABILITY) || player.tickCount % 6 != 0) {
+    if (!hasAbility(player, MAGIC_ABILITY)
+        || player.tickCount % DragonVisualScale.particleInterval(player, 6) != 0) {
       return;
     }
     BlockPos below = player.getBlockPosBelowThatAffectsMyMovement();
@@ -163,19 +187,21 @@ public final class EntropyPassiveVisualEvent {
       return;
     }
     double angle = player.tickCount * 0.31;
+    double rangeMultiplier = DragonVisualScale.particleRangeMultiplier(player);
     Vec3 start =
         new Vec3(
-            player.getX() + Math.cos(angle) * 0.55,
+            player.getX() + Math.cos(angle) * 0.55 * rangeMultiplier,
             player.getY() + 0.08,
-            player.getZ() + Math.sin(angle) * 0.55);
-    Vec3 velocity = bodyCenter(player).subtract(start).normalize().scale(0.045);
+            player.getZ() + Math.sin(angle) * 0.55 * rangeMultiplier);
+    Vec3 velocity = bodyCenter(player).subtract(start).normalize().scale(0.045 * rangeMultiplier);
     level.addParticle(LOW_DUST, start.x, start.y, start.z, velocity.x, velocity.y, velocity.z);
     level.addParticle(
         ParticleTypes.SNOWFLAKE, start.x, start.y, start.z, velocity.x, velocity.y, velocity.z);
   }
 
   private static void spawnOrderFeedback(ClientLevel level, Player player, double entropy) {
-    if (!hasAbility(player, ORDER_ABILITY) || player.tickCount % 34 != 0) {
+    if (!hasAbility(player, ORDER_ABILITY)
+        || player.tickCount % DragonVisualScale.particleInterval(player, 34) != 0) {
       return;
     }
     var ability = MagicData.getData(player).getAbility(ORDER_ABILITY);
@@ -184,9 +210,16 @@ public final class EntropyPassiveVisualEvent {
     if (entropy < threshold || entropy >= 20.0 - threshold) {
       boolean ordered = entropy < threshold;
       Vec3 center = bodyCenter(player);
-      for (int index = 0; index < 5; index++) {
+      int particleCount = DragonVisualScale.particleCount(player, 5);
+      double radius = 0.8 * DragonVisualScale.particleRangeMultiplier(player);
+      for (int index = 0; index < particleCount; index++) {
         spawnRadialMotion(
-            level, center, ordered ? LOW_DUST : HIGH_DUST, index * Math.PI * 0.4, 0.8, ordered);
+            level,
+            center,
+            ordered ? LOW_DUST : HIGH_DUST,
+            index * Math.PI * 2.0 / particleCount,
+            radius,
+            ordered);
       }
     }
   }
@@ -197,9 +230,16 @@ public final class EntropyPassiveVisualEvent {
     }
     Vec3 look = player.getLookAngle();
     Vec3 side = new Vec3(-look.z, 0.0, look.x).normalize();
-    Vec3 center = bodyCenter(player).add(look.scale(Math.max(0.8, player.getBbWidth())));
-    for (int index = -2; index <= 2; index++) {
-      Vec3 position = center.add(side.scale(index * 0.18)).add(0.0, index * 0.08, 0.0);
+    double rangeMultiplier = DragonVisualScale.particleRangeMultiplier(player);
+    Vec3 center =
+        bodyCenter(player).add(look.scale(Math.max(0.8 * rangeMultiplier, player.getBbWidth())));
+    int particleCount = DragonVisualScale.particleCount(player, 5);
+    for (int index = 0; index < particleCount; index++) {
+      double offset = particleCount == 1 ? 0.0 : (index / (double) (particleCount - 1)) * 2.0 - 1.0;
+      Vec3 position =
+          center
+              .add(side.scale(offset * 0.36 * rangeMultiplier))
+              .add(0.0, offset * 0.16 * rangeMultiplier, 0.0);
       level.addParticle(
           dustForEntropy(player, entropy),
           position.x,
@@ -214,7 +254,7 @@ public final class EntropyPassiveVisualEvent {
   private static void spawnFlightTrail(ClientLevel level, Player player, double entropy) {
     if (!hasAbility(player, WINGS_ABILITY)
         || (!ServerFlightHandler.isFlying(player) && !ServerFlightHandler.isGliding(player))
-        || player.tickCount % 3 != 0) {
+        || player.tickCount % DragonVisualScale.particleInterval(player, 3) != 0) {
       return;
     }
     Vec3 movement = player.getDeltaMovement();
@@ -226,11 +266,12 @@ public final class EntropyPassiveVisualEvent {
     if (horizontal.lengthSqr() < 1.0E-6) {
       return;
     }
-    Vec3 back = horizontal.normalize().scale(-0.75);
+    double rangeMultiplier = DragonVisualScale.particleRangeMultiplier(player);
+    Vec3 back = horizontal.normalize().scale(-0.75 * rangeMultiplier);
     Vec3 side =
         new Vec3(-back.z, 0.0, back.x)
             .normalize()
-            .scale(Math.max(0.55, player.getBbWidth() * 0.55));
+            .scale(Math.max(0.55 * rangeMultiplier, player.getBbWidth() * 0.55));
     Vec3 center = bodyCenter(player).add(back).add(0.0, player.getBbHeight() * 0.08, 0.0);
     for (int sign : new int[] {-1, 1}) {
       Vec3 position = center.add(side.scale(sign));
@@ -249,14 +290,18 @@ public final class EntropyPassiveVisualEvent {
     if (!hasAbility(player, SPIN_ABILITY) || !ServerFlightHandler.isSpin(player)) {
       return;
     }
-    double radius = Math.max(0.65, player.getBbWidth() * 0.75);
+    double radius =
+        Math.max(
+            0.65 * DragonVisualScale.particleRangeMultiplier(player), player.getBbWidth() * 0.75);
     double baseAngle = player.tickCount * 0.75;
-    for (int index = 0; index < 3; index++) {
-      double angle = baseAngle + index * Math.PI * 2.0 / 3.0;
+    int particleCount = DragonVisualScale.particleCount(player, 3);
+    for (int index = 0; index < particleCount; index++) {
+      double angle = baseAngle + index * Math.PI * 2.0 / particleCount;
+      double heightFraction = particleCount == 1 ? 0.5 : 0.32 + index * 0.36 / (particleCount - 1);
       level.addParticle(
           dustForEntropy(player, entropy),
           player.getX() + Math.cos(angle) * radius,
-          player.getY() + player.getBbHeight() * (0.32 + index * 0.18),
+          player.getY() + player.getBbHeight() * heightFraction,
           player.getZ() + Math.sin(angle) * radius,
           -Math.sin(angle) * 0.07,
           0.0,
@@ -272,7 +317,10 @@ public final class EntropyPassiveVisualEvent {
       double radius,
       boolean inward) {
     Vec3 position =
-        center.add(Math.cos(angle) * radius, Math.sin(angle * 0.7) * 0.3, Math.sin(angle) * radius);
+        center.add(
+            Math.cos(angle) * radius,
+            Math.sin(angle * 0.7) * radius / 3.0,
+            Math.sin(angle) * radius);
     Vec3 direction = inward ? center.subtract(position) : position.subtract(center);
     if (direction.lengthSqr() > 1.0E-8) {
       direction = direction.normalize().scale(0.035);

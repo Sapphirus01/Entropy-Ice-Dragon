@@ -2,6 +2,7 @@ package by.sapphirus.entropy_ice_dragon.entity.client;
 
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.entity.custom.EntropyIcicleEntity;
+import by.sapphirus.entropy_ice_dragon.utils.DragonVisualScale;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -59,10 +60,19 @@ public class EntropyIcicleRenderer extends EntityRenderer<EntropyIcicleEntity> {
         poseStack.mulPose(Axis.ZP.rotationDegrees(entity.getRenderingRotation() * 5.0F));
       }
     }
+    float ownerScale =
+        DragonVisualScale.icicleModelRelativeTo(
+            entity.getOwner(), DragonVisualScale.SCALE_AT_GROWTH_70);
     if (entity.getVisualVariant() == EntropyIcicleEntity.VisualVariant.CHAOS) {
-      poseStack.scale(CHAOS_WIDTH_SCALE, CHAOS_WIDTH_SCALE, CHAOS_LENGTH_SCALE);
+      poseStack.scale(
+          CHAOS_WIDTH_SCALE * ownerScale,
+          CHAOS_WIDTH_SCALE * ownerScale,
+          CHAOS_LENGTH_SCALE * ownerScale);
     } else {
-      poseStack.scale(NORMAL_WIDTH_SCALE, NORMAL_WIDTH_SCALE, NORMAL_LENGTH_SCALE);
+      poseStack.scale(
+          NORMAL_WIDTH_SCALE * ownerScale,
+          NORMAL_WIDTH_SCALE * ownerScale,
+          NORMAL_LENGTH_SCALE * ownerScale);
     }
 
     VertexConsumer vertexConsumer =

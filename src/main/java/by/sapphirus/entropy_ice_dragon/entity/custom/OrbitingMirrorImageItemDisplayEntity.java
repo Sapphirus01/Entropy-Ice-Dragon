@@ -1,5 +1,6 @@
 package by.sapphirus.entropy_ice_dragon.entity.custom;
 
+import by.sapphirus.entropy_ice_dragon.utils.DragonVisualScale;
 import java.util.Optional;
 import java.util.UUID;
 import net.minecraft.core.particles.DustParticleOptions;
@@ -141,8 +142,11 @@ public class OrbitingMirrorImageItemDisplayEntity extends Display.ItemDisplay {
   }
 
   private void tickClientParticles() {
+    Player owner =
+        this.ownerUuid().map(ownerId -> this.level().getPlayerByUUID(ownerId)).orElse(null);
     this.clientParticleTimer++;
-    if (this.clientParticleTimer < PARTICLE_INTERVAL_TICKS) {
+    if (this.clientParticleTimer
+        < DragonVisualScale.particleInterval(owner, PARTICLE_INTERVAL_TICKS)) {
       return;
     }
     this.clientParticleTimer = 0;
