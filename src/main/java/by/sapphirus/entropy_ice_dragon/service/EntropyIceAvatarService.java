@@ -297,12 +297,13 @@ public final class EntropyIceAvatarService {
   }
 
   public static boolean isHighEntropyVisual(Player player) {
-    if (!player.hasEffect(EIDEffects.ENTROPY_ICE_AVATAR_EFFECT)) {
-      return false;
-    }
     Boolean highEntropy =
         player.getExistingDataOrNull(EIDAttachments.ENTROPY_ICE_AVATAR_HIGH_ENTROPY);
     return Boolean.TRUE.equals(highEntropy);
+  }
+
+  public static boolean hasSyncedVisual(Player player) {
+    return player.getExistingDataOrNull(EIDAttachments.ENTROPY_ICE_AVATAR_HIGH_ENTROPY) != null;
   }
 
   /** Death abandons delayed damage instead of turning respawn into a restore/settlement path. */
@@ -427,7 +428,10 @@ public final class EntropyIceAvatarService {
   }
 
   private static void syncVisualBand(ServerPlayer player, EntropyIceAvatarState state) {
-    player.setData(EIDAttachments.ENTROPY_ICE_AVATAR_HIGH_ENTROPY, state.highEntropy());
+    Boolean previous = player.getExistingDataOrNull(EIDAttachments.ENTROPY_ICE_AVATAR_HIGH_ENTROPY);
+    if (previous == null || previous.booleanValue() != state.highEntropy()) {
+      player.setData(EIDAttachments.ENTROPY_ICE_AVATAR_HIGH_ENTROPY, state.highEntropy());
+    }
   }
 
   private static void clearVisualBand(ServerPlayer player) {

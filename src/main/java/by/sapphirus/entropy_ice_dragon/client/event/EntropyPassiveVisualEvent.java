@@ -1,12 +1,12 @@
 package by.sapphirus.entropy_ice_dragon.client.event;
 
-import by.dragonsurvivalteam.dragonsurvival.registry.attachments.MagicData;
-import by.dragonsurvivalteam.dragonsurvival.registry.dragon.ability.DragonAbility;
 import by.dragonsurvivalteam.dragonsurvival.server.handlers.ServerFlightHandler;
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.attachment.EntropyAttachmentHandler;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
 import by.sapphirus.entropy_ice_dragon.service.EntropyIceStackService;
+import by.sapphirus.entropy_ice_dragon.service.EntropyVisualStateService;
+import by.sapphirus.entropy_ice_dragon.service.EntropyVisualStateService.PassiveAbilityVisual;
 import by.sapphirus.entropy_ice_dragon.utils.DragonVisualScale;
 import by.sapphirus.entropy_ice_dragon.utils.PlayerUtil;
 import net.minecraft.client.Minecraft;
@@ -15,7 +15,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Block;
@@ -29,13 +28,6 @@ import org.joml.Vector3f;
 /** Bounded client presentation for passive entropy-ice abilities and species state. */
 @EventBusSubscriber(modid = Entropy_ice_dragon.MODID, value = Dist.CLIENT)
 public final class EntropyPassiveVisualEvent {
-  private static final ResourceKey<DragonAbility> MAGIC_ABILITY = abilityKey("entropy_ice_magic");
-  private static final ResourceKey<DragonAbility> CORE_ABILITY = abilityKey("entropy_ice_core");
-  private static final ResourceKey<DragonAbility> ORDER_ABILITY = abilityKey("entropy_to_order");
-  private static final ResourceKey<DragonAbility> CLAW_ABILITY =
-      abilityKey("entropy_ice_claw_and_teeth");
-  private static final ResourceKey<DragonAbility> WINGS_ABILITY = abilityKey("entropy_ice_wings");
-  private static final ResourceKey<DragonAbility> SPIN_ABILITY = abilityKey("entropy_ice_spin");
   private static final TagKey<Block> MANA_SOURCES =
       TagKey.create(Registries.BLOCK, Entropy_ice_dragon.addonId("entropy_ice_mana_sources"));
 
@@ -76,7 +68,7 @@ public final class EntropyPassiveVisualEvent {
   private static void spawnEntropyState(ClientLevel level, Player player, double entropy) {
     DustParticleOptions dust = dustForEntropy(player, entropy);
     Vec3 center = bodyCenter(player);
-    double coreThreshold = EntropyAttachmentHandler.getCoreThreshold(player);
+    double coreThreshold = EntropyVisualStateService.coreThreshold(player);
     double rangeMultiplier = DragonVisualScale.particleRangeMultiplier(player);
     if (entropy < 6.0 && player.tickCount % DragonVisualScale.particleInterval(player, 20) == 0) {
       spawnRadialMotion(level, center, dust, player.tickCount * 0.17, 0.9 * rangeMultiplier, true);
@@ -113,10 +105,10 @@ public final class EntropyPassiveVisualEvent {
   }
 
   private static void spawnCoreWarning(ClientLevel level, Player player, double entropy) {
-    if (!hasAbility(player, CORE_ABILITY)) {
+    if (!hasAbility(player, PassiveAbilityVisual.CORE)) {
       return;
     }
-    double distance = EntropyAttachmentHandler.getCoreThreshold(player) - entropy;
+    double distance = EntropyVisualStateService.coreThreshold(player) - entropy;
     if (distance > 4.0) {
       return;
     }
@@ -139,7 +131,7 @@ public final class EntropyPassiveVisualEvent {
   }
 
   private static void spawnEntropyIceOrbit(ClientLevel level, Player player, double entropy) {
-    int stacks = EntropyIceStackService.getStacks(player);
+    int stacks = EntropyVisualStateService.entropyIceStacks(player);
     if (stacks <= 0 || player.tickCount % DragonVisualScale.particleInterval(player, 4) != 0) {
       return;
     }
@@ -177,7 +169,7 @@ public final class EntropyPassiveVisualEvent {
   }
 
   private static void spawnManaAbsorption(ClientLevel level, Player player) {
-    if (!hasAbility(player, MAGIC_ABILITY)
+    if (!hasAbility(player, PassiveAbilityVisual.MAGIC)
         || player.tickCount % DragonVisualScale.particleInterval(player, 6) != 0) {
       return;
     }
@@ -200,12 +192,11 @@ public final class EntropyPassiveVisualEvent {
   }
 
   private static void spawnOrderFeedback(ClientLevel level, Player player, double entropy) {
-    if (!hasAbility(player, ORDER_ABILITY)
+    if (!hasAbility(player, PassiveAbilityVisual.ORDER)
         || player.tickCount % DragonVisualScale.particleInterval(player, 34) != 0) {
       return;
     }
-    var ability = MagicData.getData(player).getAbility(ORDER_ABILITY);
-    int skillLevel = ability == null ? 0 : Math.clamp(ability.level(), 0, 4);
+    int skillLevel = EntropyVisualStateService.orderAbilityLevel(player);
     int threshold = 2 + 2 * skillLevel;
     if (entropy < threshold || entropy >= 20.0 - threshold) {
       boolean ordered = entropy < threshold;
@@ -225,7 +216,9 @@ public final class EntropyPassiveVisualEvent {
   }
 
   private static void spawnClawTrail(ClientLevel level, Player player, double entropy) {
-    if (!hasAbility(player, CLAW_ABILITY) || !player.swinging || player.swingTime != 1) {
+    if (!hasAbility(player, PassiveAbilityVisual.CLAW)
+        || !player.swinging
+        || player.swingTime != 1) {
       return;
     }
     Vec3 look = player.getLookAngle();
@@ -252,7 +245,7 @@ public final class EntropyPassiveVisualEvent {
   }
 
   private static void spawnFlightTrail(ClientLevel level, Player player, double entropy) {
-    if (!hasAbility(player, WINGS_ABILITY)
+    if (!hasAbility(player, PassiveAbilityVisual.WINGS)
         || (!ServerFlightHandler.isFlying(player) && !ServerFlightHandler.isGliding(player))
         || player.tickCount % DragonVisualScale.particleInterval(player, 3) != 0) {
       return;
@@ -287,7 +280,7 @@ public final class EntropyPassiveVisualEvent {
   }
 
   private static void spawnSpinTrail(ClientLevel level, Player player, double entropy) {
-    if (!hasAbility(player, SPIN_ABILITY) || !ServerFlightHandler.isSpin(player)) {
+    if (!hasAbility(player, PassiveAbilityVisual.SPIN) || !ServerFlightHandler.isSpin(player)) {
       return;
     }
     double radius =
@@ -337,15 +330,11 @@ public final class EntropyPassiveVisualEvent {
     if (entropy < 6.0) {
       return LOW_DUST;
     }
-    return entropy < EntropyAttachmentHandler.getCoreThreshold(player) ? MEDIUM_DUST : HIGH_DUST;
+    return entropy < EntropyVisualStateService.coreThreshold(player) ? MEDIUM_DUST : HIGH_DUST;
   }
 
-  private static boolean hasAbility(Player player, ResourceKey<DragonAbility> key) {
-    return MagicData.getData(player).getAbility(key) != null;
-  }
-
-  private static ResourceKey<DragonAbility> abilityKey(String path) {
-    return ResourceKey.create(DragonAbility.REGISTRY, Entropy_ice_dragon.dragonSurvivalId(path));
+  private static boolean hasAbility(Player player, PassiveAbilityVisual visual) {
+    return EntropyVisualStateService.hasAbilityVisual(player, visual);
   }
 
   private static boolean isVisibleEntropyDragon(Player player, Player observer) {

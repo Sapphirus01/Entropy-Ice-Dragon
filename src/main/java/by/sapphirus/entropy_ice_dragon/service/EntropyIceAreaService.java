@@ -97,10 +97,7 @@ public final class EntropyIceAreaService {
 
     int elapsedTicks = elapsedTicks(profile, controller);
     if (caster.level().isClientSide) {
-      int particleInterval = DragonVisualScale.particleInterval(caster, PARTICLE_INTERVAL_TICKS);
-      if (elapsedTicks % particleInterval == 0) {
-        spawnClientParticles(caster, mode, profile, elapsedTicks);
-      }
+      // Public presentation is driven by the synced visual attachment on every tracking client.
       return true;
     }
 
@@ -128,6 +125,30 @@ public final class EntropyIceAreaService {
       scan(serverPlayer, mode, profile, damagePulse, accelerationProjectionPulse);
     }
     return true;
+  }
+
+  /** Encodes the active server control into a compact, client-only presentation state. */
+  public static int createVisualState(ServerPlayer caster) {
+    MobEffectInstance reduction = caster.getEffect(EIDEffects.ENTROPY_REDUCTION_AREA_EFFECT);
+    if (reduction != null) {
+      return 1 + (Math.max(0, reduction.getAmplifier()) << 1);
+    }
+    MobEffectInstance increase = caster.getEffect(EIDEffects.ENTROPY_INCREASE_AREA_EFFECT);
+    return increase == null ? 0 : 2 + (Math.max(0, increase.getAmplifier()) << 1);
+  }
+
+  /** Recreates the area shell on every client that received the caster's visual attachment. */
+  public static void spawnSyncedClientParticles(Player caster, int visualState) {
+    if (!caster.level().isClientSide || visualState <= 0) {
+      return;
+    }
+    int packedState = visualState - 1;
+    Mode mode = (packedState & 1) == 0 ? Mode.REDUCTION : Mode.INCREASE;
+    AreaEffectProfile profile = rebuildProfile(packedState >>> 1);
+    int particleInterval = DragonVisualScale.particleInterval(caster, PARTICLE_INTERVAL_TICKS);
+    if (caster.tickCount % particleInterval == 0) {
+      spawnClientParticles(caster, mode, profile, caster.tickCount);
+    }
   }
 
   /** Stops the caster controls only; refreshed target effects expire naturally within 15 ticks. */

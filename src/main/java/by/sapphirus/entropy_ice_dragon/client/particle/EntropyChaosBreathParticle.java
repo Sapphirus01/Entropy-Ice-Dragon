@@ -1,7 +1,7 @@
 package by.sapphirus.entropy_ice_dragon.client.particle;
 
 import by.sapphirus.entropy_ice_dragon.attachment.EntropyAttachmentHandler;
-import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
+import by.sapphirus.entropy_ice_dragon.service.EntropyVisualStateService;
 import by.sapphirus.entropy_ice_dragon.utils.PlayerUtil;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
@@ -107,7 +107,7 @@ public final class EntropyChaosBreathParticle extends TextureSheetParticle {
         nearestCaster = candidate;
         nearestDistanceSqr = distanceSqr;
       }
-      if (candidate.hasEffect(EIDEffects.ENTROPY_TIME_EFFECT)
+      if (EntropyVisualStateService.isChaosBreathActive(candidate)
           && distanceSqr < nearestActiveDistanceSqr) {
         nearestActiveCaster = candidate;
         nearestActiveDistanceSqr = distanceSqr;

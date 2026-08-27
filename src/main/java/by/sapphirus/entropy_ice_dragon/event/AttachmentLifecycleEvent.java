@@ -6,6 +6,7 @@ import by.sapphirus.entropy_ice_dragon.service.EntropyIceAvatarService;
 import by.sapphirus.entropy_ice_dragon.service.EntropyIceStormService;
 import by.sapphirus.entropy_ice_dragon.service.EntropyIceTimelineService;
 import by.sapphirus.entropy_ice_dragon.service.EntropyReverseScaleService;
+import by.sapphirus.entropy_ice_dragon.service.EntropyVisualStateService;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.EventPriority;
@@ -94,6 +95,7 @@ public final class AttachmentLifecycleEvent {
       }
       EntropyIceTimelineService.onPlayerPostTick(player);
       EntropyIceAvatarService.onPlayerPostTick(player);
+      EntropyVisualStateService.reconcile(player);
     }
   }
 }

@@ -244,7 +244,7 @@ public final class EntropyIceAvatarVisualEvent {
         && !avatar.isRemoved()
         && !avatar.isInvisibleTo(observer)
         && !avatar.hasEffect(EIDEffects.EXILE_EFFECT)
-        && avatar.hasEffect(EIDEffects.ENTROPY_ICE_AVATAR_EFFECT);
+        && EntropyIceAvatarService.hasSyncedVisual(avatar);
   }
 
   private static final class AvatarShellDragonRenderer extends DragonRenderer {

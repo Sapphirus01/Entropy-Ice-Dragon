@@ -99,6 +99,18 @@ public class EIDAttachments {
           "entropy_ice_avatar_high_entropy",
           () -> AttachmentType.builder(() -> false).sync(ByteBufCodecs.BOOL).build());
 
+  // 只同步公共粒子所需的能力标记/等级、熵冰层数和熵乱冰息活动标记。
+  public static final Supplier<AttachmentType<Integer>> ENTROPY_PASSIVE_VISUAL_STATE =
+      ATTACHMENT_TYPES.register(
+          "entropy_passive_visual_state",
+          () -> AttachmentType.builder(() -> 0).sync(ByteBufCodecs.VAR_INT).build());
+
+  // 只同步领域模式及其编码配置；客户端据此为所有观察者生成同一组领域粒子。
+  public static final Supplier<AttachmentType<Integer>> ENTROPY_ICE_AREA_VISUAL_STATE =
+      ATTACHMENT_TYPES.register(
+          "entropy_ice_area_visual_state",
+          () -> AttachmentType.builder(() -> 0).sync(ByteBufCodecs.VAR_INT).build());
+
   // 熵冰时线统一持久状态。玩法状态保持服务端权威；客户端从受追踪展示实体读取视觉数据。
   public static final Supplier<AttachmentType<EntropyIceTimelineState>> ENTROPY_ICE_TIMELINE_STATE =
       ATTACHMENT_TYPES.register(
