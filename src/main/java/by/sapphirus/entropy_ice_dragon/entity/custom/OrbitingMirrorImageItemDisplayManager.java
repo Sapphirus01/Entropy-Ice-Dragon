@@ -61,7 +61,7 @@ public final class OrbitingMirrorImageItemDisplayManager {
       }
 
       display.configure(
-          playerId, projectionIndex, state.highEntropy(), projection.relativePosition());
+          player, projectionIndex, state.highEntropy(), projection.relativePosition());
       Vec3 position = player.position().add(projection.relativePosition());
       display.setPos(position.x, position.y, position.z);
       display.setYRot(player.getYRot());
@@ -140,7 +140,7 @@ public final class OrbitingMirrorImageItemDisplayManager {
         new OrbitingMirrorImageItemDisplayEntity(
             EIDEntities.ORBITING_MIRROR_IMAGE_ITEM_DISPLAY.get(), level);
     display.configure(
-        player.getUUID(), projection.projectionIndex(), highEntropy, projection.relativePosition());
+        player, projection.projectionIndex(), highEntropy, projection.relativePosition());
     Vec3 position = player.position().add(projection.relativePosition());
     display.setPos(position.x, position.y, position.z);
     display.setYRot(player.getYRot());

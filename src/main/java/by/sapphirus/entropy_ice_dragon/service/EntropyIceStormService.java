@@ -4,6 +4,7 @@ import by.dragonsurvivalteam.dragonsurvival.common.capability.DragonStateProvide
 import by.dragonsurvivalteam.dragonsurvival.registry.dragon.ability.targeting.TargetingMode;
 import by.sapphirus.entropy_ice_dragon.attachment.EIDAttachments;
 import by.sapphirus.entropy_ice_dragon.attachment.EntropyAttachmentHandler;
+import by.sapphirus.entropy_ice_dragon.compat.DragonSurvivalTargetingCompat;
 import by.sapphirus.entropy_ice_dragon.damagetype.EIDDamageTypes;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
 import by.sapphirus.entropy_ice_dragon.entity.custom.EntropyIcicleEntity;
@@ -315,7 +316,8 @@ public final class EntropyIceStormService {
         || isFriendlyTarget(caster, target)) {
       return false;
     }
-    if (TargetingMode.ENEMIES.isEntityRelevant(caster, target)) {
+    if (DragonSurvivalTargetingCompat.isEntityRelevant(
+        TargetingMode.ENEMIES, caster, target, true)) {
       return true;
     }
     if (target instanceof Player otherPlayer) {
@@ -329,7 +331,8 @@ public final class EntropyIceStormService {
   }
 
   private static boolean isFriendlyTarget(ServerPlayer caster, LivingEntity target) {
-    if (TargetingMode.ALLIES_AND_SELF.isEntityRelevant(caster, target)
+    if (DragonSurvivalTargetingCompat.isEntityRelevant(
+            TargetingMode.ALLIES_AND_SELF, caster, target, false)
         || caster.isAlliedTo(target)
         || target.isAlliedTo(caster)) {
       return true;

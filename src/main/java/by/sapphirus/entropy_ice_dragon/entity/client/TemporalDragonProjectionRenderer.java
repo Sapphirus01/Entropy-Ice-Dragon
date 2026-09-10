@@ -188,7 +188,7 @@ public final class TemporalDragonProjectionRenderer {
         ResourceLocation texture,
         @Nullable MultiBufferSource bufferSource,
         float partialTick) {
-      return RenderType.itemEntityTranslucentCull(texture);
+      return RenderType.entityTranslucentEmissive(texture, false);
     }
   }
 }

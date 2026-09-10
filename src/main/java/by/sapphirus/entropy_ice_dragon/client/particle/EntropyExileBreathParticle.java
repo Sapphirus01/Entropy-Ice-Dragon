@@ -12,15 +12,15 @@ import org.jetbrains.annotations.NotNull;
 /** A mixed-color snow mote for the exile breath's unstable time-line frost. */
 public final class EntropyExileBreathParticle extends TextureSheetParticle {
   private static final float[][] PALETTE = {
-    {0.035F, 0.12F, 0.16F},
-    {0.045F, 0.24F, 0.32F},
-    {0.075F, 0.39F, 0.52F},
-    {0.16F, 0.56F, 0.70F},
-    {0.42F, 0.76F, 0.86F}
+    {0.06F, 0.28F, 0.42F},
+    {0.06F, 0.40F, 0.58F},
+    {0.08F, 0.54F, 0.72F},
+    {0.14F, 0.68F, 0.84F},
+    {0.30F, 0.78F, 0.92F}
   };
 
   private final SpriteSet sprites;
-  private final float baseAlpha;
+  private final float baseQuadSize;
   private final float rollSpeed;
 
   private EntropyExileBreathParticle(
@@ -41,9 +41,9 @@ public final class EntropyExileBreathParticle extends TextureSheetParticle {
     this.gravity = 0.0F;
     this.hasPhysics = false;
     this.lifetime = 11 + this.random.nextInt(8);
-    this.quadSize = 0.045F + this.random.nextFloat() * 0.075F;
-    this.baseAlpha = 0.72F + this.random.nextFloat() * 0.2F;
-    this.alpha = this.baseAlpha;
+    this.baseQuadSize = 0.075F + this.random.nextFloat() * 0.085F;
+    this.quadSize = this.baseQuadSize;
+    this.alpha = 1.0F;
     this.roll = this.random.nextFloat() * (float) (Math.PI * 2.0);
     this.oRoll = this.roll;
     this.rollSpeed =
@@ -66,7 +66,9 @@ public final class EntropyExileBreathParticle extends TextureSheetParticle {
     }
 
     float progress = (float) this.age / (float) this.lifetime;
-    this.alpha = this.baseAlpha * Math.min(1.0F, (1.0F - progress) * 3.0F);
+    float endVisibility = Math.min(1.0F, (1.0F - progress) * 3.0F);
+    this.alpha = 1.0F;
+    this.quadSize = this.baseQuadSize * (0.7F + 0.35F * progress) * endVisibility;
     this.oRoll = this.roll;
     this.roll += this.rollSpeed;
     this.yd += Math.sin((this.age + this.roll) * 0.55F) * 0.0015F;
@@ -75,12 +77,13 @@ public final class EntropyExileBreathParticle extends TextureSheetParticle {
 
   @Override
   public int getLightColor(float partialTick) {
-    return 240;
+    return 0xF000F0;
   }
 
   @Override
   public @NotNull ParticleRenderType getRenderType() {
-    return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
+    // Keep the mote in Photon's cutout particle path and fade it by size instead of low alpha.
+    return ParticleRenderType.PARTICLE_SHEET_OPAQUE;
   }
 
   public static final class Provider implements ParticleProvider<SimpleParticleType> {

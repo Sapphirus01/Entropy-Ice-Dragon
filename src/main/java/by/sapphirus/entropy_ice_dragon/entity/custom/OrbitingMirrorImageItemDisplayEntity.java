@@ -8,12 +8,14 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.entity.Display;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3f;
 
 /** A non-persistent visual with client-derived rendering and a server-authoritative position. */
@@ -21,6 +23,9 @@ public class OrbitingMirrorImageItemDisplayEntity extends Display.ItemDisplay {
   private static final EntityDataAccessor<Optional<UUID>> DATA_OWNER_UUID =
       SynchedEntityData.defineId(
           OrbitingMirrorImageItemDisplayEntity.class, EntityDataSerializers.OPTIONAL_UUID);
+  private static final EntityDataAccessor<Integer> DATA_OWNER_ID =
+      SynchedEntityData.defineId(
+          OrbitingMirrorImageItemDisplayEntity.class, EntityDataSerializers.INT);
   private static final EntityDataAccessor<Integer> DATA_PROJECTION_INDEX =
       SynchedEntityData.defineId(
           OrbitingMirrorImageItemDisplayEntity.class, EntityDataSerializers.INT);
@@ -38,6 +43,7 @@ public class OrbitingMirrorImageItemDisplayEntity extends Display.ItemDisplay {
   private static final int PARTICLE_INTERVAL_TICKS = 6;
   private static final double CLIENT_RELATIVE_LERP = 0.35;
   private static final double VISUAL_VERTICAL_OFFSET = -0.6;
+  private static final double MAXIMUM_RENDER_DISTANCE = 128.0;
 
   private int clientParticleTimer;
   private boolean clientPositionInitialized;
@@ -46,12 +52,15 @@ public class OrbitingMirrorImageItemDisplayEntity extends Display.ItemDisplay {
   public OrbitingMirrorImageItemDisplayEntity(EntityType<?> entityType, Level level) {
     super(entityType, level);
     this.setNoGravity(true);
+    this.noPhysics = true;
+    this.noCulling = true;
   }
 
   @Override
   protected void defineSynchedData(SynchedEntityData.@NotNull Builder builder) {
     super.defineSynchedData(builder);
     builder.define(DATA_OWNER_UUID, Optional.empty());
+    builder.define(DATA_OWNER_ID, -1);
     builder.define(DATA_PROJECTION_INDEX, -1);
     builder.define(DATA_HIGH_ENTROPY, false);
     builder.define(DATA_RELATIVE_POSITION, new Vector3f());
@@ -75,6 +84,11 @@ public class OrbitingMirrorImageItemDisplayEntity extends Display.ItemDisplay {
   }
 
   @Override
+  public boolean shouldRenderAtSqrDistance(double distance) {
+    return distance < MAXIMUM_RENDER_DISTANCE * MAXIMUM_RENDER_DISTANCE;
+  }
+
+  @Override
   public void lerpTo(double x, double y, double z, float yRot, float xRot, int steps) {
     if (!this.level().isClientSide) {
       super.lerpTo(x, y, z, yRot, xRot, steps);
@@ -82,11 +96,12 @@ public class OrbitingMirrorImageItemDisplayEntity extends Display.ItemDisplay {
   }
 
   public void configure(
-      UUID ownerUuid, int projectionIndex, boolean highEntropy, Vec3 relativePosition) {
+      Player owner, int projectionIndex, boolean highEntropy, Vec3 relativePosition) {
     if (this.level().isClientSide) {
       return;
     }
-    this.entityData.set(DATA_OWNER_UUID, Optional.of(ownerUuid));
+    this.entityData.set(DATA_OWNER_UUID, Optional.of(owner.getUUID()));
+    this.entityData.set(DATA_OWNER_ID, owner.getId());
     this.entityData.set(DATA_PROJECTION_INDEX, projectionIndex);
     this.entityData.set(DATA_HIGH_ENTROPY, highEntropy);
     this.entityData.set(
@@ -107,16 +122,25 @@ public class OrbitingMirrorImageItemDisplayEntity extends Display.ItemDisplay {
     return this.entityData.get(DATA_HIGH_ENTROPY);
   }
 
+  public @Nullable Player resolveOwner() {
+    Optional<UUID> ownerUuid = this.ownerUuid();
+    if (ownerUuid.isEmpty()) {
+      return null;
+    }
+
+    Entity ownerById = this.level().getEntity(this.entityData.get(DATA_OWNER_ID));
+    if (ownerById instanceof Player player && ownerUuid.get().equals(player.getUUID())) {
+      return player;
+    }
+    return this.level().getPlayerByUUID(ownerUuid.get());
+  }
+
   public void setDisplayItem(ItemStack itemStack) {
     this.getSlot(0).set(itemStack.copy());
   }
 
   private void tickClientPosition() {
-    Optional<UUID> ownerUuid = this.ownerUuid();
-    if (ownerUuid.isEmpty()) {
-      return;
-    }
-    Player owner = this.level().getPlayerByUUID(ownerUuid.get());
+    Player owner = resolveOwner();
     if (owner == null || !owner.isAlive() || owner.isRemoved()) {
       return;
     }
@@ -142,8 +166,7 @@ public class OrbitingMirrorImageItemDisplayEntity extends Display.ItemDisplay {
   }
 
   private void tickClientParticles() {
-    Player owner =
-        this.ownerUuid().map(ownerId -> this.level().getPlayerByUUID(ownerId)).orElse(null);
+    Player owner = resolveOwner();
     this.clientParticleTimer++;
     if (this.clientParticleTimer
         < DragonVisualScale.particleInterval(owner, PARTICLE_INTERVAL_TICKS)) {
@@ -162,12 +185,7 @@ public class OrbitingMirrorImageItemDisplayEntity extends Display.ItemDisplay {
   }
 
   private void discardIfOwnerIsUnavailable() {
-    Optional<UUID> ownerUuid = this.ownerUuid();
-    if (ownerUuid.isEmpty()) {
-      this.discard();
-      return;
-    }
-    Player owner = this.level().getPlayerByUUID(ownerUuid.get());
+    Player owner = resolveOwner();
     if (owner == null || !owner.isAlive() || owner.isRemoved() || owner.level() != this.level()) {
       this.discard();
     }

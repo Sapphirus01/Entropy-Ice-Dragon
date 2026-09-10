@@ -13,7 +13,7 @@ import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.world.entity.player.Player;
 import org.jetbrains.annotations.NotNull;
 
-/** A translucent breath mote whose color follows the active caster's synchronized entropy. */
+/** A shader-visible breath mote whose color follows the active caster's synchronized entropy. */
 public final class EntropyChaosBreathParticle extends TextureSheetParticle {
   private static final double CASTER_SEARCH_RADIUS = 48.0;
 
@@ -21,6 +21,7 @@ public final class EntropyChaosBreathParticle extends TextureSheetParticle {
   private final float targetRed;
   private final float targetGreen;
   private final float targetBlue;
+  private final float baseQuadSize;
 
   private EntropyChaosBreathParticle(
       ClientLevel level,
@@ -40,8 +41,9 @@ public final class EntropyChaosBreathParticle extends TextureSheetParticle {
     this.gravity = 0.0F;
     this.hasPhysics = false;
     this.lifetime = 20 + this.random.nextInt(11);
-    this.quadSize = 0.13F + this.random.nextFloat() * 0.12F;
-    this.alpha = 0.78F;
+    this.baseQuadSize = 0.16F + this.random.nextFloat() * 0.14F;
+    this.quadSize = this.baseQuadSize;
+    this.alpha = 1.0F;
 
     Player caster = findCaster(level, x, y, z);
     float[] color =
@@ -50,10 +52,7 @@ public final class EntropyChaosBreathParticle extends TextureSheetParticle {
     this.targetRed = color[0] * brightness;
     this.targetGreen = color[1] * brightness;
     this.targetBlue = color[2] * brightness;
-    this.setColor(
-        lerp(0.28F, 1.0F, this.targetRed),
-        lerp(0.28F, 1.0F, this.targetGreen),
-        lerp(0.28F, 1.0F, this.targetBlue));
+    this.setColor(this.targetRed, this.targetGreen, this.targetBlue);
     this.setSpriteFromAge(sprites);
   }
 
@@ -65,13 +64,9 @@ public final class EntropyChaosBreathParticle extends TextureSheetParticle {
     }
 
     float progress = (float) this.age / (float) this.lifetime;
-    float colorProgress = Math.min(1.0F, progress * 1.8F);
-    this.setColor(
-        lerp(colorProgress, 1.0F, this.targetRed),
-        lerp(colorProgress, 1.0F, this.targetGreen),
-        lerp(colorProgress, 1.0F, this.targetBlue));
-    this.alpha = 0.78F * Math.min(1.0F, (1.0F - progress) * 3.4F);
-    this.quadSize *= 1.012F;
+    float endVisibility = Math.min(1.0F, (1.0F - progress) * 3.4F);
+    this.alpha = 1.0F;
+    this.quadSize = this.baseQuadSize * (0.45F + 0.75F * progress) * endVisibility;
     this.setSpriteFromAge(this.sprites);
   }
 
@@ -82,7 +77,8 @@ public final class EntropyChaosBreathParticle extends TextureSheetParticle {
 
   @Override
   public @NotNull ParticleRenderType getRenderType() {
-    return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
+    // Photon premultiplies translucent particle colors by alpha; size handles the fade instead.
+    return ParticleRenderType.PARTICLE_SHEET_OPAQUE;
   }
 
   private static Player findCaster(ClientLevel level, double x, double y, double z) {
@@ -119,12 +115,12 @@ public final class EntropyChaosBreathParticle extends TextureSheetParticle {
   private static float[] colorForEntropy(double entropy) {
     double clamped = EntropyAttachmentHandler.clamp(entropy);
     if (clamped < 8.0) {
-      return interpolate(clamped / 8.0, 0.88F, 0.97F, 1.0F, 0.46F, 0.78F, 1.0F);
+      return interpolate(clamped / 8.0, 0.34F, 0.76F, 1.0F, 0.22F, 0.56F, 0.98F);
     }
     if (clamped < 14.0) {
-      return interpolate((clamped - 8.0) / 6.0, 0.46F, 0.78F, 1.0F, 0.16F, 0.40F, 0.82F);
+      return interpolate((clamped - 8.0) / 6.0, 0.22F, 0.56F, 0.98F, 0.10F, 0.32F, 0.78F);
     }
-    return interpolate((clamped - 14.0) / 6.0, 0.16F, 0.40F, 0.82F, 0.36F, 0.07F, 0.50F);
+    return interpolate((clamped - 14.0) / 6.0, 0.10F, 0.32F, 0.78F, 0.46F, 0.04F, 0.58F);
   }
 
   private static float[] interpolate(

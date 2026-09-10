@@ -16,8 +16,8 @@ import software.bernie.geckolib.util.Color;
 public class OrbitingMirrorImageItemDisplayRenderer
     extends EntityRenderer<OrbitingMirrorImageItemDisplayEntity> {
   private static final float PROJECTION_SCALE = 0.55F;
-  private static final Color LOW_ENTROPY_COLOR = Color.ofRGBA(98, 210, 255, 96);
-  private static final Color HIGH_ENTROPY_COLOR = Color.ofRGBA(142, 86, 255, 104);
+  private static final Color LOW_ENTROPY_COLOR = Color.ofRGBA(70, 190, 255, 156);
+  private static final Color HIGH_ENTROPY_COLOR = Color.ofRGBA(158, 64, 238, 168);
 
   private final TemporalDragonProjectionRenderer projectionRenderer;
 
@@ -35,7 +35,7 @@ public class OrbitingMirrorImageItemDisplayRenderer
       PoseStack poseStack,
       MultiBufferSource bufferSource,
       int packedLight) {
-    Player owner = projection.ownerUuid().map(projection.level()::getPlayerByUUID).orElse(null);
+    Player owner = projection.resolveOwner();
     if (owner == null
         || !owner.isAlive()
         || owner.isRemoved()
