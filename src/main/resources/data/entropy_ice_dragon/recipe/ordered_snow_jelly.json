@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "food",
+  "ingredients": [
+    { "item": "minecraft:slime_ball" },
+    { "item": "minecraft:snowball" },
+    { "item": "minecraft:sugar" },
+    { "item": "minecraft:honey_bottle" }
+  ],
+  "result": { "id": "entropy_ice_dragon:ordered_snow_jelly", "count": 2 }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "food",
+  "pattern": [
+    "FAF",
+    "AIA",
+    "FAF"
+  ],
+  "key": {
+    "F": {
+      "item": "entropy_ice_dragon:entropy_frost_berry"
+    },
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "I": {
+      "item": "minecraft:blue_ice"
+    }
+  },
+  "result": {
+    "id": "entropy_ice_dragon:entropy_ice_dragon_treat",
+    "count": 1
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "food",
+  "pattern": ["MMM", "SES", "WWW"],
+  "key": {
+    "M": { "item": "minecraft:milk_bucket" },
+    "S": { "item": "minecraft:sugar" },
+    "E": { "item": "entropy_ice_dragon:entropy_frost_berry" },
+    "W": { "item": "minecraft:wheat" }
+  },
+  "result": { "id": "entropy_ice_dragon:crystalline_mint_cake", "count": 1 }
+}

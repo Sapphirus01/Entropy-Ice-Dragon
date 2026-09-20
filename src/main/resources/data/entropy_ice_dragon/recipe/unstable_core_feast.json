@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "food",
+  "pattern": ["EGE", "BTC", "EGE"],
+  "key": {
+    "E": { "item": "minecraft:echo_shard" },
+    "G": { "item": "minecraft:gold_ingot" },
+    "B": { "item": "minecraft:blue_ice" },
+    "T": { "item": "entropy_ice_dragon:entropy_ice_dragon_treat" },
+    "C": { "item": "minecraft:chorus_fruit" }
+  },
+  "result": { "id": "entropy_ice_dragon:unstable_core_feast", "count": 1 }
+}

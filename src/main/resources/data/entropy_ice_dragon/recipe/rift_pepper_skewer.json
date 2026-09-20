@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "food",
+  "ingredients": [
+    { "item": "minecraft:sweet_berries" },
+    { "item": "minecraft:blaze_powder" },
+    { "item": "minecraft:snowball" },
+    { "item": "minecraft:stick" }
+  ],
+  "result": { "id": "entropy_ice_dragon:rift_pepper_skewer", "count": 2 }
+}

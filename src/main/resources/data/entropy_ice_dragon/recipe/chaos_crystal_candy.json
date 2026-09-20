@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "food",
+  "ingredients": [
+    { "item": "minecraft:chorus_fruit" },
+    { "item": "minecraft:amethyst_shard" },
+    { "item": "minecraft:sugar" },
+    { "item": "minecraft:echo_shard" }
+  ],
+  "result": { "id": "entropy_ice_dragon:chaos_crystal_candy", "count": 2 }
+}

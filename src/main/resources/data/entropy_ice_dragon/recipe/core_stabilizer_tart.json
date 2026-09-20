@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "food",
+  "pattern": ["AGA", "PEP", "WWW"],
+  "key": {
+    "A": { "item": "minecraft:amethyst_shard" },
+    "G": { "item": "minecraft:golden_apple" },
+    "P": { "item": "minecraft:packed_ice" },
+    "E": { "item": "minecraft:echo_shard" },
+    "W": { "item": "minecraft:wheat" }
+  },
+  "result": { "id": "entropy_ice_dragon:core_stabilizer_tart", "count": 1 }
+}

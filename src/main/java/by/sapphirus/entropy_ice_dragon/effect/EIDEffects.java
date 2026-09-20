@@ -96,6 +96,12 @@ public class EIDEffects {
   // 注册“缺陷”效果
   public static final Holder<MobEffect> PENALTY_EFFECT =
       MOB_EFFECTS.register("penalty", () -> new PenaltyEffect(MobEffectCategory.HARMFUL, 0x6495ED));
+  public static final Holder<MobEffect> CORE_STABILITY_EFFECT =
+      MOB_EFFECTS.register(
+          "core_stability", () -> new FoodProtectionEffect(MobEffectCategory.BENEFICIAL, 0x7FE8FF));
+  public static final Holder<MobEffect> THERMAL_SEAL_EFFECT =
+      MOB_EFFECTS.register(
+          "thermal_seal", () -> new FoodProtectionEffect(MobEffectCategory.BENEFICIAL, 0xA9F4FF));
   // 注册“熵冰化身”效果
   public static final Holder<MobEffect> ENTROPY_ICE_AVATAR_EFFECT =
       MOB_EFFECTS.register(

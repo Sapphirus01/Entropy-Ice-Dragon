@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "food",
+  "ingredients": [
+    { "item": "minecraft:bowl" },
+    { "item": "minecraft:honey_bottle" },
+    { "item": "minecraft:packed_ice" },
+    { "item": "minecraft:lapis_block" }
+  ],
+  "result": { "id": "entropy_ice_dragon:arcane_ice_pudding", "count": 1 }
+}

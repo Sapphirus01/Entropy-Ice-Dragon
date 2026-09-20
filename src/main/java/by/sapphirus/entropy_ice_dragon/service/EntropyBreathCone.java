@@ -1,5 +1,6 @@
 package by.sapphirus.entropy_ice_dragon.service;
 
+import java.util.Optional;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -44,6 +45,42 @@ public record EntropyBreathCone(
         Math.max(0.0, offset.lengthSqr() - axialDistance * axialDistance);
     double maximumRadius = axialDistance * tangentHalfAngle;
     return radialDistanceSquared <= maximumRadius * maximumRadius + 1.0E-8;
+  }
+
+  /** Finds a body point instead of requiring the target's eyes to sit inside the cone. */
+  public Optional<Vec3> findHitPoint(AABB targetBounds) {
+    if (targetBounds.contains(origin)) {
+      return Optional.of(origin);
+    }
+
+    Vec3 axisEnd = origin.add(direction.scale(range));
+    Optional<Vec3> axisIntersection = targetBounds.clip(origin, axisEnd);
+    if (axisIntersection.isPresent()) {
+      return axisIntersection;
+    }
+
+    Vec3 center = targetBounds.getCenter();
+    double xInset = targetBounds.getXsize() * 0.1;
+    double yInset = targetBounds.getYsize() * 0.15;
+    double zInset = targetBounds.getZsize() * 0.1;
+    double[] xSamples = {targetBounds.minX + xInset, center.x, targetBounds.maxX - xInset};
+    double[] ySamples = {targetBounds.minY + yInset, center.y, targetBounds.maxY - yInset};
+    double[] zSamples = {targetBounds.minZ + zInset, center.z, targetBounds.maxZ - zInset};
+    Vec3 closest = null;
+    double closestDistanceSquared = Double.MAX_VALUE;
+    for (double x : xSamples) {
+      for (double y : ySamples) {
+        for (double z : zSamples) {
+          Vec3 candidate = new Vec3(x, y, z);
+          double distanceSquared = candidate.distanceToSqr(origin);
+          if (distanceSquared < closestDistanceSquared && contains(candidate)) {
+            closest = candidate;
+            closestDistanceSquared = distanceSquared;
+          }
+        }
+      }
+    }
+    return Optional.ofNullable(closest);
   }
 
   private static AABB createBounds(Vec3 origin, Vec3 end, Vec3 direction, double baseRadius) {

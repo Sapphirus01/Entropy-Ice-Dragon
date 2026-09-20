@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "food",
+  "pattern": ["BEB", "SCS", "WWW"],
+  "key": {
+    "B": { "item": "entropy_ice_dragon:entropy_frost_berry" },
+    "E": { "item": "minecraft:egg" },
+    "S": { "item": "minecraft:sugar" },
+    "C": { "item": "minecraft:chorus_fruit" },
+    "W": { "item": "minecraft:wheat" }
+  },
+  "result": { "id": "entropy_ice_dragon:void_berry_pie", "count": 1 }
+}

@@ -25,6 +25,21 @@ public class EIDCreativeModeTabs {
                   .displayItems(
                       ((itemDisplayParameters, output) -> {
                         output.accept(EIDItems.ENTROPY_ICE_DRAGON);
+                        output.accept(EIDItems.ENTROPY_FROST_BERRY);
+                        output.accept(EIDItems.ENTROPY_ICE_DRAGON_TREAT);
+                        output.accept(EIDItems.RIFT_PEPPER_SKEWER);
+                        output.accept(EIDItems.CHAOS_CRYSTAL_CANDY);
+                        output.accept(EIDItems.VOID_BERRY_PIE);
+                        output.accept(EIDItems.UNSTABLE_CORE_FEAST);
+                        output.accept(EIDItems.ORDERED_SNOW_JELLY);
+                        output.accept(EIDItems.CRYSTALLINE_MINT_CAKE);
+                        output.accept(EIDItems.TIMELINE_SORBET);
+                        output.accept(EIDItems.ABSOLUTE_ZERO_PLATTER);
+                        output.accept(EIDItems.MANA_FROST_COOKIE);
+                        output.accept(EIDItems.ARCANE_ICE_PUDDING);
+                        output.accept(EIDItems.CONDENSED_MANA_ICE_CRYSTAL);
+                        output.accept(EIDItems.CORE_STABILIZER_TART);
+                        output.accept(EIDItems.THERMAL_SEAL_JELLY);
                         output.accept(EIDItems.ENTROPY_ICICLE);
                         output.accept(EIDItems.ENTROPY_CHAOS_ICICLE);
                       }))

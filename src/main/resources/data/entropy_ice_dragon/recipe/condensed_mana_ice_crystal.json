@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "food",
+  "pattern": ["LAL", "ABA", "LAL"],
+  "key": {
+    "L": { "item": "minecraft:lapis_lazuli" },
+    "A": { "item": "minecraft:amethyst_shard" },
+    "B": { "item": "minecraft:blue_ice" }
+  },
+  "result": { "id": "entropy_ice_dragon:condensed_mana_ice_crystal", "count": 2 }
+}

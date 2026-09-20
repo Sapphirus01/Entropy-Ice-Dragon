@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "entropy_ice_dragon:item/condensed_mana_ice_crystal"
+  }
+}

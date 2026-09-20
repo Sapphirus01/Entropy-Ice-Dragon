@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "entropy_ice_dragon:item/unstable_core_feast"
+  }
+}

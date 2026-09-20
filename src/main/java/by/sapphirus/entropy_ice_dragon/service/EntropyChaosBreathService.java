@@ -15,6 +15,9 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
 
 /** Server-authoritative controller for the complete entropy chaos breath loop. */
 public final class EntropyChaosBreathService {
@@ -105,9 +108,12 @@ public final class EntropyChaosBreathService {
     DamageSource damageSource = new DamageSource(damageType, player, player);
 
     for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, cone.bounds())) {
-      if (!isValidTarget(player, target)
-          || !cone.contains(target.getEyePosition())
-          || !player.hasLineOfSight(target)) {
+      if (!isValidTarget(player, target)) {
+        continue;
+      }
+
+      var hitPoint = cone.findHitPoint(target.getBoundingBox());
+      if (hitPoint.isEmpty() || !hasLineOfSight(player, hitPoint.get())) {
         continue;
       }
 
@@ -120,6 +126,22 @@ public final class EntropyChaosBreathService {
       }
       target.hurt(damageSource, (float) damage);
     }
+  }
+
+  private static boolean hasLineOfSight(ServerPlayer player, Vec3 targetPoint) {
+    Vec3 origin = player.getEyePosition();
+    return targetPoint.distanceToSqr(origin) <= 128.0 * 128.0
+        && player
+                .level()
+                .clip(
+                    new ClipContext(
+                        origin,
+                        targetPoint,
+                        ClipContext.Block.COLLIDER,
+                        ClipContext.Fluid.NONE,
+                        player))
+                .getType()
+            == HitResult.Type.MISS;
   }
 
   private static boolean isValidTarget(ServerPlayer player, LivingEntity target) {

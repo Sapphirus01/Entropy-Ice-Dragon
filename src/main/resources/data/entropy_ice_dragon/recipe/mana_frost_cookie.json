@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "food",
+  "ingredients": [
+    { "item": "minecraft:cookie" },
+    { "item": "minecraft:lapis_lazuli" },
+    { "item": "minecraft:snowball" },
+    { "item": "minecraft:amethyst_shard" }
+  ],
+  "result": { "id": "entropy_ice_dragon:mana_frost_cookie", "count": 2 }
+}

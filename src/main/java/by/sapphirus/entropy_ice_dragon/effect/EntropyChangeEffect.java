@@ -67,6 +67,9 @@ public class EntropyChangeEffect extends MobEffect {
   }
 
   private void applyEntropyIceCore(Player player) {
+    if (player.hasEffect(EIDEffects.CORE_STABILITY_EFFECT)) {
+      return;
+    }
     double coreThreshold = EntropyAttachmentHandler.getCoreThreshold(player);
     if (EntropyAttachmentHandler.isAbove(player, coreThreshold)) {
       player.addEffect(
@@ -159,21 +162,29 @@ public class EntropyChangeEffect extends MobEffect {
 
   private double getNaturalEntropyDelta(Player player, int entropyToOrderLevel) {
     Level level = player.level();
+    boolean thermalSeal = player.hasEffect(EIDEffects.THERMAL_SEAL_EFFECT);
     if (level.dimension().equals(Level.NETHER)) {
-      return reducePositiveEntropyChange(EXTREME_HEAT_ENTROPY_CHANGE, entropyToOrderLevel);
+      return thermalSeal
+          ? 0.0
+          : reducePositiveEntropyChange(EXTREME_HEAT_ENTROPY_CHANGE, entropyToOrderLevel);
     }
     if (level.dimension().equals(Level.END)) {
       return COLD_BIOME_ENTROPY_CHANGE;
     }
     if (player.isInLava() || player.isOnFire()) {
-      return reducePositiveEntropyChange(EXTREME_HEAT_ENTROPY_CHANGE, entropyToOrderLevel);
+      return thermalSeal
+          ? 0.0
+          : reducePositiveEntropyChange(EXTREME_HEAT_ENTROPY_CHANGE, entropyToOrderLevel);
     }
     if (level.getBlockState(player.getBlockPosBelowThatAffectsMyMovement()).is(Blocks.BLUE_ICE)) {
       return BLUE_ICE_ENTROPY_CHANGE;
     }
 
     return switch (BiomeUtil.classifyClimate(level.getBiome(player.blockPosition()).value())) {
-      case HOT -> reducePositiveEntropyChange(HOT_BIOME_ENTROPY_CHANGE, entropyToOrderLevel);
+      case HOT ->
+          thermalSeal
+              ? 0.0
+              : reducePositiveEntropyChange(HOT_BIOME_ENTROPY_CHANGE, entropyToOrderLevel);
       case COLD -> COLD_BIOME_ENTROPY_CHANGE;
       case TEMPERATE -> 0.0;
     };
