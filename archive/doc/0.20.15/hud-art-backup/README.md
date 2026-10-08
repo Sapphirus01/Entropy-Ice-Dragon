@@ -13,8 +13,8 @@ V7 保持熵值图标结构与整体饱和度，降低了蓝色与金色之间�
 
 游戏实际加载的资源位于：
 
-- [`entropy.png`](../../src/main/resources/assets/entropy_ice_dragon/textures/gui/custom/entropy.png)
-- [`entropy_ice.png`](../../src/main/resources/assets/entropy_ice_dragon/textures/gui/custom/entropy_ice.png)
+- [`entropy.png`](../../../../src/main/resources/assets/entropy_ice_dragon/textures/gui/custom/entropy.png)
+- [`entropy_ice.png`](../../../../src/main/resources/assets/entropy_ice_dragon/textures/gui/custom/entropy_ice.png)
 
 ## V7 之前的归档
 

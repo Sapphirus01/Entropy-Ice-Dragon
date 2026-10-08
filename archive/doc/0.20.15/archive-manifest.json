@@ -1,0 +1,341 @@
+{
+  "archiveVersion": "0.20.15",
+  "archiveDate": "2026-10-08",
+  "description": "迁移前原始文件清单与 SHA-256；除下述相对链接修正外，归档内容保持原样。",
+  "preserved": {
+    "path": "doc/熵冰龙-种族介绍.md",
+    "sha256": "54268491b2f035e13da89aacee8eaa85d9091477328f33408c18d8d7788b8946"
+  },
+  "plannedContentChanges": [
+    {
+      "path": "archive/doc/0.20.15/hud-art-backup/README.md",
+      "change": "../../src/ → ../../../../src/",
+      "occurrences": 2
+    },
+    {
+      "path": "archive/doc/0.20.15/熵冰龙-画师UI素材对应关系.md",
+      "change": "../art/ → ../../../art/",
+      "occurrences": 43
+    }
+  ],
+  "files": [
+    {
+      "source": "doc/hud-art-backup/entropy-hud-v7/comparison-v6-v7.png",
+      "destination": "archive/doc/0.20.15/hud-art-backup/entropy-hud-v7/comparison-v6-v7.png",
+      "bytes": 16156,
+      "sha256": "6e3ce1f6e4a765d14bf5d00907ba2d2d62853cd829b2a786712b1b9a2576117b"
+    },
+    {
+      "source": "doc/hud-art-backup/entropy-hud-v7/entropy.png",
+      "destination": "archive/doc/0.20.15/hud-art-backup/entropy-hud-v7/entropy.png",
+      "bytes": 268,
+      "sha256": "2bbc8fe2c1b3dc47cd4b1c5afdf4e699578ae63857c6bcee4198efa5ba9fc593"
+    },
+    {
+      "source": "doc/hud-art-backup/entropy-hud-v7/entropy_ice.png",
+      "destination": "archive/doc/0.20.15/hud-art-backup/entropy-hud-v7/entropy_ice.png",
+      "bytes": 296,
+      "sha256": "b190c5c8a1223234cd7ef180c18c29280da7ca49abbf49233ff1abde6d5006c8"
+    },
+    {
+      "source": "doc/hud-art-backup/entropy-hud-v7/preview.png",
+      "destination": "archive/doc/0.20.15/hud-art-backup/entropy-hud-v7/preview.png",
+      "bytes": 16651,
+      "sha256": "c08fc1ee8d7704a9fbad05d0af3bba6190bcddf9e9c2694f7e645a6afb5a3ec8"
+    },
+    {
+      "source": "doc/hud-art-backup/pre-v7/concepts/entropy-ice-candidates/9x9/candidate-a-three-spears-9x9.png",
+      "destination": "archive/doc/0.20.15/hud-art-backup/pre-v7/concepts/entropy-ice-candidates/9x9/candidate-a-three-spears-9x9.png",
+      "bytes": 207,
+      "sha256": "c18e1fad8e1e7c635afc1b675a7223bf5b5371bf372771d6d4b9cfd587edf166"
+    },
+    {
+      "source": "doc/hud-art-backup/pre-v7/concepts/entropy-ice-candidates/9x9/candidate-b-hex-prisms-9x9.png",
+      "destination": "archive/doc/0.20.15/hud-art-backup/pre-v7/concepts/entropy-ice-candidates/9x9/candidate-b-hex-prisms-9x9.png",
+      "bytes": 210,
+      "sha256": "6cd330cd5247f4ba5228fc9db45d1df3e74c6ef9fda8585e07c3ebfe5fc7c801"
+    },
+    {
+      "source": "doc/hud-art-backup/pre-v7/concepts/entropy-ice-candidates/9x9/candidate-c-crystal-wings-9x9.png",
+      "destination": "archive/doc/0.20.15/hud-art-backup/pre-v7/concepts/entropy-ice-candidates/9x9/candidate-c-crystal-wings-9x9.png",
+      "bytes": 212,
+      "sha256": "45c8ada76c66606333dfc58eb7e41a67108dcf64bd8f58b2699eaaab73a748c0"
+    },
+    {
+      "source": "doc/hud-art-backup/pre-v7/concepts/entropy-ice-candidates/9x9/candidate-d-color-comparison-clean.png",
+      "destination": "archive/doc/0.20.15/hud-art-backup/pre-v7/concepts/entropy-ice-candidates/9x9/candidate-d-color-comparison-clean.png",
+      "bytes": 30254,
+      "sha256": "cdc3d5183b68afa8c13dc04e90661851858744b027b536f3d188815633f7205d"
+    },
+    {
+      "source": "doc/hud-art-backup/pre-v7/concepts/entropy-ice-candidates/9x9/candidate-d-color-comparison-grid.png",
+      "destination": "archive/doc/0.20.15/hud-art-backup/pre-v7/concepts/entropy-ice-candidates/9x9/candidate-d-color-comparison-grid.png",
+      "bytes": 26784,
+      "sha256": "3d9e056277814a62502b354d2af5f3aad5ed8e8a66fa1d79cb3a42fa69f9356b"
+    },
+    {
+      "source": "doc/hud-art-backup/pre-v7/concepts/entropy-ice-candidates/9x9/candidate-d-fractured-shard-9x9-color-v2.png",
+      "destination": "archive/doc/0.20.15/hud-art-backup/pre-v7/concepts/entropy-ice-candidates/9x9/candidate-d-fractured-shard-9x9-color-v2.png",
+      "bytes": 202,
+      "sha256": "10777620798d0b943090139fd6c38bdeb0c838703ed4ca3c07c2cbd5507045a3"
+    },
+    {
+      "source": "doc/hud-art-backup/pre-v7/concepts/entropy-ice-candidates/9x9/candidate-d-fractured-shard-9x9.png",
+      "destination": "archive/doc/0.20.15/hud-art-backup/pre-v7/concepts/entropy-ice-candidates/9x9/candidate-d-fractured-shard-9x9.png",
+      "bytes": 201,
+      "sha256": "23f3b450e9774f3284df03a7b454ede54b8b1ad61787472763234088e2c5602e"
+    },
+    {
+      "source": "doc/hud-art-backup/pre-v7/concepts/entropy-ice-candidates/9x9/comparison-9x9-clean.png",
+      "destination": "archive/doc/0.20.15/hud-art-backup/pre-v7/concepts/entropy-ice-candidates/9x9/comparison-9x9-clean.png",
+      "bytes": 45951,
+      "sha256": "a1fc70feadea1ab72f26842ad1a931af4d6a7ad51f608a9f5970540808f25fb3"
+    },
+    {
+      "source": "doc/hud-art-backup/pre-v7/concepts/entropy-ice-candidates/9x9/comparison-9x9-grid.png",
+      "destination": "archive/doc/0.20.15/hud-art-backup/pre-v7/concepts/entropy-ice-candidates/9x9/comparison-9x9-grid.png",
+      "bytes": 39638,
+      "sha256": "18e479aa42cfba6dbe739acc689820d2db21a73ba48d91b9558ef00eb9854641"
+    },
+    {
+      "source": "doc/hud-art-backup/pre-v7/concepts/entropy-ice-candidates/candidate-a-three-spears.png",
+      "destination": "archive/doc/0.20.15/hud-art-backup/pre-v7/concepts/entropy-ice-candidates/candidate-a-three-spears.png",
+      "bytes": 1020196,
+      "sha256": "e8db06784644e131a9c40a885fbc8803b60b54d6276d8b848dcf3f8e0b94b6a9"
+    },
+    {
+      "source": "doc/hud-art-backup/pre-v7/concepts/entropy-ice-candidates/candidate-b-hex-prisms.png",
+      "destination": "archive/doc/0.20.15/hud-art-backup/pre-v7/concepts/entropy-ice-candidates/candidate-b-hex-prisms.png",
+      "bytes": 514397,
+      "sha256": "849026390d1294ac5d592c0b81e5bfd9dc1214f1750924aae3b48e6862d331e4"
+    },
+    {
+      "source": "doc/hud-art-backup/pre-v7/concepts/entropy-ice-candidates/candidate-c-crystal-wings.png",
+      "destination": "archive/doc/0.20.15/hud-art-backup/pre-v7/concepts/entropy-ice-candidates/candidate-c-crystal-wings.png",
+      "bytes": 671712,
+      "sha256": "5277bae926b60752ac71492361226506d3111834660878fa12d091bb55c02980"
+    },
+    {
+      "source": "doc/hud-art-backup/pre-v7/concepts/entropy-ice-candidates/candidate-d-fractured-shard.png",
+      "destination": "archive/doc/0.20.15/hud-art-backup/pre-v7/concepts/entropy-ice-candidates/candidate-d-fractured-shard.png",
+      "bytes": 370834,
+      "sha256": "c33ec7f58adce08ce2bb5c2e6aea7641223607d3cc0934db55876c9a9ac607b9"
+    },
+    {
+      "source": "doc/hud-art-backup/pre-v7/concepts/entropy-ice-candidates/comparison-a-d.png",
+      "destination": "archive/doc/0.20.15/hud-art-backup/pre-v7/concepts/entropy-ice-candidates/comparison-a-d.png",
+      "bytes": 699183,
+      "sha256": "f4b2d3b5f2722c094bf3ab7e1198314b9938cadd8acb1c914dd5f0bb10f73b0c"
+    },
+    {
+      "source": "doc/hud-art-backup/pre-v7/concepts/entropy-ice-candidates/README.md",
+      "destination": "archive/doc/0.20.15/hud-art-backup/pre-v7/concepts/entropy-ice-candidates/README.md",
+      "bytes": 2008,
+      "sha256": "6942b9f6c788be318cd7ed30c5746ff836d29765c8c16e945be4f73cdb92bde9"
+    },
+    {
+      "source": "doc/hud-art-backup/pre-v7/legacy-compatibility/entropy-hud-v2-preview.png",
+      "destination": "archive/doc/0.20.15/hud-art-backup/pre-v7/legacy-compatibility/entropy-hud-v2-preview.png",
+      "bytes": 23202,
+      "sha256": "0926da27161b6bd78a93008ece5c76bc97abb1931a3f57960ca8436e8ddcd1d7"
+    },
+    {
+      "source": "doc/hud-art-backup/pre-v7/README.md",
+      "destination": "archive/doc/0.20.15/hud-art-backup/pre-v7/README.md",
+      "bytes": 1861,
+      "sha256": "1730eaf9667b480b52b067233250523b72a3be68d995f8a8b6e951fcc418356b"
+    },
+    {
+      "source": "doc/hud-art-backup/pre-v7/SHA256SUMS.txt",
+      "destination": "archive/doc/0.20.15/hud-art-backup/pre-v7/SHA256SUMS.txt",
+      "bytes": 4230,
+      "sha256": "2d16d76e1839e04ac30270e5f678abf4477a25d87791e00b2d1ac62cf267c178"
+    },
+    {
+      "source": "doc/hud-art-backup/pre-v7/versions/entropy-hud-v1/entropy.png",
+      "destination": "archive/doc/0.20.15/hud-art-backup/pre-v7/versions/entropy-hud-v1/entropy.png",
+      "bytes": 246,
+      "sha256": "d71c9c61fc64ae4df8d6545e853aba5e1b10df6e2268ea0f9c64e2493a2f6be6"
+    },
+    {
+      "source": "doc/hud-art-backup/pre-v7/versions/entropy-hud-v1/entropy_ice.png",
+      "destination": "archive/doc/0.20.15/hud-art-backup/pre-v7/versions/entropy-hud-v1/entropy_ice.png",
+      "bytes": 254,
+      "sha256": "d09e171fec31949234432cb709ad59e20aacbf8c35b136892811f075403113f1"
+    },
+    {
+      "source": "doc/hud-art-backup/pre-v7/versions/entropy-hud-v1/preview.png",
+      "destination": "archive/doc/0.20.15/hud-art-backup/pre-v7/versions/entropy-hud-v1/preview.png",
+      "bytes": 18590,
+      "sha256": "306c56096a3ee435bd9d5995960ef1c60ace40817422cfc69dafee88b9931f57"
+    },
+    {
+      "source": "doc/hud-art-backup/pre-v7/versions/entropy-hud-v2/entropy.png",
+      "destination": "archive/doc/0.20.15/hud-art-backup/pre-v7/versions/entropy-hud-v2/entropy.png",
+      "bytes": 261,
+      "sha256": "5bdd14e807e3ebf2ef375dca13a388d2852af9a59c4efe06b1d5b55d2caf13eb"
+    },
+    {
+      "source": "doc/hud-art-backup/pre-v7/versions/entropy-hud-v2/entropy_ice.png",
+      "destination": "archive/doc/0.20.15/hud-art-backup/pre-v7/versions/entropy-hud-v2/entropy_ice.png",
+      "bytes": 285,
+      "sha256": "464a49ac99906e16ef27db1cb12556e901b01333290a66b176df3acc3e558bfd"
+    },
+    {
+      "source": "doc/hud-art-backup/pre-v7/versions/entropy-hud-v2/preview.png",
+      "destination": "archive/doc/0.20.15/hud-art-backup/pre-v7/versions/entropy-hud-v2/preview.png",
+      "bytes": 23202,
+      "sha256": "0926da27161b6bd78a93008ece5c76bc97abb1931a3f57960ca8436e8ddcd1d7"
+    },
+    {
+      "source": "doc/hud-art-backup/pre-v7/versions/entropy-hud-v3/entropy.png",
+      "destination": "archive/doc/0.20.15/hud-art-backup/pre-v7/versions/entropy-hud-v3/entropy.png",
+      "bytes": 261,
+      "sha256": "5bdd14e807e3ebf2ef375dca13a388d2852af9a59c4efe06b1d5b55d2caf13eb"
+    },
+    {
+      "source": "doc/hud-art-backup/pre-v7/versions/entropy-hud-v3/entropy_ice.png",
+      "destination": "archive/doc/0.20.15/hud-art-backup/pre-v7/versions/entropy-hud-v3/entropy_ice.png",
+      "bytes": 294,
+      "sha256": "28eb087ac8cd3ffb5eea4a45da1d34cec94db55ff7b7936ee8ccc8355600f5b1"
+    },
+    {
+      "source": "doc/hud-art-backup/pre-v7/versions/entropy-hud-v3/preview.png",
+      "destination": "archive/doc/0.20.15/hud-art-backup/pre-v7/versions/entropy-hud-v3/preview.png",
+      "bytes": 22756,
+      "sha256": "d4423e07e81b804747c00b34bfc38228b2c7af277f5b87e36e899870f7cfad2a"
+    },
+    {
+      "source": "doc/hud-art-backup/pre-v7/versions/entropy-hud-v4/entropy.png",
+      "destination": "archive/doc/0.20.15/hud-art-backup/pre-v7/versions/entropy-hud-v4/entropy.png",
+      "bytes": 261,
+      "sha256": "5bdd14e807e3ebf2ef375dca13a388d2852af9a59c4efe06b1d5b55d2caf13eb"
+    },
+    {
+      "source": "doc/hud-art-backup/pre-v7/versions/entropy-hud-v4/entropy_ice.png",
+      "destination": "archive/doc/0.20.15/hud-art-backup/pre-v7/versions/entropy-hud-v4/entropy_ice.png",
+      "bytes": 296,
+      "sha256": "cf16a11b14fa451c477825ad10e3d3f7290cc0fc73fcf90b4caef50909c47e12"
+    },
+    {
+      "source": "doc/hud-art-backup/pre-v7/versions/entropy-hud-v4/preview.png",
+      "destination": "archive/doc/0.20.15/hud-art-backup/pre-v7/versions/entropy-hud-v4/preview.png",
+      "bytes": 22756,
+      "sha256": "b5304b703b633fd518bf98a59a2035be7ddcb3e037e6c5d725ada163b1d4a69d"
+    },
+    {
+      "source": "doc/hud-art-backup/pre-v7/versions/entropy-hud-v5/comparison-v4-v5.png",
+      "destination": "archive/doc/0.20.15/hud-art-backup/pre-v7/versions/entropy-hud-v5/comparison-v4-v5.png",
+      "bytes": 55866,
+      "sha256": "eaa382fbda79fad88cbd9d87d4ec3a841835653f57d784a76b0e435779208bb7"
+    },
+    {
+      "source": "doc/hud-art-backup/pre-v7/versions/entropy-hud-v5/entropy.png",
+      "destination": "archive/doc/0.20.15/hud-art-backup/pre-v7/versions/entropy-hud-v5/entropy.png",
+      "bytes": 261,
+      "sha256": "5bdd14e807e3ebf2ef375dca13a388d2852af9a59c4efe06b1d5b55d2caf13eb"
+    },
+    {
+      "source": "doc/hud-art-backup/pre-v7/versions/entropy-hud-v5/entropy_ice.png",
+      "destination": "archive/doc/0.20.15/hud-art-backup/pre-v7/versions/entropy-hud-v5/entropy_ice.png",
+      "bytes": 295,
+      "sha256": "559cb07b0dd3db1554a85c92a96e85939a9a83df58a426d1632ad5d88f28a10b"
+    },
+    {
+      "source": "doc/hud-art-backup/pre-v7/versions/entropy-hud-v5/preview.png",
+      "destination": "archive/doc/0.20.15/hud-art-backup/pre-v7/versions/entropy-hud-v5/preview.png",
+      "bytes": 22757,
+      "sha256": "eef8c1505c3d087dd5da25f8133344d63f0f919640fec2f8511361650f76a254"
+    },
+    {
+      "source": "doc/hud-art-backup/pre-v7/versions/entropy-hud-v6/comparison-v5-v6.png",
+      "destination": "archive/doc/0.20.15/hud-art-backup/pre-v7/versions/entropy-hud-v6/comparison-v5-v6.png",
+      "bytes": 27381,
+      "sha256": "e075191bfa990843bf1b66e41b02e42a6715afdf43d0d6c111bb747819db4968"
+    },
+    {
+      "source": "doc/hud-art-backup/pre-v7/versions/entropy-hud-v6/entropy.png",
+      "destination": "archive/doc/0.20.15/hud-art-backup/pre-v7/versions/entropy-hud-v6/entropy.png",
+      "bytes": 261,
+      "sha256": "5bdd14e807e3ebf2ef375dca13a388d2852af9a59c4efe06b1d5b55d2caf13eb"
+    },
+    {
+      "source": "doc/hud-art-backup/pre-v7/versions/entropy-hud-v6/entropy_ice.png",
+      "destination": "archive/doc/0.20.15/hud-art-backup/pre-v7/versions/entropy-hud-v6/entropy_ice.png",
+      "bytes": 296,
+      "sha256": "b190c5c8a1223234cd7ef180c18c29280da7ca49abbf49233ff1abde6d5006c8"
+    },
+    {
+      "source": "doc/hud-art-backup/pre-v7/versions/entropy-hud-v6/preview.png",
+      "destination": "archive/doc/0.20.15/hud-art-backup/pre-v7/versions/entropy-hud-v6/preview.png",
+      "bytes": 22759,
+      "sha256": "6432513dc7714647c2f5f90365be7408913f55753511057186409eb23cb90e84"
+    },
+    {
+      "source": "doc/hud-art-backup/README.md",
+      "destination": "archive/doc/0.20.15/hud-art-backup/README.md",
+      "bytes": 1299,
+      "sha256": "d9d93b3c54424d51268a69073b4235cb1235af8657d4200c47efb79560da2b73"
+    },
+    {
+      "source": "doc/mod-updata/0.1.0 updata log.md",
+      "destination": "archive/doc/0.20.15/mod-updata/0.1.0 updata log.md",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "doc/THIRD_PARTY_ASSETS.md",
+      "destination": "archive/doc/0.20.15/THIRD_PARTY_ASSETS.md",
+      "bytes": 22414,
+      "sha256": "6726abb227f11c919056dd14e4e413b7388713f07d81b310293dca64d0c4ca0a"
+    },
+    {
+      "source": "doc/userStory.md",
+      "destination": "archive/doc/0.20.15/userStory.md",
+      "bytes": 1758,
+      "sha256": "c9d740931ff64134e97cbc9d53df7fe5f133c3659e403e2b3be9489526d2e037"
+    },
+    {
+      "source": "doc/熵冰龙-UI美术规范.md",
+      "destination": "archive/doc/0.20.15/熵冰龙-UI美术规范.md",
+      "bytes": 23274,
+      "sha256": "3c0e64813a47411ae0f1e038a2463541b7def5f651a4e5cf8e9d5979c4a3b7d0"
+    },
+    {
+      "source": "doc/熵冰龙-UI资源审计.md",
+      "destination": "archive/doc/0.20.15/熵冰龙-UI资源审计.md",
+      "bytes": 35146,
+      "sha256": "9e8df9f92fd7c79788496c5b508e740f3a89d5278d296f4d9e3bcc19bb9ac6e7"
+    },
+    {
+      "source": "doc/熵冰龙-技能优化.md",
+      "destination": "archive/doc/0.20.15/熵冰龙-技能优化.md",
+      "bytes": 29965,
+      "sha256": "75f5e47e1d90361a421ee26fdfe9b76b2a2d3f7c898db1438de113ffeab80dd8"
+    },
+    {
+      "source": "doc/熵冰龙-画师UI素材对应关系.md",
+      "destination": "archive/doc/0.20.15/熵冰龙-画师UI素材对应关系.md",
+      "bytes": 7041,
+      "sha256": "3282615f3f8fa755156d30faab239caa45ae78f185a489ac36f2d141f965ca58"
+    },
+    {
+      "source": "doc/熵冰龙-美术资源需求.md",
+      "destination": "archive/doc/0.20.15/熵冰龙-美术资源需求.md",
+      "bytes": 9483,
+      "sha256": "be3ab0257ad06202d979df0b066db44337175f95b89f81a70bc85f84a8dd55aa"
+    },
+    {
+      "source": "doc/熵冰龙-能力图标需求.md",
+      "destination": "archive/doc/0.20.15/熵冰龙-能力图标需求.md",
+      "bytes": 6287,
+      "sha256": "263ff8e7b785e2efd6b6b1deee325685b9df6819c1673913b62856891a76ac94"
+    },
+    {
+      "source": "doc/物种介绍.md",
+      "destination": "archive/doc/0.20.15/物种介绍.md",
+      "bytes": 7162,
+      "sha256": "f9435cecc8dd05944b18bbb97e86d5ecfdcbf7cb24f3742a9c01141dbc0416fd"
+    }
+  ]
+}
