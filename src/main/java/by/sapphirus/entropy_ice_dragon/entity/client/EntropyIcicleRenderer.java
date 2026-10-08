@@ -18,10 +18,11 @@ import org.jetbrains.annotations.NotNull;
 
 public class EntropyIcicleRenderer extends EntityRenderer<EntropyIcicleEntity> {
   private static final int CRYSTAL_TINT = 0xE6FFFFFF;
-  private static final float NORMAL_WIDTH_SCALE = 1.20F;
-  private static final float NORMAL_LENGTH_SCALE = 1.05F;
-  private static final float CHAOS_WIDTH_SCALE = 1.05F;
-  private static final float CHAOS_LENGTH_SCALE = 1.30F;
+  private static final float NORMAL_WIDTH_SCALE = 1.0F;
+  private static final float NORMAL_LENGTH_SCALE = 1.0F;
+  private static final float CHAOS_WIDTH_SCALE = 0.82F;
+  // The shared layer is 24 units long; the chaos variant is 28 units long.
+  private static final float CHAOS_LENGTH_SCALE = 28.0F / 24.0F;
   private static final ResourceLocation NORMAL_TEXTURE =
       Entropy_ice_dragon.addonId("textures/entity/entropy_icicle/entropy_icicle.png");
   private static final ResourceLocation CHAOS_TEXTURE =

@@ -1,0 +1,117 @@
+{
+  "passed": true,
+  "foods": [
+    {
+      "id": "entropy_frost_berry",
+      "size": "16x16",
+      "colors": 12,
+      "visible_pixels": 69,
+      "alpha": "binary"
+    },
+    {
+      "id": "entropy_ice_dragon_treat",
+      "size": "16x16",
+      "colors": 12,
+      "visible_pixels": 85,
+      "alpha": "binary"
+    },
+    {
+      "id": "rift_pepper_skewer",
+      "size": "16x16",
+      "colors": 12,
+      "visible_pixels": 52,
+      "alpha": "binary"
+    },
+    {
+      "id": "chaos_crystal_candy",
+      "size": "16x16",
+      "colors": 12,
+      "visible_pixels": 48,
+      "alpha": "binary"
+    },
+    {
+      "id": "void_berry_pie",
+      "size": "16x16",
+      "colors": 12,
+      "visible_pixels": 75,
+      "alpha": "binary"
+    },
+    {
+      "id": "unstable_core_feast",
+      "size": "16x16",
+      "colors": 12,
+      "visible_pixels": 78,
+      "alpha": "binary"
+    },
+    {
+      "id": "ordered_snow_jelly",
+      "size": "16x16",
+      "colors": 12,
+      "visible_pixels": 76,
+      "alpha": "binary"
+    },
+    {
+      "id": "crystalline_mint_cake",
+      "size": "16x16",
+      "colors": 12,
+      "visible_pixels": 96,
+      "alpha": "binary"
+    },
+    {
+      "id": "timeline_sorbet",
+      "size": "16x16",
+      "colors": 12,
+      "visible_pixels": 69,
+      "alpha": "binary"
+    },
+    {
+      "id": "absolute_zero_platter",
+      "size": "16x16",
+      "colors": 12,
+      "visible_pixels": 70,
+      "alpha": "binary"
+    },
+    {
+      "id": "mana_frost_cookie",
+      "size": "16x16",
+      "colors": 12,
+      "visible_pixels": 90,
+      "alpha": "binary"
+    },
+    {
+      "id": "arcane_ice_pudding",
+      "size": "16x16",
+      "colors": 12,
+      "visible_pixels": 100,
+      "alpha": "binary"
+    },
+    {
+      "id": "condensed_mana_ice_crystal",
+      "size": "16x16",
+      "colors": 12,
+      "visible_pixels": 56,
+      "alpha": "binary"
+    },
+    {
+      "id": "core_stabilizer_tart",
+      "size": "16x16",
+      "colors": 12,
+      "visible_pixels": 96,
+      "alpha": "binary"
+    },
+    {
+      "id": "thermal_seal_jelly",
+      "size": "16x16",
+      "colors": 12,
+      "visible_pixels": 86,
+      "alpha": "binary"
+    }
+  ],
+  "item_models": 3,
+  "projectile_boxes": 16,
+  "blockbench_gui": "NOT_RUN",
+  "build_and_game": "NOT_RUN",
+  "checked_on": "2026-09-20",
+  "skill_validator": "3/3 passed",
+  "diff_whitespace": "git diff --check passed with repository settings"
+}
