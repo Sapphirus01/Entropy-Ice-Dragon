@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "food",
+  "ingredients": [
+    { "item": "minecraft:wheat" },
+    { "item": "minecraft:gold_nugget" },
+    { "item": "entropy_ice_dragon:frost_honey" },
+    { "item": "entropy_ice_dragon:crystalline_mint" }
+  ],
+  "result": { "id": "entropy_ice_dragon:golden_scale_crisp", "count": 2 }
+}

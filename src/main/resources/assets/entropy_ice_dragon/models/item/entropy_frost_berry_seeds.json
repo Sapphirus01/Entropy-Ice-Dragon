@@ -1,0 +1,4 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": { "layer0": "entropy_ice_dragon:item/entropy_frost_berry_seeds" }
+}

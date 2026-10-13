@@ -5,7 +5,7 @@
   "key": {
     "L": { "item": "minecraft:lapis_lazuli" },
     "A": { "item": "minecraft:amethyst_shard" },
-    "B": { "item": "minecraft:blue_ice" }
+    "B": { "item": "entropy_ice_dragon:echo_ice_marrow" }
   },
   "result": { "id": "entropy_ice_dragon:condensed_mana_ice_crystal", "count": 2 }
 }

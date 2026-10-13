@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "food",
+  "ingredients": [
+    { "item": "minecraft:bowl" },
+    { "item": "entropy_ice_dragon:echo_ice_marrow" },
+    { "item": "entropy_ice_dragon:echo_ice_marrow" },
+    { "item": "entropy_ice_dragon:crystalline_mint" },
+    { "item": "minecraft:lapis_lazuli" }
+  ],
+  "result": { "id": "entropy_ice_dragon:echo_marrow_soup", "count": 1 }
+}

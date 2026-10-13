@@ -1,0 +1,702 @@
+{
+  "applied": false,
+  "mode": "mechanical-candidate",
+  "passed": true,
+  "strictPassed": false,
+  "gridRule": "Every source macrocell must exactly equal its center sample; transparent RGB is normalized to zero.",
+  "visualReviewRequired": true,
+  "results": [
+    {
+      "id": "crystalline_mint",
+      "category": "item",
+      "source": "output/imagegen/release-0.20.20/crystalline_mint.png",
+      "sha256": "fe757e68f42b8eebc27bfa0379fb51c4cbaf0d6a563a867f8ce552cfffd5eacf",
+      "candidateSha256": "2f0586682654a9b7dd4877521fefd6207062b4d052ebd50766d2570f2c73ffaa",
+      "passed": false,
+      "width": 1254,
+      "height": 1254,
+      "transparentPixels": 1119759,
+      "opaquePixels": 3108,
+      "partialAlphaPixels": 449649,
+      "sampledOpaqueColors": 77,
+      "errors": [
+        "Partial alpha/antialiasing present; review and correct the source before applying",
+        "Canvas is not a square integer multiple of 16; crop/alignment must be reviewed manually"
+      ],
+      "warnings": [
+        "Center sample uses 77 opaque colors; review palette cohesion"
+      ],
+      "mismatchedCells": [],
+      "candidate": {
+        "safeForVisualReview": true,
+        "errors": [],
+        "method": "16x16 center nearest-neighbor; alpha <128 ->0, >=128 ->255; weighted median cut to at most 16 opaque colors; no dithering",
+        "alphaChangedSamples": 70,
+        "colorChangedSamples": 70,
+        "opaqueSamples": 72,
+        "shiftY": 0,
+        "sourceTransparentRatio": 0.7120811489358455,
+        "palette": [
+          "#021651",
+          "#031855",
+          "#012b7a",
+          "#015c8b",
+          "#046399",
+          "#0579a6",
+          "#0b295a",
+          "#0a3e89",
+          "#1b65a3",
+          "#109ac1",
+          "#3892e4",
+          "#768ecf",
+          "#5bd3f9",
+          "#83e6fb",
+          "#bbecf4",
+          "#eafdfe"
+        ]
+      }
+    },
+    {
+      "id": "frost_honey",
+      "category": "item",
+      "source": "output/imagegen/release-0.20.20/frost_honey.png",
+      "sha256": "35f243b2d3728277ac658ac9b9844b306181beade1a53ad175f9baf434b2ee79",
+      "candidateSha256": "ad704835dddde3c152d303741f5d0d1c265b94ef98074f2c1bf59b2d5e136fb1",
+      "passed": false,
+      "width": 1254,
+      "height": 1254,
+      "transparentPixels": 930332,
+      "opaquePixels": 2490,
+      "partialAlphaPixels": 639694,
+      "sampledOpaqueColors": 102,
+      "errors": [
+        "Partial alpha/antialiasing present; review and correct the source before applying",
+        "Canvas is not a square integer multiple of 16; crop/alignment must be reviewed manually"
+      ],
+      "warnings": [
+        "Center sample uses 102 opaque colors; review palette cohesion"
+      ],
+      "mismatchedCells": [],
+      "candidate": {
+        "safeForVisualReview": true,
+        "errors": [],
+        "method": "16x16 center nearest-neighbor; alpha <128 ->0, >=128 ->255; weighted median cut to at most 16 opaque colors; no dithering",
+        "alphaChangedSamples": 106,
+        "colorChangedSamples": 104,
+        "opaqueSamples": 104,
+        "shiftY": 0,
+        "sourceTransparentRatio": 0.5916200534684544,
+        "palette": [
+          "#031c4c",
+          "#0a3f85",
+          "#0472be",
+          "#1da4df",
+          "#0bc8df",
+          "#11e4ef",
+          "#844c19",
+          "#b77926",
+          "#dea735",
+          "#57bdf2",
+          "#5cfaf0",
+          "#fcda64",
+          "#e2cdac",
+          "#95d6fb",
+          "#c1ecfd",
+          "#f1fcfd"
+        ]
+      }
+    },
+    {
+      "id": "echo_ice_marrow",
+      "category": "item",
+      "source": "output/imagegen/release-0.20.20/echo_ice_marrow.png",
+      "sha256": "2906ef5a60819438feac0598e6704c0b51eaca359e84209ad01a8b17bcf9609e",
+      "candidateSha256": "95a30216246d00b79ec0cf61a2fa17e7e368c8ef75f91dc05c634535dbf1afd6",
+      "passed": false,
+      "width": 1254,
+      "height": 1254,
+      "transparentPixels": 922069,
+      "opaquePixels": 2216,
+      "partialAlphaPixels": 648231,
+      "sampledOpaqueColors": 99,
+      "errors": [
+        "Partial alpha/antialiasing present; review and correct the source before applying",
+        "Canvas is not a square integer multiple of 16; crop/alignment must be reviewed manually"
+      ],
+      "warnings": [
+        "Center sample uses 99 opaque colors; review palette cohesion"
+      ],
+      "mismatchedCells": [],
+      "candidate": {
+        "safeForVisualReview": true,
+        "errors": [],
+        "method": "16x16 center nearest-neighbor; alpha <128 ->0, >=128 ->255; weighted median cut to at most 16 opaque colors; no dithering",
+        "alphaChangedSamples": 105,
+        "colorChangedSamples": 102,
+        "opaqueSamples": 105,
+        "shiftY": 0,
+        "sourceTransparentRatio": 0.5863654169496526,
+        "palette": [
+          "#011850",
+          "#041f65",
+          "#06267d",
+          "#06349c",
+          "#1741b2",
+          "#135bdd",
+          "#7c7eb8",
+          "#4da7fa",
+          "#e6cea4",
+          "#c6b3db",
+          "#dbd6c8",
+          "#f1e1cb",
+          "#caf6fc",
+          "#f5f0e0",
+          "#faf0db",
+          "#fcf7e9"
+        ]
+      }
+    },
+    {
+      "id": "entropy_frost_berry_seeds",
+      "category": "item",
+      "source": "output/imagegen/release-0.20.20/entropy_frost_berry_seeds.png",
+      "sha256": "7ca8ce7fb043bdc8e630849024f15213fd892f3ba3866280d946a8812615e2d9",
+      "candidateSha256": "02a6f8187df7c9d1e0eb200e233bf2cf06e2a35199770b0d9ccca3c827f1be04",
+      "passed": false,
+      "width": 1254,
+      "height": 1254,
+      "transparentPixels": 1008333,
+      "opaquePixels": 2855,
+      "partialAlphaPixels": 561328,
+      "sampledOpaqueColors": 90,
+      "errors": [
+        "Partial alpha/antialiasing present; review and correct the source before applying",
+        "Canvas is not a square integer multiple of 16; crop/alignment must be reviewed manually"
+      ],
+      "warnings": [
+        "Center sample uses 90 opaque colors; review palette cohesion"
+      ],
+      "mismatchedCells": [],
+      "candidate": {
+        "safeForVisualReview": true,
+        "errors": [],
+        "method": "16x16 center nearest-neighbor; alpha <128 ->0, >=128 ->255; weighted median cut to at most 16 opaque colors; no dithering",
+        "alphaChangedSamples": 96,
+        "colorChangedSamples": 89,
+        "opaqueSamples": 93,
+        "shiftY": 0,
+        "sourceTransparentRatio": 0.6412227284173897,
+        "palette": [
+          "#3b2718",
+          "#4b321d",
+          "#001d5c",
+          "#1b274a",
+          "#755336",
+          "#011d5e",
+          "#1359b3",
+          "#2d71ec",
+          "#896646",
+          "#a8845e",
+          "#d19e2d",
+          "#bc9a6f",
+          "#d3b183",
+          "#e1c59d",
+          "#b7eaf9",
+          "#efdbba"
+        ]
+      }
+    },
+    {
+      "id": "golden_scale_crisp",
+      "category": "item",
+      "source": "output/imagegen/release-0.20.20/golden_scale_crisp.png",
+      "sha256": "d494bad8ec6e2e2efa85def0299829e9e89bba5dead81d85a1637eff5a2e9bbb",
+      "candidateSha256": "766c5ac5e59a22cbbec7a3094c4fdc3799aaaffad151b5ee7c6f87292c23fed7",
+      "passed": false,
+      "width": 1254,
+      "height": 1254,
+      "transparentPixels": 1060117,
+      "opaquePixels": 2105,
+      "partialAlphaPixels": 510294,
+      "sampledOpaqueColors": 93,
+      "errors": [
+        "Partial alpha/antialiasing present; review and correct the source before applying",
+        "Canvas is not a square integer multiple of 16; crop/alignment must be reviewed manually"
+      ],
+      "warnings": [
+        "Center sample uses 93 opaque colors; review palette cohesion"
+      ],
+      "mismatchedCells": [],
+      "candidate": {
+        "safeForVisualReview": true,
+        "errors": [],
+        "method": "16x16 center nearest-neighbor; alpha <128 ->0, >=128 ->255; weighted median cut to at most 16 opaque colors; no dithering",
+        "alphaChangedSamples": 93,
+        "colorChangedSamples": 77,
+        "opaqueSamples": 77,
+        "shiftY": 0,
+        "sourceTransparentRatio": 0.6741533949416095,
+        "palette": [
+          "#251731",
+          "#502d29",
+          "#05237b",
+          "#3b4b74",
+          "#0b35b1",
+          "#114ad2",
+          "#1561d6",
+          "#368ddf",
+          "#aa601d",
+          "#d07419",
+          "#cd852e",
+          "#e9a73e",
+          "#968e72",
+          "#f3d179",
+          "#b6c6cd",
+          "#f2e2b8"
+        ]
+      }
+    },
+    {
+      "id": "frost_berry_fish",
+      "category": "item",
+      "source": "output/imagegen/release-0.20.20/frost_berry_fish.png",
+      "sha256": "6ccf9b57a46209e2b2a3806fc788e049505624ca3ea4a8b117deaded1dff68bf",
+      "candidateSha256": "fc78440bf6d7c526a8e92c9da0a645fe0013d6ee3a5b6c262098ad935cac90a3",
+      "passed": false,
+      "width": 1254,
+      "height": 1254,
+      "transparentPixels": 1032579,
+      "opaquePixels": 2294,
+      "partialAlphaPixels": 537643,
+      "sampledOpaqueColors": 83,
+      "errors": [
+        "Partial alpha/antialiasing present; review and correct the source before applying",
+        "Canvas is not a square integer multiple of 16; crop/alignment must be reviewed manually"
+      ],
+      "warnings": [
+        "Center sample uses 83 opaque colors; review palette cohesion"
+      ],
+      "mismatchedCells": [],
+      "candidate": {
+        "safeForVisualReview": true,
+        "errors": [],
+        "method": "16x16 center nearest-neighbor; alpha <128 ->0, >=128 ->255; weighted median cut to at most 16 opaque colors; no dithering",
+        "alphaChangedSamples": 85,
+        "colorChangedSamples": 84,
+        "opaqueSamples": 84,
+        "shiftY": 0,
+        "sourceTransparentRatio": 0.6566413314713491,
+        "palette": [
+          "#020f38",
+          "#060e40",
+          "#191c63",
+          "#2e4ca9",
+          "#357eee",
+          "#814314",
+          "#58304b",
+          "#b16e18",
+          "#e0ac65",
+          "#f7d8b5",
+          "#6e40e3",
+          "#61aaef",
+          "#9aa4f0",
+          "#fde8cd",
+          "#cef9fc",
+          "#fdf2e0"
+        ]
+      }
+    },
+    {
+      "id": "echo_marrow_soup",
+      "category": "item",
+      "source": "output/imagegen/release-0.20.20/echo_marrow_soup.png",
+      "sha256": "69e09e02b9a1f3f337e24f2a0e13c17b5dc1e728cfc40fced54aa5258a7ed064",
+      "candidateSha256": "61a3821e570dc0be56ee18511ef0abdae0276b13b46be8cfe6d330ee324cf83b",
+      "passed": false,
+      "width": 1254,
+      "height": 1254,
+      "transparentPixels": 846864,
+      "opaquePixels": 1960,
+      "partialAlphaPixels": 723692,
+      "sampledOpaqueColors": 106,
+      "errors": [
+        "Partial alpha/antialiasing present; review and correct the source before applying",
+        "Canvas is not a square integer multiple of 16; crop/alignment must be reviewed manually"
+      ],
+      "warnings": [
+        "Center sample uses 106 opaque colors; review palette cohesion"
+      ],
+      "mismatchedCells": [],
+      "candidate": {
+        "safeForVisualReview": true,
+        "errors": [],
+        "method": "16x16 center nearest-neighbor; alpha <128 ->0, >=128 ->255; weighted median cut to at most 16 opaque colors; no dithering",
+        "alphaChangedSamples": 114,
+        "colorChangedSamples": 113,
+        "opaqueSamples": 114,
+        "shiftY": 0,
+        "sourceTransparentRatio": 0.5385407843227032,
+        "palette": [
+          "#331e0c",
+          "#42270e",
+          "#593619",
+          "#4c3938",
+          "#222087",
+          "#244bad",
+          "#64c1fc",
+          "#744720",
+          "#8b5628",
+          "#945f2f",
+          "#ece9d0",
+          "#81bcf9",
+          "#91e8fa",
+          "#90f3fc",
+          "#ccf9fc",
+          "#f2faf2"
+        ]
+      }
+    },
+    {
+      "id": "dual_phase_cup",
+      "category": "item",
+      "source": "output/imagegen/release-0.20.20/dual_phase_cup.png",
+      "sha256": "f1f198dd847ca959f2ba2fbfda22f6450ca653e8c67baa1814ab128738193c1c",
+      "candidateSha256": "e06d28cff5431bc9d7d77efc7cbd2d29c10c5bfaa611a2f143e571793ca134f1",
+      "passed": false,
+      "width": 1254,
+      "height": 1254,
+      "transparentPixels": 871152,
+      "opaquePixels": 2849,
+      "partialAlphaPixels": 698515,
+      "sampledOpaqueColors": 118,
+      "errors": [
+        "Partial alpha/antialiasing present; review and correct the source before applying",
+        "Canvas is not a square integer multiple of 16; crop/alignment must be reviewed manually"
+      ],
+      "warnings": [
+        "Center sample uses 118 opaque colors; review palette cohesion"
+      ],
+      "mismatchedCells": [],
+      "candidate": {
+        "safeForVisualReview": true,
+        "errors": [],
+        "method": "16x16 center nearest-neighbor; alpha <128 ->0, >=128 ->255; weighted median cut to at most 16 opaque colors; no dithering",
+        "alphaChangedSamples": 119,
+        "colorChangedSamples": 113,
+        "opaqueSamples": 113,
+        "shiftY": 0,
+        "sourceTransparentRatio": 0.5539860961669071,
+        "palette": [
+          "#011a5e",
+          "#04205d",
+          "#381737",
+          "#38268f",
+          "#204ecb",
+          "#496ebc",
+          "#4ba0fb",
+          "#9d5c1e",
+          "#d48d3f",
+          "#8350d1",
+          "#9daac5",
+          "#fcde79",
+          "#a69ff6",
+          "#9bedfc",
+          "#dbd4fb",
+          "#f6fcfe"
+        ]
+      }
+    },
+    {
+      "id": "chaos_crystal_candy",
+      "category": "item",
+      "source": "output/imagegen/release-0.20.20/chaos_crystal_candy.png",
+      "sha256": "020de61ebc779f061358cfc73f7783ee96ff84a1b4cc1477a9e6372832ba5393",
+      "candidateSha256": "32ee5b6d5357eaa56377f2ec521c10c4661de132adb8fb49e4281bf45b67e985",
+      "passed": false,
+      "width": 1254,
+      "height": 1254,
+      "transparentPixels": 1111910,
+      "opaquePixels": 2112,
+      "partialAlphaPixels": 458494,
+      "sampledOpaqueColors": 80,
+      "errors": [
+        "Partial alpha/antialiasing present; review and correct the source before applying",
+        "Canvas is not a square integer multiple of 16; crop/alignment must be reviewed manually"
+      ],
+      "warnings": [
+        "Center sample uses 80 opaque colors; review palette cohesion"
+      ],
+      "mismatchedCells": [],
+      "candidate": {
+        "safeForVisualReview": true,
+        "errors": [],
+        "method": "16x16 center nearest-neighbor; alpha <128 ->0, >=128 ->255; weighted median cut to at most 16 opaque colors; no dithering",
+        "alphaChangedSamples": 78,
+        "colorChangedSamples": 74,
+        "opaqueSamples": 75,
+        "shiftY": 0,
+        "sourceTransparentRatio": 0.7070897847780245,
+        "palette": [
+          "#021964",
+          "#05278e",
+          "#0437c0",
+          "#145ce2",
+          "#330d86",
+          "#75445c",
+          "#571bba",
+          "#6b25d4",
+          "#984def",
+          "#e9b234",
+          "#d4f3f9",
+          "#d2befb",
+          "#afb6fc",
+          "#4ba4fd",
+          "#ddc7fd",
+          "#f7d3fd"
+        ]
+      }
+    },
+    {
+      "id": "entropy_ice_dragon_treat",
+      "category": "item",
+      "source": "output/imagegen/release-0.20.20/entropy_ice_dragon_treat.png",
+      "sha256": "c60d047a2c6dcd9ca08e2c898488b3ebbfcd23c5d551a6a364f5324707a04471",
+      "candidateSha256": "5b617505e96525879785993e344f8b9e0d8ccf36754e747b8340155ad390273f",
+      "passed": false,
+      "width": 1254,
+      "height": 1254,
+      "transparentPixels": 972908,
+      "opaquePixels": 1770,
+      "partialAlphaPixels": 597838,
+      "sampledOpaqueColors": 97,
+      "errors": [
+        "Partial alpha/antialiasing present; review and correct the source before applying",
+        "Canvas is not a square integer multiple of 16; crop/alignment must be reviewed manually"
+      ],
+      "warnings": [
+        "Center sample uses 97 opaque colors; review palette cohesion"
+      ],
+      "mismatchedCells": [],
+      "candidate": {
+        "safeForVisualReview": true,
+        "errors": [],
+        "method": "16x16 center nearest-neighbor; alpha <128 ->0, >=128 ->255; weighted median cut to at most 16 opaque colors; no dithering",
+        "alphaChangedSamples": 95,
+        "colorChangedSamples": 95,
+        "opaqueSamples": 96,
+        "shiftY": 0,
+        "sourceTransparentRatio": 0.6186951356933729,
+        "palette": [
+          "#270f31",
+          "#01144f",
+          "#3f1a02",
+          "#652d0a",
+          "#ac5f21",
+          "#c07c2d",
+          "#e19e46",
+          "#05298e",
+          "#1354c7",
+          "#1b62d9",
+          "#3732a2",
+          "#378ee5",
+          "#83c2ed",
+          "#f6c57f",
+          "#74e6fb",
+          "#d1f1ee"
+        ]
+      }
+    },
+    {
+      "id": "entropy_frost_berry_stage0",
+      "category": "block",
+      "source": "output/imagegen/release-0.20.20/entropy_frost_berry_stage0.png",
+      "sha256": "b4468d86714421e3eedcf18597e340f8f138242076c689d10a92f78fdddf3864",
+      "candidateSha256": "ec736ac7729077f46146f30480074fd212091261e8e98ae172c06f0e9cd99da4",
+      "passed": false,
+      "width": 1254,
+      "height": 1254,
+      "transparentPixels": 1480258,
+      "opaquePixels": 848,
+      "partialAlphaPixels": 91410,
+      "sampledOpaqueColors": 17,
+      "errors": [
+        "Partial alpha/antialiasing present; review and correct the source before applying",
+        "Canvas is not a square integer multiple of 16; crop/alignment must be reviewed manually"
+      ],
+      "warnings": [],
+      "mismatchedCells": [],
+      "candidate": {
+        "safeForVisualReview": true,
+        "errors": [],
+        "method": "16x16 center nearest-neighbor; alpha <128 ->0, >=128 ->255; weighted median cut to at most 16 opaque colors; no dithering",
+        "alphaChangedSamples": 17,
+        "colorChangedSamples": 0,
+        "opaqueSamples": 12,
+        "shiftY": 2,
+        "sourceTransparentRatio": 0.9413309626102373,
+        "palette": [
+          "#01333b",
+          "#024552",
+          "#015f70",
+          "#2d211b",
+          "#034855",
+          "#70503b",
+          "#025e71",
+          "#016071",
+          "#03708d",
+          "#1b6b81",
+          "#237588",
+          "#94d2ea"
+        ]
+      }
+    },
+    {
+      "id": "entropy_frost_berry_stage1",
+      "category": "block",
+      "source": "output/imagegen/release-0.20.20/entropy_frost_berry_stage1.png",
+      "sha256": "b8da521004c7b0b212ce98fc486d76ecadcd4ff51a19c0674423d605afd615bc",
+      "candidateSha256": "9d110966c5281d311bbf8a1550bd0bc0e2f619281b0c65586286435232dd7a3c",
+      "passed": false,
+      "width": 1254,
+      "height": 1254,
+      "transparentPixels": 1406174,
+      "opaquePixels": 1485,
+      "partialAlphaPixels": 164857,
+      "sampledOpaqueColors": 21,
+      "errors": [
+        "Partial alpha/antialiasing present; review and correct the source before applying",
+        "Canvas is not a square integer multiple of 16; crop/alignment must be reviewed manually"
+      ],
+      "warnings": [],
+      "mismatchedCells": [],
+      "candidate": {
+        "safeForVisualReview": true,
+        "errors": [],
+        "method": "16x16 center nearest-neighbor; alpha <128 ->0, >=128 ->255; weighted median cut to at most 16 opaque colors; no dithering",
+        "alphaChangedSamples": 21,
+        "colorChangedSamples": 6,
+        "opaqueSamples": 19,
+        "shiftY": 2,
+        "sourceTransparentRatio": 0.8942192003133831,
+        "palette": [
+          "#013b48",
+          "#01414d",
+          "#024b57",
+          "#03525e",
+          "#04626f",
+          "#0b6f7f",
+          "#157786",
+          "#187e8c",
+          "#198892",
+          "#1e8a96",
+          "#1f8998",
+          "#299fac",
+          "#33a7b1",
+          "#34adb9",
+          "#48bfca",
+          "#a5e3ea"
+        ]
+      }
+    },
+    {
+      "id": "entropy_frost_berry_stage2",
+      "category": "block",
+      "source": "output/imagegen/release-0.20.20/entropy_frost_berry_stage2.png",
+      "sha256": "91fb945c0c130d8246a86af5374c3d0ee990beef758253ec099e51eb39fd87d8",
+      "candidateSha256": "93c803693b3519253104bdc4750b83225b40214d020eda7f4ff986ebf1c64247",
+      "passed": false,
+      "width": 1254,
+      "height": 1254,
+      "transparentPixels": 1064006,
+      "opaquePixels": 4836,
+      "partialAlphaPixels": 503674,
+      "sampledOpaqueColors": 71,
+      "errors": [
+        "Partial alpha/antialiasing present; review and correct the source before applying",
+        "Canvas is not a square integer multiple of 16; crop/alignment must be reviewed manually"
+      ],
+      "warnings": [
+        "Center sample uses 71 opaque colors; review palette cohesion"
+      ],
+      "mismatchedCells": [],
+      "candidate": {
+        "safeForVisualReview": true,
+        "errors": [],
+        "method": "16x16 center nearest-neighbor; alpha <128 ->0, >=128 ->255; weighted median cut to at most 16 opaque colors; no dithering",
+        "alphaChangedSamples": 79,
+        "colorChangedSamples": 62,
+        "opaqueSamples": 71,
+        "shiftY": 1,
+        "sourceTransparentRatio": 0.6766265017335277,
+        "palette": [
+          "#184741",
+          "#1f635e",
+          "#1e6662",
+          "#337771",
+          "#45877f",
+          "#478982",
+          "#488b84",
+          "#4b8e87",
+          "#70a9a5",
+          "#86b7b3",
+          "#94bebd",
+          "#8dbdd0",
+          "#85bbe4",
+          "#8bbfe6",
+          "#bae1fb",
+          "#bbe2fc"
+        ]
+      }
+    },
+    {
+      "id": "entropy_frost_berry_stage3",
+      "category": "block",
+      "source": "output/imagegen/release-0.20.20/entropy_frost_berry_stage3.png",
+      "sha256": "b0faf87d53880d8be9aab699ef764455965a99e17acfea8219ea4f0b7e7ecfa7",
+      "candidateSha256": "91b906f071f36bd00b6f25dcc58884662c91d0cdee22f73db289cbb248300892",
+      "passed": false,
+      "width": 1254,
+      "height": 1254,
+      "transparentPixels": 1051626,
+      "opaquePixels": 5648,
+      "partialAlphaPixels": 515242,
+      "sampledOpaqueColors": 78,
+      "errors": [
+        "Partial alpha/antialiasing present; review and correct the source before applying",
+        "Canvas is not a square integer multiple of 16; crop/alignment must be reviewed manually"
+      ],
+      "warnings": [
+        "Center sample uses 78 opaque colors; review palette cohesion"
+      ],
+      "mismatchedCells": [],
+      "candidate": {
+        "safeForVisualReview": true,
+        "errors": [],
+        "method": "16x16 center nearest-neighbor; alpha <128 ->0, >=128 ->255; weighted median cut to at most 16 opaque colors; no dithering",
+        "alphaChangedSamples": 81,
+        "colorChangedSamples": 72,
+        "opaqueSamples": 72,
+        "shiftY": 2,
+        "sourceTransparentRatio": 0.6687537678471952,
+        "palette": [
+          "#04183f",
+          "#041f51",
+          "#074154",
+          "#072566",
+          "#002376",
+          "#002a8e",
+          "#0744c2",
+          "#4c20e4",
+          "#06555d",
+          "#1b7175",
+          "#308a8b",
+          "#4ca9a9",
+          "#2b76f1",
+          "#5fa6fd",
+          "#7dd2cf",
+          "#90dfdf"
+        ]
+      }
+    }
+  ]
+}

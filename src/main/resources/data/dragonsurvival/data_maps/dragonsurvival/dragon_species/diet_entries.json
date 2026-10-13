@@ -179,6 +179,42 @@
           "nutrition": 6,
           "saturation": 8.0
         }
+      },
+      {
+        "items": "entropy_ice_dragon:golden_scale_crisp",
+        "properties": {
+          "can_always_eat": true,
+          "eat_seconds": 0.8,
+          "nutrition": 5,
+          "saturation": 5.0
+        }
+      },
+      {
+        "items": "entropy_ice_dragon:frost_berry_fish",
+        "properties": {
+          "can_always_eat": true,
+          "eat_seconds": 1.2,
+          "nutrition": 8,
+          "saturation": 10.0
+        }
+      },
+      {
+        "items": "entropy_ice_dragon:echo_marrow_soup",
+        "properties": {
+          "can_always_eat": true,
+          "eat_seconds": 1.2,
+          "nutrition": 6,
+          "saturation": 8.0
+        }
+      },
+      {
+        "items": "entropy_ice_dragon:dual_phase_cup",
+        "properties": {
+          "can_always_eat": true,
+          "eat_seconds": 1.0,
+          "nutrition": 6,
+          "saturation": 6.0
+        }
       }
     ]
   }

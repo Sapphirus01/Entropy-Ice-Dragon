@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [ { "item": "entropy_ice_dragon:entropy_frost_berry" } ],
+  "result": { "id": "entropy_ice_dragon:entropy_frost_berry_seeds", "count": 2 }
+}

@@ -27,6 +27,7 @@ public class Entropy_ice_dragon {
 
   // The constructor for the mod class is the first code that is run when your mod is loaded.
   public Entropy_ice_dragon(IEventBus modEventBus) {
+    by.sapphirus.entropy_ice_dragon.block.EIDBlocks.register(modEventBus);
     // 将延迟注册添加到事件线路中完成模组物品注册
     EIDItems.register(modEventBus);
 
@@ -79,6 +80,10 @@ public class Entropy_ice_dragon {
           by.sapphirus.entropy_ice_dragon.network.EntropyBreathPhasePayload.TYPE,
           by.sapphirus.entropy_ice_dragon.network.EntropyBreathPhasePayload.STREAM_CODEC,
           by.sapphirus.entropy_ice_dragon.network.EntropyBreathPhasePayload::handle);
+      registrar.playToClient(
+          by.sapphirus.entropy_ice_dragon.network.EntropyMealVisualPayload.TYPE,
+          by.sapphirus.entropy_ice_dragon.network.EntropyMealVisualPayload.STREAM_CODEC,
+          by.sapphirus.entropy_ice_dragon.network.EntropyMealVisualPayload::handle);
     }
   }
 

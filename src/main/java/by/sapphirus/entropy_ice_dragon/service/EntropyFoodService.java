@@ -6,6 +6,7 @@ import by.dragonsurvivalteam.dragonsurvival.registry.attachments.MagicData;
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.attachment.EntropyAttachmentHandler;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
+import by.sapphirus.entropy_ice_dragon.network.EntropyMealVisualPayload;
 import by.sapphirus.entropy_ice_dragon.utils.PlayerUtil;
 import java.util.Map;
 import net.minecraft.nbt.CompoundTag;
@@ -40,7 +41,11 @@ public final class EntropyFoodService {
       Map.entry(id("arcane_ice_pudding"), new FoodProfile(0, 0, 0, 0, 7, 200, 0, 0, false, Protection.NONE, 0)),
       Map.entry(id("condensed_mana_ice_crystal"), new FoodProfile(0, 0, 0, 0, 0, 0, 12, 0, false, Protection.NONE, 0)),
       Map.entry(id("core_stabilizer_tart"), protection(Protection.CORE_STABILITY, 2400)),
-      Map.entry(id("thermal_seal_jelly"), protection(Protection.THERMAL_SEAL, 3600)));
+      Map.entry(id("thermal_seal_jelly"), protection(Protection.THERMAL_SEAL, 3600)),
+      Map.entry(id("golden_scale_crisp"), new FoodProfile(-2, 0, 0, 0, 0, 0, 0, 0, false, Protection.CRYSTAL_SHELL, 80)),
+      Map.entry(id("frost_berry_fish"), slowEntropy(-2, -2, 160)),
+      Map.entry(id("echo_marrow_soup"), new FoodProfile(0, 0, 0, 0, 6, 200, 4, 0, false, Protection.NONE, 0)),
+      Map.entry(id("dual_phase_cup"), slowEntropy(0, 4, 160)));
 
   private EntropyFoodService() {}
 
@@ -48,8 +53,16 @@ public final class EntropyFoodService {
     return FOODS.get(itemId);
   }
 
+  /** The cup takes its direction from actual body entropy at the moment it is eaten. */
+  public static FoodProfile profile(Player player, String itemId) {
+    if (id("dual_phase_cup").equals(itemId) && player != null) {
+      return slowEntropy(0, EntropyAttachmentHandler.getEntropy(player) < 10 ? 4 : -4, 160);
+    }
+    return profile(itemId);
+  }
+
   public static boolean consume(Player player, String itemId) {
-    FoodProfile food = profile(itemId);
+    FoodProfile food = profile(player, itemId);
     if (food == null || !canAdvance(player)) {
       return false;
     }
@@ -88,8 +101,14 @@ public final class EntropyFoodService {
       state.putBoolean("sealWarned", false);
       state.putBoolean("sealed", true);
       state.putInt("thermalRecovery", 0);
+    } else if (food.protection() == Protection.CRYSTAL_SHELL) {
+      player.addEffect(new MobEffectInstance(EIDEffects.RESIDUAL_SHELL_EFFECT, food.protectionTicks()));
     }
     save(player, state);
+    // The already captured profile is authoritative even if this meal crossed a phase boundary.
+    PacketDistributor.sendToPlayersTrackingEntityAndSelf(player,
+        new EntropyMealVisualPayload(player.getId(), player.getUUID(), player.level().dimension().location(),
+            EntropyMealVisualPayload.MealTone.forFood(food)));
     return true;
   }
 
@@ -273,7 +292,7 @@ public final class EntropyFoodService {
     return new FoodProfile(0, 0, 0, 0, 0, 0, 0, 0, false, protection, ticks);
   }
 
-  public enum Protection { NONE, CORE_STABILITY, THERMAL_SEAL }
+  public enum Protection { NONE, CORE_STABILITY, THERMAL_SEAL, CRYSTAL_SHELL }
 
   /** Single source for consumption and predictive item tooltips. Durations are game ticks. */
   public record FoodProfile(double immediateEntropy, double slowEntropy, int entropyTicks,

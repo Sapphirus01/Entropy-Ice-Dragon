@@ -5,7 +5,7 @@
     { "item": "minecraft:bowl" },
     { "item": "minecraft:blue_ice" },
     { "item": "minecraft:clock" },
-    { "item": "minecraft:chorus_fruit" },
+    { "item": "entropy_ice_dragon:echo_ice_marrow" },
     { "item": "entropy_ice_dragon:entropy_frost_berry" }
   ],
   "result": { "id": "entropy_ice_dragon:timeline_sorbet", "count": 1 }

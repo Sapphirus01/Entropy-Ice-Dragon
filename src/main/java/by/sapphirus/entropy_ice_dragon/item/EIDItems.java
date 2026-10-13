@@ -1,10 +1,12 @@
 package by.sapphirus.entropy_ice_dragon.item;
 
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
+import by.sapphirus.entropy_ice_dragon.block.EIDBlocks;
 import by.sapphirus.entropy_ice_dragon.entity.custom.EntropyIcicleEntity.GameplaySource;
 import by.sapphirus.entropy_ice_dragon.item.custom.EntropyIcicleItem;
 import by.sapphirus.entropy_ice_dragon.item.custom.SpecialFoodItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemNameBlockItem;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -23,6 +25,17 @@ public class EIDItems {
 
   public static final DeferredItem<Item> ENTROPY_FROST_BERRY =
       ITEMS.register("entropy_frost_berry", () -> new SpecialFoodItem(new Item.Properties()));
+
+  public static final DeferredItem<Item> ENTROPY_FROST_BERRY_SEEDS =
+      ITEMS.register("entropy_frost_berry_seeds",
+          () -> new ItemNameBlockItem(EIDBlocks.ENTROPY_FROST_BERRY_BUSH.get(), new Item.Properties()));
+  public static final DeferredItem<Item> CRYSTALLINE_MINT = registerIngredient("crystalline_mint");
+  public static final DeferredItem<Item> FROST_HONEY = registerIngredient("frost_honey");
+  public static final DeferredItem<Item> ECHO_ICE_MARROW = registerIngredient("echo_ice_marrow");
+  public static final DeferredItem<Item> GOLDEN_SCALE_CRISP = registerFood("golden_scale_crisp");
+  public static final DeferredItem<Item> FROST_BERRY_FISH = registerFood("frost_berry_fish");
+  public static final DeferredItem<Item> ECHO_MARROW_SOUP = registerFood("echo_marrow_soup");
+  public static final DeferredItem<Item> DUAL_PHASE_CUP = registerFood("dual_phase_cup");
 
   public static final DeferredItem<Item> ENTROPY_ICE_DRAGON_TREAT =
       ITEMS.register("entropy_ice_dragon_treat", () -> new SpecialFoodItem(new Item.Properties()));
@@ -62,6 +75,10 @@ public class EIDItems {
 
   private static DeferredItem<Item> registerFood(String name) {
     return ITEMS.register(name, () -> new SpecialFoodItem(new Item.Properties()));
+  }
+
+  private static DeferredItem<Item> registerIngredient(String name) {
+    return ITEMS.register(name, () -> new Item(new Item.Properties()));
   }
 
   // 注册事件线路

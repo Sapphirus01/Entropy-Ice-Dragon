@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "food",
+  "ingredients": [
+    { "item": "minecraft:cooked_salmon" },
+    { "item": "entropy_ice_dragon:entropy_frost_berry" },
+    { "item": "entropy_ice_dragon:frost_honey" },
+    { "item": "entropy_ice_dragon:crystalline_mint" }
+  ],
+  "result": { "id": "entropy_ice_dragon:frost_berry_fish", "count": 1 }
+}

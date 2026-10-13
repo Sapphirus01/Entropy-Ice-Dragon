@@ -5,7 +5,7 @@
   "key": {
     "M": { "item": "minecraft:milk_bucket" },
     "S": { "item": "minecraft:sugar" },
-    "E": { "item": "entropy_ice_dragon:entropy_frost_berry" },
+    "E": { "item": "entropy_ice_dragon:crystalline_mint" },
     "W": { "item": "minecraft:wheat" }
   },
   "result": { "id": "entropy_ice_dragon:crystalline_mint_cake", "count": 1 }

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "minecraft:honey_bottle" },
+    { "item": "minecraft:snowball" }
+  ],
+  "result": { "id": "entropy_ice_dragon:frost_honey", "count": 1 }
+}

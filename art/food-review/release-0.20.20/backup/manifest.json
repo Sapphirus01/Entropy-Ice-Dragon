@@ -1,0 +1,10 @@
+{
+  "chaos_crystal_candy": {
+    "sha256": "8a1589e70fdd5eaf8e393be69ade1ab932bac458806a8b7c289da94fd71faec9",
+    "source": "src/main/resources/assets/entropy_ice_dragon/textures/item/chaos_crystal_candy.png"
+  },
+  "entropy_ice_dragon_treat": {
+    "sha256": "33926854c219bdade2ad5fb9ab0fb84134c8d748c73aa35978ece58bc0e019a8",
+    "source": "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_ice_dragon_treat.png"
+  }
+}

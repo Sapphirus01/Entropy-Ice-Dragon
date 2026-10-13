@@ -5,7 +5,7 @@
     { "item": "minecraft:slime_ball" },
     { "item": "minecraft:snowball" },
     { "item": "minecraft:sugar" },
-    { "item": "minecraft:honey_bottle" }
+    { "item": "entropy_ice_dragon:frost_honey" }
   ],
   "result": { "id": "entropy_ice_dragon:ordered_snow_jelly", "count": 2 }
 }

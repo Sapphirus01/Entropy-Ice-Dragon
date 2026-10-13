@@ -9,6 +9,7 @@ import by.dragonsurvivalteam.dragonsurvival.common.handlers.magic.ManaHandler;
 import by.sapphirus.entropy_ice_dragon.utils.PlayerUtil;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -20,13 +21,23 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 @EventBusSubscriber(modid = Entropy_ice_dragon.MODID, value = Dist.CLIENT)
 public final class EntropyFoodTooltipEvent {
+  private static final Set<String> INGREDIENTS = Set.of(
+      "crystalline_mint", "frost_honey", "echo_ice_marrow", "entropy_frost_berry_seeds");
   private EntropyFoodTooltipEvent() {}
 
   @SubscribeEvent
   public static void onTooltip(ItemTooltipEvent event) {
-    FoodProfile food = EntropyFoodService.profile(BuiltInRegistries.ITEM.getKey(event.getItemStack().getItem()).toString());
+    var itemId = BuiltInRegistries.ITEM.getKey(event.getItemStack().getItem());
+    if (Entropy_ice_dragon.MODID.equals(itemId.getNamespace()) && INGREDIENTS.contains(itemId.getPath())) {
+      event.getToolTip().add(Component.translatable(event.getItemStack().getDescriptionId() + ".description")
+          .withStyle(ChatFormatting.GRAY));
+    }
     Player player = event.getEntity();
-    if (food == null || player == null || PlayerUtil.playerIsNotEntropyIceDragon(player)) {
+    if (player == null || PlayerUtil.playerIsNotEntropyIceDragon(player)) {
+      return;
+    }
+    FoodProfile food = EntropyFoodService.profile(player, itemId.toString());
+    if (food == null) {
       return;
     }
     List<Component> lines = event.getToolTip();
@@ -59,6 +70,9 @@ public final class EntropyFoodTooltipEvent {
     }
     if (food.entropyTicks() > 0 || food.manaTicks() > 0) {
       add(lines, "overflow");
+    }
+    if (food.protection() == EntropyFoodService.Protection.CRYSTAL_SHELL) {
+      add(lines, "shell", food.protectionTicks() / 20);
     }
   }
 

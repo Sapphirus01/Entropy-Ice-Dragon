@@ -67,6 +67,7 @@ public final class EntropyChaosBreathService {
       session.nextPulseTick = gameTime + PULSE_INTERVAL_TICKS;
       EIDSoundscapes.playChaosBreathAmbient(level, player.position());
       damageTargets(player, cone, parameters.damage());
+      EntropyFoodProductionService.processPulse(player, cone, parameters.band());
       EntropyAttachmentHandler.subtractEntropy(player, ENTROPY_COST_PER_PULSE);
     }
   }

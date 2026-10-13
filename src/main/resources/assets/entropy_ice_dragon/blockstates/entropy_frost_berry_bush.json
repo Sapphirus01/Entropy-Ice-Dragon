@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "age=0": { "model": "entropy_ice_dragon:block/entropy_frost_berry_stage0" },
+    "age=1": { "model": "entropy_ice_dragon:block/entropy_frost_berry_stage0" },
+    "age=2": { "model": "entropy_ice_dragon:block/entropy_frost_berry_stage1" },
+    "age=3": { "model": "entropy_ice_dragon:block/entropy_frost_berry_stage1" },
+    "age=4": { "model": "entropy_ice_dragon:block/entropy_frost_berry_stage2" },
+    "age=5": { "model": "entropy_ice_dragon:block/entropy_frost_berry_stage2" },
+    "age=6": { "model": "entropy_ice_dragon:block/entropy_frost_berry_stage2" },
+    "age=7": { "model": "entropy_ice_dragon:block/entropy_frost_berry_stage3" }
+  }
+}

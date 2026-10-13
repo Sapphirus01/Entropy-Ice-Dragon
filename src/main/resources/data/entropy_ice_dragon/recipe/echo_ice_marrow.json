@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "minecraft:amethyst_shard" },
+    { "item": "minecraft:lapis_lazuli" },
+    { "item": "minecraft:bone_meal" },
+    { "item": "minecraft:snowball" }
+  ],
+  "result": { "id": "entropy_ice_dragon:echo_ice_marrow", "count": 2 }
+}
