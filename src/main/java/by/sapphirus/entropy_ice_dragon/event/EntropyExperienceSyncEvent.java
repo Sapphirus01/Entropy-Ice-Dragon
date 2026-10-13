@@ -5,6 +5,7 @@ import by.sapphirus.entropy_ice_dragon.attachment.EntropyExperienceView;
 import by.sapphirus.entropy_ice_dragon.effect.EntropyIcePowerEffect;
 import by.sapphirus.entropy_ice_dragon.network.EntropyExperienceSyncPayload;
 import by.sapphirus.entropy_ice_dragon.service.EntropyCoreService;
+import by.sapphirus.entropy_ice_dragon.service.EntropyIceAvatarService;
 import by.sapphirus.entropy_ice_dragon.utils.PlayerUtil;
 import java.util.HashMap;
 import java.util.Map;
@@ -35,7 +36,8 @@ public final class EntropyExperienceSyncEvent {
             ? new EntropyExperienceView(
                 Math.round(EntropyCoreService.getPressure(player) * 100.0) / 100.0,
                 EntropyCoreService.getGraceTicks(player),
-                EntropyIcePowerEffect.getProgress(player))
+                EntropyIcePowerEffect.getProgress(player),
+                Math.round(EntropyIceAvatarService.projectedSettlementDamage(player) * 10.0F) / 10.0F)
             : EntropyExperienceView.EMPTY;
     var payload = new EntropyExperienceSyncPayload(player.getId(), view);
     if (!payload.equals(LAST_SENT.put(player.getUUID(), payload))) {

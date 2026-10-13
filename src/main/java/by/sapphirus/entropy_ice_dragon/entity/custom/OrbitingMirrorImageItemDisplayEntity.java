@@ -46,6 +46,7 @@ public class OrbitingMirrorImageItemDisplayEntity extends Display.ItemDisplay {
   private static final double MAXIMUM_RENDER_DISTANCE = 128.0;
 
   private int clientParticleTimer;
+  private int clientFormationTicks;
   private boolean clientPositionInitialized;
   private Vec3 clientRelativePosition = Vec3.ZERO;
 
@@ -122,6 +123,14 @@ public class OrbitingMirrorImageItemDisplayEntity extends Display.ItemDisplay {
     return this.entityData.get(DATA_HIGH_ENTROPY);
   }
 
+  public float materialization(float partialTick) {
+    if (this.clientFormationTicks >= 12) {
+      return 1.0F;
+    }
+    float progress = Math.clamp((this.clientFormationTicks - 1.0F + partialTick) / 12.0F, 0.0F, 1.0F);
+    return progress * progress * (3.0F - 2.0F * progress);
+  }
+
   public @Nullable Player resolveOwner() {
     Optional<UUID> ownerUuid = this.ownerUuid();
     if (ownerUuid.isEmpty()) {
@@ -144,6 +153,7 @@ public class OrbitingMirrorImageItemDisplayEntity extends Display.ItemDisplay {
     if (owner == null || !owner.isAlive() || owner.isRemoved()) {
       return;
     }
+    this.clientFormationTicks = Math.min(12, this.clientFormationTicks + 1);
 
     Vector3f relativeData = this.entityData.get(DATA_RELATIVE_POSITION);
     Vec3 targetRelative = new Vec3(relativeData.x, relativeData.y, relativeData.z);
@@ -167,6 +177,19 @@ public class OrbitingMirrorImageItemDisplayEntity extends Display.ItemDisplay {
 
   private void tickClientParticles() {
     Player owner = resolveOwner();
+    if (owner == null || !owner.isAlive() || owner.isRemoved()) {
+      return;
+    }
+    if (this.clientFormationTicks < 12 && this.clientFormationTicks % 3 == 0) {
+      double radius = 0.7 * (1.0 - materialization(1.0F)) + 0.15;
+      for (int index = 0; index < 4; index++) {
+        double angle = index * Math.PI * 0.5 + this.clientFormationTicks * 0.18;
+        Vec3 offset = new Vec3(Math.cos(angle) * radius, radius * 0.6, Math.sin(angle) * radius);
+        this.level().addParticle(this.highEntropy() ? HIGH_DUST : LOW_DUST,
+            this.getX() + offset.x, this.getY() + 0.25 + offset.y, this.getZ() + offset.z,
+            -offset.x * 0.1, -offset.y * 0.1, -offset.z * 0.1);
+      }
+    }
     this.clientParticleTimer++;
     if (this.clientParticleTimer
         < DragonVisualScale.particleInterval(owner, PARTICLE_INTERVAL_TICKS)) {

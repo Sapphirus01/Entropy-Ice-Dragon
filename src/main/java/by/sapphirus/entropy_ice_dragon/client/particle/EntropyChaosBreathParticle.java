@@ -23,6 +23,7 @@ public final class EntropyChaosBreathParticle extends TextureSheetParticle {
   private final float targetGreen;
   private final float targetBlue;
   private final float baseQuadSize;
+  private final float rollSpeed;
 
   private EntropyChaosBreathParticle(
       ClientLevel level,
@@ -43,8 +44,12 @@ public final class EntropyChaosBreathParticle extends TextureSheetParticle {
     this.hasPhysics = false;
     this.lifetime = 20 + this.random.nextInt(11);
     this.baseQuadSize = 0.16F + this.random.nextFloat() * 0.14F;
-    this.quadSize = this.baseQuadSize;
+    this.quadSize = this.baseQuadSize * 0.2F;
     this.alpha = 1.0F;
+    this.roll = this.random.nextFloat() * (float) (Math.PI * 2.0);
+    this.oRoll = this.roll;
+    this.rollSpeed = (this.random.nextBoolean() ? 1.0F : -1.0F)
+        * (0.015F + this.random.nextFloat() * 0.025F);
 
     Player caster = findCaster(level, x, y, z);
     float[] color =
@@ -66,10 +71,26 @@ public final class EntropyChaosBreathParticle extends TextureSheetParticle {
     }
 
     float progress = (float) this.age / (float) this.lifetime;
-    float endVisibility = Math.min(1.0F, (1.0F - progress) * 3.4F);
+    float endVisibility = smooth(Math.min(1.0F, (1.0F - progress) / 0.4F));
     this.alpha = 1.0F;
-    this.quadSize = this.baseQuadSize * (0.45F + 0.75F * progress) * endVisibility;
+    this.quadSize = getQuadSize(0.0F);
+    this.oRoll = this.roll;
+    this.roll += this.rollSpeed * endVisibility;
+    this.friction = 0.89F + 0.05F * endVisibility;
     this.setSpriteFromAge(this.sprites);
+  }
+
+  @Override
+  public float getQuadSize(float partialTick) {
+    float elapsed = Math.clamp(this.age + partialTick, 0.0F, (float) this.lifetime);
+    float progress = elapsed / this.lifetime;
+    float entry = smooth(Math.min(1.0F, elapsed / 3.0F));
+    float exit = smooth(Math.min(1.0F, (1.0F - progress) / 0.4F));
+    return this.baseQuadSize * (0.2F + 0.8F * entry) * (0.65F + 0.55F * progress) * exit;
+  }
+
+  private static float smooth(float progress) {
+    return progress * progress * (3.0F - 2.0F * progress);
   }
 
   @Override

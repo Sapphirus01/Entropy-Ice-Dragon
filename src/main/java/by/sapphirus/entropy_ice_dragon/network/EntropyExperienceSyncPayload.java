@@ -20,7 +20,7 @@ public record EntropyExperienceSyncPayload(int playerId, EntropyExperienceView v
     this(
         buffer.readVarInt(),
         new EntropyExperienceView(
-            buffer.readDouble(), buffer.readVarInt(), buffer.readVarInt()));
+            buffer.readDouble(), buffer.readVarInt(), buffer.readVarInt(), buffer.readFloat()));
   }
 
   private void write(FriendlyByteBuf buffer) {
@@ -28,6 +28,7 @@ public record EntropyExperienceSyncPayload(int playerId, EntropyExperienceView v
     buffer.writeDouble(view.corePressure());
     buffer.writeVarInt(view.coreGraceTicks());
     buffer.writeVarInt(view.crystallizationTicks());
+    buffer.writeFloat(view.avatarDamage());
   }
 
   @Override

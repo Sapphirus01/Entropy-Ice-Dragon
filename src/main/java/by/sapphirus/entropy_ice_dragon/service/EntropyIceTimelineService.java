@@ -890,16 +890,16 @@ public final class EntropyIceTimelineService {
   private static void spawnProjectionBreak(ServerLevel level, Vec3 position, boolean highEntropy) {
     EIDSoundscapes.playTimelineShatter(level, position, 0.9F + level.random.nextFloat() * 0.2F);
     Vec3 visualPosition = position.add(0.0, PROJECTION_VISUAL_VERTICAL_OFFSET + 0.25, 0.0);
-    level.sendParticles(
-        highEntropy ? HIGH_DUST : LOW_DUST,
-        visualPosition.x,
-        visualPosition.y,
-        visualPosition.z,
-        12,
-        0.32,
-        0.45,
-        0.32,
-        0.055);
+    // Directed facets retain the silhouette's center before peeling into separate time shards.
+    for (int index = 0; index < 8; index++) {
+      double angle = index * Math.PI * 0.25;
+      Vec3 outward = new Vec3(Math.cos(angle), (index % 2 == 0 ? 0.6 : -0.3), Math.sin(angle));
+      Vec3 shard = visualPosition.add(outward.scale(0.22));
+      level.sendParticles(highEntropy ? HIGH_DUST : LOW_DUST,
+          shard.x, shard.y, shard.z, 0, outward.x, outward.y, outward.z, 0.12);
+      level.sendParticles(ParticleTypes.END_ROD,
+          shard.x, shard.y, shard.z, 0, outward.x, outward.y, outward.z, 0.075);
+    }
     level.sendParticles(
         ParticleTypes.SNOWFLAKE,
         visualPosition.x,

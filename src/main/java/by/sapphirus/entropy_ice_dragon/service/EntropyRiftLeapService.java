@@ -38,12 +38,8 @@ public final class EntropyRiftLeapService {
   private static final double MIN_DIRECTION_LENGTH_SQR = 1.0E-12;
   private static final double PATH_QUERY_PADDING = 0.25;
   private static final double PATH_TARGET_INFLATION = 0.5;
-  private static final DustParticleOptions START_DUST =
-      new DustParticleOptions(new Vector3f(0.08F, 0.24F, 0.58F), 1.15F);
   private static final DustParticleOptions PATH_DUST =
       new DustParticleOptions(new Vector3f(0.38F, 0.28F, 0.92F), 0.8F);
-  private static final DustParticleOptions END_DUST =
-      new DustParticleOptions(new Vector3f(0.58F, 0.88F, 1.0F), 1.05F);
 
   private EntropyRiftLeapService() {}
 
@@ -289,57 +285,12 @@ public final class EntropyRiftLeapService {
   }
 
   private static void spawnParticles(ServerPlayer player, Vec3 origin, Vec3 destination) {
-    ServerLevel level = player.serverLevel();
     double centerOffset = Math.max(0.5, player.getBbHeight() * 0.5);
     double rangeMultiplier = DragonVisualScale.particleRangeMultiplier(player);
     Vec3 startCenter = origin.add(0.0, centerOffset, 0.0);
     Vec3 endCenter = destination.add(0.0, centerOffset, 0.0);
-    spawnRiftShell(player, startCenter, 1.15 * rangeMultiplier, START_DUST, true);
+    EntropyRiftVisualService.start(player, startCenter, endCenter, rangeMultiplier);
     spawnPath(player, startCenter, endCenter);
-    spawnRiftShell(player, endCenter, 1.4 * rangeMultiplier, END_DUST, false);
-  }
-
-  private static void spawnRiftShell(
-      ServerPlayer player,
-      Vec3 center,
-      double radius,
-      DustParticleOptions dust,
-      boolean collapsing) {
-    ServerLevel level = player.serverLevel();
-    int rings = 5;
-    int pointsPerRing = DragonVisualScale.particleCount(player, 12);
-    for (int ring = 0; ring < rings; ring++) {
-      double latitude = -Math.PI * 0.5 + Math.PI * (ring + 0.5) / rings;
-      double horizontalRadius = Math.cos(latitude) * radius;
-      double y = center.y + Math.sin(latitude) * radius;
-      for (int point = 0; point < pointsPerRing; point++) {
-        double angle = Math.PI * 2.0 * point / pointsPerRing + ring * 0.37;
-        double x = center.x + Math.cos(angle) * horizontalRadius;
-        double z = center.z + Math.sin(angle) * horizontalRadius;
-        level.sendParticles(dust, x, y, z, 1, 0.01, 0.01, 0.01, 0.0);
-      }
-    }
-
-    level.sendParticles(
-        collapsing ? ParticleTypes.REVERSE_PORTAL : ParticleTypes.SNOWFLAKE,
-        center.x,
-        center.y,
-        center.z,
-        DragonVisualScale.particleCount(player, 24),
-        radius * 0.75,
-        radius * 0.75,
-        radius * 0.75,
-        0.04);
-    level.sendParticles(
-        ParticleTypes.CLOUD,
-        center.x,
-        center.y,
-        center.z,
-        DragonVisualScale.particleCount(player, 10),
-        radius * 0.45,
-        radius * 0.35,
-        radius * 0.45,
-        0.01);
   }
 
   private static void spawnPath(ServerPlayer player, Vec3 start, Vec3 end) {

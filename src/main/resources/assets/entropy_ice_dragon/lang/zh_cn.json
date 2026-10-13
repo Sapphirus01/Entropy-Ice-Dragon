@@ -1,4 +1,5 @@
 {
+  "hud.entropy_ice_dragon.avatar_debt": "化身 · 预计结算 %s · %s秒",
   "tooltip.entropy_ice_dragon.food.overflow": "到达熵或魔力上限时，当次余味会损耗，持续时间不延长。",
   "tooltip.entropy_ice_dragon.food.crystallize": "按当前实际排熵获得 %s 层熵冰（最多20层）",
   "tooltip.entropy_ice_dragon.food.breath": "保留入口前 %s 熵的吐息形态，持续 %s 秒",

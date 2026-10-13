@@ -42,7 +42,7 @@ public final class EntropyExileBreathParticle extends TextureSheetParticle {
     this.hasPhysics = false;
     this.lifetime = 11 + this.random.nextInt(8);
     this.baseQuadSize = 0.075F + this.random.nextFloat() * 0.085F;
-    this.quadSize = this.baseQuadSize;
+    this.quadSize = this.baseQuadSize * 0.25F;
     this.alpha = 1.0F;
     this.roll = this.random.nextFloat() * (float) (Math.PI * 2.0);
     this.oRoll = this.roll;
@@ -66,13 +66,26 @@ public final class EntropyExileBreathParticle extends TextureSheetParticle {
     }
 
     float progress = (float) this.age / (float) this.lifetime;
-    float endVisibility = Math.min(1.0F, (1.0F - progress) * 3.0F);
+    float endVisibility = smooth(Math.min(1.0F, (1.0F - progress) / 0.4F));
     this.alpha = 1.0F;
-    this.quadSize = this.baseQuadSize * (0.7F + 0.35F * progress) * endVisibility;
+    this.quadSize = getQuadSize(0.0F);
     this.oRoll = this.roll;
-    this.roll += this.rollSpeed;
-    this.yd += Math.sin((this.age + this.roll) * 0.55F) * 0.0015F;
+    this.roll += this.rollSpeed * endVisibility;
+    this.yd += Math.sin((this.age + this.roll) * 0.55F) * 0.0015F * endVisibility;
     this.setSpriteFromAge(this.sprites);
+  }
+
+  @Override
+  public float getQuadSize(float partialTick) {
+    float elapsed = Math.clamp(this.age + partialTick, 0.0F, (float) this.lifetime);
+    float progress = elapsed / this.lifetime;
+    float entry = smooth(Math.min(1.0F, elapsed / 3.0F));
+    float exit = smooth(Math.min(1.0F, (1.0F - progress) / 0.4F));
+    return this.baseQuadSize * (0.25F + 0.75F * entry) * (0.85F + 0.25F * progress) * exit;
+  }
+
+  private static float smooth(float progress) {
+    return progress * progress * (3.0F - 2.0F * progress);
   }
 
   @Override

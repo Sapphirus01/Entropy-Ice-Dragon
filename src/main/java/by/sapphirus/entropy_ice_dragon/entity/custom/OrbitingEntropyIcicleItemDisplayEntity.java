@@ -1,10 +1,10 @@
 package by.sapphirus.entropy_ice_dragon.entity.custom;
 
+import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
 import by.sapphirus.entropy_ice_dragon.item.EIDItems;
 import by.sapphirus.entropy_ice_dragon.utils.DragonVisualScale;
 import java.util.Optional;
 import java.util.UUID;
-import lombok.extern.slf4j.Slf4j;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -21,15 +21,14 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3f;
 
-@Slf4j
 public class OrbitingEntropyIcicleItemDisplayEntity extends Display.ItemDisplay {
   private static final DustParticleOptions NORMAL_DUST =
       new DustParticleOptions(new Vector3f(0.38F, 0.78F, 1.0F), 0.7F);
   private static final DustParticleOptions CHAOS_DUST =
       new DustParticleOptions(new Vector3f(0.24F, 0.05F, 0.34F), 0.7F);
 
-  // 标序号的是消除延迟的客户端同步设置，它将“在每一tick服务端计算位置，设置位置，服务端把位置同步给客户端”的工作流改为“服务端将轨道参数同步给客户端，在每一tick客户端计算位置，设置位置”，有效消除了网络延迟
-  // 1.添加Entity Data字段，这些字段会通过网络同步到所有的客户端，客户端通过唯一ID获取字段对应值
+  // Both sides evaluate synchronized orbit parameters against the same world-time epoch.
+  // Server positions keep entity tracking accurate; clients do not accumulate a separate phase.
   // 存储目标玩家的UUID
   private static final EntityDataAccessor<Optional<UUID>> DATA_TARGET_PLAYER_UUID =
       SynchedEntityData.defineId(
@@ -50,6 +49,12 @@ public class OrbitingEntropyIcicleItemDisplayEntity extends Display.ItemDisplay 
   private static final EntityDataAccessor<Vector3f> DATA_START_OFFSET =
       SynchedEntityData.defineId(
           OrbitingEntropyIcicleItemDisplayEntity.class, EntityDataSerializers.VECTOR3);
+  private static final EntityDataAccessor<Long> DATA_ORBIT_EPOCH =
+      SynchedEntityData.defineId(
+          OrbitingEntropyIcicleItemDisplayEntity.class, EntityDataSerializers.LONG);
+  private static final EntityDataAccessor<Long> DATA_REFILL_EPOCH =
+      SynchedEntityData.defineId(
+          OrbitingEntropyIcicleItemDisplayEntity.class, EntityDataSerializers.LONG);
 
   // 固定参数 - 每次生成物品展示实体后这些变量都会固定 - 成员变量 -> 局部变量
   private UUID targetPlayerUUID; // 跟随的玩家UUID
@@ -57,15 +62,6 @@ public class OrbitingEntropyIcicleItemDisplayEntity extends Display.ItemDisplay 
   private Vec3 startOffset; // 起始方向
   private double radius;
   private double speed;
-
-  // 累加状态 - 这些变量每tick都会增加 - 成员变量
-  // 2.添加客户端独立计算用的变量
-  private float clientAngle = 0; // 当前角度
-
-  // 服务端距离检查相关
-  private int serverDistanceCheckTimer = 0;
-  private static final int DISTANCE_CHECK_INTERVAL = 20; // 每20tick检查一次距离
-  private static final double MAX_DISTANCE = 100.0; // 最大允许距离，超过则重置
 
   public OrbitingEntropyIcicleItemDisplayEntity(EntityType<?> entityType, Level level) {
     super(entityType, level);
@@ -80,6 +76,8 @@ public class OrbitingEntropyIcicleItemDisplayEntity extends Display.ItemDisplay 
     builder.define(DATA_SPEED, 0.1f); // 默认速度0.1
     builder.define(DATA_AXIS, new Vector3f(0, 1, 0)); // 默认绕y轴旋转
     builder.define(DATA_START_OFFSET, new Vector3f(1, 0, 0)); // 默认x轴方向
+    builder.define(DATA_ORBIT_EPOCH, 0L);
+    builder.define(DATA_REFILL_EPOCH, -100L);
   }
 
   @Override
@@ -90,7 +88,7 @@ public class OrbitingEntropyIcicleItemDisplayEntity extends Display.ItemDisplay 
     if (level().isClientSide) {
       tickClient(); // 客户端：根据同步的数据自己计算位置
     } else {
-      tickServer(); // 服务端：只更新角度，不设置位置
+      tickServer();
     }
   }
 
@@ -108,42 +106,12 @@ public class OrbitingEntropyIcicleItemDisplayEntity extends Display.ItemDisplay 
       return;
     }
 
-    // 从同步数据中读取轨道数据，并将两个向量转成Vec3
-    float radius =
-        this.entityData.get(DATA_RADIUS)
-            * DragonVisualScale.relativeTo(targetPlayer, DragonVisualScale.SCALE_AT_GROWTH_70);
-    float speed = this.entityData.get(DATA_SPEED);
-
-    Vector3f axisVector3f = this.entityData.get(DATA_AXIS);
-    Vector3f startOffsetVector3f = this.entityData.get(DATA_START_OFFSET);
-    Vec3 axis = new Vec3(axisVector3f.x, axisVector3f.y, axisVector3f.z);
-    Vec3 startOffset =
-        new Vec3(startOffsetVector3f.x, startOffsetVector3f.y, startOffsetVector3f.z);
-
-    // 通过速度更新角度
-    // 注意这里必须得用成员变量，倘若定义局部变量，那么在下一个tickClient方法执行时局部变量会被覆盖
-    this.clientAngle += speed;
-    if (this.clientAngle > Math.PI * 2) {
-      this.clientAngle -= (float) (Math.PI * 2);
-    }
-
-    // 临时计算 - 这些变量每tick计算完就失去用处 - 局部变量
-    Vec3 center = targetPlayer.position().add(new Vec3(0, targetPlayer.getEyeHeight() / 2, 0));
-    Vec3 direction = rotateAroundAxis(startOffset, axis, this.clientAngle);
-    Vec3 newPos =
-        new Vec3(
-            center.x + direction.x * radius,
-            center.y + direction.y * radius,
-            center.z + direction.z * radius);
-
-    spawnTrailParticles();
-
+    Vec3 newPos = orbitPosition(targetPlayer, 0.0F);
     this.setPos(newPos.x, newPos.y, newPos.z);
-
-    Vec3 tangent = axis.cross(direction);
-    if (speed < 0.0F) {
-      tangent = tangent.scale(-1.0);
+    if (refillScale(0.0F) > 0.5F) {
+      spawnTrailParticles();
     }
+    Vec3 tangent = orbitTangent(0.0F);
     if (tangent.lengthSqr() > 1.0E-12) {
       // newPos is the display origin. Using EYES here injects the display entity's eye-height
       // into an otherwise origin-relative target and can turn the icicle broadside on steep orbits.
@@ -173,37 +141,55 @@ public class OrbitingEntropyIcicleItemDisplayEntity extends Display.ItemDisplay 
     }
   }
 
-  // 新增服务端tick逻辑，只检查玩家存活，不设置位置
   private void tickServer() {
     if (this.targetPlayerUUID == null) {
+      this.discard();
       return;
     }
     Player targetPlayer = level().getPlayerByUUID(this.targetPlayerUUID);
-    if (targetPlayer == null || !targetPlayer.isAlive()) {
+    if (targetPlayer == null || !targetPlayer.isAlive() || targetPlayer.isRemoved()
+        || !targetPlayer.hasEffect(EIDEffects.ENTROPY_ICE_STORM_EFFECT)) {
       this.discard();
       return;
     }
 
-    // 定期检查距离
-    this.serverDistanceCheckTimer++;
-    if (this.serverDistanceCheckTimer >= DISTANCE_CHECK_INTERVAL) {
-      this.serverDistanceCheckTimer = 0;
-      checkAndResetPosition(targetPlayer);
-    }
+    // Keep tracking/chunk ownership at the actual orbit; clients still evaluate the same path.
+    this.setPos(orbitPosition(targetPlayer, 0.0F));
   }
 
-  // 检查距离，如果太远则重置位置到玩家下方50格
-  private void checkAndResetPosition(Player targetPlayer) {
-    double distance = this.distanceTo(targetPlayer);
+  public Vec3 orbitPosition(Player player, float partialTick) {
+    double orbitRadius = this.entityData.get(DATA_RADIUS)
+        * DragonVisualScale.relativeTo(player, DragonVisualScale.SCALE_AT_GROWTH_70);
+    return player.position().add(0.0, player.getEyeHeight() * 0.5, 0.0)
+        .add(orbitDirection(partialTick).scale(orbitRadius));
+  }
 
-    if (distance > MAX_DISTANCE) {
-      // 实体离玩家太远，重置到玩家下方50格
-      Vec3 resetPos = targetPlayer.position().add(0, -50, 0);
-      this.setPosRaw(resetPos.x, resetPos.y, resetPos.z);
+  private Vec3 orbitDirection(float partialTick) {
+    Vector3f start = this.entityData.get(DATA_START_OFFSET);
+    Vector3f rotationAxis = this.entityData.get(DATA_AXIS);
+    double angle = (level().getGameTime() - this.entityData.get(DATA_ORBIT_EPOCH)
+        + partialTick) * this.entityData.get(DATA_SPEED);
+    return rotateAroundAxis(new Vec3(start.x, start.y, start.z),
+        new Vec3(rotationAxis.x, rotationAxis.y, rotationAxis.z), angle);
+  }
 
-      // 可选：记录日志用于调试
-      log.debug("重置展示实体位置，原距离: {}, 新位置: {}", distance, resetPos);
-    }
+  public Vec3 orbitTangent(float partialTick) {
+    Vector3f rotationAxis = this.entityData.get(DATA_AXIS);
+    return new Vec3(rotationAxis.x, rotationAxis.y, rotationAxis.z)
+        .cross(orbitDirection(partialTick)).normalize()
+        .scale(this.entityData.get(DATA_SPEED) < 0.0F ? -1.0 : 1.0);
+  }
+
+  public void beginRefill() {
+    this.entityData.set(DATA_REFILL_EPOCH, level().getGameTime());
+  }
+
+  /** The handed-off icicle leaves an empty slot, then a new crystal grows into its orbit. */
+  public float refillScale(float partialTick) {
+    float progress = (float) Math.clamp(
+        (level().getGameTime() - this.entityData.get(DATA_REFILL_EPOCH) + partialTick - 8.0) / 12.0,
+        0.0, 1.0);
+    return progress * progress * (3.0F - 2.0F * progress);
   }
 
   // 设置要跟随的玩家
@@ -251,6 +237,7 @@ public class OrbitingEntropyIcicleItemDisplayEntity extends Display.ItemDisplay 
 
     // 8.修改setRandomOrbit方法，设置轨道参数，并同步到客户端
     if (!level().isClientSide) {
+      this.entityData.set(DATA_ORBIT_EPOCH, level().getGameTime());
       syncParametersToClient();
     }
   }

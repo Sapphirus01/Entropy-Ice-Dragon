@@ -40,7 +40,7 @@ public class EntropyIcicleRenderer extends EntityRenderer<EntropyIcicleEntity> {
 
     // 缩放效果
     if (entity.isGrowing()) {
-      float scale = entity.getScale();
+      float scale = entity.getScale(partialTicks);
       poseStack.scale(scale, scale, scale);
     }
 

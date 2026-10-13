@@ -1,4 +1,5 @@
 {
+  "hud.entropy_ice_dragon.avatar_debt": "Avatar · Expected settlement %s · %ss",
   "tooltip.entropy_ice_dragon.food.overflow": "Portions beyond entropy or mana limits are lost; the window does not extend.",
   "tooltip.entropy_ice_dragon.food.crystallize": "Actual cooling grants %s ice stacks (maximum 20)",
   "tooltip.entropy_ice_dragon.food.breath": "Keeps the pre-meal breath phase at %s entropy for %s seconds",

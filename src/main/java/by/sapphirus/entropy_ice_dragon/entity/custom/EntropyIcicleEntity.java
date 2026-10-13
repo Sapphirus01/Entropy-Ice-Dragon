@@ -1,6 +1,7 @@
 package by.sapphirus.entropy_ice_dragon.entity.custom;
 
 import by.sapphirus.entropy_ice_dragon.damagetype.EIDDamageTypes;
+import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
 import by.sapphirus.entropy_ice_dragon.entity.EIDEntities;
 import by.sapphirus.entropy_ice_dragon.item.EIDItems;
 import by.sapphirus.entropy_ice_dragon.sound.EIDSoundscapes;
@@ -48,6 +49,7 @@ public class EntropyIcicleEntity extends AbstractArrow {
   private static final String LAUNCH_Z_TAG = "LaunchZ";
   private static final String HAS_LAUNCHED_TAG = "HasLaunched";
   private static final String FLIGHT_TICKS_TAG = "FlightTicks";
+  private static final String ORBIT_HANDOFF_TAG = "OrbitHandoff";
 
   private static final int MAX_GROWTH_TICKS = 30;
   private static final int MAX_FLIGHT_TICKS = 120;
@@ -70,6 +72,14 @@ public class EntropyIcicleEntity extends AbstractArrow {
   private static final EntityDataAccessor<Integer> GROWTH_REMAINING =
       SynchedEntityData.defineId(EntropyIcicleEntity.class, EntityDataSerializers.INT);
   private static final EntityDataAccessor<Vector3f> VISUAL_DIRECTION =
+      SynchedEntityData.defineId(EntropyIcicleEntity.class, EntityDataSerializers.VECTOR3);
+  private static final EntityDataAccessor<Long> PREPARATION_EPOCH =
+      SynchedEntityData.defineId(EntropyIcicleEntity.class, EntityDataSerializers.LONG);
+  private static final EntityDataAccessor<Vector3f> ORBIT_START =
+      SynchedEntityData.defineId(EntropyIcicleEntity.class, EntityDataSerializers.VECTOR3);
+  private static final EntityDataAccessor<Vector3f> ORBIT_TANGENT =
+      SynchedEntityData.defineId(EntropyIcicleEntity.class, EntityDataSerializers.VECTOR3);
+  private static final EntityDataAccessor<Vector3f> ORBIT_END =
       SynchedEntityData.defineId(EntropyIcicleEntity.class, EntityDataSerializers.VECTOR3);
 
   private Vec3 launchPosition;
@@ -122,6 +132,34 @@ public class EntropyIcicleEntity extends AbstractArrow {
     return true;
   }
 
+  /** Uses the existing preparation window; the server's launch and damage are never delayed. */
+  public static boolean spawnFromOrbit(
+      ServerLevel level, Player owner, OrbitingEntropyIcicleItemDisplayEntity display,
+      GameplaySource gameplaySource) {
+    Vec3 start = display.orbitPosition(owner, 0.0F);
+    if (!owner.isAlive() || owner.isRemoved() || owner.isSpectator()
+        || display.isRemoved() || display.level() != level || !isFinitePosition(start)) {
+      return false;
+    }
+    EntropyIcicleEntity projectile = new EntropyIcicleEntity(level, owner, start, gameplaySource);
+    Vec3 localStart = start.subtract(owner.position());
+    Vec3 tangent = display.orbitTangent(0.0F);
+    double clearance = Math.clamp(owner.getScale(), 0.5F, 3.0F);
+    projectile.entityData.set(PREPARATION_EPOCH, level.getGameTime());
+    projectile.entityData.set(ORBIT_START, vector(localStart));
+    projectile.entityData.set(ORBIT_TANGENT, vector(tangent.scale(clearance)));
+    projectile.entityData.set(ORBIT_END,
+        vector(localStart.add(owner.getLookAngle().scale(1.8 * clearance))));
+    projectile.setLaunchDirection(tangent);
+    if (!level.addFreshEntity(projectile)) {
+      return false;
+    }
+    display.beginRefill();
+    EIDSoundscapes.playIcicleGeneration(level, start,
+        gameplaySource.visualVariant() == VisualVariant.CHAOS);
+    return true;
+  }
+
   private void configureProjectile() {
     this.pickup = Pickup.DISALLOWED;
   }
@@ -139,12 +177,20 @@ public class EntropyIcicleEntity extends AbstractArrow {
     builder.define(GAMEPLAY_SOURCE, GameplaySource.STORM.serializedId());
     builder.define(GROWTH_REMAINING, 0);
     builder.define(VISUAL_DIRECTION, new Vector3f(0.0F, 0.0F, 1.0F));
+    builder.define(PREPARATION_EPOCH, -1L);
+    builder.define(ORBIT_START, new Vector3f());
+    builder.define(ORBIT_TANGENT, new Vector3f());
+    builder.define(ORBIT_END, new Vector3f());
   }
 
   @Override
   public void tick() {
     if (!(this.level() instanceof ServerLevel serverLevel)) {
       if (isGrowing()) {
+        LivingEntity owner = getValidOwner();
+        if (owner != null && isOrbitHandoff()) {
+          this.setPos(preparationPosition(owner));
+        }
         this.baseTick();
       } else {
         super.tick();
@@ -160,9 +206,21 @@ public class EntropyIcicleEntity extends AbstractArrow {
 
     int growthRemaining = this.entityData.get(GROWTH_REMAINING);
     if (growthRemaining > 0) {
+      if (isOrbitHandoff()) {
+        if (!owner.hasEffect(EIDEffects.ENTROPY_ICE_STORM_EFFECT)) {
+          finish(false);
+          return;
+        }
+        this.setPos(preparationPosition(owner));
+      }
       this.flightTicks = 0;
       Vec3 visualDirection = resolveLaunchDirection(owner);
       if (visualDirection != null) {
+        if (isOrbitHandoff()) {
+          double blend = handoffProgress(0.0F);
+          visualDirection = vec(this.entityData.get(ORBIT_TANGENT)).normalize()
+              .scale(1.0 - blend).add(visualDirection.scale(blend));
+        }
         setLaunchDirection(visualDirection);
       }
       if ((this.tickCount & 1) == 0
@@ -209,6 +267,7 @@ public class EntropyIcicleEntity extends AbstractArrow {
       return false;
     }
     setLaunchDirection(direction);
+    this.launchPosition = this.position();
     this.hasLaunched = true;
     this.flightTicks = 0;
     this.shoot(direction.x, direction.y, direction.z, SPEED, 0.0F);
@@ -353,6 +412,13 @@ public class EntropyIcicleEntity extends AbstractArrow {
     }
     tag.putBoolean(HAS_LAUNCHED_TAG, this.hasLaunched);
     tag.putInt(FLIGHT_TICKS_TAG, Math.clamp(this.flightTicks, 0, MAX_FLIGHT_TICKS));
+    if (isOrbitHandoff() && !this.hasLaunched) {
+      CompoundTag orbit = new CompoundTag();
+      writeVector(orbit, "Start", this.entityData.get(ORBIT_START));
+      writeVector(orbit, "Tangent", this.entityData.get(ORBIT_TANGENT));
+      writeVector(orbit, "End", this.entityData.get(ORBIT_END));
+      tag.put(ORBIT_HANDOFF_TAG, orbit);
+    }
   }
 
   @Override
@@ -380,6 +446,15 @@ public class EntropyIcicleEntity extends AbstractArrow {
             ? Math.clamp(tag.getInt(FLIGHT_TICKS_TAG), 0, MAX_FLIGHT_TICKS)
             : 0;
     this.entityData.set(GROWTH_REMAINING, this.hasLaunched ? 0 : growthRemaining);
+    this.entityData.set(PREPARATION_EPOCH, -1L);
+    if (!this.hasLaunched && tag.contains(ORBIT_HANDOFF_TAG, Tag.TAG_COMPOUND)) {
+      CompoundTag orbit = tag.getCompound(ORBIT_HANDOFF_TAG);
+      this.entityData.set(ORBIT_START, readVector(orbit, "Start"));
+      this.entityData.set(ORBIT_TANGENT, readVector(orbit, "Tangent"));
+      this.entityData.set(ORBIT_END, readVector(orbit, "End"));
+      this.entityData.set(PREPARATION_EPOCH,
+          Math.max(0L, level().getGameTime() - (MAX_GROWTH_TICKS - growthRemaining)));
+    }
     this.pickup = Pickup.DISALLOWED;
   }
 
@@ -411,12 +486,66 @@ public class EntropyIcicleEntity extends AbstractArrow {
   }
 
   public float getScale() {
+    return getScale(0.0F);
+  }
+
+  public float getScale(float partialTick) {
     int remaining = this.entityData.get(GROWTH_REMAINING);
     if (remaining <= 0) {
       return 1.0F;
     }
-    float progress = 1.0F - (float) remaining / MAX_GROWTH_TICKS;
-    return 0.1F + 0.9F * progress;
+    if (isOrbitHandoff()) {
+      // The orbit renderer uses 1.44 * absolute model scale; flight uses scale / 1.70.
+      return (float) (1.0 + (1.44 * DragonVisualScale.SCALE_AT_GROWTH_70 - 1.0)
+          * (1.0 - handoffProgress(partialTick)));
+    }
+    float progress = Math.clamp(
+        1.0F - (remaining - Math.clamp(partialTick, 0.0F, 1.0F)) / MAX_GROWTH_TICKS,
+        0.0F, 1.0F);
+    return 0.1F + 0.9F * progress * progress * (3.0F - 2.0F * progress);
+  }
+
+  private boolean isOrbitHandoff() {
+    return this.entityData.get(PREPARATION_EPOCH) >= 0L;
+  }
+
+  private double handoffProgress(float partialTick) {
+    double progress = Math.clamp(
+        (level().getGameTime() - this.entityData.get(PREPARATION_EPOCH) + partialTick) / 6.0,
+        0.0, 1.0);
+    return progress * progress * (3.0 - 2.0 * progress);
+  }
+
+  private Vec3 preparationPosition(LivingEntity owner) {
+    double progress = handoffProgress(0.0F);
+    Vec3 start = vec(this.entityData.get(ORBIT_START));
+    Vec3 control = start.add(vec(this.entityData.get(ORBIT_TANGENT)).scale(1.6));
+    Vec3 end = vec(this.entityData.get(ORBIT_END));
+    return owner.position().add(start.scale((1.0 - progress) * (1.0 - progress)))
+        .add(control.scale(2.0 * progress * (1.0 - progress)))
+        .add(end.scale(progress * progress));
+  }
+
+  private static Vector3f vector(Vec3 value) {
+    return new Vector3f((float) value.x, (float) value.y, (float) value.z);
+  }
+
+  private static Vec3 vec(Vector3f value) {
+    return new Vec3(value.x, value.y, value.z);
+  }
+
+  private static void writeVector(CompoundTag tag, String key, Vector3f value) {
+    tag.putFloat(key + "X", value.x);
+    tag.putFloat(key + "Y", value.y);
+    tag.putFloat(key + "Z", value.z);
+  }
+
+  private static Vector3f readVector(CompoundTag tag, String key) {
+    float x = tag.getFloat(key + "X");
+    float y = tag.getFloat(key + "Y");
+    float z = tag.getFloat(key + "Z");
+    return Float.isFinite(x) && Float.isFinite(y) && Float.isFinite(z)
+        ? new Vector3f(x, y, z) : new Vector3f();
   }
 
   public Vec3 getVisualDirection() {

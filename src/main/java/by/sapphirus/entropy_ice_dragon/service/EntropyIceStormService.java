@@ -10,10 +10,14 @@ import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
 import by.sapphirus.entropy_ice_dragon.entity.custom.EntropyIcicleEntity;
 import by.sapphirus.entropy_ice_dragon.entity.custom.EntropyIcicleEntity.GameplaySource;
 import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingEntropyIcicleItemDisplayManager;
+import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingEntropyIcicleItemDisplayEntity;
 import by.sapphirus.entropy_ice_dragon.item.EIDItems;
 import by.sapphirus.entropy_ice_dragon.sound.EIDSoundscapes;
 import by.sapphirus.entropy_ice_dragon.utils.DragonVisualScale;
 import by.sapphirus.entropy_ice_dragon.utils.PlayerUtil;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
@@ -36,7 +40,6 @@ public final class EntropyIceStormService {
   private static final double ENTROPY_GAIN = 10.0;
   private static final int ATTACK_INTERVAL_TICKS = 20;
   private static final int DISPLAY_COUNT = 13;
-  private static final double REFERENCE_PROJECTILE_SPAWN_RADIUS = 6.0;
   private static final double DISPLAY_RADIUS_AT_GROWTH_70 =
       Math.sqrt(DragonVisualScale.SCALE_AT_GROWTH_70);
   private static final double INNER_RADIUS_MULTIPLIER = 4.0;
@@ -405,28 +408,37 @@ public final class EntropyIceStormService {
   private static int spawnVolley(ServerLevel level, ServerPlayer player, int count) {
     RandomSource random = level.getRandom();
     boolean chaosEnabled = player.getData(EIDAttachments.ENTROPY_ICE_STORM_CHAOS_ENABLED);
-    float fanAngle = 180.0F;
-    Vec3 placementDirection = player.getLookAngle();
-    double baseYaw = Math.atan2(placementDirection.x, placementDirection.z);
-    double minimumAngle = baseYaw - Math.toRadians(fanAngle / 2.0F);
-    double maximumAngle = baseYaw + Math.toRadians(fanAngle / 2.0F);
+    OrbitingEntropyIcicleItemDisplayManager manager =
+        OrbitingEntropyIcicleItemDisplayManager.getInstance();
+    List<OrbitingEntropyIcicleItemDisplayEntity> displays =
+        new ArrayList<>(manager.getDisplaysForPlayer(player.getUUID()));
+    displays.removeIf(display -> display.isRemoved() || display.level() != level);
+    if (displays.size() < count) {
+      rebuildDisplays(player);
+      displays = new ArrayList<>(manager.getDisplaysForPlayer(player.getUUID()));
+    }
+    // Prefer the forward-facing orbit slots, using the same clock and trajectory as clients.
+    Vec3 look = player.getLookAngle();
+    displays.sort(Comparator.comparingDouble(
+        (OrbitingEntropyIcicleItemDisplayEntity display) ->
+            display.orbitPosition(player, 0.0F).subtract(player.getEyePosition())
+                .normalize().dot(look)).reversed());
     int spawned = 0;
 
-    for (int index = 0; index < count; index++) {
-      double randomAngle = minimumAngle + random.nextDouble() * (maximumAngle - minimumAngle);
-      double randomRadius =
-          DragonVisualScale.sampleIcicleSpawnRadius(
-              player, REFERENCE_PROJECTILE_SPAWN_RADIUS, random.nextDouble());
-      Vec3 spawnPosition =
-          new Vec3(
-              player.getX() + Math.sin(randomAngle) * randomRadius,
-              player.getY() + player.getEyeHeight() + random.nextDouble() - 0.5,
-              player.getZ() + Math.cos(randomAngle) * randomRadius);
-      GameplaySource source =
-          chaosEnabled && random.nextFloat() < CHAOS_PROJECTILE_CHANCE
-              ? GameplaySource.STORM_CHAOS
-              : GameplaySource.STORM;
-      if (EntropyIcicleEntity.spawn(level, player, spawnPosition, source)) {
+    for (int index = 0; index < count && !displays.isEmpty(); index++) {
+      boolean chaos = chaosEnabled && random.nextFloat() < CHAOS_PROJECTILE_CHANCE;
+      int selected = 0;
+      for (int candidate = 0; candidate < displays.size(); candidate++) {
+        boolean chaosDisplay = displays.get(candidate).getDisplayItem()
+            .is(EIDItems.ENTROPY_CHAOS_ICICLE.get());
+        if (chaosDisplay == chaos) {
+          selected = candidate;
+          break;
+        }
+      }
+      OrbitingEntropyIcicleItemDisplayEntity display = displays.remove(selected);
+      GameplaySource source = chaos ? GameplaySource.STORM_CHAOS : GameplaySource.STORM;
+      if (EntropyIcicleEntity.spawnFromOrbit(level, player, display, source)) {
         spawned++;
       }
     }

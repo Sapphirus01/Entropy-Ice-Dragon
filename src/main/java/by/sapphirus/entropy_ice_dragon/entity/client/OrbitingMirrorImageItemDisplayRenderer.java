@@ -16,8 +16,6 @@ import software.bernie.geckolib.util.Color;
 public class OrbitingMirrorImageItemDisplayRenderer
     extends EntityRenderer<OrbitingMirrorImageItemDisplayEntity> {
   private static final float PROJECTION_SCALE = 0.55F;
-  private static final Color LOW_ENTROPY_COLOR = Color.ofRGBA(70, 190, 255, 156);
-  private static final Color HIGH_ENTROPY_COLOR = Color.ofRGBA(158, 64, 238, 168);
 
   private final TemporalDragonProjectionRenderer projectionRenderer;
 
@@ -44,6 +42,10 @@ public class OrbitingMirrorImageItemDisplayRenderer
     }
 
     float horizontalYaw = owner.getViewYRot(partialTick);
+    float formation = projection.materialization(partialTick);
+    Color color = projection.highEntropy()
+        ? Color.ofRGBA(158, 64, 238, (int) (168 * formation))
+        : Color.ofRGBA(70, 190, 255, (int) (156 * formation));
     this.projectionRenderer.render(
         owner,
         horizontalYaw,
@@ -51,8 +53,8 @@ public class OrbitingMirrorImageItemDisplayRenderer
         poseStack,
         bufferSource,
         packedLight,
-        PROJECTION_SCALE,
-        projection.highEntropy() ? HIGH_ENTROPY_COLOR : LOW_ENTROPY_COLOR);
+        PROJECTION_SCALE * (0.65F + 0.35F * formation),
+        color);
   }
 
   @Override

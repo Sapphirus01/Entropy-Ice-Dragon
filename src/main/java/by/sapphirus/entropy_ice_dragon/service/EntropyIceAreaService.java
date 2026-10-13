@@ -46,7 +46,8 @@ public final class EntropyIceAreaService {
   private static final float DAMAGE_INTERVAL_SECONDS = DAMAGE_INTERVAL_TICKS / 20.0F;
   private static final int STACK_INTERVAL_TICKS = 100;
   private static final int PARTICLE_INTERVAL_TICKS = 5;
-  private static final int COLORED_PARTICLE_COUNT = 48;
+  private static final int COLORED_PARTICLE_COUNT = 24;
+  private static final int BOUNDARY_PARTICLE_COUNT = 36;
   private static final int FROST_PARTICLE_COUNT = 12;
   private static final int ACCENT_PARTICLE_COUNT = 6;
   private static final double ENTROPY_GAIN = 5.0;
@@ -221,7 +222,8 @@ public final class EntropyIceAreaService {
   }
 
   public static int particlesPerEmission() {
-    return COLORED_PARTICLE_COUNT + FROST_PARTICLE_COUNT + ACCENT_PARTICLE_COUNT;
+    return COLORED_PARTICLE_COUNT + BOUNDARY_PARTICLE_COUNT
+        + FROST_PARTICLE_COUNT + ACCENT_PARTICLE_COUNT;
   }
 
   private static AreaEffectProfile profile(int skillIndex, EntropyBand band) {
@@ -579,16 +581,39 @@ public final class EntropyIceAreaService {
   private static void spawnClientParticles(
       Player caster, Mode mode, AreaEffectProfile profile, int elapsedTicks) {
     // Keep the shell on the gameplay radius; only its visual sampling density follows body size.
-    Vec3 center =
-        new Vec3(caster.getX(), caster.getY() + caster.getBbHeight() * 0.5, caster.getZ());
+    Vec3 center = caster.position();
     DustParticleOptions dust =
         new DustParticleOptions(
             profile.band().particleColor, mode == Mode.REDUCTION ? 0.95F : 1.0F);
     ParticleOptions accent = accentParticle(profile.band());
+    spawnBoundaryParticles(caster, center, profile.radius(), dust, mode, elapsedTicks);
     if (mode == Mode.REDUCTION) {
       spawnReductionParticles(caster, center, profile.radius(), dust, accent, elapsedTicks);
     } else {
       spawnIncreaseParticles(caster, center, profile.radius(), dust, accent, elapsedTicks);
+    }
+  }
+
+  /** Three dotted great circles make the actual spherical gameplay boundary readable. */
+  private static void spawnBoundaryParticles(
+      Player caster, Vec3 center, double radius, DustParticleOptions dust,
+      Mode mode, int elapsedTicks) {
+    int points = Math.max(8, DragonVisualScale.particleCount(caster, BOUNDARY_PARTICLE_COUNT) / 3);
+    double phase = elapsedTicks * (mode == Mode.REDUCTION ? -0.012 : 0.018);
+    for (int ring = 0; ring < 3; ring++) {
+      for (int index = 0; index < points; index++) {
+        double angle = Math.PI * 2.0 * index / points + phase;
+        double cosine = Math.cos(angle) * radius;
+        double sine = Math.sin(angle) * radius;
+        Vec3 offset = switch (ring) {
+          case 0 -> new Vec3(cosine, 0.0, sine);
+          case 1 -> new Vec3(cosine, sine, 0.0);
+          default -> new Vec3(0.0, cosine, sine);
+        };
+        Vec3 position = center.add(offset);
+        // Stationary motes describe the boundary; inner frost retains each mode's flow.
+        caster.level().addParticle(dust, position.x, position.y, position.z, 0.0, 0.0, 0.0);
+      }
     }
   }
 

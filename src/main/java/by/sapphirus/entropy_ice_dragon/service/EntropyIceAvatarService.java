@@ -341,17 +341,7 @@ public final class EntropyIceAvatarService {
             0.85F,
             state.highEntropy() ? 0.72F : 0.9F);
 
-    double reduction =
-        BASE_REDUCTION_PER_LEVEL
-            * state.skillLevel()
-            * (state.highEntropy() ? HIGH_ENTROPY_REDUCTION_RETAINED : 1.0);
-    double settlementDamage = state.accumulatedDamage() * Math.max(0.0, 1.0 - reduction);
-    if (!Double.isFinite(settlementDamage) || settlementDamage <= 0.0) {
-      return;
-    }
-
-    float finiteDamage =
-        (float) Math.min(settlementDamage, EntropyIceAvatarState.MAX_ACCUMULATED_DAMAGE);
+    float finiteDamage = settlementDamage(state);
     if (!Float.isFinite(finiteDamage) || finiteDamage <= 0.0F) {
       return;
     }
@@ -371,6 +361,20 @@ public final class EntropyIceAvatarService {
     } finally {
       SETTLING.remove(playerId);
     }
+  }
+
+  /** Owner-only estimate before armor and external damage handlers; shares the settlement formula. */
+  public static float projectedSettlementDamage(Player player) {
+    var state = player.getExistingDataOrNull(EIDAttachments.ENTROPY_ICE_AVATAR_STATE);
+    return EntropyIceAvatarState.isValid(state) ? settlementDamage(state) : 0.0F;
+  }
+
+  private static float settlementDamage(EntropyIceAvatarState state) {
+    double reduction = BASE_REDUCTION_PER_LEVEL * state.skillLevel()
+        * (state.highEntropy() ? HIGH_ENTROPY_REDUCTION_RETAINED : 1.0);
+    double damage = state.accumulatedDamage() * Math.max(0.0, 1.0 - reduction);
+    return Double.isFinite(damage)
+        ? (float) Math.clamp(damage, 0.0, EntropyIceAvatarState.MAX_ACCUMULATED_DAMAGE) : 0.0F;
   }
 
   private static void rollbackPendingRemoval(ServerPlayer player) {

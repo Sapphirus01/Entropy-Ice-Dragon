@@ -16,6 +16,7 @@ import java.util.UUID;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
@@ -41,6 +42,7 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
+import org.joml.Vector3f;
 
 public class EntropyOrderMissileEntity extends AbstractArrow {
   private static final EntityDataAccessor<Long> DATA_ORBIT_EPOCH =
@@ -179,6 +181,21 @@ public class EntropyOrderMissileEntity extends AbstractArrow {
     this.hasLaunched = true;
     EIDSoundscapes.playOrderMissileLaunch(
         serverLevel, this.position(), this.entropyRange == EntropyRange.ABOVE_CORE);
+    spawnLaunchRibbon(serverLevel, owner, direction);
+  }
+
+  private void spawnLaunchRibbon(ServerLevel level, LivingEntity owner, Vec3 direction) {
+    DustParticleOptions dust = this.entropyRange == EntropyRange.ABOVE_CORE
+        ? new DustParticleOptions(new Vector3f(0.49F, 0.25F, 0.87F), 0.5F)
+        : new DustParticleOptions(new Vector3f(0.40F, 0.80F, 1.0F), 0.5F);
+    double scale = Math.clamp(owner.getScale(), 0.5F, 3.0F);
+    // A short muzzle wake bridges the charge ring and the unchanged eye-origin projectile.
+    for (int step = 1; step <= 5; step++) {
+      Vec3 point = owner.getEyePosition().add(direction.scale(step * 0.22 * scale));
+      double spread = (0.14 - step * 0.018) * scale;
+      level.sendParticles(dust, point.x, point.y, point.z, 2,
+          spread, spread, spread, 0.0);
+    }
   }
 
   @Override

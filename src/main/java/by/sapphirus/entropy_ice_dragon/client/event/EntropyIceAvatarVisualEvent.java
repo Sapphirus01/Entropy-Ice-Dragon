@@ -6,6 +6,7 @@ import by.dragonsurvivalteam.dragonsurvival.client.render.entity.dragon.DragonRe
 import by.dragonsurvivalteam.dragonsurvival.common.capability.DragonStateProvider;
 import by.dragonsurvivalteam.dragonsurvival.common.entity.DragonEntity;
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
+import by.sapphirus.entropy_ice_dragon.attachment.EIDAttachments;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
 import by.sapphirus.entropy_ice_dragon.service.EntropyIceAvatarService;
 import by.sapphirus.entropy_ice_dragon.utils.DragonVisualScale;
@@ -13,8 +14,10 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
+import java.util.Locale;
 import java.util.Set;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -23,6 +26,7 @@ import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
@@ -42,9 +46,8 @@ public final class EntropyIceAvatarVisualEvent {
   private static final int PARTICLE_INTERVAL_TICKS = 4;
   private static final int SHELL_PARTICLE_COUNT = 5;
   private static final double SHELL_SWAY_FRACTION = 0.125;
-  private static final int LOW_OVERLAY_COLOR = 0x243D8DFF;
-  private static final int HIGH_OVERLAY_COLOR = 0x286550C8;
   private static final Set<Integer> VISIBLE_AVATARS = new HashSet<>();
+  private static ClientLevel visualLevel;
   private static final DustParticleOptions LOW_DUST =
       new DustParticleOptions(new Vector3f(0.38F, 0.78F, 1.0F), 0.55F);
   private static final DustParticleOptions HIGH_DUST =
@@ -62,19 +65,50 @@ public final class EntropyIceAvatarVisualEvent {
   public static void onRenderGui(RenderGuiEvent.Pre event) {
     Minecraft minecraft = Minecraft.getInstance();
     Player player = minecraft.player;
-    if (!isVisibleAvatar(player, player)) {
+    if (!isVisibleAvatar(player, player) || minecraft.options.hideGui) {
       return;
     }
 
     boolean highEntropy = EntropyIceAvatarService.isHighEntropyVisual(player);
-    event
-        .getGuiGraphics()
-        .fill(
-            0,
-            0,
-            event.getGuiGraphics().guiWidth(),
-            event.getGuiGraphics().guiHeight(),
-            highEntropy ? HIGH_OVERLAY_COLOR : LOW_OVERLAY_COLOR);
+    var effect = player.getEffect(EIDEffects.ENTROPY_ICE_AVATAR_EFFECT);
+    int remaining = effect == null ? 0 : Math.max(0, effect.getDuration());
+    float debt = player.getData(EIDAttachments.ENTROPY_EXPERIENCE_VIEW).avatarDamage();
+    GuiGraphics graphics = event.getGuiGraphics();
+    if (minecraft.options.getCameraType().isFirstPerson()) {
+      renderFrostEdges(graphics, highEntropy, remaining);
+    }
+    Component label = Component.translatable("hud.entropy_ice_dragon.avatar_debt",
+        String.format(Locale.ROOT, "%.1f", debt),
+        String.format(Locale.ROOT, "%.1f", remaining / 20.0));
+    int color = remaining <= 100 ? 0xFFFFD17E : 0xFFC0E9FF;
+    graphics.drawString(minecraft.font, label,
+        Math.max(4, graphics.guiWidth() - minecraft.font.width(label) - 8), 58, color, true);
+  }
+
+  /** Edge-only frost: the crosshair and central view remain clear throughout the ability. */
+  private static void renderFrostEdges(GuiGraphics graphics, boolean highEntropy, int remaining) {
+    int width = graphics.guiWidth();
+    int height = graphics.guiHeight();
+    int rgb = highEntropy ? 0x916BDA : 0x80D6FF;
+    double warning = remaining <= 100 ? 0.65 + 0.35 * Math.sin(System.nanoTime() / 2.5E8) : 0.65;
+    double fade = Math.clamp(remaining / 20.0, 0.0, 1.0);
+    for (int inset = 0; inset < 9; inset++) {
+      int alpha = (int) ((9 - inset) * 5 * warning * fade);
+      int color = (alpha << 24) | rgb;
+      graphics.fill(inset, inset, width - inset, inset + 1, color);
+      graphics.fill(inset, height - inset - 1, width - inset, height - inset, color);
+      graphics.fill(inset, inset, inset + 1, height - inset, color);
+      graphics.fill(width - inset - 1, inset, width - inset, height - inset, color);
+    }
+    int crystalColor = ((int) (90 * warning * fade) << 24) | rgb;
+    for (int step = 0; step < 20; step++) {
+      int x = 3 + step;
+      int y = 3 + step / 2;
+      graphics.fill(x, y, x + 2, y + 2, crystalColor);
+      graphics.fill(width - x - 2, y, width - x, y + 2, crystalColor);
+      graphics.fill(x, height - y - 2, x + 2, height - y, crystalColor);
+      graphics.fill(width - x - 2, height - y - 2, width - x, height - y, crystalColor);
+    }
   }
 
   @SubscribeEvent
@@ -82,6 +116,10 @@ public final class EntropyIceAvatarVisualEvent {
     Minecraft minecraft = Minecraft.getInstance();
     ClientLevel level = minecraft.level;
     Player observer = minecraft.player;
+    if (visualLevel != level) {
+      VISIBLE_AVATARS.clear();
+      visualLevel = level;
+    }
     if (level == null || observer == null) {
       VISIBLE_AVATARS.clear();
       return;
@@ -100,6 +138,15 @@ public final class EntropyIceAvatarVisualEvent {
       if (avatar.tickCount % DragonVisualScale.particleInterval(avatar, PARTICLE_INTERVAL_TICKS)
           == 0) {
         spawnParticleShell(level, avatar, highEntropy);
+      }
+    }
+    for (int previous : VISIBLE_AVATARS) {
+      if (!visibleNow.contains(previous)
+          && level.getEntity(previous) instanceof Player avatar
+          && avatar.isAlive() && !avatar.isInvisibleTo(observer)
+          && !avatar.hasEffect(EIDEffects.EXILE_EFFECT)
+          && !avatar.hasEffect(EIDEffects.ENTROPY_ICE_AVATAR_EFFECT)) {
+        spawnDeactivationBurst(level, avatar);
       }
     }
     VISIBLE_AVATARS.retainAll(visibleNow);
@@ -131,7 +178,9 @@ public final class EntropyIceAvatarVisualEvent {
       RenderPlayerEvent.Pre event, Player avatar, DragonEntity dragon) {
     boolean highEntropy = EntropyIceAvatarService.isHighEntropyVisual(avatar);
     float phase = (avatar.tickCount + event.getPartialTick()) * 0.30F;
-    double amplitude = avatar.getBbWidth() * SHELL_SWAY_FRACTION;
+    var effect = avatar.getEffect(EIDEffects.ENTROPY_ICE_AVATAR_EFFECT);
+    double envelope = effect == null ? 0.0 : Math.clamp(effect.getDuration() / 20.0, 0.0, 1.0);
+    double amplitude = avatar.getBbWidth() * SHELL_SWAY_FRACTION * envelope;
     double x = Math.sin(phase) * amplitude;
     double z = Math.cos(phase * 0.89F) * amplitude * 0.82;
     Map<String, Vec3> bonePositions = DragonRenderer.BONE_POSITIONS.get(dragon.getId());
@@ -144,19 +193,22 @@ public final class EntropyIceAvatarVisualEvent {
           dragon,
           Vec3.ZERO,
           1.012F,
-          highEntropy ? Color.ofRGBA(132, 78, 246, 94) : Color.ofRGBA(92, 202, 255, 88));
+          highEntropy ? Color.ofRGBA(132, 78, 246, (int) (94 * envelope))
+              : Color.ofRGBA(92, 202, 255, (int) (88 * envelope)));
       renderShellPass(
           event,
           dragon,
           new Vec3(x, 0.008, z),
           1.018F,
-          highEntropy ? Color.ofRGBA(158, 102, 255, 36) : Color.ofRGBA(126, 224, 255, 34));
+          highEntropy ? Color.ofRGBA(158, 102, 255, (int) (36 * envelope))
+              : Color.ofRGBA(126, 224, 255, (int) (34 * envelope)));
       renderShellPass(
           event,
           dragon,
           new Vec3(-x, -0.006, -z),
           1.022F,
-          highEntropy ? Color.ofRGBA(116, 68, 226, 30) : Color.ofRGBA(74, 170, 246, 30));
+          highEntropy ? Color.ofRGBA(116, 68, 226, (int) (30 * envelope))
+              : Color.ofRGBA(74, 170, 246, (int) (30 * envelope)));
     } finally {
       if (previousBonePositions == null) {
         DragonRenderer.BONE_POSITIONS.remove(dragon.getId());
@@ -234,6 +286,18 @@ public final class EntropyIceAvatarVisualEvent {
           Math.cos(angle) * 0.018,
           0.018,
           Math.sin(angle) * 0.018);
+    }
+  }
+
+  private static void spawnDeactivationBurst(ClientLevel level, Player avatar) {
+    Vec3 center = avatar.position().add(0.0, avatar.getBbHeight() * 0.55, 0.0);
+    double radius = Math.max(0.35, avatar.getBbWidth() * 0.7);
+    for (int index = 0; index < 12; index++) {
+      double angle = index * Math.PI / 6.0;
+      Vec3 radial = new Vec3(Math.cos(angle), (index % 3 - 1) * 0.3, Math.sin(angle));
+      Vec3 point = center.add(radial.scale(radius));
+      Vec3 motion = radial.scale(-0.05);
+      level.addParticle(LOW_DUST, point.x, point.y, point.z, motion.x, motion.y, motion.z);
     }
   }
 

@@ -35,12 +35,12 @@ public class OrbitingEntropyIcicleItemDisplayManager {
     display.setTargetPlayer(player);
     display.setRandomOrbit(radius, speed, level.random);
 
-    // 设置一个初始位置（服务端可能需要）
-    Vec3 startPos = player.position().add(0, -50, 0);
+    Vec3 startPos = display.orbitPosition(player, 0.0F);
     display.setPos(startPos);
 
-    level.addFreshEntity(display);
-    registerDisplays(player.getUUID(), display);
+    if (level.addFreshEntity(display)) {
+      registerDisplays(player.getUUID(), display);
+    }
 
     return display;
   }

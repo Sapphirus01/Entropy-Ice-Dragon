@@ -28,6 +28,12 @@ public class OrbitingEntropyIcicleItemDisplayRenderer extends DisplayRenderer.It
     poseStack.pushPose();
     try {
       float modelScale = MODEL_SCALE * ownerScale(entity);
+      if (entity instanceof OrbitingEntropyIcicleItemDisplayEntity orbitingDisplay) {
+        modelScale *= orbitingDisplay.refillScale(partialTick);
+        if (modelScale <= 0.001F) {
+          return;
+        }
+      }
       poseStack.scale(modelScale, modelScale, modelScale);
       // The item mesh points along local +Y; the display entity faces along local +Z.
       poseStack.mulPose(Axis.XP.rotationDegrees(90.0F));

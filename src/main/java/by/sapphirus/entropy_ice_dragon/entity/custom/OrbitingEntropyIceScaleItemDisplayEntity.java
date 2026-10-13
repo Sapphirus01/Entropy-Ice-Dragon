@@ -52,6 +52,7 @@ public class OrbitingEntropyIceScaleItemDisplayEntity extends Display.ItemDispla
   private int clientReturnTicks;
   private float clientAngle;
   private float clientYOffset;
+  private double clientReturnRadius = 1.0;
   private int serverReturnTicks;
 
   public OrbitingEntropyIceScaleItemDisplayEntity(EntityType<?> entityType, Level level) {
@@ -105,8 +106,10 @@ public class OrbitingEntropyIceScaleItemDisplayEntity extends Display.ItemDispla
     }
 
     float speed = this.entityData.get(DATA_SPEED);
-    this.clientAngle = wrapRadians(this.clientAngle + speed);
-    this.clientYOffset = wrapRadians(this.clientYOffset + speed * 0.7F);
+    // Rewind the existing orbit while contracting instead of continuing its forward spin.
+    float directionMultiplier = isReturning() ? -1.8F : 1.0F;
+    this.clientAngle = wrapRadians(this.clientAngle + speed * directionMultiplier);
+    this.clientYOffset = wrapRadians(this.clientYOffset + speed * 0.7F * directionMultiplier);
 
     Vector3f axisData = this.entityData.get(DATA_AXIS);
     Vector3f offsetData = this.entityData.get(DATA_START_OFFSET);
@@ -122,11 +125,14 @@ public class OrbitingEntropyIceScaleItemDisplayEntity extends Display.ItemDispla
 
     double scale;
     if (isReturning()) {
+      if (this.clientReturnTicks == 0) {
+        this.clientReturnRadius = smooth(this.clientEntryTicks / (double) ENTRY_TICKS);
+      }
       this.clientReturnTicks = Math.min(RETURN_TICKS, this.clientReturnTicks + 1);
-      scale = 1.0 - this.clientReturnTicks / (double) RETURN_TICKS;
+      scale = this.clientReturnRadius * (1.0 - smooth(this.clientReturnTicks / (double) RETURN_TICKS));
     } else {
       this.clientEntryTicks = Math.min(ENTRY_TICKS, this.clientEntryTicks + 1);
-      scale = this.clientEntryTicks / (double) ENTRY_TICKS;
+      scale = smooth(this.clientEntryTicks / (double) ENTRY_TICKS);
     }
     double radius = this.entityData.get(DATA_RADIUS) * Math.max(0.0, scale);
     Vec3 position = center.add(direction.scale(radius));
@@ -134,12 +140,13 @@ public class OrbitingEntropyIceScaleItemDisplayEntity extends Display.ItemDispla
     this.setPos(position.x, position.y, position.z);
     this.lookAt(EntityAnchorArgument.Anchor.EYES, center);
 
-    if (!isReturning()
-        && ++this.clientParticleTimer
+    if (++this.clientParticleTimer
             >= DragonVisualScale.particleInterval(target, PARTICLE_INTERVAL_TICKS)) {
       this.clientParticleTimer = 0;
+      Vec3 motion = isReturning() ? center.subtract(position).scale(0.08) : Vec3.ZERO;
       this.level()
-          .addParticle(ParticleTypes.DRAGON_BREATH, this.getX(), this.getY(), this.getZ(), 0, 0, 0);
+          .addParticle(isReturning() ? ParticleTypes.REVERSE_PORTAL : ParticleTypes.DRAGON_BREATH,
+              this.getX(), this.getY(), this.getZ(), motion.x, motion.y, motion.z);
     }
   }
 
@@ -181,6 +188,15 @@ public class OrbitingEntropyIceScaleItemDisplayEntity extends Display.ItemDispla
     return this.entityData.get(DATA_RETURNING);
   }
 
+  /** Pure render interpolation; rendering never advances the orbit or its lifecycle. */
+  public float appearanceScale(float partialTick) {
+    double entry = this.clientEntryTicks >= ENTRY_TICKS ? 1.0
+        : smooth((this.clientEntryTicks - 1.0 + partialTick) / ENTRY_TICKS);
+    double returning = isReturning()
+        ? 1.0 - smooth((this.clientReturnTicks - 1.0 + partialTick) / RETURN_TICKS) : 1.0;
+    return (float) ((0.2 + 0.8 * entry) * returning);
+  }
+
   public void beginReturn() {
     if (!this.level().isClientSide) {
       this.entityData.set(DATA_RETURNING, true);
@@ -212,7 +228,12 @@ public class OrbitingEntropyIceScaleItemDisplayEntity extends Display.ItemDispla
 
   private static float wrapRadians(float value) {
     float fullTurn = (float) (Math.PI * 2.0);
-    return value >= fullTurn ? value - fullTurn : value;
+    return (value % fullTurn + fullTurn) % fullTurn;
+  }
+
+  private static double smooth(double progress) {
+    double clamped = Math.clamp(progress, 0.0, 1.0);
+    return clamped * clamped * (3.0 - 2.0 * clamped);
   }
 
   private static Vec3 rotateAroundAxis(Vec3 vector, Vec3 axis, double angle, float yOffset) {
