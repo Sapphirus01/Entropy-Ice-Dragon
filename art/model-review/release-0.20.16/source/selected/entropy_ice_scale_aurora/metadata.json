@@ -1,0 +1,78 @@
+{
+  "asset": "entropy_ice_scale",
+  "axis": "+Y",
+  "pivot": [
+    8,
+    8,
+    8
+  ],
+  "target_size": {
+    "blockbench_units": [
+      16.5,
+      21.5,
+      2.7
+    ],
+    "minecraft_blocks": [
+      1.03125,
+      1.34375,
+      0.16875
+    ],
+    "fit_policy": "Keep the complete rotated geometry inside the present model budget. Renderer scales are metadata, never baked into cubes."
+  },
+  "renderer": {
+    "extra_scale": 1,
+    "owner_scale": "lowGrowthModelRelativeTo(owner, SCALE_AT_GROWTH_70)",
+    "item_fixed_scale": 1.35,
+    "item_fixed_rotation": [
+      0,
+      180,
+      0
+    ]
+  },
+  "original_paths": [
+    "src/main/resources/assets/entropy_ice_dragon/models/item/entropy_ice_scale.json",
+    "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_ice_scale.png"
+  ],
+  "palette": {
+    "shadow": "#143554",
+    "body": "#279eaa",
+    "mid": "#79d7d2",
+    "edge": "#c0f0e4",
+    "white": "#effdf4",
+    "core": "#cc81d0",
+    "gold": "#dfbf73"
+  },
+  "variant": "aurora",
+  "label": "熵冰鳞 · 青碧极光",
+  "model_path": "entropy_ice_scale/model.bbmodel",
+  "plan_path": "entropy_ice_scale/plan.json",
+  "texture_paths": [
+    "entropy_ice_scale/materials/front.png",
+    "entropy_ice_scale/materials/back.png",
+    "entropy_ice_scale/materials/rim.png",
+    "entropy_ice_scale/materials/edge.png",
+    "entropy_ice_scale/materials/core.png",
+    "entropy_ice_scale/materials/gold.png"
+  ],
+  "cube_count": 18,
+  "bounds": {
+    "from": [
+      -0.25,
+      -2.75,
+      7.3
+    ],
+    "to": [
+      16.25,
+      18.75,
+      9.075
+    ],
+    "size": [
+      16.5,
+      21.5,
+      1.775
+    ]
+  },
+  "design": "深海蓝中脊两侧展开孔雀青晶翼，白端与淡青切面形成展开的极光形，紫粉镶纹和薄金脉点亮内翼。",
+  "structure": "明亮孔雀青集中在两侧，深蓝贯穿中轴，顶端和边翼呈白色。",
+  "material_mapping": "south/front; north/back; side/rim. Four variants have identical geometry, face UV and opaque alpha."
+}

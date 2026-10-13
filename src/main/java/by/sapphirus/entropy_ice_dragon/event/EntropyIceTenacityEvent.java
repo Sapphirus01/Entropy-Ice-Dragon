@@ -3,17 +3,15 @@ package by.sapphirus.entropy_ice_dragon.event;
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.damagetype.EIDDamageTypes;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
-import by.sapphirus.entropy_ice_dragon.item.EIDItems;
 import by.sapphirus.entropy_ice_dragon.sound.EIDSoundscapes;
 import by.sapphirus.entropy_ice_dragon.utils.DragonVisualScale;
-import net.minecraft.core.component.DataComponents;
+import by.sapphirus.entropy_ice_dragon.utils.EntropyIceScaleAppearance;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.CustomModelData;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -92,8 +90,7 @@ public class EntropyIceTenacityEvent {
             player.getBbWidth() * 0.68,
             0.08 + tier * 0.015);
     if (tier == 3) {
-      ItemStack fragmentStack = EIDItems.ENTROPY_ICICLE.get().getDefaultInstance();
-      fragmentStack.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(1));
+      ItemStack fragmentStack = EntropyIceScaleAppearance.randomBurstStack(serverPlayer);
       serverPlayer
           .serverLevel()
           .sendParticles(

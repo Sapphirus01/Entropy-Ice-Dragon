@@ -7,6 +7,7 @@ import by.sapphirus.entropy_ice_dragon.entity.custom.*;
 import by.sapphirus.entropy_ice_dragon.service.EntropyIceStormService;
 import by.sapphirus.entropy_ice_dragon.service.EntropyIceTimelineService;
 import by.sapphirus.entropy_ice_dragon.service.EntropyReverseScaleService;
+import by.sapphirus.entropy_ice_dragon.utils.EntropyIceScaleAppearance;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.neoforged.bus.api.EventPriority;
@@ -55,6 +56,15 @@ public class ItemDisplayEntityManageEvent {
       EntropyIceStormService.reconcileDisplays(player);
       EntropyReverseScaleService.reconcileDisplay(player);
       EntropyIceTimelineService.reconcileDisplays(player);
+    }
+  }
+
+  @SubscribeEvent(priority = EventPriority.HIGHEST)
+  public static void onPlayerCloneAppearance(PlayerEvent.Clone event) {
+    if (event.getEntity() instanceof ServerPlayer clone
+        && event.getOriginal() instanceof ServerPlayer original) {
+      // Copy before the LOWEST attachment/display handlers rebuild the orbiting scales.
+      EntropyIceScaleAppearance.copyForClone(original, clone, event.isWasDeath());
     }
   }
 

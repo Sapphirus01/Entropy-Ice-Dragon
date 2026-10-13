@@ -1,0 +1,78 @@
+{
+  "asset": "entropy_ice_scale",
+  "axis": "+Y",
+  "pivot": [
+    8,
+    8,
+    8
+  ],
+  "target_size": {
+    "blockbench_units": [
+      16.5,
+      21.5,
+      2.7
+    ],
+    "minecraft_blocks": [
+      1.03125,
+      1.34375,
+      0.16875
+    ],
+    "fit_policy": "Keep the complete rotated geometry inside the present model budget. Renderer scales are metadata, never baked into cubes."
+  },
+  "renderer": {
+    "extra_scale": 1,
+    "owner_scale": "lowGrowthModelRelativeTo(owner, SCALE_AT_GROWTH_70)",
+    "item_fixed_scale": 1.35,
+    "item_fixed_rotation": [
+      0,
+      180,
+      0
+    ]
+  },
+  "original_paths": [
+    "src/main/resources/assets/entropy_ice_dragon/models/item/entropy_ice_scale.json",
+    "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_ice_scale.png"
+  ],
+  "palette": {
+    "shadow": "#343b78",
+    "body": "#ddf0f1",
+    "mid": "#6796bd",
+    "edge": "#b5eff2",
+    "white": "#ffffff",
+    "core": "#a869c1",
+    "gold": "#d8b55e"
+  },
+  "variant": "opal",
+  "label": "熵冰鳞 · 霜银虹彩",
+  "model_path": "entropy_ice_scale/model.bbmodel",
+  "plan_path": "entropy_ice_scale/plan.json",
+  "texture_paths": [
+    "entropy_ice_scale/materials/front.png",
+    "entropy_ice_scale/materials/back.png",
+    "entropy_ice_scale/materials/rim.png",
+    "entropy_ice_scale/materials/edge.png",
+    "entropy_ice_scale/materials/core.png",
+    "entropy_ice_scale/materials/gold.png"
+  ],
+  "cube_count": 18,
+  "bounds": {
+    "from": [
+      -0.25,
+      -2.75,
+      7.3
+    ],
+    "to": [
+      16.25,
+      18.75,
+      9.075
+    ],
+    "size": [
+      16.5,
+      21.5,
+      1.775
+    ]
+  },
+  "design": "银白上冠、湖蓝下片和丁香虹彩肩饰相接，深紫中菱嵌入粉紫切面，短金脉只作接点。",
+  "structure": "上部与两肩为大片银白亮面，下部湖蓝，中部深紫内嵌。",
+  "material_mapping": "south/front; north/back; side/rim. Four variants have identical geometry, face UV and opaque alpha."
+}

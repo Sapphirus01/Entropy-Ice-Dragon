@@ -11,6 +11,7 @@ import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
 import by.sapphirus.entropy_ice_dragon.effect.EntropyIceStormEffect;
 import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingEntropyIceScaleItemDisplayManager;
 import by.sapphirus.entropy_ice_dragon.sound.EIDSoundscapes;
+import by.sapphirus.entropy_ice_dragon.utils.EntropyIceScaleAppearance;
 import by.sapphirus.entropy_ice_dragon.utils.PlayerUtil;
 import java.util.List;
 import java.util.Set;
@@ -88,6 +89,7 @@ public final class EntropyReverseScaleService {
       player.removeData(EIDAttachments.ENTROPY_REVERSE_SCALE_SNAPSHOT);
       return;
     }
+    EntropyIceScaleAppearance.beginCast(player);
     OrbitingEntropyIceScaleItemDisplayManager.getInstance().reconcile(player, amplifier);
     EIDSoundscapes.playReverseScaleRecord(player.serverLevel(), player.position());
   }

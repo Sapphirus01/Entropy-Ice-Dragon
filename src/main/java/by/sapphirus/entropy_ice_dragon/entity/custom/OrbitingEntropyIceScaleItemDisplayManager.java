@@ -1,22 +1,19 @@
 package by.sapphirus.entropy_ice_dragon.entity.custom;
 
 import by.sapphirus.entropy_ice_dragon.entity.EIDEntities;
-import by.sapphirus.entropy_ice_dragon.item.EIDItems;
 import by.sapphirus.entropy_ice_dragon.service.EntropyReverseScaleService;
 import by.sapphirus.entropy_ice_dragon.service.ExileService;
 import by.sapphirus.entropy_ice_dragon.utils.DragonVisualScale;
+import by.sapphirus.entropy_ice_dragon.utils.EntropyIceScaleAppearance;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.CustomModelData;
 import net.minecraft.world.phys.Vec3;
 
 /** Idempotent lifecycle coordinator for the derived entropy-scale visuals. */
@@ -104,9 +101,7 @@ public final class OrbitingEntropyIceScaleItemDisplayManager {
   private void configure(
       OrbitingEntropyIceScaleItemDisplayEntity display, ServerPlayer player, int index, int count) {
     double angleStep = Math.PI * 2.0 / count;
-    ItemStack scaleItem = EIDItems.ENTROPY_ICICLE.get().getDefaultInstance();
-    scaleItem.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(1));
-    display.setDisplayItem(scaleItem);
+    display.setDisplayItem(EntropyIceScaleAppearance.currentStack(player));
     display.setTargetPlayer(player);
     display.setOrbit(
         new Vec3(0.0, 1.0, 0.0),

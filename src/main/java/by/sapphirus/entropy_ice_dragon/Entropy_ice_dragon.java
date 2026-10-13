@@ -7,6 +7,7 @@ import by.sapphirus.entropy_ice_dragon.entity.EIDEntities;
 import by.sapphirus.entropy_ice_dragon.item.EIDCreativeModeTabs;
 import by.sapphirus.entropy_ice_dragon.item.EIDItems;
 import by.sapphirus.entropy_ice_dragon.network.LeftClickEmptyPayload;
+import by.sapphirus.entropy_ice_dragon.network.PlayerAttachmentSyncPayload;
 import by.sapphirus.entropy_ice_dragon.particle.EIDParticles;
 import by.sapphirus.entropy_ice_dragon.sound.EIDSounds;
 import net.minecraft.resources.ResourceLocation;
@@ -61,6 +62,10 @@ public class Entropy_ice_dragon {
           LeftClickEmptyPayload.TYPE,
           LeftClickEmptyPayload.STREAM_CODEC,
           LeftClickEmptyPayload::handle);
+      registrar.playToClient(
+          PlayerAttachmentSyncPayload.TYPE,
+          PlayerAttachmentSyncPayload.STREAM_CODEC,
+          PlayerAttachmentSyncPayload::handle);
     }
   }
 

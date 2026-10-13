@@ -1,0 +1,73 @@
+﻿{
+    "asset":  "entropy_icicle",
+    "axis":  "+Y",
+    "pivot":  [
+                  8,
+                  8,
+                  8
+              ],
+    "target_size":  {
+                        "blockbench_units":  [
+                                                 4.4,
+                                                 24,
+                                                 4.4
+                                             ],
+                        "minecraft_blocks":  [
+                                                 0.275,
+                                                 1.5,
+                                                 0.275
+                                             ],
+                        "fit_policy":  "Keep the complete rotated geometry inside the present model budget. Renderer scales are metadata, never baked into cubes."
+                    },
+    "renderer":  {
+                     "extra_scale":  1.44,
+                     "owner_scale":  "icicleModelScale(owner)",
+                     "item_fixed_scale":  1.15,
+                     "item_fixed_rotation":  [
+                                                 90,
+                                                 0,
+                                                 0
+                                             ]
+                 },
+    "original_paths":  [
+                           "src/main/resources/assets/entropy_ice_dragon/models/item/entropy_icicle.json",
+                           "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_icicle.png",
+                           "src/main/java/by/sapphirus/entropy_ice_dragon/entity/client/EntropyIcicleModel.java"
+                       ],
+    "palette":  {
+                    "shadow":  "#244785",
+                    "body":  "#b3dceb",
+                    "transition":  "#54a4c5",
+                    "light":  "#edf9f6",
+                    "edge":  "#79cfe2",
+                    "core":  "#ccb3ee"
+                },
+    "variant":  "frostwhite",
+    "label":  "熵冰锥",
+    "model_path":  "entropy_icicle/model.bbmodel",
+    "plan_path":  "entropy_icicle/plan.json",
+    "texture_paths":  [
+                          "materials/ice.png",
+                          "materials/edge.png",
+                          "materials/core.png",
+                          "materials/glass.png"
+                      ],
+    "cube_count":  15,
+    "bounds":  {
+                   "from":  [
+                                6.225206,
+                                -3.694003,
+                                6.411059
+                            ],
+                   "to":  [
+                              9.774794,
+                              19.93,
+                              9.572753
+                          ],
+                   "size":  [
+                                3.549588,
+                                23.624003,
+                                3.161694
+                            ]
+               }
+}

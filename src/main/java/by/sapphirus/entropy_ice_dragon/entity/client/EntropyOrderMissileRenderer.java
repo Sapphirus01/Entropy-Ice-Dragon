@@ -4,27 +4,25 @@ import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.entity.custom.EntropyOrderMissileEntity;
 import by.sapphirus.entropy_ice_dragon.utils.DragonVisualScale;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.ItemRenderer;
-import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.resources.model.ModelManager;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
 public class EntropyOrderMissileRenderer extends EntityRenderer<EntropyOrderMissileEntity> {
-  private static final int CRYSTAL_TINT = 0xE6FFFFFF;
   private static final float MODEL_SCALE = 1.7F;
-  private final EntropyOrderMissileModel model;
+  private final ItemRenderer itemRenderer;
+  private final ModelManager modelManager;
 
   public EntropyOrderMissileRenderer(EntityRendererProvider.Context context) {
     super(context);
-    this.model =
-        new EntropyOrderMissileModel(context.bakeLayer(EntropyOrderMissileModel.LAYER_LOCATION));
+    this.itemRenderer = context.getItemRenderer();
+    this.modelManager = context.getModelManager();
   }
 
   @Override
@@ -62,11 +60,13 @@ public class EntropyOrderMissileRenderer extends EntityRenderer<EntropyOrderMiss
                 entity.getOwner(), DragonVisualScale.SCALE_AT_GROWTH_50);
     poseStack.scale(visualScale, visualScale, visualScale);
 
-    VertexConsumer vertexConsumer =
-        ItemRenderer.getFoilBufferDirect(
-            buffer, RenderType.entityTranslucent(this.getTextureLocation(entity)), false, false);
-    this.model.renderToBuffer(
-        poseStack, vertexConsumer, packedLight, OverlayTexture.NO_OVERLAY, CRYSTAL_TINT);
+    EntropyProjectileModels.render(
+        this.itemRenderer,
+        this.modelManager,
+        EntropyProjectileModels.ORDER_MISSILE,
+        poseStack,
+        buffer,
+        packedLight);
     poseStack.popPose();
     super.render(entity, entityYaw, partialTicks, poseStack, buffer, packedLight);
   }

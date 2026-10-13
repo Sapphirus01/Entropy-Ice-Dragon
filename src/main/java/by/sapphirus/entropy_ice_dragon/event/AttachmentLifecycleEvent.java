@@ -7,6 +7,7 @@ import by.sapphirus.entropy_ice_dragon.service.EntropyIceStormService;
 import by.sapphirus.entropy_ice_dragon.service.EntropyIceTimelineService;
 import by.sapphirus.entropy_ice_dragon.service.EntropyReverseScaleService;
 import by.sapphirus.entropy_ice_dragon.service.EntropyVisualStateService;
+import by.sapphirus.entropy_ice_dragon.service.LegacyAttachmentSyncService;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.EventPriority;
@@ -36,6 +37,9 @@ public final class AttachmentLifecycleEvent {
 
     player.removeData(EIDAttachments.ENTROPY_ORDER_MISSILE_AMPLIFIER);
     player.removeData(EIDAttachments.ENTROPY_ICE_REVIVAL_IS_CUSTOM_REVIVAL);
+    if (player instanceof ServerPlayer serverPlayer) {
+      LegacyAttachmentSyncService.forget(serverPlayer);
+    }
   }
 
   @SubscribeEvent(priority = EventPriority.HIGHEST)
@@ -45,6 +49,15 @@ public final class AttachmentLifecycleEvent {
       EntropyIceAvatarService.reconcileAvailablePlayer(player);
       EntropyIceTimelineService.reconcileAvailablePlayer(player);
       EntropyIceStormService.reconcileAvailablePlayer(player);
+      LegacyAttachmentSyncService.forget(player);
+    }
+  }
+
+  @SubscribeEvent
+  public static void onPlayerStartTracking(PlayerEvent.StartTracking event) {
+    if (event.getEntity() instanceof ServerPlayer observer
+        && event.getTarget() instanceof ServerPlayer target) {
+      LegacyAttachmentSyncService.syncTo(target, observer);
     }
   }
 
@@ -53,6 +66,7 @@ public final class AttachmentLifecycleEvent {
     if (event.getEntity() instanceof ServerPlayer player) {
       EntropyIceAvatarService.onPlayerLogout(player);
       EntropyIceTimelineService.onPlayerLogout(player);
+      LegacyAttachmentSyncService.forget(player);
     }
   }
 
@@ -74,6 +88,7 @@ public final class AttachmentLifecycleEvent {
       EntropyIceTimelineService.reconcileAvailablePlayer(clone);
       EntropyIceStormService.reconcileAvailablePlayer(clone);
     }
+    LegacyAttachmentSyncService.forget(original);
   }
 
   @SubscribeEvent(priority = EventPriority.LOWEST)
@@ -96,6 +111,7 @@ public final class AttachmentLifecycleEvent {
       EntropyIceTimelineService.onPlayerPostTick(player);
       EntropyIceAvatarService.onPlayerPostTick(player);
       EntropyVisualStateService.reconcile(player);
+      LegacyAttachmentSyncService.syncIfChanged(player);
     }
   }
 }

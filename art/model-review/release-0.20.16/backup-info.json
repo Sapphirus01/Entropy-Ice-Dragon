@@ -1,0 +1,9 @@
+{
+  "commit": "970ead9",
+  "remote_master": "c29253909743b27ca4e4ded404cb9b33b2e49fc9",
+  "remote": "https://github.com/Sapphirus01/Entropy-Ice-Dragon.git",
+  "checked": "2026-10-11",
+  "archive": "backup-0.20.15.zip",
+  "archive_sha256": "50480add8ce955df39b5f135b0ef8369975e91a7d33a775c18fb8266f5e94157",
+  "notes": "Read-only remote master lookup matched the local archive-doc commit descending from the 0.20.15 resource release. No push was made for 0.20.16."
+}
