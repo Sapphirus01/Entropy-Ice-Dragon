@@ -102,6 +102,12 @@ public class EIDEffects {
   public static final Holder<MobEffect> CORE_STRAIN_EFFECT =
       MOB_EFFECTS.register(
           "core_strain", () -> new EntropyCoreStrainEffect(MobEffectCategory.HARMFUL, 0x8158CF));
+  public static final Holder<MobEffect> ORDER_ECHO_EFFECT =
+      MOB_EFFECTS.register("order_echo", () -> new FoodProtectionEffect(MobEffectCategory.BENEFICIAL, 0xA5ECFF));
+  public static final Holder<MobEffect> CHAOS_PULSE_EFFECT =
+      MOB_EFFECTS.register("chaos_pulse", () -> new FoodProtectionEffect(MobEffectCategory.BENEFICIAL, 0xA970E8));
+  public static final Holder<MobEffect> RESIDUAL_SHELL_EFFECT =
+      MOB_EFFECTS.register("residual_shell", () -> new FoodProtectionEffect(MobEffectCategory.BENEFICIAL, 0xD4F4FF));
   public static final Holder<MobEffect> THERMAL_SEAL_EFFECT =
       MOB_EFFECTS.register(
           "thermal_seal", () -> new FoodProtectionEffect(MobEffectCategory.BENEFICIAL, 0xA9F4FF));

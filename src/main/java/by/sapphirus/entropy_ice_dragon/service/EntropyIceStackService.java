@@ -3,6 +3,7 @@ package by.sapphirus.entropy_ice_dragon.service;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 
 /** Converts the entropy-ice effect amplifier to and from player-facing stack counts. */
 public final class EntropyIceStackService {
@@ -123,13 +124,20 @@ public final class EntropyIceStackService {
     if (stacks == 0) {
       return true;
     }
-    setStacks(entity, getStacks(entity) - stacks);
+    int previous = getStacks(entity);
+    setStacks(entity, previous - stacks);
+    if (previous == stacks && entity instanceof Player player) {
+      EntropyTransitionService.leaveShell(player, stacks);
+    }
     return true;
   }
 
   public static int clearStacks(LivingEntity entity) {
     int previousStacks = getStacks(entity);
     setStacks(entity, 0);
+    if (entity instanceof Player player) {
+      EntropyTransitionService.leaveShell(player, previousStacks);
+    }
     return previousStacks;
   }
 

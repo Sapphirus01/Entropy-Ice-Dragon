@@ -88,6 +88,7 @@ public class EntropyHud {
         overCore ? 0xFFD38AFF : 0xFF9EDFFF);
     rightHeight += HUD_ROW_HEIGHT + minecraft.font.lineHeight + 2;
     rightHeight += renderExperienceStatus(graphics, player, entropy, overCore, rightHeight);
+    rightHeight += EntropyFoodHud.render(graphics, player, barRight(), BAR_WIDTH, rightHeight);
 
     // 更新原版HUD高度偏移
     minecraft.gui.rightHeight = rightHeight;

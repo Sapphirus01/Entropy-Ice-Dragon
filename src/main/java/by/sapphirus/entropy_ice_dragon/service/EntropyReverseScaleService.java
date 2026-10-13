@@ -222,6 +222,7 @@ public final class EntropyReverseScaleService {
     try {
       restoreEffectsIncrementally(player, snapshot);
       EntropyAttachmentHandler.setEntropy(player, snapshot.entropy());
+      EntropyTransitionService.observeWithoutReward(player);
 
       int foodLevel = Math.clamp(snapshot.foodLevel(), 0, 20);
       float saturation = Math.clamp(snapshot.saturation(), 0.0F, foodLevel);
@@ -511,6 +512,11 @@ public final class EntropyReverseScaleService {
   private static boolean isSnapshotSafeEffect(MobEffectInstance effect) {
     return !effect.is(EIDEffects.ENTROPY_ICE_SCALE_EFFECT)
         && !effect.is(EIDEffects.CORE_STRAIN_EFFECT)
+        && !effect.is(EIDEffects.CORE_STABILITY_EFFECT)
+        && !effect.is(EIDEffects.THERMAL_SEAL_EFFECT)
+        && !effect.is(EIDEffects.ORDER_ECHO_EFFECT)
+        && !effect.is(EIDEffects.CHAOS_PULSE_EFFECT)
+        && !effect.is(EIDEffects.RESIDUAL_SHELL_EFFECT)
         && !effect.is(EIDEffects.ENTROPY_REVERSE_SCALE_CAST_EFFECT)
         && !effect.is(EIDEffects.ENTROPY_ICE_AREA_CAST_EFFECT)
         && !effect.is(EIDEffects.ENTROPY_ICE_AVATAR_CAST_EFFECT)

@@ -51,7 +51,8 @@ public final class EntropyChaosBreathService {
     }
     session.lastControllerTick = gameTime;
 
-    double entropy = EntropyAttachmentHandler.getEntropy(player);
+    double entropy =
+        EntropyFoodService.breathEntropy(player, EntropyAttachmentHandler.getEntropy(player));
     BreathParameters parameters = parameters(skillIndex, entropy);
     if (session.entropyBand != null && session.entropyBand != parameters.band()) {
       EIDSoundscapes.playEntropyStateShift(

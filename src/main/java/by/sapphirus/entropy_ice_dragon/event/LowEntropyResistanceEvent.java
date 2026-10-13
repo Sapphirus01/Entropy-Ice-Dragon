@@ -33,6 +33,12 @@ public class LowEntropyResistanceEvent {
       return;
     }
 
+    if (player.hasEffect(EIDEffects.THERMAL_SEAL_EFFECT)) {
+      event.setCanceled(true);
+      player.clearFire();
+      spawnProtectionFeedback(player);
+      return;
+    }
     var resistance = player.getEffect(EIDEffects.LOW_ENTROPY_RESISTANCE_EFFECT);
     if (resistance == null) {
       return;

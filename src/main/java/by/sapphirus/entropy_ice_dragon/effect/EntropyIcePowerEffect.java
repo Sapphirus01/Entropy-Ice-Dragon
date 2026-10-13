@@ -40,11 +40,11 @@ public class EntropyIcePowerEffect extends MobEffect {
       return true;
     }
 
-    int progress = getProgress(player) + 1;
+    int progress = getProgress(player) + (player.hasEffect(EIDEffects.ORDER_ECHO_EFFECT) ? 2 : 1);
     if (progress >= STACK_INTERVAL_TICKS) {
       EntropyIceStackService.addStacks(player, 1);
       if (EntropyIceStackService.getStacks(player) > stacks) {
-        clearProgress(player);
+        player.getPersistentData().putInt(PROGRESS_TAG, progress - STACK_INTERVAL_TICKS);
       }
     } else {
       player.getPersistentData().putInt(PROGRESS_TAG, progress);

@@ -2,6 +2,7 @@ package by.sapphirus.entropy_ice_dragon.effect;
 
 import by.sapphirus.entropy_ice_dragon.attachment.EntropyAttachmentHandler;
 import by.sapphirus.entropy_ice_dragon.attribute.EIDAttributes;
+import by.sapphirus.entropy_ice_dragon.service.EntropyFoodService;
 import by.sapphirus.entropy_ice_dragon.utils.BiomeUtil;
 import by.sapphirus.entropy_ice_dragon.utils.DragonVisualScale;
 import by.sapphirus.entropy_ice_dragon.utils.EntityUtil;
@@ -94,6 +95,9 @@ public class EntropyChangeEffect extends MobEffect {
 
   private void applyNaturalEntropyChange(Player player, int entropyToOrderLevel) {
     double deltaEntropy = getNaturalEntropyDelta(player, entropyToOrderLevel);
+    if (deltaEntropy > 0.0) {
+      deltaEntropy *= EntropyFoodService.thermalRecoveryMultiplier(player);
+    }
     if (deltaEntropy != 0.0) {
       EntropyAttachmentHandler.ChangeResult change =
           EntropyAttachmentHandler.addEntropy(player, deltaEntropy);
