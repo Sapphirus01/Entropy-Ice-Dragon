@@ -70,12 +70,17 @@ public final class EntropyPassiveVisualEvent {
     Vec3 center = bodyCenter(player);
     double coreThreshold = EntropyVisualStateService.coreThreshold(player);
     double rangeMultiplier = DragonVisualScale.particleRangeMultiplier(player);
-    if (entropy < 6.0 && player.tickCount % DragonVisualScale.particleInterval(player, 20) == 0) {
-      spawnRadialMotion(level, center, dust, player.tickCount * 0.17, 0.9 * rangeMultiplier, true);
-    } else if (entropy < coreThreshold
-        && player.tickCount % DragonVisualScale.particleInterval(player, 26) == 0) {
-      spawnRadialMotion(
-          level, center, dust, player.tickCount * 0.13, 0.65 * rangeMultiplier, false);
+    // Choose the entropy band before its emission cadence; a skipped low-entropy tick must not
+    // fall through to the high-entropy presentation.
+    if (entropy < EntropyAttachmentHandler.LOW_ENTROPY_LIMIT) {
+      if (player.tickCount % DragonVisualScale.particleInterval(player, 20) == 0) {
+        spawnRadialMotion(level, center, dust, player.tickCount * 0.17, 0.9 * rangeMultiplier, true);
+      }
+    } else if (entropy <= coreThreshold) {
+      if (player.tickCount % DragonVisualScale.particleInterval(player, 26) == 0) {
+        spawnRadialMotion(
+            level, center, dust, player.tickCount * 0.13, 0.65 * rangeMultiplier, false);
+      }
     } else if (player.tickCount % DragonVisualScale.particleInterval(player, 8) == 0) {
       spawnRadialMotion(
           level, center, dust, player.tickCount * 0.21, 0.75 * rangeMultiplier, false);
@@ -88,7 +93,7 @@ public final class EntropyPassiveVisualEvent {
           false);
     }
 
-    if ((entropy < 7.0 || entropy > 15.0)
+    if ((entropy < 7.0 || entropy > coreThreshold)
         && player.tickCount % DragonVisualScale.particleInterval(player, 30) == 0) {
       boolean inward = entropy < 7.0;
       int particleCount = DragonVisualScale.particleCount(player, 6);
@@ -327,10 +332,28 @@ public final class EntropyPassiveVisualEvent {
   }
 
   private static DustParticleOptions dustForEntropy(Player player, double entropy) {
-    if (entropy < 6.0) {
+    double value = EntropyAttachmentHandler.clamp(entropy);
+    double threshold = EntropyVisualStateService.coreThreshold(player);
+    if (value == EntropyAttachmentHandler.MIN_ENTROPY) {
       return LOW_DUST;
     }
-    return entropy < EntropyVisualStateService.coreThreshold(player) ? MEDIUM_DUST : HIGH_DUST;
+    if (value == threshold) {
+      return MEDIUM_DUST;
+    }
+    if (value == EntropyAttachmentHandler.MAX_ENTROPY) {
+      return HIGH_DUST;
+    }
+    if (value <= threshold) {
+      float blend = (float) (value / threshold);
+      return new DustParticleOptions(
+          new Vector3f(0.72F, 0.94F, 1.0F).lerp(new Vector3f(0.16F, 0.42F, 0.88F), blend),
+          0.55F + 0.03F * blend);
+    }
+    float blend =
+        (float) ((value - threshold) / (EntropyAttachmentHandler.MAX_ENTROPY - threshold));
+    return new DustParticleOptions(
+        new Vector3f(0.16F, 0.42F, 0.88F).lerp(new Vector3f(0.42F, 0.06F, 0.60F), blend),
+        0.58F + 0.04F * blend);
   }
 
   private static boolean hasAbility(Player player, PassiveAbilityVisual visual) {

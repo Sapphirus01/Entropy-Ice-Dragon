@@ -3,6 +3,7 @@ package by.sapphirus.entropy_ice_dragon.effect;
 import by.dragonsurvivalteam.dragonsurvival.registry.DSAttributes;
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.attachment.EntropyAttachmentHandler;
+import by.sapphirus.entropy_ice_dragon.service.EntropyExperienceMath;
 import by.sapphirus.entropy_ice_dragon.utils.PlayerUtil;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
@@ -14,12 +15,10 @@ import net.minecraft.world.entity.player.Player;
 
 /** Marker effect for entropy balance law and coordinator for its conditional mana regeneration. */
 public class EntropyBalanceLawEffect extends MobEffect {
-  private static final double HIGH_ENTROPY_THRESHOLD = 15.0;
+  private static final int MANA_UPDATE_INTERVAL_TICKS = 10;
+  private static final double MANA_BONUS_QUANTIZATION = 200.0;
   private static final ResourceLocation MANA_REGENERATION_MODIFIER_ID =
       Entropy_ice_dragon.addonId("entropy_balance_law_mana_regeneration");
-  private static final AttributeModifier MANA_REGENERATION_MODIFIER =
-      new AttributeModifier(
-          MANA_REGENERATION_MODIFIER_ID, 0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
 
   public EntropyBalanceLawEffect(MobEffectCategory category, int color) {
     super(category, color);
@@ -49,11 +48,19 @@ public class EntropyBalanceLawEffect extends MobEffect {
       return false;
     }
     double entropy = EntropyAttachmentHandler.getEntropy(player);
-    return Double.isFinite(entropy) && entropy > HIGH_ENTROPY_THRESHOLD;
+    return EntropyExperienceMath.manaRegenerationBonus(entropy) > 0.0;
   }
 
   public static void reconcileManaRegeneration(Player player) {
     if (player.level().isClientSide) {
+      return;
+    }
+    // Lifecycle cleanup must not wait for the numerical update interval.
+    if (!player.isAlive() || player.isRemoved() || player.isSpectator() || !isEligible(player)) {
+      removeManaRegenerationModifier(player);
+      return;
+    }
+    if (player.tickCount % MANA_UPDATE_INTERVAL_TICKS != 0) {
       return;
     }
     AttributeInstance manaRegeneration = player.getAttribute(DSAttributes.MANA_REGENERATION);
@@ -61,20 +68,24 @@ public class EntropyBalanceLawEffect extends MobEffect {
       return;
     }
 
-    boolean shouldApply =
-        player.isAlive()
-            && !player.isRemoved()
-            && !player.isSpectator()
-            && isHighEntropyActive(player);
-    if (!shouldApply) {
-      manaRegeneration.removeModifier(MANA_REGENERATION_MODIFIER_ID);
+    double bonus =
+        Math.round(
+                EntropyExperienceMath.manaRegenerationBonus(
+                        EntropyAttachmentHandler.getEntropy(player))
+                    * MANA_BONUS_QUANTIZATION)
+            / MANA_BONUS_QUANTIZATION;
+    if (bonus <= 0.0) {
+      removeManaRegenerationModifier(player);
       return;
     }
-
-    if (!MANA_REGENERATION_MODIFIER.equals(
-        manaRegeneration.getModifier(MANA_REGENERATION_MODIFIER_ID))) {
+    AttributeModifier modifier =
+        new AttributeModifier(
+            MANA_REGENERATION_MODIFIER_ID,
+            bonus,
+            AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+    if (!modifier.equals(manaRegeneration.getModifier(MANA_REGENERATION_MODIFIER_ID))) {
       manaRegeneration.removeModifier(MANA_REGENERATION_MODIFIER_ID);
-      manaRegeneration.addTransientModifier(MANA_REGENERATION_MODIFIER);
+      manaRegeneration.addTransientModifier(modifier);
     }
   }
 
@@ -83,7 +94,8 @@ public class EntropyBalanceLawEffect extends MobEffect {
       return;
     }
     AttributeInstance manaRegeneration = livingEntity.getAttribute(DSAttributes.MANA_REGENERATION);
-    if (manaRegeneration != null) {
+    if (manaRegeneration != null
+        && manaRegeneration.getModifier(MANA_REGENERATION_MODIFIER_ID) != null) {
       manaRegeneration.removeModifier(MANA_REGENERATION_MODIFIER_ID);
     }
   }

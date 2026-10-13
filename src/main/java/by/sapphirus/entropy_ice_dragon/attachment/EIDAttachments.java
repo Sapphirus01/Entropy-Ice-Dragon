@@ -32,6 +32,12 @@ public class EIDAttachments {
                       ByteBufCodecs.DOUBLE)
                   .build());
 
+  // Owner-only HUD snapshot, supplied by EntropyExperienceSyncPayload on every supported version.
+  public static final Supplier<AttachmentType<EntropyExperienceView>> ENTROPY_EXPERIENCE_VIEW =
+      ATTACHMENT_TYPES.register(
+          "entropy_experience_view",
+          () -> AttachmentType.builder(() -> EntropyExperienceView.EMPTY).build());
+
   // 熵逆冰鳞
   // 存储血量
   public static final Supplier<AttachmentType<Float>> ENTROPY_ICE_SCALE_HEALTH =

@@ -5,6 +5,8 @@ import by.sapphirus.entropy_ice_dragon.attachment.EntropyAttachmentHandler;
 import by.sapphirus.entropy_ice_dragon.damagetype.EIDDamageTypes;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
 import by.sapphirus.entropy_ice_dragon.effect.EntropyBalanceLawEffect;
+import by.sapphirus.entropy_ice_dragon.service.EntropyExperienceMath;
+import by.sapphirus.entropy_ice_dragon.service.EntropyCoreService;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -16,12 +18,10 @@ import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 @EventBusSubscriber(modid = Entropy_ice_dragon.MODID)
 public class EntropyBalanceLawEvent {
-  private static final double LOW_ENTROPY_THRESHOLD = 7.0;
-  private static final double HIGH_ENTROPY_THRESHOLD = 15.0;
-
   @SubscribeEvent(priority = EventPriority.NORMAL)
   public static void onDamage(LivingDamageEvent.Pre event) {
     if (event.getEntity().level().isClientSide
@@ -30,7 +30,8 @@ public class EntropyBalanceLawEvent {
       return;
     }
     var damageTypeKey = event.getSource().typeHolder().unwrapKey();
-    if ((damageTypeKey.isPresent() && damageTypeKey.get().equals(EIDDamageTypes.ENTROPY_ICE_AVATAR))
+    if (EntropyCoreService.isApplyingDamage(player)
+        || (damageTypeKey.isPresent() && damageTypeKey.get().equals(EIDDamageTypes.ENTROPY_ICE_AVATAR))
         || EIDDamageTypes.isCondensationChaosIcicle(event.getSource())) {
       return;
     }
@@ -44,13 +45,10 @@ public class EntropyBalanceLawEvent {
     if (!Double.isFinite(entropy)) {
       return;
     }
-    if (entropy < LOW_ENTROPY_THRESHOLD) {
-      event.setNewDamage(currentDamage * 0.5F);
-    } else if (entropy > HIGH_ENTROPY_THRESHOLD) {
-      float modifiedDamage = currentDamage * 1.5F;
-      if (Float.isFinite(modifiedDamage)) {
-        event.setNewDamage(modifiedDamage);
-      }
+    float modifiedDamage =
+        (float) (currentDamage * EntropyExperienceMath.damageTakenMultiplier(entropy));
+    if (Float.isFinite(modifiedDamage)) {
+      event.setNewDamage(modifiedDamage);
     }
   }
 
@@ -58,7 +56,7 @@ public class EntropyBalanceLawEvent {
   public static void onAttack(LivingDamageEvent.Pre event) {
     if (event.getEntity().level().isClientSide
         || !(event.getSource().getEntity() instanceof Player player)
-        || !EntropyBalanceLawEffect.isHighEntropyActive(player)
+        || !EntropyBalanceLawEffect.isEligible(player)
         || !isDirectMainHandMelee(event.getSource(), player)) {
       return;
     }
@@ -67,7 +65,11 @@ public class EntropyBalanceLawEvent {
     if (!(currentDamage > 0.0F) || !Float.isFinite(currentDamage)) {
       return;
     }
-    float modifiedDamage = currentDamage * 2.0F;
+    float modifiedDamage =
+        (float)
+            (currentDamage
+                * EntropyExperienceMath.mainHandDamageMultiplier(
+                    EntropyAttachmentHandler.getEntropy(player)));
     if (Float.isFinite(modifiedDamage)) {
       event.setNewDamage(modifiedDamage);
     }
@@ -112,6 +114,18 @@ public class EntropyBalanceLawEvent {
   public static void onPlayerLogout(PlayerEvent.PlayerLoggedOutEvent event) {
     if (!event.getEntity().level().isClientSide) {
       EntropyBalanceLawEffect.removeManaRegenerationModifier(event.getEntity());
+    }
+  }
+
+  @SubscribeEvent
+  public static void onPlayerPostTick(PlayerTickEvent.Post event) {
+    Player player = event.getEntity();
+    if (!player.level().isClientSide
+        && (!player.isAlive()
+            || player.isRemoved()
+            || player.isSpectator()
+            || !EntropyBalanceLawEffect.isEligible(player))) {
+      EntropyBalanceLawEffect.removeManaRegenerationModifier(player);
     }
   }
 

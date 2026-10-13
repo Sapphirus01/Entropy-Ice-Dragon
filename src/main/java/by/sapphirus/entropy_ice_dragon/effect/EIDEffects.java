@@ -99,6 +99,9 @@ public class EIDEffects {
   public static final Holder<MobEffect> CORE_STABILITY_EFFECT =
       MOB_EFFECTS.register(
           "core_stability", () -> new FoodProtectionEffect(MobEffectCategory.BENEFICIAL, 0x7FE8FF));
+  public static final Holder<MobEffect> CORE_STRAIN_EFFECT =
+      MOB_EFFECTS.register(
+          "core_strain", () -> new EntropyCoreStrainEffect(MobEffectCategory.HARMFUL, 0x8158CF));
   public static final Holder<MobEffect> THERMAL_SEAL_EFFECT =
       MOB_EFFECTS.register(
           "thermal_seal", () -> new FoodProtectionEffect(MobEffectCategory.BENEFICIAL, 0xA9F4FF));

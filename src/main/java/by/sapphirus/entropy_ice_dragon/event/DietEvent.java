@@ -6,6 +6,7 @@ import by.dragonsurvivalteam.dragonsurvival.registry.attachments.MagicData;
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.attachment.EntropyAttachmentHandler;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
+import by.sapphirus.entropy_ice_dragon.service.EntropyCoreService;
 import by.sapphirus.entropy_ice_dragon.utils.EventUtil;
 import by.sapphirus.entropy_ice_dragon.utils.PlayerUtil;
 import java.util.Map;
@@ -92,9 +93,7 @@ public class DietEvent {
     if (foodEffect.protection() == Protection.CORE_STABILITY) {
       player.addEffect(
           new MobEffectInstance(EIDEffects.CORE_STABILITY_EFFECT, foodEffect.durationTicks()));
-      player.removeEffect(MobEffects.WEAKNESS);
-      player.removeEffect(MobEffects.DIG_SLOWDOWN);
-      player.removeEffect(MobEffects.WITHER);
+      EntropyCoreService.stabilize(player);
     } else if (foodEffect.protection() == Protection.THERMAL_SEAL) {
       player.addEffect(
           new MobEffectInstance(EIDEffects.THERMAL_SEAL_EFFECT, foodEffect.durationTicks()));

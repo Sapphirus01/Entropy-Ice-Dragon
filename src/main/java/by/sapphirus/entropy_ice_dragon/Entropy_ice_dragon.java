@@ -6,6 +6,7 @@ import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
 import by.sapphirus.entropy_ice_dragon.entity.EIDEntities;
 import by.sapphirus.entropy_ice_dragon.item.EIDCreativeModeTabs;
 import by.sapphirus.entropy_ice_dragon.item.EIDItems;
+import by.sapphirus.entropy_ice_dragon.network.EntropyExperienceSyncPayload;
 import by.sapphirus.entropy_ice_dragon.network.LeftClickEmptyPayload;
 import by.sapphirus.entropy_ice_dragon.network.PlayerAttachmentSyncPayload;
 import by.sapphirus.entropy_ice_dragon.particle.EIDParticles;
@@ -66,6 +67,10 @@ public class Entropy_ice_dragon {
           PlayerAttachmentSyncPayload.TYPE,
           PlayerAttachmentSyncPayload.STREAM_CODEC,
           PlayerAttachmentSyncPayload::handle);
+      registrar.playToClient(
+          EntropyExperienceSyncPayload.TYPE,
+          EntropyExperienceSyncPayload.STREAM_CODEC,
+          EntropyExperienceSyncPayload::handle);
     }
   }
 

@@ -3,6 +3,8 @@ package by.sapphirus.entropy_ice_dragon.event;
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.damagetype.EIDDamageTypes;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
+import by.sapphirus.entropy_ice_dragon.service.EntropyExperienceMath;
+import by.sapphirus.entropy_ice_dragon.service.EntropyCoreService;
 import by.sapphirus.entropy_ice_dragon.sound.EIDSoundscapes;
 import by.sapphirus.entropy_ice_dragon.utils.DragonVisualScale;
 import by.sapphirus.entropy_ice_dragon.utils.EntropyIceScaleAppearance;
@@ -26,21 +28,25 @@ public class EntropyIceTenacityEvent {
         && event.getEntity() instanceof Player player
         && player.hasEffect(EIDEffects.ENTROPY_ICE_TENACITY_EFFECT)) {
       var damageTypeKey = event.getSource().typeHolder().unwrapKey();
-      if ((damageTypeKey.isPresent()
+      if (EntropyCoreService.isApplyingDamage(player)
+          || (damageTypeKey.isPresent()
               && damageTypeKey.get().equals(EIDDamageTypes.ENTROPY_ICE_AVATAR))
           || EIDDamageTypes.isCondensationChaosIcicle(event.getSource())) {
         return;
       }
       float currentDamage = event.getNewDamage();
-      if (!(currentDamage > 0.0F)) {
+      float scale = player.getScale();
+      if (!(currentDamage > 0.0F)
+          || !Float.isFinite(currentDamage)
+          || !(scale > 0.0F)
+          || !Float.isFinite(scale)) {
         return;
       }
 
-      if (currentDamage <= 3 * player.getScale()) {
-        event.setNewDamage(0);
+      event.setNewDamage(EntropyExperienceMath.tenacityDamage(currentDamage, scale));
+      if (currentDamage <= 3 * scale) {
         spawnTierFeedback(player, 1);
-      } else if (currentDamage <= 9 * player.getScale()) {
-        event.setNewDamage(3 * player.getScale());
+      } else if (currentDamage <= 8 * scale) {
         spawnTierFeedback(player, 2);
       } else {
         spawnTierFeedback(player, 3);

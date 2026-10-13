@@ -57,41 +57,11 @@ public class EntropyChangeEffect extends MobEffect {
             .orElse(0);
     var entropy = EntropyAttachmentHandler.getEntropy(player);
 
-    // 缺陷 熵核凝冰
-    applyEntropyIceCore(player);
     // 熵冰归序
     applyEntropyToOrder(player, entropy, entropyToOrderLevel);
     // 熵变
     applyNaturalEntropyChange(player, entropyToOrderLevel);
     return true;
-  }
-
-  private void applyEntropyIceCore(Player player) {
-    if (player.hasEffect(EIDEffects.CORE_STABILITY_EFFECT)) {
-      return;
-    }
-    double coreThreshold = EntropyAttachmentHandler.getCoreThreshold(player);
-    if (EntropyAttachmentHandler.isAbove(player, coreThreshold)) {
-      player.addEffect(
-          new MobEffectInstance(
-              MobEffects.WEAKNESS,
-              REFRESHED_VANILLA_EFFECT_DURATION_TICKS,
-              0,
-              false,
-              false,
-              false));
-      player.addEffect(
-          new MobEffectInstance(
-              MobEffects.DIG_SLOWDOWN,
-              REFRESHED_VANILLA_EFFECT_DURATION_TICKS,
-              0,
-              false,
-              false,
-              false));
-      player.addEffect(
-          new MobEffectInstance(
-              MobEffects.WITHER, REFRESHED_VANILLA_EFFECT_DURATION_TICKS, 0, false, false, false));
-    }
   }
 
   private void applyEntropyToOrder(Player player, double entropy, int skillLevel) {

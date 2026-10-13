@@ -72,7 +72,6 @@ public class EntropyIcicleEntity extends AbstractArrow {
   private static final EntityDataAccessor<Vector3f> VISUAL_DIRECTION =
       SynchedEntityData.defineId(EntropyIcicleEntity.class, EntityDataSerializers.VECTOR3);
 
-  private float renderingRotation;
   private Vec3 launchPosition;
   private Vec3 launchDirection = new Vec3(0.0, 0.0, 1.0);
   private boolean hasLaunched = true;
@@ -431,8 +430,12 @@ public class EntropyIcicleEntity extends AbstractArrow {
   }
 
   public float getRenderingRotation() {
-    this.renderingRotation = (this.renderingRotation + 2.5F) % 360.0F;
-    return this.renderingRotation;
+    return getRenderingRotation(0.0F);
+  }
+
+  /** Pure presentation time: repeated render passes cannot accelerate the projectile. */
+  public float getRenderingRotation(float partialTick) {
+    return ((this.tickCount + Math.clamp(partialTick, 0.0F, 1.0F)) * 2.5F) % 360.0F;
   }
 
   private LivingEntity getValidOwner() {

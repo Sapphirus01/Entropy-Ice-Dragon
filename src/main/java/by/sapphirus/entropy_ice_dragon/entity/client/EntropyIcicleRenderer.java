@@ -52,7 +52,7 @@ public class EntropyIcicleRenderer extends EntityRenderer<EntropyIcicleEntity> {
       poseStack.mulPose(Axis.YP.rotationDegrees((float) Math.toDegrees(yaw)));
       poseStack.mulPose(Axis.XP.rotationDegrees((float) Math.toDegrees(pitch)));
       if (!entity.isGrowing()) {
-        poseStack.mulPose(Axis.ZP.rotationDegrees(entity.getRenderingRotation() * 5.0F));
+        poseStack.mulPose(Axis.ZP.rotationDegrees(entity.getRenderingRotation(partialTicks) * 5.0F));
       }
     }
     float ownerScale =

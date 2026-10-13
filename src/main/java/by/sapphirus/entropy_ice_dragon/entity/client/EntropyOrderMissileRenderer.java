@@ -48,7 +48,7 @@ public class EntropyOrderMissileRenderer extends EntityRenderer<EntropyOrderMiss
         poseStack.mulPose(Axis.XP.rotationDegrees((float) -Math.toDegrees(pitch)));
 
         // 然后绕前进方向（现在是Z轴）旋转
-        poseStack.mulPose(Axis.ZP.rotationDegrees(entity.getRenderingRotation() * 5f));
+        poseStack.mulPose(Axis.ZP.rotationDegrees(entity.getRenderingRotation(partialTicks) * 5f));
       }
     } else {
       poseStack.mulPose(Axis.YP.rotationDegrees(entity.groundedOffset.y));

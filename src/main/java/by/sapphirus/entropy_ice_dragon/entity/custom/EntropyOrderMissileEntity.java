@@ -61,7 +61,6 @@ public class EntropyOrderMissileEntity extends AbstractArrow {
   private static final double NORMAL_SPEED = 2.5;
   private static final double HIGH_ENTROPY_SPEED = 3.75;
 
-  private float rotation;
   private int abilityAmplifier;
   private double entropySnapshot;
   private EntropyRange entropyRange = EntropyRange.LOW;
@@ -366,11 +365,12 @@ public class EntropyOrderMissileEntity extends AbstractArrow {
   }
 
   public float getRenderingRotation() {
-    this.rotation += 0.5F;
-    if (this.rotation >= 360.0F) {
-      this.rotation = 0.0F;
-    }
-    return this.rotation;
+    return getRenderingRotation(0.0F);
+  }
+
+  /** Pure presentation time: repeated render passes cannot accelerate the projectile. */
+  public float getRenderingRotation(float partialTick) {
+    return ((this.tickCount + Math.clamp(partialTick, 0.0F, 1.0F)) * 0.5F) % 360.0F;
   }
 
   public long getOrbitElapsedTicks() {

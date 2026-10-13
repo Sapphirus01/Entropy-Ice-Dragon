@@ -510,6 +510,7 @@ public final class EntropyReverseScaleService {
 
   private static boolean isSnapshotSafeEffect(MobEffectInstance effect) {
     return !effect.is(EIDEffects.ENTROPY_ICE_SCALE_EFFECT)
+        && !effect.is(EIDEffects.CORE_STRAIN_EFFECT)
         && !effect.is(EIDEffects.ENTROPY_REVERSE_SCALE_CAST_EFFECT)
         && !effect.is(EIDEffects.ENTROPY_ICE_AREA_CAST_EFFECT)
         && !effect.is(EIDEffects.ENTROPY_ICE_AVATAR_CAST_EFFECT)
