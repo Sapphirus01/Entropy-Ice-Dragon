@@ -127,7 +127,8 @@ public class OrbitingMirrorImageItemDisplayEntity extends Display.ItemDisplay {
     if (this.clientFormationTicks >= 12) {
       return 1.0F;
     }
-    float progress = Math.clamp((this.clientFormationTicks - 1.0F + partialTick) / 12.0F, 0.0F, 1.0F);
+    float progress =
+        Math.clamp((this.clientFormationTicks - 1.0F + partialTick) / 12.0F, 0.0F, 1.0F);
     return progress * progress * (3.0F - 2.0F * progress);
   }
 
@@ -185,9 +186,15 @@ public class OrbitingMirrorImageItemDisplayEntity extends Display.ItemDisplay {
       for (int index = 0; index < 4; index++) {
         double angle = index * Math.PI * 0.5 + this.clientFormationTicks * 0.18;
         Vec3 offset = new Vec3(Math.cos(angle) * radius, radius * 0.6, Math.sin(angle) * radius);
-        this.level().addParticle(this.highEntropy() ? HIGH_DUST : LOW_DUST,
-            this.getX() + offset.x, this.getY() + 0.25 + offset.y, this.getZ() + offset.z,
-            -offset.x * 0.1, -offset.y * 0.1, -offset.z * 0.1);
+        this.level()
+            .addParticle(
+                this.highEntropy() ? HIGH_DUST : LOW_DUST,
+                this.getX() + offset.x,
+                this.getY() + 0.25 + offset.y,
+                this.getZ() + offset.z,
+                -offset.x * 0.1,
+                -offset.y * 0.1,
+                -offset.z * 0.1);
       }
     }
     this.clientParticleTimer++;

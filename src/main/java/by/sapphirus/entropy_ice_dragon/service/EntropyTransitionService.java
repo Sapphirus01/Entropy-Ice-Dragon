@@ -43,10 +43,12 @@ public final class EntropyTransitionService {
     }
     if (extreme == LOW) {
       player.addEffect(new MobEffectInstance(EIDEffects.ORDER_ECHO_EFFECT, 160, 0));
-      player.displayClientMessage(Component.translatable("message.entropy_ice_dragon.order_echo"), true);
+      player.displayClientMessage(
+          Component.translatable("message.entropy_ice_dragon.order_echo"), true);
     } else {
       player.addEffect(new MobEffectInstance(EIDEffects.CHAOS_PULSE_EFFECT, 200, 0));
-      player.displayClientMessage(Component.translatable("message.entropy_ice_dragon.chaos_pulse"), true);
+      player.displayClientMessage(
+          Component.translatable("message.entropy_ice_dragon.chaos_pulse"), true);
     }
   }
 
@@ -89,7 +91,9 @@ public final class EntropyTransitionService {
 
   public static void copy(Player original, Player clone) {
     if (original.getPersistentData().contains(LAST_EXTREME)) {
-      clone.getPersistentData().putInt(LAST_EXTREME, original.getPersistentData().getInt(LAST_EXTREME));
+      clone
+          .getPersistentData()
+          .putInt(LAST_EXTREME, original.getPersistentData().getInt(LAST_EXTREME));
     }
   }
 }

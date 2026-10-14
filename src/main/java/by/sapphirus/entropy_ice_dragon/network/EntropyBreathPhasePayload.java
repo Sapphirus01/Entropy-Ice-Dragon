@@ -32,10 +32,11 @@ public record EntropyBreathPhasePayload(int playerId, int ticks, double entropy)
   }
 
   public static void handle(EntropyBreathPhasePayload payload, IPayloadContext context) {
-    context.enqueueWork(() -> {
-      if (context.player().level().getEntity(payload.playerId()) instanceof Player player) {
-        EntropyFoodService.installClientBreathView(player, payload.ticks(), payload.entropy());
-      }
-    });
+    context.enqueueWork(
+        () -> {
+          if (context.player().level().getEntity(payload.playerId()) instanceof Player player) {
+            EntropyFoodService.installClientBreathView(player, payload.ticks(), payload.entropy());
+          }
+        });
   }
 }

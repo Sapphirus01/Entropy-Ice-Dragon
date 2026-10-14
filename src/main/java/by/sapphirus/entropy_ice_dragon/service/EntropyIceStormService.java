@@ -9,8 +9,8 @@ import by.sapphirus.entropy_ice_dragon.damagetype.EIDDamageTypes;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
 import by.sapphirus.entropy_ice_dragon.entity.custom.EntropyIcicleEntity;
 import by.sapphirus.entropy_ice_dragon.entity.custom.EntropyIcicleEntity.GameplaySource;
-import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingEntropyIcicleItemDisplayManager;
 import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingEntropyIcicleItemDisplayEntity;
+import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingEntropyIcicleItemDisplayManager;
 import by.sapphirus.entropy_ice_dragon.item.EIDItems;
 import by.sapphirus.entropy_ice_dragon.sound.EIDSoundscapes;
 import by.sapphirus.entropy_ice_dragon.utils.DragonVisualScale;
@@ -243,6 +243,40 @@ public final class EntropyIceStormService {
     player.removeData(EIDAttachments.ENTROPY_ICE_STORM_NEXT_ATTACK_GAME_TIME);
   }
 
+  /** Only natural expiry releases the remaining crystals; other cleanup remains harmless. */
+  public static void onEffectExpired(ServerPlayer player) {
+    if (!isValidCaster(player)
+        || EntropyReverseScaleService.isRestoring(player)
+        || !ensurePersistentState(player)) {
+      clearState(player);
+      return;
+    }
+    List<OrbitingEntropyIcicleItemDisplayEntity> displays =
+        new ArrayList<>(
+            OrbitingEntropyIcicleItemDisplayManager.getInstance()
+                .getDisplaysForPlayer(player.getUUID()));
+    // Consume the cast marker before spawning: repeated/reentrant expiry cannot release twice.
+    player.removeData(EIDAttachments.ENTROPY_ICE_STORM_ENTROPY_ICE_COUNT);
+    int released = 0;
+    boolean chaos = chaosEnabled(player);
+    try {
+      for (OrbitingEntropyIcicleItemDisplayEntity display : displays) {
+        if (display.isRemoved() || display.level() != player.serverLevel()) {
+          continue;
+        }
+        if (EntropyIcicleEntity.releaseFromStormOrbit(player.serverLevel(), player, display)) {
+          released++;
+        }
+      }
+    } finally {
+      clearState(player);
+    }
+    if (released > 0) {
+      // A single ensemble cue avoids stacking thirteen identical three-layer launch sounds.
+      EIDSoundscapes.playIcicleShoot(player.serverLevel(), player.position(), chaos, 0.92F);
+    }
+  }
+
   public static void clearDeathClone(ServerPlayer original, ServerPlayer clone) {
     clearState(original);
     clearState(clone);
@@ -309,7 +343,7 @@ public final class EntropyIceStormService {
         && !ExileService.isExiled(player);
   }
 
-  private static boolean isValidEnemyTarget(ServerPlayer caster, LivingEntity target) {
+  public static boolean isValidEnemyTarget(ServerPlayer caster, LivingEntity target) {
     if (target == caster
         || target.level() != caster.level()
         || !target.isAlive()
@@ -419,18 +453,23 @@ public final class EntropyIceStormService {
     }
     // Prefer the forward-facing orbit slots, using the same clock and trajectory as clients.
     Vec3 look = player.getLookAngle();
-    displays.sort(Comparator.comparingDouble(
-        (OrbitingEntropyIcicleItemDisplayEntity display) ->
-            display.orbitPosition(player, 0.0F).subtract(player.getEyePosition())
-                .normalize().dot(look)).reversed());
+    displays.sort(
+        Comparator.comparingDouble(
+                (OrbitingEntropyIcicleItemDisplayEntity display) ->
+                    display
+                        .orbitPosition(player, 0.0F)
+                        .subtract(player.getEyePosition())
+                        .normalize()
+                        .dot(look))
+            .reversed());
     int spawned = 0;
 
     for (int index = 0; index < count && !displays.isEmpty(); index++) {
       boolean chaos = chaosEnabled && random.nextFloat() < CHAOS_PROJECTILE_CHANCE;
       int selected = 0;
       for (int candidate = 0; candidate < displays.size(); candidate++) {
-        boolean chaosDisplay = displays.get(candidate).getDisplayItem()
-            .is(EIDItems.ENTROPY_CHAOS_ICICLE.get());
+        boolean chaosDisplay =
+            displays.get(candidate).getDisplayItem().is(EIDItems.ENTROPY_CHAOS_ICICLE.get());
         if (chaosDisplay == chaos) {
           selected = candidate;
           break;

@@ -161,7 +161,8 @@ public final class EntropyCoreService {
     if (current == null) {
       player.addEffect(updated);
     } else {
-      // addEffect keeps a stronger old amplifier hidden; replace it to support recovery immediately.
+      // addEffect keeps a stronger old amplifier hidden; replace it to support recovery
+      // immediately.
       player.forceAddEffect(updated, null);
     }
   }

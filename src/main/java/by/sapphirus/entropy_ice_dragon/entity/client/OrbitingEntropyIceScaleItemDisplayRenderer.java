@@ -29,7 +29,7 @@ public class OrbitingEntropyIceScaleItemDisplayRenderer
       if (entity instanceof OrbitingEntropyIceScaleItemDisplayEntity orbitingDisplay) {
         visualScale =
             DragonVisualScale.lowGrowthModelRelativeTo(
-                orbitingDisplay.getTargetPlayer(), DragonVisualScale.SCALE_AT_GROWTH_70)
+                    orbitingDisplay.getTargetPlayer(), DragonVisualScale.SCALE_AT_GROWTH_70)
                 * orbitingDisplay.appearanceScale(partialTick);
       }
       poseStack.scale(visualScale, visualScale, visualScale);

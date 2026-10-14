@@ -22,7 +22,9 @@ public class OrbitingMirrorImageItemDisplayRenderer
   public OrbitingMirrorImageItemDisplayRenderer(EntityRendererProvider.Context context) {
     super(context);
     this.shadowRadius = 0.0F;
-    this.projectionRenderer = new TemporalDragonProjectionRenderer(context);
+    this.projectionRenderer =
+        new TemporalDragonProjectionRenderer(
+            context, TimelineProjectionRenderTypes::translucentEmissive);
   }
 
   @Override
@@ -43,9 +45,10 @@ public class OrbitingMirrorImageItemDisplayRenderer
 
     float horizontalYaw = owner.getViewYRot(partialTick);
     float formation = projection.materialization(partialTick);
-    Color color = projection.highEntropy()
-        ? Color.ofRGBA(158, 64, 238, (int) (168 * formation))
-        : Color.ofRGBA(70, 190, 255, (int) (156 * formation));
+    Color color =
+        projection.highEntropy()
+            ? Color.ofRGBA(158, 64, 238, (int) (168 * formation))
+            : Color.ofRGBA(70, 190, 255, (int) (156 * formation));
     this.projectionRenderer.render(
         owner,
         horizontalYaw,

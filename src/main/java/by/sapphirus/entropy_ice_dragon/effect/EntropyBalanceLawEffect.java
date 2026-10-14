@@ -80,9 +80,7 @@ public class EntropyBalanceLawEffect extends MobEffect {
     }
     AttributeModifier modifier =
         new AttributeModifier(
-            MANA_REGENERATION_MODIFIER_ID,
-            bonus,
-            AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+            MANA_REGENERATION_MODIFIER_ID, bonus, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
     if (!modifier.equals(manaRegeneration.getModifier(MANA_REGENERATION_MODIFIER_ID))) {
       manaRegeneration.removeModifier(MANA_REGENERATION_MODIFIER_ID);
       manaRegeneration.addTransientModifier(modifier);

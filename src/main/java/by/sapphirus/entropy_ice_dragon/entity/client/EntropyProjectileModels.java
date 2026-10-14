@@ -20,6 +20,8 @@ public final class EntropyProjectileModels {
   static final ModelResourceLocation ICICLE = model("entropy_icicle");
   static final ModelResourceLocation CHAOS_ICICLE = model("entropy_chaos_icicle");
   static final ModelResourceLocation ORDER_MISSILE = model("entropy_order_missile");
+  private static final ModelResourceLocation ORDER_FRAGMENT =
+      ModelResourceLocation.standalone(Entropy_ice_dragon.addonId("item/entropy_order_fragment"));
 
   private EntropyProjectileModels() {}
 
@@ -32,6 +34,24 @@ public final class EntropyProjectileModels {
     event.register(ICICLE);
     event.register(CHAOS_ICICLE);
     event.register(ORDER_MISSILE);
+    event.register(ORDER_FRAGMENT);
+  }
+
+  /** Uses the same baked mesh for the charge and the flying projectile. */
+  public static void renderOrderCharge(
+      ItemRenderer itemRenderer,
+      ModelManager modelManager,
+      boolean fragment,
+      PoseStack poseStack,
+      MultiBufferSource buffer,
+      int packedLight) {
+    render(
+        itemRenderer,
+        modelManager,
+        fragment ? ORDER_FRAGMENT : ORDER_MISSILE,
+        poseStack,
+        buffer,
+        packedLight);
   }
 
   static void render(

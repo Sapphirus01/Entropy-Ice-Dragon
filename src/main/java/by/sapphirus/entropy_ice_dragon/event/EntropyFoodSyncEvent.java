@@ -1,8 +1,8 @@
 package by.sapphirus.entropy_ice_dragon.event;
 
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
-import by.sapphirus.entropy_ice_dragon.network.EntropyFoodSyncPayload;
 import by.sapphirus.entropy_ice_dragon.network.EntropyBreathPhasePayload;
+import by.sapphirus.entropy_ice_dragon.network.EntropyFoodSyncPayload;
 import by.sapphirus.entropy_ice_dragon.service.EntropyFoodService;
 import java.util.HashMap;
 import java.util.Map;
@@ -27,22 +27,28 @@ public final class EntropyFoodSyncEvent {
     if (!(event.getEntity() instanceof ServerPlayer player)) {
       return;
     }
-    // Observe every tick so prepaid mana is available to client eligibility immediately after eating.
+    // Observe every tick so prepaid mana is available to client eligibility immediately after
+    // eating.
     // Slow food values are quantized; unchanged snapshots do not generate a packet.
-    var payload = new EntropyFoodSyncPayload(player.getId(),
-        Math.rint(EntropyFoodService.remainingEntropy(player) * 10.0) / 10.0,
-        (float) (Math.rint(EntropyFoodService.remainingMana(player) * 10.0) / 10.0),
-        EntropyFoodService.storedMana(player),
-        EntropyFoodService.breathLockTicks(player),
-        EntropyFoodService.breathEntropy(player, 0.0));
+    var payload =
+        new EntropyFoodSyncPayload(
+            player.getId(),
+            Math.rint(EntropyFoodService.remainingEntropy(player) * 10.0) / 10.0,
+            (float) (Math.rint(EntropyFoodService.remainingMana(player) * 10.0) / 10.0),
+            EntropyFoodService.storedMana(player),
+            EntropyFoodService.breathLockTicks(player),
+            EntropyFoodService.breathEntropy(player, 0.0));
     var previous = LAST_SENT.put(player.getUUID(), payload);
     if (!payload.equals(previous)) {
       PacketDistributor.sendToPlayer(player, payload);
     }
-    if (previous == null || payload.breathTicks() != previous.breathTicks()
+    if (previous == null
+        || payload.breathTicks() != previous.breathTicks()
         || payload.breathEntropy() != previous.breathEntropy()) {
-      PacketDistributor.sendToPlayersTrackingEntity(player,
-          new EntropyBreathPhasePayload(player.getId(), payload.breathTicks(), payload.breathEntropy()));
+      PacketDistributor.sendToPlayersTrackingEntity(
+          player,
+          new EntropyBreathPhasePayload(
+              player.getId(), payload.breathTicks(), payload.breathEntropy()));
     }
   }
 
@@ -50,8 +56,12 @@ public final class EntropyFoodSyncEvent {
   public static void onTracking(PlayerEvent.StartTracking event) {
     if (event.getEntity() instanceof ServerPlayer observer
         && event.getTarget() instanceof ServerPlayer target) {
-      PacketDistributor.sendToPlayer(observer, new EntropyBreathPhasePayload(target.getId(),
-          EntropyFoodService.breathLockTicks(target), EntropyFoodService.breathEntropy(target, 0.0)));
+      PacketDistributor.sendToPlayer(
+          observer,
+          new EntropyBreathPhasePayload(
+              target.getId(),
+              EntropyFoodService.breathLockTicks(target),
+              EntropyFoodService.breathEntropy(target, 0.0)));
     }
   }
 

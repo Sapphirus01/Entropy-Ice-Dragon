@@ -1,0 +1,657 @@
+{
+  "name": "b-frost-scale_entropy_chaos_icicle",
+  "model_identifier": "entropy_candidates:b-frost-scale/entropy_chaos_icicle",
+  "model_format": "free",
+  "format_version": "5.0",
+  "target_size": {
+    "blockbench_units": [
+      3.608,
+      28,
+      3.608
+    ],
+    "minecraft_blocks": [
+      0.2255,
+      1.75,
+      0.2255
+    ],
+    "fit_policy": "Keep the complete rotated geometry inside the present model budget. Renderer scales are metadata, never baked into cubes."
+  },
+  "texture_width": 32,
+  "texture_height": 32,
+  "axis": "+Y",
+  "pivot": [
+    8,
+    8,
+    8
+  ],
+  "renderer": {
+    "extra_scale": 1.44,
+    "owner_scale": "icicleModelScale(owner)",
+    "item_fixed_scale": 1.15,
+    "item_fixed_rotation": [
+      90,
+      0,
+      0
+    ],
+    "shared_entity_width_scale": 0.82,
+    "shared_entity_length_scale": 1.1666666666666667
+  },
+  "original_paths": [
+    "src/main/resources/assets/entropy_ice_dragon/models/item/entropy_chaos_icicle.json",
+    "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_chaos_icicle.png",
+    "src/main/java/by/sapphirus/entropy_ice_dragon/entity/client/EntropyIcicleModel.java"
+  ],
+  "palette": {
+    "base": "#96a5bc",
+    "side": "#828fa9",
+    "light": "#bfcedb",
+    "dark": "#62718e",
+    "purple": "#968daa"
+  },
+  "textures": [
+    {
+      "name": "ice.png",
+      "path": "textures/ice.png",
+      "relative_path": "textures/ice.png",
+      "width": 32,
+      "height": 32,
+      "uv_width": 32,
+      "uv_height": 32,
+      "id": "0",
+      "uuid": "1d43d80a-a7fc-49b9-a732-aa5138a5ce99",
+      "mode": "bitmap",
+      "render_mode": "default",
+      "visible": true,
+      "saved": true,
+      "particle": true
+    }
+  ],
+  "cubes": [
+    {
+      "name": "heel",
+      "from": [
+        6.85,
+        -6,
+        6.85
+      ],
+      "to": [
+        9.15,
+        -2.5,
+        9.15
+      ],
+      "origin": [
+        8,
+        -4.25,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "ice",
+      "faces": {
+        "north": {
+          "uv": [
+            6.85,
+            24.5,
+            9.15,
+            28
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            18.85,
+            24.5,
+            21.15,
+            28
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            6.85,
+            24.5,
+            9.15,
+            28
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            18.85,
+            24.5,
+            21.15,
+            28
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            6.85,
+            24,
+            9.15,
+            26.3
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            6.85,
+            24,
+            9.15,
+            26.3
+          ],
+          "texture": 0
+        }
+      },
+      "uuid": "2aa83336-b006-4b93-af10-6b3bd8ff4495"
+    },
+    {
+      "name": "thick_chaos_body",
+      "from": [
+        6.196,
+        -2.5,
+        6.196
+      ],
+      "to": [
+        9.804,
+        7,
+        9.804
+      ],
+      "origin": [
+        8,
+        2.25,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "ice",
+      "faces": {
+        "north": {
+          "uv": [
+            6.196,
+            15,
+            9.804,
+            24.5
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            18.196,
+            15,
+            21.804,
+            24.5
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            6.196,
+            15,
+            9.804,
+            24.5
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            18.196,
+            15,
+            21.804,
+            24.5
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            6.196,
+            24,
+            9.804,
+            27.608
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            6.196,
+            24,
+            9.804,
+            27.608
+          ],
+          "texture": 0
+        }
+      },
+      "uuid": "6d099775-e992-4a3d-a9ae-d32baa7f307b"
+    },
+    {
+      "name": "split_shoulder",
+      "from": [
+        6.78,
+        7,
+        6.6
+      ],
+      "to": [
+        9.58,
+        13,
+        9.4
+      ],
+      "origin": [
+        8.18,
+        10,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "ice",
+      "faces": {
+        "north": {
+          "uv": [
+            6.6,
+            9,
+            9.4,
+            15
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            18.6,
+            9,
+            21.4,
+            15
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            6.6,
+            9,
+            9.4,
+            15
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            18.6,
+            9,
+            21.4,
+            15
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            6.6,
+            24,
+            9.4,
+            26.8
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            6.6,
+            24,
+            9.4,
+            26.8
+          ],
+          "texture": 0
+        }
+      },
+      "uuid": "8ba27f76-93f6-40b4-a9f4-af73be0674cd"
+    },
+    {
+      "name": "point",
+      "from": [
+        7.575,
+        13,
+        7.175
+      ],
+      "to": [
+        9.225,
+        19,
+        8.825
+      ],
+      "origin": [
+        8.4,
+        16,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "ice",
+      "faces": {
+        "north": {
+          "uv": [
+            7.175,
+            3,
+            8.825,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            19.175,
+            3,
+            20.825,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            7.175,
+            3,
+            8.825,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            19.175,
+            3,
+            20.825,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            7.175,
+            24,
+            8.825,
+            25.65
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            7.175,
+            24,
+            8.825,
+            25.65
+          ],
+          "texture": 0
+        }
+      },
+      "uuid": "100e2dc6-9a1a-4060-add4-c897323af623"
+    },
+    {
+      "name": "tip",
+      "from": [
+        8.2,
+        19,
+        7.7
+      ],
+      "to": [
+        8.8,
+        22,
+        8.3
+      ],
+      "origin": [
+        8.5,
+        20.5,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "ice",
+      "faces": {
+        "north": {
+          "uv": [
+            7.7,
+            0,
+            8.3,
+            3
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            19.7,
+            0,
+            20.3,
+            3
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            7.7,
+            0,
+            8.3,
+            3
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            19.7,
+            0,
+            20.3,
+            3
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            7.7,
+            24,
+            8.3,
+            24.6
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            7.7,
+            24,
+            8.3,
+            24.6
+          ],
+          "texture": 0
+        }
+      },
+      "uuid": "c8f2fb12-6f4a-4850-aae7-a942cf06f0e2"
+    },
+    {
+      "name": "frost_remainder",
+      "from": [
+        6.4,
+        -0.8,
+        6.4
+      ],
+      "to": [
+        7.2,
+        4.8,
+        7.2
+      ],
+      "origin": [
+        6.8,
+        2,
+        6.8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "frost",
+      "faces": {
+        "north": {
+          "uv": [
+            24,
+            8,
+            28,
+            24
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            24,
+            8,
+            28,
+            24
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            24,
+            8,
+            28,
+            24
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            24,
+            8,
+            28,
+            24
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            24,
+            8,
+            28,
+            24
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            24,
+            8,
+            28,
+            24
+          ],
+          "texture": 0
+        }
+      },
+      "uuid": "791c547a-0f80-4269-a6da-836e19a0e843"
+    },
+    {
+      "name": "short_purple_break",
+      "from": [
+        8.55,
+        7.4,
+        7.3
+      ],
+      "to": [
+        9.45,
+        10.6,
+        8.4
+      ],
+      "origin": [
+        9,
+        9,
+        7.85
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "fracture",
+      "faces": {
+        "north": {
+          "uv": [
+            28,
+            0,
+            32,
+            8
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            28,
+            0,
+            32,
+            8
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            28,
+            0,
+            32,
+            8
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            28,
+            0,
+            32,
+            8
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            28,
+            0,
+            32,
+            8
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            28,
+            0,
+            32,
+            8
+          ],
+          "texture": 0
+        }
+      },
+      "uuid": "3b29f705-93de-4848-aa99-6f922c321ca9"
+    }
+  ],
+  "groups": [
+    {
+      "name": "熵乱冰锥",
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "children": [
+        "heel",
+        "thick_chaos_body",
+        "split_shoulder",
+        "point",
+        "tip",
+        "frost_remainder",
+        "short_purple_break"
+      ]
+    }
+  ]
+}

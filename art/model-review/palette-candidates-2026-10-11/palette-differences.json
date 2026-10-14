@@ -1,0 +1,2099 @@
+{
+  "schema": "palette-layout-comparison/1",
+  "metric": "Fraction of visible same-position surface pixels changing CIELAB lightness class with absolute delta L* >= 15.",
+  "bands": {
+    "dark": "L* < 35",
+    "mid": "35 <= L* < 65",
+    "light": "L* >= 65"
+  },
+  "threshold_percent": 20,
+  "aggregation": "Per-model ratio = sum changed / sum covered across six fixed views; each pair uses the minimum of the five model ratios.",
+  "setup": {
+    "resolution": [
+      320,
+      320
+    ],
+    "frame_zoom": 1.2,
+    "views": [
+      {
+        "id": "front",
+        "yaw": 0,
+        "pitch": 0
+      },
+      {
+        "id": "back",
+        "yaw": 180,
+        "pitch": 0
+      },
+      {
+        "id": "left",
+        "yaw": 90,
+        "pitch": 0
+      },
+      {
+        "id": "right",
+        "yaw": -90,
+        "pitch": 0
+      },
+      {
+        "id": "oblique",
+        "yaw": -24,
+        "pitch": 19
+      },
+      {
+        "id": "reverse_oblique",
+        "yaw": 156,
+        "pitch": -19
+      }
+    ],
+    "background": [
+      174,
+      181,
+      188
+    ],
+    "lighting": false,
+    "antialiasing": false,
+    "grid": false,
+    "coverage": "Independent raster mask, all visible alpha>0 surfaces; background excluded.",
+    "transparency": "Same alpha distribution, geometry, UV and draw order; composited over the same neutral background."
+  },
+  "limitations": "A project-specific tonal-layout proxy, not a universal human-perception or beauty score. Pure hue shifts with unchanged lightness do not count. Report includes brighter/darker shares to expose global brightness bias. Transparent results depend on the specified composition background.",
+  "files": [
+    {
+      "variant": "frostwhite",
+      "models": [
+        {
+          "path": "frostwhite/entropy_icicle/model.bbmodel",
+          "sha256": "c88b64443ac64faa8ea93fc3f59aac530ca8c9c1e8d600719c5bdb6c08971bb7"
+        },
+        {
+          "path": "frostwhite/entropy_chaos_icicle/model.bbmodel",
+          "sha256": "3d3f00be9752900be69147b616ca7f17dd7e390a09d2e8fdd9bea3cd5c55cf2e"
+        },
+        {
+          "path": "frostwhite/entropy_order_missile/model.bbmodel",
+          "sha256": "507e514dbce0a21787004a735b56c0395821f7374bfecf47834a1d698c6cc6c9"
+        },
+        {
+          "path": "frostwhite/entropy_order_fragment/model.bbmodel",
+          "sha256": "9dad67dfe74c87508a84a4b90ca31aab6ad24adfc033e93ac294b798654657a5"
+        },
+        {
+          "path": "frostwhite/entropy_ice_scale/model.bbmodel",
+          "sha256": "683ec5fe50429935fa1fbee4134e8e3bc10d135f3c3e03d4f31ddb3ff464b5fc"
+        }
+      ]
+    },
+    {
+      "variant": "amethyst",
+      "models": [
+        {
+          "path": "amethyst/entropy_icicle/model.bbmodel",
+          "sha256": "e2d4f013842394d54f29dd5b2ec8ae92bc83222cd61894d57de9182babc0869e"
+        },
+        {
+          "path": "amethyst/entropy_chaos_icicle/model.bbmodel",
+          "sha256": "5439aff6dc42cfd6e057d91bfb972d06d4f3a499ca11ef761989f95a812723eb"
+        },
+        {
+          "path": "amethyst/entropy_order_missile/model.bbmodel",
+          "sha256": "c822362e384d34ee1582f83304cf32bec8c76fe6e0f9efa1e6d3e8937298fb29"
+        },
+        {
+          "path": "amethyst/entropy_order_fragment/model.bbmodel",
+          "sha256": "44f3be75a5586b9c819be741e71baf585ecf484b1b9859c778b5366373fa4879"
+        },
+        {
+          "path": "amethyst/entropy_ice_scale/model.bbmodel",
+          "sha256": "4420a9a58f0dff716f11e33c81543ba1273b0777f48c51af275a019ffb9d6f59"
+        }
+      ]
+    },
+    {
+      "variant": "glacier",
+      "models": [
+        {
+          "path": "glacier/entropy_icicle/model.bbmodel",
+          "sha256": "4f967333cf548045282356b9a1a6895a9328573a0d5cb23046a5d3cf9143411e"
+        },
+        {
+          "path": "glacier/entropy_chaos_icicle/model.bbmodel",
+          "sha256": "bf7eb792630181131b529e8a151138abfed232d5c1f3c99d80afc2070df4c166"
+        },
+        {
+          "path": "glacier/entropy_order_missile/model.bbmodel",
+          "sha256": "772918544255adfcc8b9f84dbfff941512733259d165e627789fbedbbaf39a49"
+        },
+        {
+          "path": "glacier/entropy_order_fragment/model.bbmodel",
+          "sha256": "fb5fcd1d5b56e94c24f8fb3491c81037bdcf90200a314679104d8c06e3cd5231"
+        },
+        {
+          "path": "glacier/entropy_ice_scale/model.bbmodel",
+          "sha256": "97846c8b5aeac5abce3d1c27a3ca5e6ef3c4636ba46daf4b1bdd59642d02a270"
+        }
+      ]
+    },
+    {
+      "variant": "moonstone",
+      "models": [
+        {
+          "path": "moonstone/entropy_icicle/model.bbmodel",
+          "sha256": "6548eedda464262d0d88d4659199ad238222da42d8eb1fa24a1ddb608025f9a8"
+        },
+        {
+          "path": "moonstone/entropy_chaos_icicle/model.bbmodel",
+          "sha256": "9cb5532b69605b9ea9f92ab8ba21f848fae471ba3fc1541b4ad5bdabdd2d4d2f"
+        },
+        {
+          "path": "moonstone/entropy_order_missile/model.bbmodel",
+          "sha256": "cfa9bcb0eb95190af1cae81c7455148ba5527fcde2212c4bdf8b968d39331dd3"
+        },
+        {
+          "path": "moonstone/entropy_order_fragment/model.bbmodel",
+          "sha256": "1696aaf5f89b0a7cd82ecbed4eef992733a742ef7c80b3be41a89e27498da8f7"
+        },
+        {
+          "path": "moonstone/entropy_ice_scale/model.bbmodel",
+          "sha256": "c243732f024a6db734f48805073f5d0647baae8ee713ff55418c5b24c0d606f4"
+        }
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "a": "frostwhite",
+      "b": "amethyst",
+      "labels": [
+        "A · 霜白冰蓝",
+        "B · 靛蓝紫晶"
+      ],
+      "minimum_model_percent": 63.56,
+      "meets_threshold": true,
+      "models": [
+        {
+          "asset": "entropy_icicle",
+          "label": "熵冰锥",
+          "covered": 39614,
+          "changed": 25337,
+          "lighter": 3,
+          "darker": 25334,
+          "percent": 63.96,
+          "lighter_percent": 0.01,
+          "darker_percent": 63.95,
+          "meets_threshold": true,
+          "views": [
+            {
+              "view": "front",
+              "covered": 5958,
+              "changed": 3576,
+              "lighter": 0,
+              "darker": 3576,
+              "percent": 60.02
+            },
+            {
+              "view": "back",
+              "covered": 5958,
+              "changed": 3220,
+              "lighter": 0,
+              "darker": 3220,
+              "percent": 54.04
+            },
+            {
+              "view": "left",
+              "covered": 6367,
+              "changed": 4664,
+              "lighter": 0,
+              "darker": 4664,
+              "percent": 73.25
+            },
+            {
+              "view": "right",
+              "covered": 6367,
+              "changed": 4533,
+              "lighter": 1,
+              "darker": 4532,
+              "percent": 71.2
+            },
+            {
+              "view": "oblique",
+              "covered": 7482,
+              "changed": 4796,
+              "lighter": 2,
+              "darker": 4794,
+              "percent": 64.1
+            },
+            {
+              "view": "reverse_oblique",
+              "covered": 7482,
+              "changed": 4548,
+              "lighter": 0,
+              "darker": 4548,
+              "percent": 60.79
+            }
+          ]
+        },
+        {
+          "asset": "entropy_chaos_icicle",
+          "label": "熵乱冰锥",
+          "covered": 32050,
+          "changed": 20371,
+          "lighter": 4,
+          "darker": 20367,
+          "percent": 63.56,
+          "lighter_percent": 0.01,
+          "darker_percent": 63.55,
+          "meets_threshold": true,
+          "views": [
+            {
+              "view": "front",
+              "covered": 5478,
+              "changed": 3404,
+              "lighter": 0,
+              "darker": 3404,
+              "percent": 62.14
+            },
+            {
+              "view": "back",
+              "covered": 5478,
+              "changed": 3011,
+              "lighter": 0,
+              "darker": 3011,
+              "percent": 54.97
+            },
+            {
+              "view": "left",
+              "covered": 4850,
+              "changed": 3427,
+              "lighter": 0,
+              "darker": 3427,
+              "percent": 70.66
+            },
+            {
+              "view": "right",
+              "covered": 4850,
+              "changed": 3487,
+              "lighter": 0,
+              "darker": 3487,
+              "percent": 71.9
+            },
+            {
+              "view": "oblique",
+              "covered": 5697,
+              "changed": 3667,
+              "lighter": 4,
+              "darker": 3663,
+              "percent": 64.37
+            },
+            {
+              "view": "reverse_oblique",
+              "covered": 5697,
+              "changed": 3375,
+              "lighter": 0,
+              "darker": 3375,
+              "percent": 59.24
+            }
+          ]
+        },
+        {
+          "asset": "entropy_order_missile",
+          "label": "熵序冰弹",
+          "covered": 55044,
+          "changed": 40803,
+          "lighter": 78,
+          "darker": 40725,
+          "percent": 74.13,
+          "lighter_percent": 0.14,
+          "darker_percent": 73.99,
+          "meets_threshold": true,
+          "views": [
+            {
+              "view": "front",
+              "covered": 4882,
+              "changed": 3513,
+              "lighter": 18,
+              "darker": 3495,
+              "percent": 71.96
+            },
+            {
+              "view": "back",
+              "covered": 4882,
+              "changed": 3449,
+              "lighter": 22,
+              "darker": 3427,
+              "percent": 70.65
+            },
+            {
+              "view": "left",
+              "covered": 13397,
+              "changed": 10446,
+              "lighter": 1,
+              "darker": 10445,
+              "percent": 77.97
+            },
+            {
+              "view": "right",
+              "covered": 13397,
+              "changed": 10340,
+              "lighter": 0,
+              "darker": 10340,
+              "percent": 77.18
+            },
+            {
+              "view": "oblique",
+              "covered": 9243,
+              "changed": 6553,
+              "lighter": 7,
+              "darker": 6546,
+              "percent": 70.9
+            },
+            {
+              "view": "reverse_oblique",
+              "covered": 9243,
+              "changed": 6502,
+              "lighter": 30,
+              "darker": 6472,
+              "percent": 70.35
+            }
+          ]
+        },
+        {
+          "asset": "entropy_order_fragment",
+          "label": "熵序碎片",
+          "covered": 36044,
+          "changed": 27804,
+          "lighter": 6,
+          "darker": 27798,
+          "percent": 77.14,
+          "lighter_percent": 0.02,
+          "darker_percent": 77.12,
+          "meets_threshold": true,
+          "views": [
+            {
+              "view": "front",
+              "covered": 7019,
+              "changed": 5120,
+              "lighter": 0,
+              "darker": 5120,
+              "percent": 72.94
+            },
+            {
+              "view": "back",
+              "covered": 7019,
+              "changed": 5282,
+              "lighter": 0,
+              "darker": 5282,
+              "percent": 75.25
+            },
+            {
+              "view": "left",
+              "covered": 3491,
+              "changed": 3075,
+              "lighter": 0,
+              "darker": 3075,
+              "percent": 88.08
+            },
+            {
+              "view": "right",
+              "covered": 3491,
+              "changed": 2870,
+              "lighter": 2,
+              "darker": 2868,
+              "percent": 82.21
+            },
+            {
+              "view": "oblique",
+              "covered": 7512,
+              "changed": 5677,
+              "lighter": 1,
+              "darker": 5676,
+              "percent": 75.57
+            },
+            {
+              "view": "reverse_oblique",
+              "covered": 7512,
+              "changed": 5780,
+              "lighter": 3,
+              "darker": 5777,
+              "percent": 76.94
+            }
+          ]
+        },
+        {
+          "asset": "entropy_ice_scale",
+          "label": "熵冰鳞",
+          "covered": 93808,
+          "changed": 63705,
+          "lighter": 1998,
+          "darker": 61707,
+          "percent": 67.91,
+          "lighter_percent": 2.13,
+          "darker_percent": 65.78,
+          "meets_threshold": true,
+          "views": [
+            {
+              "view": "front",
+              "covered": 22688,
+              "changed": 15288,
+              "lighter": 518,
+              "darker": 14770,
+              "percent": 67.38
+            },
+            {
+              "view": "back",
+              "covered": 22688,
+              "changed": 15562,
+              "lighter": 518,
+              "darker": 15044,
+              "percent": 68.59
+            },
+            {
+              "view": "left",
+              "covered": 3067,
+              "changed": 2002,
+              "lighter": 15,
+              "darker": 1987,
+              "percent": 65.28
+            },
+            {
+              "view": "right",
+              "covered": 3067,
+              "changed": 1976,
+              "lighter": 14,
+              "darker": 1962,
+              "percent": 64.43
+            },
+            {
+              "view": "oblique",
+              "covered": 21149,
+              "changed": 14322,
+              "lighter": 466,
+              "darker": 13856,
+              "percent": 67.72
+            },
+            {
+              "view": "reverse_oblique",
+              "covered": 21149,
+              "changed": 14555,
+              "lighter": 467,
+              "darker": 14088,
+              "percent": 68.82
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "a": "frostwhite",
+      "b": "glacier",
+      "labels": [
+        "A · 霜白冰蓝",
+        "C · 青碧冰川"
+      ],
+      "minimum_model_percent": 71.06,
+      "meets_threshold": true,
+      "models": [
+        {
+          "asset": "entropy_icicle",
+          "label": "熵冰锥",
+          "covered": 39614,
+          "changed": 31141,
+          "lighter": 5006,
+          "darker": 26135,
+          "percent": 78.61,
+          "lighter_percent": 12.64,
+          "darker_percent": 65.97,
+          "meets_threshold": true,
+          "views": [
+            {
+              "view": "front",
+              "covered": 5958,
+              "changed": 4671,
+              "lighter": 602,
+              "darker": 4069,
+              "percent": 78.4
+            },
+            {
+              "view": "back",
+              "covered": 5958,
+              "changed": 4660,
+              "lighter": 780,
+              "darker": 3880,
+              "percent": 78.21
+            },
+            {
+              "view": "left",
+              "covered": 6367,
+              "changed": 5040,
+              "lighter": 869,
+              "darker": 4171,
+              "percent": 79.16
+            },
+            {
+              "view": "right",
+              "covered": 6367,
+              "changed": 4995,
+              "lighter": 935,
+              "darker": 4060,
+              "percent": 78.45
+            },
+            {
+              "view": "oblique",
+              "covered": 7482,
+              "changed": 5835,
+              "lighter": 827,
+              "darker": 5008,
+              "percent": 77.99
+            },
+            {
+              "view": "reverse_oblique",
+              "covered": 7482,
+              "changed": 5940,
+              "lighter": 993,
+              "darker": 4947,
+              "percent": 79.39
+            }
+          ]
+        },
+        {
+          "asset": "entropy_chaos_icicle",
+          "label": "熵乱冰锥",
+          "covered": 32050,
+          "changed": 25029,
+          "lighter": 4203,
+          "darker": 20826,
+          "percent": 78.09,
+          "lighter_percent": 13.11,
+          "darker_percent": 64.98,
+          "meets_threshold": true,
+          "views": [
+            {
+              "view": "front",
+              "covered": 5478,
+              "changed": 4075,
+              "lighter": 559,
+              "darker": 3516,
+              "percent": 74.39
+            },
+            {
+              "view": "back",
+              "covered": 5478,
+              "changed": 4333,
+              "lighter": 748,
+              "darker": 3585,
+              "percent": 79.1
+            },
+            {
+              "view": "left",
+              "covered": 4850,
+              "changed": 3832,
+              "lighter": 693,
+              "darker": 3139,
+              "percent": 79.01
+            },
+            {
+              "view": "right",
+              "covered": 4850,
+              "changed": 4000,
+              "lighter": 742,
+              "darker": 3258,
+              "percent": 82.47
+            },
+            {
+              "view": "oblique",
+              "covered": 5697,
+              "changed": 4287,
+              "lighter": 652,
+              "darker": 3635,
+              "percent": 75.25
+            },
+            {
+              "view": "reverse_oblique",
+              "covered": 5697,
+              "changed": 4502,
+              "lighter": 809,
+              "darker": 3693,
+              "percent": 79.02
+            }
+          ]
+        },
+        {
+          "asset": "entropy_order_missile",
+          "label": "熵序冰弹",
+          "covered": 55044,
+          "changed": 45294,
+          "lighter": 7290,
+          "darker": 38004,
+          "percent": 82.29,
+          "lighter_percent": 13.24,
+          "darker_percent": 69.04,
+          "meets_threshold": true,
+          "views": [
+            {
+              "view": "front",
+              "covered": 4882,
+              "changed": 3929,
+              "lighter": 624,
+              "darker": 3305,
+              "percent": 80.48
+            },
+            {
+              "view": "back",
+              "covered": 4882,
+              "changed": 4188,
+              "lighter": 688,
+              "darker": 3500,
+              "percent": 85.78
+            },
+            {
+              "view": "left",
+              "covered": 13397,
+              "changed": 10969,
+              "lighter": 1746,
+              "darker": 9223,
+              "percent": 81.88
+            },
+            {
+              "view": "right",
+              "covered": 13397,
+              "changed": 10863,
+              "lighter": 1817,
+              "darker": 9046,
+              "percent": 81.09
+            },
+            {
+              "view": "oblique",
+              "covered": 9243,
+              "changed": 7637,
+              "lighter": 1056,
+              "darker": 6581,
+              "percent": 82.62
+            },
+            {
+              "view": "reverse_oblique",
+              "covered": 9243,
+              "changed": 7708,
+              "lighter": 1359,
+              "darker": 6349,
+              "percent": 83.39
+            }
+          ]
+        },
+        {
+          "asset": "entropy_order_fragment",
+          "label": "熵序碎片",
+          "covered": 36044,
+          "changed": 28522,
+          "lighter": 1869,
+          "darker": 26653,
+          "percent": 79.13,
+          "lighter_percent": 5.19,
+          "darker_percent": 73.95,
+          "meets_threshold": true,
+          "views": [
+            {
+              "view": "front",
+              "covered": 7019,
+              "changed": 5328,
+              "lighter": 353,
+              "darker": 4975,
+              "percent": 75.91
+            },
+            {
+              "view": "back",
+              "covered": 7019,
+              "changed": 5887,
+              "lighter": 350,
+              "darker": 5537,
+              "percent": 83.87
+            },
+            {
+              "view": "left",
+              "covered": 3491,
+              "changed": 2638,
+              "lighter": 110,
+              "darker": 2528,
+              "percent": 75.57
+            },
+            {
+              "view": "right",
+              "covered": 3491,
+              "changed": 2689,
+              "lighter": 277,
+              "darker": 2412,
+              "percent": 77.03
+            },
+            {
+              "view": "oblique",
+              "covered": 7512,
+              "changed": 5757,
+              "lighter": 394,
+              "darker": 5363,
+              "percent": 76.64
+            },
+            {
+              "view": "reverse_oblique",
+              "covered": 7512,
+              "changed": 6223,
+              "lighter": 385,
+              "darker": 5838,
+              "percent": 82.84
+            }
+          ]
+        },
+        {
+          "asset": "entropy_ice_scale",
+          "label": "熵冰鳞",
+          "covered": 93808,
+          "changed": 66661,
+          "lighter": 17420,
+          "darker": 49241,
+          "percent": 71.06,
+          "lighter_percent": 18.57,
+          "darker_percent": 52.49,
+          "meets_threshold": true,
+          "views": [
+            {
+              "view": "front",
+              "covered": 22688,
+              "changed": 16101,
+              "lighter": 4216,
+              "darker": 11885,
+              "percent": 70.97
+            },
+            {
+              "view": "back",
+              "covered": 22688,
+              "changed": 16336,
+              "lighter": 4329,
+              "darker": 12007,
+              "percent": 72
+            },
+            {
+              "view": "left",
+              "covered": 3067,
+              "changed": 2016,
+              "lighter": 478,
+              "darker": 1538,
+              "percent": 65.73
+            },
+            {
+              "view": "right",
+              "covered": 3067,
+              "changed": 1983,
+              "lighter": 492,
+              "darker": 1491,
+              "percent": 64.66
+            },
+            {
+              "view": "oblique",
+              "covered": 21149,
+              "changed": 14883,
+              "lighter": 3864,
+              "darker": 11019,
+              "percent": 70.37
+            },
+            {
+              "view": "reverse_oblique",
+              "covered": 21149,
+              "changed": 15342,
+              "lighter": 4041,
+              "darker": 11301,
+              "percent": 72.54
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "a": "frostwhite",
+      "b": "moonstone",
+      "labels": [
+        "A · 霜白冰蓝",
+        "D · 月白堇紫"
+      ],
+      "minimum_model_percent": 76.65,
+      "meets_threshold": true,
+      "models": [
+        {
+          "asset": "entropy_icicle",
+          "label": "熵冰锥",
+          "covered": 39614,
+          "changed": 30768,
+          "lighter": 1981,
+          "darker": 28787,
+          "percent": 77.67,
+          "lighter_percent": 5,
+          "darker_percent": 72.67,
+          "meets_threshold": true,
+          "views": [
+            {
+              "view": "front",
+              "covered": 5958,
+              "changed": 4652,
+              "lighter": 141,
+              "darker": 4511,
+              "percent": 78.08
+            },
+            {
+              "view": "back",
+              "covered": 5958,
+              "changed": 4633,
+              "lighter": 325,
+              "darker": 4308,
+              "percent": 77.76
+            },
+            {
+              "view": "left",
+              "covered": 6367,
+              "changed": 4933,
+              "lighter": 392,
+              "darker": 4541,
+              "percent": 77.48
+            },
+            {
+              "view": "right",
+              "covered": 6367,
+              "changed": 4899,
+              "lighter": 447,
+              "darker": 4452,
+              "percent": 76.94
+            },
+            {
+              "view": "oblique",
+              "covered": 7482,
+              "changed": 5756,
+              "lighter": 274,
+              "darker": 5482,
+              "percent": 76.93
+            },
+            {
+              "view": "reverse_oblique",
+              "covered": 7482,
+              "changed": 5895,
+              "lighter": 402,
+              "darker": 5493,
+              "percent": 78.79
+            }
+          ]
+        },
+        {
+          "asset": "entropy_chaos_icicle",
+          "label": "熵乱冰锥",
+          "covered": 32050,
+          "changed": 24566,
+          "lighter": 2224,
+          "darker": 22342,
+          "percent": 76.65,
+          "lighter_percent": 6.94,
+          "darker_percent": 69.71,
+          "meets_threshold": true,
+          "views": [
+            {
+              "view": "front",
+              "covered": 5478,
+              "changed": 4128,
+              "lighter": 297,
+              "darker": 3831,
+              "percent": 75.36
+            },
+            {
+              "view": "back",
+              "covered": 5478,
+              "changed": 4215,
+              "lighter": 384,
+              "darker": 3831,
+              "percent": 76.94
+            },
+            {
+              "view": "left",
+              "covered": 4850,
+              "changed": 3652,
+              "lighter": 376,
+              "darker": 3276,
+              "percent": 75.3
+            },
+            {
+              "view": "right",
+              "covered": 4850,
+              "changed": 3843,
+              "lighter": 396,
+              "darker": 3447,
+              "percent": 79.24
+            },
+            {
+              "view": "oblique",
+              "covered": 5697,
+              "changed": 4249,
+              "lighter": 337,
+              "darker": 3912,
+              "percent": 74.58
+            },
+            {
+              "view": "reverse_oblique",
+              "covered": 5697,
+              "changed": 4479,
+              "lighter": 434,
+              "darker": 4045,
+              "percent": 78.62
+            }
+          ]
+        },
+        {
+          "asset": "entropy_order_missile",
+          "label": "熵序冰弹",
+          "covered": 55044,
+          "changed": 44845,
+          "lighter": 2341,
+          "darker": 42504,
+          "percent": 81.47,
+          "lighter_percent": 4.25,
+          "darker_percent": 77.22,
+          "meets_threshold": true,
+          "views": [
+            {
+              "view": "front",
+              "covered": 4882,
+              "changed": 3980,
+              "lighter": 356,
+              "darker": 3624,
+              "percent": 81.52
+            },
+            {
+              "view": "back",
+              "covered": 4882,
+              "changed": 4134,
+              "lighter": 319,
+              "darker": 3815,
+              "percent": 84.68
+            },
+            {
+              "view": "left",
+              "covered": 13397,
+              "changed": 10829,
+              "lighter": 417,
+              "darker": 10412,
+              "percent": 80.83
+            },
+            {
+              "view": "right",
+              "covered": 13397,
+              "changed": 10694,
+              "lighter": 451,
+              "darker": 10243,
+              "percent": 79.82
+            },
+            {
+              "view": "oblique",
+              "covered": 9243,
+              "changed": 7636,
+              "lighter": 313,
+              "darker": 7323,
+              "percent": 82.61
+            },
+            {
+              "view": "reverse_oblique",
+              "covered": 9243,
+              "changed": 7572,
+              "lighter": 485,
+              "darker": 7087,
+              "percent": 81.92
+            }
+          ]
+        },
+        {
+          "asset": "entropy_order_fragment",
+          "label": "熵序碎片",
+          "covered": 36044,
+          "changed": 31265,
+          "lighter": 152,
+          "darker": 31113,
+          "percent": 86.74,
+          "lighter_percent": 0.42,
+          "darker_percent": 86.32,
+          "meets_threshold": true,
+          "views": [
+            {
+              "view": "front",
+              "covered": 7019,
+              "changed": 5827,
+              "lighter": 0,
+              "darker": 5827,
+              "percent": 83.02
+            },
+            {
+              "view": "back",
+              "covered": 7019,
+              "changed": 6525,
+              "lighter": 1,
+              "darker": 6524,
+              "percent": 92.96
+            },
+            {
+              "view": "left",
+              "covered": 3491,
+              "changed": 2923,
+              "lighter": 13,
+              "darker": 2910,
+              "percent": 83.73
+            },
+            {
+              "view": "right",
+              "covered": 3491,
+              "changed": 2877,
+              "lighter": 40,
+              "darker": 2837,
+              "percent": 82.41
+            },
+            {
+              "view": "oblique",
+              "covered": 7512,
+              "changed": 6188,
+              "lighter": 36,
+              "darker": 6152,
+              "percent": 82.37
+            },
+            {
+              "view": "reverse_oblique",
+              "covered": 7512,
+              "changed": 6925,
+              "lighter": 62,
+              "darker": 6863,
+              "percent": 92.19
+            }
+          ]
+        },
+        {
+          "asset": "entropy_ice_scale",
+          "label": "熵冰鳞",
+          "covered": 93808,
+          "changed": 78769,
+          "lighter": 20342,
+          "darker": 58427,
+          "percent": 83.97,
+          "lighter_percent": 21.68,
+          "darker_percent": 62.28,
+          "meets_threshold": true,
+          "views": [
+            {
+              "view": "front",
+              "covered": 22688,
+              "changed": 18853,
+              "lighter": 4882,
+              "darker": 13971,
+              "percent": 83.1
+            },
+            {
+              "view": "back",
+              "covered": 22688,
+              "changed": 19508,
+              "lighter": 5008,
+              "darker": 14500,
+              "percent": 85.98
+            },
+            {
+              "view": "left",
+              "covered": 3067,
+              "changed": 2343,
+              "lighter": 608,
+              "darker": 1735,
+              "percent": 76.39
+            },
+            {
+              "view": "right",
+              "covered": 3067,
+              "changed": 2308,
+              "lighter": 560,
+              "darker": 1748,
+              "percent": 75.25
+            },
+            {
+              "view": "oblique",
+              "covered": 21149,
+              "changed": 17439,
+              "lighter": 4534,
+              "darker": 12905,
+              "percent": 82.46
+            },
+            {
+              "view": "reverse_oblique",
+              "covered": 21149,
+              "changed": 18318,
+              "lighter": 4750,
+              "darker": 13568,
+              "percent": 86.61
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "a": "amethyst",
+      "b": "glacier",
+      "labels": [
+        "B · 靛蓝紫晶",
+        "C · 青碧冰川"
+      ],
+      "minimum_model_percent": 49.23,
+      "meets_threshold": true,
+      "models": [
+        {
+          "asset": "entropy_icicle",
+          "label": "熵冰锥",
+          "covered": 39614,
+          "changed": 21125,
+          "lighter": 15030,
+          "darker": 6095,
+          "percent": 53.33,
+          "lighter_percent": 37.94,
+          "darker_percent": 15.39,
+          "meets_threshold": true,
+          "views": [
+            {
+              "view": "front",
+              "covered": 5958,
+              "changed": 3404,
+              "lighter": 2145,
+              "darker": 1259,
+              "percent": 57.13
+            },
+            {
+              "view": "back",
+              "covered": 5958,
+              "changed": 3253,
+              "lighter": 1978,
+              "darker": 1275,
+              "percent": 54.6
+            },
+            {
+              "view": "left",
+              "covered": 6367,
+              "changed": 3215,
+              "lighter": 2649,
+              "darker": 566,
+              "percent": 50.49
+            },
+            {
+              "view": "right",
+              "covered": 6367,
+              "changed": 3163,
+              "lighter": 2622,
+              "darker": 541,
+              "percent": 49.68
+            },
+            {
+              "view": "oblique",
+              "covered": 7482,
+              "changed": 4071,
+              "lighter": 2881,
+              "darker": 1190,
+              "percent": 54.41
+            },
+            {
+              "view": "reverse_oblique",
+              "covered": 7482,
+              "changed": 4019,
+              "lighter": 2755,
+              "darker": 1264,
+              "percent": 53.72
+            }
+          ]
+        },
+        {
+          "asset": "entropy_chaos_icicle",
+          "label": "熵乱冰锥",
+          "covered": 32050,
+          "changed": 15777,
+          "lighter": 11016,
+          "darker": 4761,
+          "percent": 49.23,
+          "lighter_percent": 34.37,
+          "darker_percent": 14.85,
+          "meets_threshold": true,
+          "views": [
+            {
+              "view": "front",
+              "covered": 5478,
+              "changed": 2810,
+              "lighter": 1955,
+              "darker": 855,
+              "percent": 51.3
+            },
+            {
+              "view": "back",
+              "covered": 5478,
+              "changed": 2687,
+              "lighter": 1639,
+              "darker": 1048,
+              "percent": 49.05
+            },
+            {
+              "view": "left",
+              "covered": 4850,
+              "changed": 2341,
+              "lighter": 1797,
+              "darker": 544,
+              "percent": 48.27
+            },
+            {
+              "view": "right",
+              "covered": 4850,
+              "changed": 2281,
+              "lighter": 1685,
+              "darker": 596,
+              "percent": 47.03
+            },
+            {
+              "view": "oblique",
+              "covered": 5697,
+              "changed": 2750,
+              "lighter": 2007,
+              "darker": 743,
+              "percent": 48.27
+            },
+            {
+              "view": "reverse_oblique",
+              "covered": 5697,
+              "changed": 2908,
+              "lighter": 1933,
+              "darker": 975,
+              "percent": 51.04
+            }
+          ]
+        },
+        {
+          "asset": "entropy_order_missile",
+          "label": "熵序冰弹",
+          "covered": 55044,
+          "changed": 30174,
+          "lighter": 24968,
+          "darker": 5206,
+          "percent": 54.82,
+          "lighter_percent": 45.36,
+          "darker_percent": 9.46,
+          "meets_threshold": true,
+          "views": [
+            {
+              "view": "front",
+              "covered": 4882,
+              "changed": 2618,
+              "lighter": 2118,
+              "darker": 500,
+              "percent": 53.63
+            },
+            {
+              "view": "back",
+              "covered": 4882,
+              "changed": 2858,
+              "lighter": 2221,
+              "darker": 637,
+              "percent": 58.54
+            },
+            {
+              "view": "left",
+              "covered": 13397,
+              "changed": 6903,
+              "lighter": 6131,
+              "darker": 772,
+              "percent": 51.53
+            },
+            {
+              "view": "right",
+              "covered": 13397,
+              "changed": 7020,
+              "lighter": 6179,
+              "darker": 841,
+              "percent": 52.4
+            },
+            {
+              "view": "oblique",
+              "covered": 9243,
+              "changed": 5213,
+              "lighter": 3816,
+              "darker": 1397,
+              "percent": 56.4
+            },
+            {
+              "view": "reverse_oblique",
+              "covered": 9243,
+              "changed": 5562,
+              "lighter": 4503,
+              "darker": 1059,
+              "percent": 60.18
+            }
+          ]
+        },
+        {
+          "asset": "entropy_order_fragment",
+          "label": "熵序碎片",
+          "covered": 36044,
+          "changed": 21527,
+          "lighter": 16989,
+          "darker": 4538,
+          "percent": 59.72,
+          "lighter_percent": 47.13,
+          "darker_percent": 12.59,
+          "meets_threshold": true,
+          "views": [
+            {
+              "view": "front",
+              "covered": 7019,
+              "changed": 4366,
+              "lighter": 3302,
+              "darker": 1064,
+              "percent": 62.2
+            },
+            {
+              "view": "back",
+              "covered": 7019,
+              "changed": 4464,
+              "lighter": 3152,
+              "darker": 1312,
+              "percent": 63.6
+            },
+            {
+              "view": "left",
+              "covered": 3491,
+              "changed": 1722,
+              "lighter": 1706,
+              "darker": 16,
+              "percent": 49.33
+            },
+            {
+              "view": "right",
+              "covered": 3491,
+              "changed": 1913,
+              "lighter": 1835,
+              "darker": 78,
+              "percent": 54.8
+            },
+            {
+              "view": "oblique",
+              "covered": 7512,
+              "changed": 4454,
+              "lighter": 3566,
+              "darker": 888,
+              "percent": 59.29
+            },
+            {
+              "view": "reverse_oblique",
+              "covered": 7512,
+              "changed": 4608,
+              "lighter": 3428,
+              "darker": 1180,
+              "percent": 61.34
+            }
+          ]
+        },
+        {
+          "asset": "entropy_ice_scale",
+          "label": "熵冰鳞",
+          "covered": 93808,
+          "changed": 47057,
+          "lighter": 40510,
+          "darker": 6547,
+          "percent": 50.16,
+          "lighter_percent": 43.18,
+          "darker_percent": 6.98,
+          "meets_threshold": true,
+          "views": [
+            {
+              "view": "front",
+              "covered": 22688,
+              "changed": 11120,
+              "lighter": 9579,
+              "darker": 1541,
+              "percent": 49.01
+            },
+            {
+              "view": "back",
+              "covered": 22688,
+              "changed": 11336,
+              "lighter": 9718,
+              "darker": 1618,
+              "percent": 49.96
+            },
+            {
+              "view": "left",
+              "covered": 3067,
+              "changed": 1623,
+              "lighter": 1399,
+              "darker": 224,
+              "percent": 52.92
+            },
+            {
+              "view": "right",
+              "covered": 3067,
+              "changed": 1721,
+              "lighter": 1525,
+              "darker": 196,
+              "percent": 56.11
+            },
+            {
+              "view": "oblique",
+              "covered": 21149,
+              "changed": 10590,
+              "lighter": 9160,
+              "darker": 1430,
+              "percent": 50.07
+            },
+            {
+              "view": "reverse_oblique",
+              "covered": 21149,
+              "changed": 10667,
+              "lighter": 9129,
+              "darker": 1538,
+              "percent": 50.44
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "a": "amethyst",
+      "b": "moonstone",
+      "labels": [
+        "B · 靛蓝紫晶",
+        "D · 月白堇紫"
+      ],
+      "minimum_model_percent": 24.9,
+      "meets_threshold": true,
+      "models": [
+        {
+          "asset": "entropy_icicle",
+          "label": "熵冰锥",
+          "covered": 39614,
+          "changed": 13921,
+          "lighter": 8110,
+          "darker": 5811,
+          "percent": 35.14,
+          "lighter_percent": 20.47,
+          "darker_percent": 14.67,
+          "meets_threshold": true,
+          "views": [
+            {
+              "view": "front",
+              "covered": 5958,
+              "changed": 2446,
+              "lighter": 1012,
+              "darker": 1434,
+              "percent": 41.05
+            },
+            {
+              "view": "back",
+              "covered": 5958,
+              "changed": 2768,
+              "lighter": 1332,
+              "darker": 1436,
+              "percent": 46.46
+            },
+            {
+              "view": "left",
+              "covered": 6367,
+              "changed": 1528,
+              "lighter": 1329,
+              "darker": 199,
+              "percent": 24
+            },
+            {
+              "view": "right",
+              "covered": 6367,
+              "changed": 1495,
+              "lighter": 1306,
+              "darker": 189,
+              "percent": 23.48
+            },
+            {
+              "view": "oblique",
+              "covered": 7482,
+              "changed": 2680,
+              "lighter": 1438,
+              "darker": 1242,
+              "percent": 35.82
+            },
+            {
+              "view": "reverse_oblique",
+              "covered": 7482,
+              "changed": 3004,
+              "lighter": 1693,
+              "darker": 1311,
+              "percent": 40.15
+            }
+          ]
+        },
+        {
+          "asset": "entropy_chaos_icicle",
+          "label": "熵乱冰锥",
+          "covered": 32050,
+          "changed": 11572,
+          "lighter": 6844,
+          "darker": 4728,
+          "percent": 36.11,
+          "lighter_percent": 21.35,
+          "darker_percent": 14.75,
+          "meets_threshold": true,
+          "views": [
+            {
+              "view": "front",
+              "covered": 5478,
+              "changed": 2009,
+              "lighter": 1006,
+              "darker": 1003,
+              "percent": 36.67
+            },
+            {
+              "view": "back",
+              "covered": 5478,
+              "changed": 2595,
+              "lighter": 1274,
+              "darker": 1321,
+              "percent": 47.37
+            },
+            {
+              "view": "left",
+              "covered": 4850,
+              "changed": 1254,
+              "lighter": 1039,
+              "darker": 215,
+              "percent": 25.86
+            },
+            {
+              "view": "right",
+              "covered": 4850,
+              "changed": 1313,
+              "lighter": 1017,
+              "darker": 296,
+              "percent": 27.07
+            },
+            {
+              "view": "oblique",
+              "covered": 5697,
+              "changed": 1871,
+              "lighter": 1092,
+              "darker": 779,
+              "percent": 32.84
+            },
+            {
+              "view": "reverse_oblique",
+              "covered": 5697,
+              "changed": 2530,
+              "lighter": 1416,
+              "darker": 1114,
+              "percent": 44.41
+            }
+          ]
+        },
+        {
+          "asset": "entropy_order_missile",
+          "label": "熵序冰弹",
+          "covered": 55044,
+          "changed": 13707,
+          "lighter": 9761,
+          "darker": 3946,
+          "percent": 24.9,
+          "lighter_percent": 17.73,
+          "darker_percent": 7.17,
+          "meets_threshold": true,
+          "views": [
+            {
+              "view": "front",
+              "covered": 4882,
+              "changed": 1404,
+              "lighter": 973,
+              "darker": 431,
+              "percent": 28.76
+            },
+            {
+              "view": "back",
+              "covered": 4882,
+              "changed": 1644,
+              "lighter": 1050,
+              "darker": 594,
+              "percent": 33.67
+            },
+            {
+              "view": "left",
+              "covered": 13397,
+              "changed": 2542,
+              "lighter": 2194,
+              "darker": 348,
+              "percent": 18.97
+            },
+            {
+              "view": "right",
+              "covered": 13397,
+              "changed": 2382,
+              "lighter": 2059,
+              "darker": 323,
+              "percent": 17.78
+            },
+            {
+              "view": "oblique",
+              "covered": 9243,
+              "changed": 2821,
+              "lighter": 1581,
+              "darker": 1240,
+              "percent": 30.52
+            },
+            {
+              "view": "reverse_oblique",
+              "covered": 9243,
+              "changed": 2914,
+              "lighter": 1904,
+              "darker": 1010,
+              "percent": 31.53
+            }
+          ]
+        },
+        {
+          "asset": "entropy_order_fragment",
+          "label": "熵序碎片",
+          "covered": 36044,
+          "changed": 10006,
+          "lighter": 5486,
+          "darker": 4520,
+          "percent": 27.76,
+          "lighter_percent": 15.22,
+          "darker_percent": 12.54,
+          "meets_threshold": true,
+          "views": [
+            {
+              "view": "front",
+              "covered": 7019,
+              "changed": 2073,
+              "lighter": 992,
+              "darker": 1081,
+              "percent": 29.53
+            },
+            {
+              "view": "back",
+              "covered": 7019,
+              "changed": 2437,
+              "lighter": 1114,
+              "darker": 1323,
+              "percent": 34.72
+            },
+            {
+              "view": "left",
+              "covered": 3491,
+              "changed": 510,
+              "lighter": 494,
+              "darker": 16,
+              "percent": 14.61
+            },
+            {
+              "view": "right",
+              "covered": 3491,
+              "changed": 590,
+              "lighter": 553,
+              "darker": 37,
+              "percent": 16.9
+            },
+            {
+              "view": "oblique",
+              "covered": 7512,
+              "changed": 1991,
+              "lighter": 1113,
+              "darker": 878,
+              "percent": 26.5
+            },
+            {
+              "view": "reverse_oblique",
+              "covered": 7512,
+              "changed": 2405,
+              "lighter": 1220,
+              "darker": 1185,
+              "percent": 32.02
+            }
+          ]
+        },
+        {
+          "asset": "entropy_ice_scale",
+          "label": "熵冰鳞",
+          "covered": 93808,
+          "changed": 44336,
+          "lighter": 37991,
+          "darker": 6345,
+          "percent": 47.26,
+          "lighter_percent": 40.5,
+          "darker_percent": 6.76,
+          "meets_threshold": true,
+          "views": [
+            {
+              "view": "front",
+              "covered": 22688,
+              "changed": 10539,
+              "lighter": 9064,
+              "darker": 1475,
+              "percent": 46.45
+            },
+            {
+              "view": "back",
+              "covered": 22688,
+              "changed": 10892,
+              "lighter": 9321,
+              "darker": 1571,
+              "percent": 48.01
+            },
+            {
+              "view": "left",
+              "covered": 3067,
+              "changed": 1525,
+              "lighter": 1270,
+              "darker": 255,
+              "percent": 49.72
+            },
+            {
+              "view": "right",
+              "covered": 3067,
+              "changed": 1439,
+              "lighter": 1229,
+              "darker": 210,
+              "percent": 46.92
+            },
+            {
+              "view": "oblique",
+              "covered": 21149,
+              "changed": 9787,
+              "lighter": 8394,
+              "darker": 1393,
+              "percent": 46.28
+            },
+            {
+              "view": "reverse_oblique",
+              "covered": 21149,
+              "changed": 10154,
+              "lighter": 8713,
+              "darker": 1441,
+              "percent": 48.01
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "a": "glacier",
+      "b": "moonstone",
+      "labels": [
+        "C · 青碧冰川",
+        "D · 月白堇紫"
+      ],
+      "minimum_model_percent": 35.94,
+      "meets_threshold": true,
+      "models": [
+        {
+          "asset": "entropy_icicle",
+          "label": "熵冰锥",
+          "covered": 39614,
+          "changed": 15136,
+          "lighter": 2058,
+          "darker": 13078,
+          "percent": 38.21,
+          "lighter_percent": 5.2,
+          "darker_percent": 33.01,
+          "meets_threshold": true,
+          "views": [
+            {
+              "view": "front",
+              "covered": 5958,
+              "changed": 2136,
+              "lighter": 215,
+              "darker": 1921,
+              "percent": 35.85
+            },
+            {
+              "view": "back",
+              "covered": 5958,
+              "changed": 2239,
+              "lighter": 351,
+              "darker": 1888,
+              "percent": 37.58
+            },
+            {
+              "view": "left",
+              "covered": 6367,
+              "changed": 2541,
+              "lighter": 335,
+              "darker": 2206,
+              "percent": 39.91
+            },
+            {
+              "view": "right",
+              "covered": 6367,
+              "changed": 2541,
+              "lighter": 368,
+              "darker": 2173,
+              "percent": 39.91
+            },
+            {
+              "view": "oblique",
+              "covered": 7482,
+              "changed": 2791,
+              "lighter": 363,
+              "darker": 2428,
+              "percent": 37.3
+            },
+            {
+              "view": "reverse_oblique",
+              "covered": 7482,
+              "changed": 2888,
+              "lighter": 426,
+              "darker": 2462,
+              "percent": 38.6
+            }
+          ]
+        },
+        {
+          "asset": "entropy_chaos_icicle",
+          "label": "熵乱冰锥",
+          "covered": 32050,
+          "changed": 11518,
+          "lighter": 1929,
+          "darker": 9589,
+          "percent": 35.94,
+          "lighter_percent": 6.02,
+          "darker_percent": 29.92,
+          "meets_threshold": true,
+          "views": [
+            {
+              "view": "front",
+              "covered": 5478,
+              "changed": 1816,
+              "lighter": 227,
+              "darker": 1589,
+              "percent": 33.15
+            },
+            {
+              "view": "back",
+              "covered": 5478,
+              "changed": 1984,
+              "lighter": 369,
+              "darker": 1615,
+              "percent": 36.22
+            },
+            {
+              "view": "left",
+              "covered": 4850,
+              "changed": 1696,
+              "lighter": 306,
+              "darker": 1390,
+              "percent": 34.97
+            },
+            {
+              "view": "right",
+              "covered": 4850,
+              "changed": 1789,
+              "lighter": 290,
+              "darker": 1499,
+              "percent": 36.89
+            },
+            {
+              "view": "oblique",
+              "covered": 5697,
+              "changed": 1961,
+              "lighter": 335,
+              "darker": 1626,
+              "percent": 34.42
+            },
+            {
+              "view": "reverse_oblique",
+              "covered": 5697,
+              "changed": 2272,
+              "lighter": 402,
+              "darker": 1870,
+              "percent": 39.88
+            }
+          ]
+        },
+        {
+          "asset": "entropy_order_missile",
+          "label": "熵序冰弹",
+          "covered": 55044,
+          "changed": 23263,
+          "lighter": 2171,
+          "darker": 21092,
+          "percent": 42.26,
+          "lighter_percent": 3.94,
+          "darker_percent": 38.32,
+          "meets_threshold": true,
+          "views": [
+            {
+              "view": "front",
+              "covered": 4882,
+              "changed": 1811,
+              "lighter": 263,
+              "darker": 1548,
+              "percent": 37.1
+            },
+            {
+              "view": "back",
+              "covered": 4882,
+              "changed": 2130,
+              "lighter": 299,
+              "darker": 1831,
+              "percent": 43.63
+            },
+            {
+              "view": "left",
+              "covered": 13397,
+              "changed": 5659,
+              "lighter": 348,
+              "darker": 5311,
+              "percent": 42.24
+            },
+            {
+              "view": "right",
+              "covered": 13397,
+              "changed": 5676,
+              "lighter": 378,
+              "darker": 5298,
+              "percent": 42.37
+            },
+            {
+              "view": "oblique",
+              "covered": 9243,
+              "changed": 3909,
+              "lighter": 475,
+              "darker": 3434,
+              "percent": 42.29
+            },
+            {
+              "view": "reverse_oblique",
+              "covered": 9243,
+              "changed": 4078,
+              "lighter": 408,
+              "darker": 3670,
+              "percent": 44.12
+            }
+          ]
+        },
+        {
+          "asset": "entropy_order_fragment",
+          "label": "熵序碎片",
+          "covered": 36044,
+          "changed": 14781,
+          "lighter": 197,
+          "darker": 14584,
+          "percent": 41.01,
+          "lighter_percent": 0.55,
+          "darker_percent": 40.46,
+          "meets_threshold": true,
+          "views": [
+            {
+              "view": "front",
+              "covered": 7019,
+              "changed": 2754,
+              "lighter": 0,
+              "darker": 2754,
+              "percent": 39.24
+            },
+            {
+              "view": "back",
+              "covered": 7019,
+              "changed": 2861,
+              "lighter": 2,
+              "darker": 2859,
+              "percent": 40.76
+            },
+            {
+              "view": "left",
+              "covered": 3491,
+              "changed": 1486,
+              "lighter": 22,
+              "darker": 1464,
+              "percent": 42.57
+            },
+            {
+              "view": "right",
+              "covered": 3491,
+              "changed": 1607,
+              "lighter": 72,
+              "darker": 1535,
+              "percent": 46.03
+            },
+            {
+              "view": "oblique",
+              "covered": 7512,
+              "changed": 2898,
+              "lighter": 38,
+              "darker": 2860,
+              "percent": 38.58
+            },
+            {
+              "view": "reverse_oblique",
+              "covered": 7512,
+              "changed": 3175,
+              "lighter": 63,
+              "darker": 3112,
+              "percent": 42.27
+            }
+          ]
+        },
+        {
+          "asset": "entropy_ice_scale",
+          "label": "熵冰鳞",
+          "covered": 93808,
+          "changed": 46339,
+          "lighter": 26882,
+          "darker": 19457,
+          "percent": 49.4,
+          "lighter_percent": 28.66,
+          "darker_percent": 20.74,
+          "meets_threshold": true,
+          "views": [
+            {
+              "view": "front",
+              "covered": 22688,
+              "changed": 10945,
+              "lighter": 6396,
+              "darker": 4549,
+              "percent": 48.24
+            },
+            {
+              "view": "back",
+              "covered": 22688,
+              "changed": 11335,
+              "lighter": 6579,
+              "darker": 4756,
+              "percent": 49.96
+            },
+            {
+              "view": "left",
+              "covered": 3067,
+              "changed": 1529,
+              "lighter": 856,
+              "darker": 673,
+              "percent": 49.85
+            },
+            {
+              "view": "right",
+              "covered": 3067,
+              "changed": 1481,
+              "lighter": 774,
+              "darker": 707,
+              "percent": 48.29
+            },
+            {
+              "view": "oblique",
+              "covered": 21149,
+              "changed": 10233,
+              "lighter": 5932,
+              "darker": 4301,
+              "percent": 48.39
+            },
+            {
+              "view": "reverse_oblique",
+              "covered": 21149,
+              "changed": 10816,
+              "lighter": 6345,
+              "darker": 4471,
+              "percent": 51.14
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "minimum_percent": 24.9,
+  "meets_threshold": true
+}

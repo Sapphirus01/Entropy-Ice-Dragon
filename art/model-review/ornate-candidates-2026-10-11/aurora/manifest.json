@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "created": "2026-10-11",
+  "variant": {
+    "id": "aurora",
+    "path": "aurora",
+    "label": "D · 青碧极光",
+    "description": "深海蓝与孔雀青相接，月白断面和粉紫内嵌纹形成冷色对比。",
+    "palette": {
+      "body": "#133d64",
+      "facet": "#299a9f",
+      "edge": "#d3f4ee",
+      "core": "#d69adf"
+    }
+  },
+  "design": "深海蓝与孔雀青相接，月白断面和粉紫内嵌纹形成冷色对比。",
+  "models": [
+    {
+      "asset": "entropy_order_missile",
+      "axis": "+Z",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "target_size": {
+        "blockbench_units": [
+          8,
+          8,
+          18.5
+        ],
+        "minecraft_blocks": [
+          0.5,
+          0.5,
+          1.15625
+        ],
+        "fit_policy": "Keep the complete rotated geometry inside the present model budget. Renderer scales are metadata, never baked into cubes."
+      },
+      "renderer": {
+        "extra_scale": 1.7,
+        "owner_scale": "modelRelativeTo(owner, SCALE_AT_GROWTH_50)",
+        "crystal_tint": "0xE6FFFFFF"
+      },
+      "original_paths": [
+        "src/main/java/by/sapphirus/entropy_ice_dragon/entity/client/EntropyOrderMissileModel.java",
+        "src/main/resources/assets/entropy_ice_dragon/textures/entity/entropy_order_missile/entropy_order_missile.png"
+      ],
+      "palette": {
+        "dark": "#123954",
+        "body": "#156482",
+        "mid": "#27acb0",
+        "light": "#78d6d3",
+        "edge": "#a9ede2",
+        "violet": "#5d3c96",
+        "rose": "#e38bd5",
+        "core": "#bc68d0",
+        "white": "#e3faf3",
+        "accent": "#46c5bb"
+      },
+      "variant": "aurora",
+      "label": "熵序冰弹",
+      "model_path": "entropy_order_missile/model.bbmodel",
+      "plan_path": "entropy_order_missile/plan.json",
+      "texture_paths": [
+        "entropy_order_missile/materials/long_shell.png",
+        "entropy_order_missile/materials/short_shell.png",
+        "entropy_order_missile/materials/nucleus.png",
+        "entropy_order_missile/materials/core.png",
+        "entropy_order_missile/materials/edge.png",
+        "entropy_order_missile/materials/glass.png"
+      ],
+      "cube_count": 15,
+      "bounds": {
+        "from": [
+          -3.409095,
+          -3.30894,
+          -7.44
+        ],
+        "to": [
+          3.409095,
+          3.30894,
+          10.738613
+        ],
+        "size": [
+          6.81819,
+          6.61788,
+          18.178613
+        ]
+      },
+      "design": "孔雀青大晶面、深海蓝阴面与月白端部交接，粉紫核心留作焦点。",
+      "structure": "长瓣下半部青碧亮面、上半部深海蓝；短瓣反向，月白尖端与蓝晶方案形成不同光区。"
+    },
+    {
+      "asset": "entropy_ice_scale",
+      "axis": "+Y",
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "target_size": {
+        "blockbench_units": [
+          16.5,
+          21.5,
+          2.7
+        ],
+        "minecraft_blocks": [
+          1.03125,
+          1.34375,
+          0.16875
+        ],
+        "fit_policy": "Keep the complete rotated geometry inside the present model budget. Renderer scales are metadata, never baked into cubes."
+      },
+      "renderer": {
+        "extra_scale": 1,
+        "owner_scale": "lowGrowthModelRelativeTo(owner, SCALE_AT_GROWTH_70)",
+        "item_fixed_scale": 1.35,
+        "item_fixed_rotation": [
+          0,
+          180,
+          0
+        ]
+      },
+      "original_paths": [
+        "src/main/resources/assets/entropy_ice_dragon/models/item/entropy_ice_scale.json",
+        "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_ice_scale.png"
+      ],
+      "palette": {
+        "shadow": "#143554",
+        "body": "#279eaa",
+        "mid": "#79d7d2",
+        "edge": "#c0f0e4",
+        "white": "#effdf4",
+        "core": "#cc81d0",
+        "gold": "#dfbf73"
+      },
+      "variant": "aurora",
+      "label": "熵冰鳞",
+      "model_path": "entropy_ice_scale/model.bbmodel",
+      "plan_path": "entropy_ice_scale/plan.json",
+      "texture_paths": [
+        "entropy_ice_scale/materials/front.png",
+        "entropy_ice_scale/materials/back.png",
+        "entropy_ice_scale/materials/rim.png",
+        "entropy_ice_scale/materials/edge.png",
+        "entropy_ice_scale/materials/core.png",
+        "entropy_ice_scale/materials/gold.png"
+      ],
+      "cube_count": 18,
+      "bounds": {
+        "from": [
+          -0.25,
+          -2.75,
+          7.3
+        ],
+        "to": [
+          16.25,
+          18.75,
+          9.075
+        ],
+        "size": [
+          16.5,
+          21.5,
+          1.775
+        ]
+      },
+      "design": "深海蓝中脊两侧展开孔雀青晶翼，白端与淡青切面形成展开的极光形，紫粉镶纹和薄金脉点亮内翼。",
+      "structure": "明亮孔雀青集中在两侧，深蓝贯穿中轴，顶端和边翼呈白色。",
+      "material_mapping": "south/front; north/back; side/rim. Four variants have identical geometry, face UV and opaque alpha."
+    }
+  ]
+}

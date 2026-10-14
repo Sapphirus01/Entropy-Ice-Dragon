@@ -1,0 +1,13 @@
+# C · 裂隙 · 熵序冰弹
+
+保留有序蓝白主体；高熵冰锥用少量错位与蓝紫裂面表达不稳定。
+
+- 目标尺寸：8 × 8 × 18.5 Blockbench units（16 units = 1 block）；旋转后实际范围 -4, -4, -7.5 → 4, 4, 11，尺寸 8 × 8 × 18.5。
+- 坐标：主轴 +Z；基准 pivot [0, 0, 0]。所有方块有正厚度，背面与侧面完整。
+- 构成：10 个可编辑 cuboid。低熵主体对称；错位只用于熵乱冰锥，碎片的小不规则来自断面。普通六面尖晶与熵乱八面尖晶以 Minecraft 阶梯棱面近似，未用高面数网格。
+- 纹理：独立 32 × 32 PNG，最多 5 个克制颜色；固定坐标的 1–2 像素冰裂与离散高光，最近邻像素。冰核 alpha=104/255，内嵌的小三轴雪花使用独立16 × 16浅白纹理，周围只有两块蓝白碎片。
+- 本体尺寸没有烘入额外 renderer scale；现有缩放 {"extra_scale":1.7,"owner_scale":"modelRelativeTo(owner, SCALE_AT_GROWTH_50)","crystal_tint":"0xE6FFFFFF"}。
+- 候选不接入 src；后续选择后需分别对接 src/main/java/by/sapphirus/entropy_ice_dragon/entity/client/EntropyOrderMissileModel.java、src/main/resources/assets/entropy_ice_dragon/textures/entity/entropy_order_missile/entropy_order_missile.png。
+- UV 是近 1 像素/Blockbench unit 的面窗口，32²只作少量冰面的工作 atlas，不把长薄面塞进整张图。实体 Java 导出时应重新安排统一 atlas，不能直接套当前 Java 模型旧 UV。
+- 工作文件是 generic/free 格式 .bbmodel；打开后可编辑所有方块与 UV，PNG 同时存在文件路径与嵌入 source。未执行 Blockbench GUI 检查、导出、Gradle、测试或 Minecraft 运行。
+- 像素源与几何源：../../generate-candidates.mjs。

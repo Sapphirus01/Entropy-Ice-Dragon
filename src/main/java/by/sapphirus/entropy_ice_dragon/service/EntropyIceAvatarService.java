@@ -363,18 +363,23 @@ public final class EntropyIceAvatarService {
     }
   }
 
-  /** Owner-only estimate before armor and external damage handlers; shares the settlement formula. */
+  /**
+   * Owner-only estimate before armor and external damage handlers; shares the settlement formula.
+   */
   public static float projectedSettlementDamage(Player player) {
     var state = player.getExistingDataOrNull(EIDAttachments.ENTROPY_ICE_AVATAR_STATE);
     return EntropyIceAvatarState.isValid(state) ? settlementDamage(state) : 0.0F;
   }
 
   private static float settlementDamage(EntropyIceAvatarState state) {
-    double reduction = BASE_REDUCTION_PER_LEVEL * state.skillLevel()
-        * (state.highEntropy() ? HIGH_ENTROPY_REDUCTION_RETAINED : 1.0);
+    double reduction =
+        BASE_REDUCTION_PER_LEVEL
+            * state.skillLevel()
+            * (state.highEntropy() ? HIGH_ENTROPY_REDUCTION_RETAINED : 1.0);
     double damage = state.accumulatedDamage() * Math.max(0.0, 1.0 - reduction);
     return Double.isFinite(damage)
-        ? (float) Math.clamp(damage, 0.0, EntropyIceAvatarState.MAX_ACCUMULATED_DAMAGE) : 0.0F;
+        ? (float) Math.clamp(damage, 0.0, EntropyIceAvatarState.MAX_ACCUMULATED_DAMAGE)
+        : 0.0F;
   }
 
   private static void rollbackPendingRemoval(ServerPlayer player) {

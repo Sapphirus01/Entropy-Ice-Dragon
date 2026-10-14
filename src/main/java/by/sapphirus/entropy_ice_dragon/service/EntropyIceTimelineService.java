@@ -895,10 +895,26 @@ public final class EntropyIceTimelineService {
       double angle = index * Math.PI * 0.25;
       Vec3 outward = new Vec3(Math.cos(angle), (index % 2 == 0 ? 0.6 : -0.3), Math.sin(angle));
       Vec3 shard = visualPosition.add(outward.scale(0.22));
-      level.sendParticles(highEntropy ? HIGH_DUST : LOW_DUST,
-          shard.x, shard.y, shard.z, 0, outward.x, outward.y, outward.z, 0.12);
-      level.sendParticles(ParticleTypes.END_ROD,
-          shard.x, shard.y, shard.z, 0, outward.x, outward.y, outward.z, 0.075);
+      level.sendParticles(
+          highEntropy ? HIGH_DUST : LOW_DUST,
+          shard.x,
+          shard.y,
+          shard.z,
+          0,
+          outward.x,
+          outward.y,
+          outward.z,
+          0.12);
+      level.sendParticles(
+          ParticleTypes.END_ROD,
+          shard.x,
+          shard.y,
+          shard.z,
+          0,
+          outward.x,
+          outward.y,
+          outward.z,
+          0.075);
     }
     level.sendParticles(
         ParticleTypes.SNOWFLAKE,

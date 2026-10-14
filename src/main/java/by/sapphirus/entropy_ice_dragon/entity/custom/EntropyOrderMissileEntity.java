@@ -15,8 +15,8 @@ import java.util.Optional;
 import java.util.UUID;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
@@ -60,8 +60,8 @@ public class EntropyOrderMissileEntity extends AbstractArrow {
 
   private static final int MAX_FLIGHT_TICKS = 120;
   private static final double MAX_DISTANCE = 80.0;
-  private static final double NORMAL_SPEED = 2.5;
-  private static final double HIGH_ENTROPY_SPEED = 3.75;
+  private static final double NORMAL_SPEED = 2.0;
+  private static final double HIGH_ENTROPY_SPEED = 3.0;
 
   private int abilityAmplifier;
   private double entropySnapshot;
@@ -89,6 +89,7 @@ public class EntropyOrderMissileEntity extends AbstractArrow {
         new ItemStack(EIDItems.ENTROPY_ICICLE.get()),
         null);
     configureProjectile();
+    prepareLaunch(shooter);
   }
 
   public EntropyOrderMissileEntity(Level level, double x, double y, double z) {
@@ -124,6 +125,16 @@ public class EntropyOrderMissileEntity extends AbstractArrow {
     this.speed = speedFor(this.entropyRange);
     this.launchPosition = this.position();
     this.displayProjectileUuid = this.getUUID();
+    prepareLaunch(shooter);
+  }
+
+  /** Tracking starts before onAddedToLevel, so the spawn packet must already contain motion. */
+  private void prepareLaunch(LivingEntity owner) {
+    if (!this.level().isClientSide) {
+      this.entityData.set(DATA_ORBIT_EPOCH, this.level().getGameTime());
+      Vec3 direction = owner.getLookAngle();
+      this.shoot(direction.x, direction.y, direction.z, (float) this.speed, 0.0F);
+    }
   }
 
   private void configureProjectile() {
@@ -133,7 +144,7 @@ public class EntropyOrderMissileEntity extends AbstractArrow {
   @Override
   protected void defineSynchedData(SynchedEntityData.Builder builder) {
     super.defineSynchedData(builder);
-    builder.define(DATA_ORBIT_EPOCH, 0L);
+    builder.define(DATA_ORBIT_EPOCH, -1L);
   }
 
   @Override
@@ -161,7 +172,9 @@ public class EntropyOrderMissileEntity extends AbstractArrow {
       this.displayProjectileUuid = this.getUUID();
     }
     this.flightTicks = 0;
-    this.entityData.set(DATA_ORBIT_EPOCH, serverLevel.getGameTime());
+    if (!hasOrbitEpoch()) {
+      prepareLaunch(owner);
+    }
 
     Vec3 targetPos = getTargetedEntityOrBlockPos(owner, MAX_DISTANCE);
     double distance = targetPos.distanceTo(owner.getEyePosition());
@@ -177,7 +190,6 @@ public class EntropyOrderMissileEntity extends AbstractArrow {
     }
 
     Vec3 direction = owner.getLookAngle();
-    this.shoot(direction.x, direction.y, direction.z, (float) this.speed, 0.0F);
     this.hasLaunched = true;
     EIDSoundscapes.playOrderMissileLaunch(
         serverLevel, this.position(), this.entropyRange == EntropyRange.ABOVE_CORE);
@@ -185,16 +197,16 @@ public class EntropyOrderMissileEntity extends AbstractArrow {
   }
 
   private void spawnLaunchRibbon(ServerLevel level, LivingEntity owner, Vec3 direction) {
-    DustParticleOptions dust = this.entropyRange == EntropyRange.ABOVE_CORE
-        ? new DustParticleOptions(new Vector3f(0.49F, 0.25F, 0.87F), 0.5F)
-        : new DustParticleOptions(new Vector3f(0.40F, 0.80F, 1.0F), 0.5F);
+    DustParticleOptions dust =
+        this.entropyRange == EntropyRange.ABOVE_CORE
+            ? new DustParticleOptions(new Vector3f(0.49F, 0.25F, 0.87F), 0.5F)
+            : new DustParticleOptions(new Vector3f(0.40F, 0.80F, 1.0F), 0.5F);
     double scale = Math.clamp(owner.getScale(), 0.5F, 3.0F);
     // A short muzzle wake bridges the charge ring and the unchanged eye-origin projectile.
     for (int step = 1; step <= 5; step++) {
       Vec3 point = owner.getEyePosition().add(direction.scale(step * 0.22 * scale));
       double spread = (0.14 - step * 0.018) * scale;
-      level.sendParticles(dust, point.x, point.y, point.z, 2,
-          spread, spread, spread, 0.0);
+      level.sendParticles(dust, point.x, point.y, point.z, 2, spread, spread, spread, 0.0);
     }
   }
 
@@ -243,7 +255,8 @@ public class EntropyOrderMissileEntity extends AbstractArrow {
         this.hasLaunched && tag.contains(FLIGHT_TICKS_TAG, Tag.TAG_ANY_NUMERIC)
             ? Math.clamp(tag.getInt(FLIGHT_TICKS_TAG), 0, MAX_FLIGHT_TICKS)
             : 0;
-    this.entityData.set(DATA_ORBIT_EPOCH, this.level().getGameTime() - this.flightTicks);
+    this.entityData.set(
+        DATA_ORBIT_EPOCH, this.hasLaunched ? this.level().getGameTime() - this.flightTicks : -1L);
     this.displayProjectileUuid =
         tag.hasUUID(DISPLAY_PROJECTILE_UUID_TAG)
             ? tag.getUUID(DISPLAY_PROJECTILE_UUID_TAG)
@@ -391,8 +404,15 @@ public class EntropyOrderMissileEntity extends AbstractArrow {
   }
 
   public long getOrbitElapsedTicks() {
+    if (!hasOrbitEpoch()) {
+      return 0L;
+    }
     long elapsedTicks = this.level().getGameTime() - this.entityData.get(DATA_ORBIT_EPOCH);
     return Math.min(MAX_FLIGHT_TICKS, Math.max(0L, elapsedTicks));
+  }
+
+  public boolean hasOrbitEpoch() {
+    return this.entityData.get(DATA_ORBIT_EPOCH) >= 0L;
   }
 
   private LivingEntity getValidOwner() {

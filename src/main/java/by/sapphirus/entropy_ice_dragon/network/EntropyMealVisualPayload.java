@@ -21,7 +21,10 @@ public record EntropyMealVisualPayload(
       StreamCodec.ofMember(EntropyMealVisualPayload::write, EntropyMealVisualPayload::new);
 
   private EntropyMealVisualPayload(FriendlyByteBuf buffer) {
-    this(buffer.readVarInt(), buffer.readUUID(), buffer.readResourceLocation(),
+    this(
+        buffer.readVarInt(),
+        buffer.readUUID(),
+        buffer.readResourceLocation(),
         buffer.readEnum(MealTone.class));
   }
 
@@ -38,16 +41,17 @@ public record EntropyMealVisualPayload(
   }
 
   public static void handle(EntropyMealVisualPayload payload, IPayloadContext context) {
-    context.enqueueWork(() -> {
-      var level = context.player().level();
-      if (!level.isClientSide || !level.dimension().location().equals(payload.dimension())) {
-        return;
-      }
-      if (level.getEntity(payload.playerId()) instanceof Player player
-          && player.getUUID().equals(payload.playerUuid())) {
-        ClientHandler.accept(player, payload.tone());
-      }
-    });
+    context.enqueueWork(
+        () -> {
+          var level = context.player().level();
+          if (!level.isClientSide || !level.dimension().location().equals(payload.dimension())) {
+            return;
+          }
+          if (level.getEntity(payload.playerId()) instanceof Player player
+              && player.getUUID().equals(payload.playerUuid())) {
+            ClientHandler.accept(player, payload.tone());
+          }
+        });
   }
 
   /** Explicit values prevent the payload from requesting arbitrary particles, colors or counts. */
@@ -72,7 +76,8 @@ public record EntropyMealVisualPayload(
   /** Loaded only after the client-only payload handler has checked its logical side. */
   private static final class ClientHandler {
     private static void accept(Player player, MealTone tone) {
-      by.sapphirus.entropy_ice_dragon.client.event.EntropyBodyFeedbackEvent.onMealCompleted(player, tone);
+      by.sapphirus.entropy_ice_dragon.client.event.EntropyBodyFeedbackEvent.onMealCompleted(
+          player, tone);
     }
   }
 }

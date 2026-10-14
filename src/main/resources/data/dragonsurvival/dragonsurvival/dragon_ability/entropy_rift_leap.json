@@ -36,7 +36,7 @@
                 "transition_length": 5
             }
         },
-        "cast_time": 10,
+        "cast_time": 20,
         "cooldown": 200,
         "initial_mana_cost": 2
     },

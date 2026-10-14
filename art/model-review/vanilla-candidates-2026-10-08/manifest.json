@@ -1,0 +1,1049 @@
+{
+  "schema_version": 1,
+  "created": "2026-10-08",
+  "title": "熵冰龙原版风格模型候选",
+  "source": "Native cuboids and authored discrete pixels; no generated concept bitmap, noise or runtime exports.",
+  "preview_status": "Candidate files only; Blockbench GUI, Minecraft runtime and gameplay acceptance have not been run.",
+  "variants": [
+    {
+      "id": "a-blue-ice",
+      "label": "A · 蓝冰",
+      "name": "Blue ice",
+      "description": "最接近原版蓝冰：完整棱晶、低对比冰纹、少量离散高光。"
+    },
+    {
+      "id": "b-frost-scale",
+      "label": "B · 霜鳞",
+      "name": "Frost scale",
+      "description": "较厚的冰与冷白霜层：肩部更钝、鳞片更像薄甲片，霜只占少数面。"
+    },
+    {
+      "id": "c-rift-ice",
+      "label": "C · 裂隙",
+      "name": "Rift ice",
+      "description": "保留有序蓝白主体；高熵冰锥用少量错位与蓝紫裂面表达不稳定。"
+    }
+  ],
+  "models": [
+    {
+      "variant": "a-blue-ice",
+      "asset": "entropy_icicle",
+      "label": "熵冰锥",
+      "model_path": "a-blue-ice/entropy_icicle/model.bbmodel",
+      "plan_path": "a-blue-ice/entropy_icicle/plan.json",
+      "texture_paths": [
+        "a-blue-ice/entropy_icicle/textures/ice.png"
+      ],
+      "cube_count": 5,
+      "bounds": {
+        "from": [
+          5.8,
+          -4,
+          5.8
+        ],
+        "to": [
+          10.2,
+          20,
+          10.2
+        ],
+        "size": [
+          4.4,
+          24,
+          4.4
+        ]
+      },
+      "target_size": {
+        "blockbench_units": [
+          4.4,
+          24,
+          4.4
+        ],
+        "minecraft_blocks": [
+          0.275,
+          1.5,
+          0.275
+        ],
+        "fit_policy": "Keep the complete rotated geometry inside the present model budget. Renderer scales are metadata, never baked into cubes."
+      },
+      "axis": "+Y",
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "renderer": {
+        "extra_scale": 1.44,
+        "owner_scale": "icicleModelScale(owner)",
+        "item_fixed_scale": 1.15,
+        "item_fixed_rotation": [
+          90,
+          0,
+          0
+        ]
+      },
+      "original_paths": [
+        "src/main/resources/assets/entropy_ice_dragon/models/item/entropy_icicle.json",
+        "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_icicle.png",
+        "src/main/java/by/sapphirus/entropy_ice_dragon/entity/client/EntropyIcicleModel.java"
+      ],
+      "palette": {
+        "base": "#88b0ca",
+        "side": "#779bb7",
+        "light": "#b9d2df",
+        "dark": "#6d8da6",
+        "purple": "#8e82a9"
+      }
+    },
+    {
+      "variant": "a-blue-ice",
+      "asset": "entropy_chaos_icicle",
+      "label": "熵乱冰锥",
+      "model_path": "a-blue-ice/entropy_chaos_icicle/model.bbmodel",
+      "plan_path": "a-blue-ice/entropy_chaos_icicle/plan.json",
+      "texture_paths": [
+        "a-blue-ice/entropy_chaos_icicle/textures/ice.png"
+      ],
+      "cube_count": 6,
+      "bounds": {
+        "from": [
+          6.195999,
+          -6,
+          6.195999
+        ],
+        "to": [
+          9.804001,
+          22,
+          9.804001
+        ],
+        "size": [
+          3.608002,
+          28,
+          3.608002
+        ]
+      },
+      "target_size": {
+        "blockbench_units": [
+          3.608,
+          28,
+          3.608
+        ],
+        "minecraft_blocks": [
+          0.2255,
+          1.75,
+          0.2255
+        ],
+        "fit_policy": "Keep the complete rotated geometry inside the present model budget. Renderer scales are metadata, never baked into cubes."
+      },
+      "axis": "+Y",
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "renderer": {
+        "extra_scale": 1.44,
+        "owner_scale": "icicleModelScale(owner)",
+        "item_fixed_scale": 1.15,
+        "item_fixed_rotation": [
+          90,
+          0,
+          0
+        ],
+        "shared_entity_width_scale": 0.82,
+        "shared_entity_length_scale": 1.1666666666666667
+      },
+      "original_paths": [
+        "src/main/resources/assets/entropy_ice_dragon/models/item/entropy_chaos_icicle.json",
+        "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_chaos_icicle.png",
+        "src/main/java/by/sapphirus/entropy_ice_dragon/entity/client/EntropyIcicleModel.java"
+      ],
+      "palette": {
+        "base": "#7e96b5",
+        "side": "#6e819f",
+        "light": "#aabdd0",
+        "dark": "#62718e",
+        "purple": "#8e82a9"
+      }
+    },
+    {
+      "variant": "a-blue-ice",
+      "asset": "entropy_order_missile",
+      "label": "熵序冰弹",
+      "model_path": "a-blue-ice/entropy_order_missile/model.bbmodel",
+      "plan_path": "a-blue-ice/entropy_order_missile/plan.json",
+      "texture_paths": [
+        "a-blue-ice/entropy_order_missile/textures/ice.png",
+        "a-blue-ice/entropy_order_missile/textures/snow.png"
+      ],
+      "cube_count": 9,
+      "bounds": {
+        "from": [
+          -4,
+          -4,
+          -7.5
+        ],
+        "to": [
+          4,
+          4,
+          11
+        ],
+        "size": [
+          8,
+          8,
+          18.5
+        ]
+      },
+      "target_size": {
+        "blockbench_units": [
+          8,
+          8,
+          18.5
+        ],
+        "minecraft_blocks": [
+          0.5,
+          0.5,
+          1.15625
+        ],
+        "fit_policy": "Keep the complete rotated geometry inside the present model budget. Renderer scales are metadata, never baked into cubes."
+      },
+      "axis": "+Z",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "renderer": {
+        "extra_scale": 1.7,
+        "owner_scale": "modelRelativeTo(owner, SCALE_AT_GROWTH_50)",
+        "crystal_tint": "0xE6FFFFFF"
+      },
+      "original_paths": [
+        "src/main/java/by/sapphirus/entropy_ice_dragon/entity/client/EntropyOrderMissileModel.java",
+        "src/main/resources/assets/entropy_ice_dragon/textures/entity/entropy_order_missile/entropy_order_missile.png"
+      ],
+      "palette": {
+        "base": "#88b0ca",
+        "side": "#779bb7",
+        "light": "#b9d2df",
+        "dark": "#6d8da6",
+        "purple": "#8e82a9"
+      }
+    },
+    {
+      "variant": "a-blue-ice",
+      "asset": "entropy_order_fragment",
+      "label": "熵序碎片",
+      "model_path": "a-blue-ice/entropy_order_fragment/model.bbmodel",
+      "plan_path": "a-blue-ice/entropy_order_fragment/plan.json",
+      "texture_paths": [
+        "a-blue-ice/entropy_order_fragment/textures/ice.png"
+      ],
+      "cube_count": 5,
+      "bounds": {
+        "from": [
+          4.110913,
+          2.5,
+          4.110913
+        ],
+        "to": [
+          11.889087,
+          13.5,
+          11.889087
+        ],
+        "size": [
+          7.778174,
+          11,
+          7.778174
+        ]
+      },
+      "target_size": {
+        "blockbench_units": [
+          7.778175,
+          11,
+          7.778175
+        ],
+        "minecraft_blocks": [
+          0.486136,
+          0.6875,
+          0.486136
+        ],
+        "fit_policy": "Keep the complete rotated geometry inside the present model budget. Renderer scales are metadata, never baked into cubes."
+      },
+      "axis": "+Y",
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "renderer": {
+        "extra_scale": 1.05,
+        "owner_scale": "modelRelativeTo(owner, SCALE_AT_GROWTH_50)",
+        "item_fixed_scale": 1.15,
+        "item_fixed_rotation": [
+          90,
+          0,
+          0
+        ]
+      },
+      "original_paths": [
+        "src/main/resources/assets/entropy_ice_dragon/models/item/entropy_order_fragment.json",
+        "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_order_fragment.png"
+      ],
+      "palette": {
+        "base": "#88b0ca",
+        "side": "#779bb7",
+        "light": "#b9d2df",
+        "dark": "#6d8da6",
+        "purple": "#8e82a9"
+      }
+    },
+    {
+      "variant": "a-blue-ice",
+      "asset": "entropy_ice_scale",
+      "label": "熵冰鳞",
+      "model_path": "a-blue-ice/entropy_ice_scale/model.bbmodel",
+      "plan_path": "a-blue-ice/entropy_ice_scale/plan.json",
+      "texture_paths": [
+        "a-blue-ice/entropy_ice_scale/textures/ice.png"
+      ],
+      "cube_count": 6,
+      "bounds": {
+        "from": [
+          -0.25,
+          -2.75,
+          6.65
+        ],
+        "to": [
+          16.25,
+          18.75,
+          9.35
+        ],
+        "size": [
+          16.5,
+          21.5,
+          2.7
+        ]
+      },
+      "target_size": {
+        "blockbench_units": [
+          16.5,
+          21.5,
+          2.7
+        ],
+        "minecraft_blocks": [
+          1.03125,
+          1.34375,
+          0.16875
+        ],
+        "fit_policy": "Keep the complete rotated geometry inside the present model budget. Renderer scales are metadata, never baked into cubes."
+      },
+      "axis": "+Y",
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "renderer": {
+        "extra_scale": 1,
+        "owner_scale": "lowGrowthModelRelativeTo(owner, SCALE_AT_GROWTH_70)",
+        "item_fixed_scale": 1.35,
+        "item_fixed_rotation": [
+          0,
+          180,
+          0
+        ]
+      },
+      "original_paths": [
+        "src/main/resources/assets/entropy_ice_dragon/models/item/entropy_ice_scale.json",
+        "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_ice_scale.png"
+      ],
+      "palette": {
+        "base": "#88b0ca",
+        "side": "#779bb7",
+        "light": "#b9d2df",
+        "dark": "#6d8da6",
+        "purple": "#8e82a9"
+      }
+    },
+    {
+      "variant": "b-frost-scale",
+      "asset": "entropy_icicle",
+      "label": "熵冰锥",
+      "model_path": "b-frost-scale/entropy_icicle/model.bbmodel",
+      "plan_path": "b-frost-scale/entropy_icicle/plan.json",
+      "texture_paths": [
+        "b-frost-scale/entropy_icicle/textures/ice.png"
+      ],
+      "cube_count": 7,
+      "bounds": {
+        "from": [
+          5.8,
+          -4,
+          5.8
+        ],
+        "to": [
+          10.2,
+          20,
+          10.2
+        ],
+        "size": [
+          4.4,
+          24,
+          4.4
+        ]
+      },
+      "target_size": {
+        "blockbench_units": [
+          4.4,
+          24,
+          4.4
+        ],
+        "minecraft_blocks": [
+          0.275,
+          1.5,
+          0.275
+        ],
+        "fit_policy": "Keep the complete rotated geometry inside the present model budget. Renderer scales are metadata, never baked into cubes."
+      },
+      "axis": "+Y",
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "renderer": {
+        "extra_scale": 1.44,
+        "owner_scale": "icicleModelScale(owner)",
+        "item_fixed_scale": 1.15,
+        "item_fixed_rotation": [
+          90,
+          0,
+          0
+        ]
+      },
+      "original_paths": [
+        "src/main/resources/assets/entropy_ice_dragon/models/item/entropy_icicle.json",
+        "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_icicle.png",
+        "src/main/java/by/sapphirus/entropy_ice_dragon/entity/client/EntropyIcicleModel.java"
+      ],
+      "palette": {
+        "base": "#abc7d5",
+        "side": "#91aec3",
+        "light": "#d4e2e7",
+        "dark": "#7f9bab",
+        "purple": "#968daa"
+      }
+    },
+    {
+      "variant": "b-frost-scale",
+      "asset": "entropy_chaos_icicle",
+      "label": "熵乱冰锥",
+      "model_path": "b-frost-scale/entropy_chaos_icicle/model.bbmodel",
+      "plan_path": "b-frost-scale/entropy_chaos_icicle/plan.json",
+      "texture_paths": [
+        "b-frost-scale/entropy_chaos_icicle/textures/ice.png"
+      ],
+      "cube_count": 7,
+      "bounds": {
+        "from": [
+          6.196,
+          -6,
+          6.196
+        ],
+        "to": [
+          9.804,
+          22,
+          9.804
+        ],
+        "size": [
+          3.608,
+          28,
+          3.608
+        ]
+      },
+      "target_size": {
+        "blockbench_units": [
+          3.608,
+          28,
+          3.608
+        ],
+        "minecraft_blocks": [
+          0.2255,
+          1.75,
+          0.2255
+        ],
+        "fit_policy": "Keep the complete rotated geometry inside the present model budget. Renderer scales are metadata, never baked into cubes."
+      },
+      "axis": "+Y",
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "renderer": {
+        "extra_scale": 1.44,
+        "owner_scale": "icicleModelScale(owner)",
+        "item_fixed_scale": 1.15,
+        "item_fixed_rotation": [
+          90,
+          0,
+          0
+        ],
+        "shared_entity_width_scale": 0.82,
+        "shared_entity_length_scale": 1.1666666666666667
+      },
+      "original_paths": [
+        "src/main/resources/assets/entropy_ice_dragon/models/item/entropy_chaos_icicle.json",
+        "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_chaos_icicle.png",
+        "src/main/java/by/sapphirus/entropy_ice_dragon/entity/client/EntropyIcicleModel.java"
+      ],
+      "palette": {
+        "base": "#96a5bc",
+        "side": "#828fa9",
+        "light": "#bfcedb",
+        "dark": "#62718e",
+        "purple": "#968daa"
+      }
+    },
+    {
+      "variant": "b-frost-scale",
+      "asset": "entropy_order_missile",
+      "label": "熵序冰弹",
+      "model_path": "b-frost-scale/entropy_order_missile/model.bbmodel",
+      "plan_path": "b-frost-scale/entropy_order_missile/plan.json",
+      "texture_paths": [
+        "b-frost-scale/entropy_order_missile/textures/ice.png",
+        "b-frost-scale/entropy_order_missile/textures/snow.png"
+      ],
+      "cube_count": 9,
+      "bounds": {
+        "from": [
+          -4,
+          -4,
+          -7.5
+        ],
+        "to": [
+          4,
+          4,
+          11
+        ],
+        "size": [
+          8,
+          8,
+          18.5
+        ]
+      },
+      "target_size": {
+        "blockbench_units": [
+          8,
+          8,
+          18.5
+        ],
+        "minecraft_blocks": [
+          0.5,
+          0.5,
+          1.15625
+        ],
+        "fit_policy": "Keep the complete rotated geometry inside the present model budget. Renderer scales are metadata, never baked into cubes."
+      },
+      "axis": "+Z",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "renderer": {
+        "extra_scale": 1.7,
+        "owner_scale": "modelRelativeTo(owner, SCALE_AT_GROWTH_50)",
+        "crystal_tint": "0xE6FFFFFF"
+      },
+      "original_paths": [
+        "src/main/java/by/sapphirus/entropy_ice_dragon/entity/client/EntropyOrderMissileModel.java",
+        "src/main/resources/assets/entropy_ice_dragon/textures/entity/entropy_order_missile/entropy_order_missile.png"
+      ],
+      "palette": {
+        "base": "#abc7d5",
+        "side": "#91aec3",
+        "light": "#d4e2e7",
+        "dark": "#7f9bab",
+        "purple": "#968daa"
+      }
+    },
+    {
+      "variant": "b-frost-scale",
+      "asset": "entropy_order_fragment",
+      "label": "熵序碎片",
+      "model_path": "b-frost-scale/entropy_order_fragment/model.bbmodel",
+      "plan_path": "b-frost-scale/entropy_order_fragment/plan.json",
+      "texture_paths": [
+        "b-frost-scale/entropy_order_fragment/textures/ice.png"
+      ],
+      "cube_count": 5,
+      "bounds": {
+        "from": [
+          4.110913,
+          2.5,
+          4.110913
+        ],
+        "to": [
+          11.889087,
+          13.5,
+          11.889087
+        ],
+        "size": [
+          7.778174,
+          11,
+          7.778174
+        ]
+      },
+      "target_size": {
+        "blockbench_units": [
+          7.778175,
+          11,
+          7.778175
+        ],
+        "minecraft_blocks": [
+          0.486136,
+          0.6875,
+          0.486136
+        ],
+        "fit_policy": "Keep the complete rotated geometry inside the present model budget. Renderer scales are metadata, never baked into cubes."
+      },
+      "axis": "+Y",
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "renderer": {
+        "extra_scale": 1.05,
+        "owner_scale": "modelRelativeTo(owner, SCALE_AT_GROWTH_50)",
+        "item_fixed_scale": 1.15,
+        "item_fixed_rotation": [
+          90,
+          0,
+          0
+        ]
+      },
+      "original_paths": [
+        "src/main/resources/assets/entropy_ice_dragon/models/item/entropy_order_fragment.json",
+        "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_order_fragment.png"
+      ],
+      "palette": {
+        "base": "#abc7d5",
+        "side": "#91aec3",
+        "light": "#d4e2e7",
+        "dark": "#7f9bab",
+        "purple": "#968daa"
+      }
+    },
+    {
+      "variant": "b-frost-scale",
+      "asset": "entropy_ice_scale",
+      "label": "熵冰鳞",
+      "model_path": "b-frost-scale/entropy_ice_scale/model.bbmodel",
+      "plan_path": "b-frost-scale/entropy_ice_scale/plan.json",
+      "texture_paths": [
+        "b-frost-scale/entropy_ice_scale/textures/ice.png"
+      ],
+      "cube_count": 7,
+      "bounds": {
+        "from": [
+          -0.25,
+          -2.75,
+          6.65
+        ],
+        "to": [
+          16.25,
+          18.75,
+          9.35
+        ],
+        "size": [
+          16.5,
+          21.5,
+          2.7
+        ]
+      },
+      "target_size": {
+        "blockbench_units": [
+          16.5,
+          21.5,
+          2.7
+        ],
+        "minecraft_blocks": [
+          1.03125,
+          1.34375,
+          0.16875
+        ],
+        "fit_policy": "Keep the complete rotated geometry inside the present model budget. Renderer scales are metadata, never baked into cubes."
+      },
+      "axis": "+Y",
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "renderer": {
+        "extra_scale": 1,
+        "owner_scale": "lowGrowthModelRelativeTo(owner, SCALE_AT_GROWTH_70)",
+        "item_fixed_scale": 1.35,
+        "item_fixed_rotation": [
+          0,
+          180,
+          0
+        ]
+      },
+      "original_paths": [
+        "src/main/resources/assets/entropy_ice_dragon/models/item/entropy_ice_scale.json",
+        "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_ice_scale.png"
+      ],
+      "palette": {
+        "base": "#abc7d5",
+        "side": "#91aec3",
+        "light": "#d4e2e7",
+        "dark": "#7f9bab",
+        "purple": "#968daa"
+      }
+    },
+    {
+      "variant": "c-rift-ice",
+      "asset": "entropy_icicle",
+      "label": "熵冰锥",
+      "model_path": "c-rift-ice/entropy_icicle/model.bbmodel",
+      "plan_path": "c-rift-ice/entropy_icicle/plan.json",
+      "texture_paths": [
+        "c-rift-ice/entropy_icicle/textures/ice.png"
+      ],
+      "cube_count": 6,
+      "bounds": {
+        "from": [
+          5.8,
+          -4,
+          5.8
+        ],
+        "to": [
+          10.2,
+          20,
+          10.2
+        ],
+        "size": [
+          4.4,
+          24,
+          4.4
+        ]
+      },
+      "target_size": {
+        "blockbench_units": [
+          4.4,
+          24,
+          4.4
+        ],
+        "minecraft_blocks": [
+          0.275,
+          1.5,
+          0.275
+        ],
+        "fit_policy": "Keep the complete rotated geometry inside the present model budget. Renderer scales are metadata, never baked into cubes."
+      },
+      "axis": "+Y",
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "renderer": {
+        "extra_scale": 1.44,
+        "owner_scale": "icicleModelScale(owner)",
+        "item_fixed_scale": 1.15,
+        "item_fixed_rotation": [
+          90,
+          0,
+          0
+        ]
+      },
+      "original_paths": [
+        "src/main/resources/assets/entropy_ice_dragon/models/item/entropy_icicle.json",
+        "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_icicle.png",
+        "src/main/java/by/sapphirus/entropy_ice_dragon/entity/client/EntropyIcicleModel.java"
+      ],
+      "palette": {
+        "base": "#86a4bd",
+        "side": "#728ba6",
+        "light": "#b9cfdc",
+        "dark": "#617d96",
+        "purple": "#9485a8"
+      }
+    },
+    {
+      "variant": "c-rift-ice",
+      "asset": "entropy_chaos_icicle",
+      "label": "熵乱冰锥",
+      "model_path": "c-rift-ice/entropy_chaos_icicle/model.bbmodel",
+      "plan_path": "c-rift-ice/entropy_chaos_icicle/plan.json",
+      "texture_paths": [
+        "c-rift-ice/entropy_chaos_icicle/textures/ice.png"
+      ],
+      "cube_count": 7,
+      "bounds": {
+        "from": [
+          6.196,
+          -6,
+          6.196
+        ],
+        "to": [
+          9.804,
+          22,
+          9.804
+        ],
+        "size": [
+          3.608,
+          28,
+          3.608
+        ]
+      },
+      "target_size": {
+        "blockbench_units": [
+          3.608,
+          28,
+          3.608
+        ],
+        "minecraft_blocks": [
+          0.2255,
+          1.75,
+          0.2255
+        ],
+        "fit_policy": "Keep the complete rotated geometry inside the present model budget. Renderer scales are metadata, never baked into cubes."
+      },
+      "axis": "+Y",
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "renderer": {
+        "extra_scale": 1.44,
+        "owner_scale": "icicleModelScale(owner)",
+        "item_fixed_scale": 1.15,
+        "item_fixed_rotation": [
+          90,
+          0,
+          0
+        ],
+        "shared_entity_width_scale": 0.82,
+        "shared_entity_length_scale": 1.1666666666666667
+      },
+      "original_paths": [
+        "src/main/resources/assets/entropy_ice_dragon/models/item/entropy_chaos_icicle.json",
+        "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_chaos_icicle.png",
+        "src/main/java/by/sapphirus/entropy_ice_dragon/entity/client/EntropyIcicleModel.java"
+      ],
+      "palette": {
+        "base": "#7e96b5",
+        "side": "#6e819f",
+        "light": "#aabdd0",
+        "dark": "#62718e",
+        "purple": "#9485a8"
+      }
+    },
+    {
+      "variant": "c-rift-ice",
+      "asset": "entropy_order_missile",
+      "label": "熵序冰弹",
+      "model_path": "c-rift-ice/entropy_order_missile/model.bbmodel",
+      "plan_path": "c-rift-ice/entropy_order_missile/plan.json",
+      "texture_paths": [
+        "c-rift-ice/entropy_order_missile/textures/ice.png",
+        "c-rift-ice/entropy_order_missile/textures/snow.png"
+      ],
+      "cube_count": 10,
+      "bounds": {
+        "from": [
+          -4,
+          -4,
+          -7.5
+        ],
+        "to": [
+          4,
+          4,
+          11
+        ],
+        "size": [
+          8,
+          8,
+          18.5
+        ]
+      },
+      "target_size": {
+        "blockbench_units": [
+          8,
+          8,
+          18.5
+        ],
+        "minecraft_blocks": [
+          0.5,
+          0.5,
+          1.15625
+        ],
+        "fit_policy": "Keep the complete rotated geometry inside the present model budget. Renderer scales are metadata, never baked into cubes."
+      },
+      "axis": "+Z",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "renderer": {
+        "extra_scale": 1.7,
+        "owner_scale": "modelRelativeTo(owner, SCALE_AT_GROWTH_50)",
+        "crystal_tint": "0xE6FFFFFF"
+      },
+      "original_paths": [
+        "src/main/java/by/sapphirus/entropy_ice_dragon/entity/client/EntropyOrderMissileModel.java",
+        "src/main/resources/assets/entropy_ice_dragon/textures/entity/entropy_order_missile/entropy_order_missile.png"
+      ],
+      "palette": {
+        "base": "#86a4bd",
+        "side": "#728ba6",
+        "light": "#b9cfdc",
+        "dark": "#617d96",
+        "purple": "#9485a8"
+      }
+    },
+    {
+      "variant": "c-rift-ice",
+      "asset": "entropy_order_fragment",
+      "label": "熵序碎片",
+      "model_path": "c-rift-ice/entropy_order_fragment/model.bbmodel",
+      "plan_path": "c-rift-ice/entropy_order_fragment/plan.json",
+      "texture_paths": [
+        "c-rift-ice/entropy_order_fragment/textures/ice.png"
+      ],
+      "cube_count": 6,
+      "bounds": {
+        "from": [
+          4.110912,
+          2.5,
+          4.110912
+        ],
+        "to": [
+          11.889088,
+          13.5,
+          11.889088
+        ],
+        "size": [
+          7.778176,
+          11,
+          7.778176
+        ]
+      },
+      "target_size": {
+        "blockbench_units": [
+          7.778175,
+          11,
+          7.778175
+        ],
+        "minecraft_blocks": [
+          0.486136,
+          0.6875,
+          0.486136
+        ],
+        "fit_policy": "Keep the complete rotated geometry inside the present model budget. Renderer scales are metadata, never baked into cubes."
+      },
+      "axis": "+Y",
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "renderer": {
+        "extra_scale": 1.05,
+        "owner_scale": "modelRelativeTo(owner, SCALE_AT_GROWTH_50)",
+        "item_fixed_scale": 1.15,
+        "item_fixed_rotation": [
+          90,
+          0,
+          0
+        ]
+      },
+      "original_paths": [
+        "src/main/resources/assets/entropy_ice_dragon/models/item/entropy_order_fragment.json",
+        "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_order_fragment.png"
+      ],
+      "palette": {
+        "base": "#86a4bd",
+        "side": "#728ba6",
+        "light": "#b9cfdc",
+        "dark": "#617d96",
+        "purple": "#9485a8"
+      }
+    },
+    {
+      "variant": "c-rift-ice",
+      "asset": "entropy_ice_scale",
+      "label": "熵冰鳞",
+      "model_path": "c-rift-ice/entropy_ice_scale/model.bbmodel",
+      "plan_path": "c-rift-ice/entropy_ice_scale/plan.json",
+      "texture_paths": [
+        "c-rift-ice/entropy_ice_scale/textures/ice.png"
+      ],
+      "cube_count": 7,
+      "bounds": {
+        "from": [
+          -0.25,
+          -2.75,
+          6.65
+        ],
+        "to": [
+          16.25,
+          18.75,
+          9.35
+        ],
+        "size": [
+          16.5,
+          21.5,
+          2.7
+        ]
+      },
+      "target_size": {
+        "blockbench_units": [
+          16.5,
+          21.5,
+          2.7
+        ],
+        "minecraft_blocks": [
+          1.03125,
+          1.34375,
+          0.16875
+        ],
+        "fit_policy": "Keep the complete rotated geometry inside the present model budget. Renderer scales are metadata, never baked into cubes."
+      },
+      "axis": "+Y",
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "renderer": {
+        "extra_scale": 1,
+        "owner_scale": "lowGrowthModelRelativeTo(owner, SCALE_AT_GROWTH_70)",
+        "item_fixed_scale": 1.35,
+        "item_fixed_rotation": [
+          0,
+          180,
+          0
+        ]
+      },
+      "original_paths": [
+        "src/main/resources/assets/entropy_ice_dragon/models/item/entropy_ice_scale.json",
+        "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_ice_scale.png"
+      ],
+      "palette": {
+        "base": "#86a4bd",
+        "side": "#728ba6",
+        "light": "#b9cfdc",
+        "dark": "#617d96",
+        "purple": "#9485a8"
+      }
+    }
+  ]
+}

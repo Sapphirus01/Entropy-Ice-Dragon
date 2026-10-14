@@ -57,6 +57,7 @@ public class EIDEntities {
               EntityType.Builder.<EntropyOrderMissileEntity>of(
                       EntropyOrderMissileEntity::new, MobCategory.MISC)
                   .sized(0.5f, 1.15f)
+                  .updateInterval(1)
                   .build("entropy_order_missile"));
 
   // 注册绕转熵冰飞弹展示实体类

@@ -1,8 +1,8 @@
 package by.sapphirus.entropy_ice_dragon.client.particle;
 
 import by.sapphirus.entropy_ice_dragon.attachment.EntropyAttachmentHandler;
-import by.sapphirus.entropy_ice_dragon.service.EntropyVisualStateService;
 import by.sapphirus.entropy_ice_dragon.service.EntropyFoodService;
+import by.sapphirus.entropy_ice_dragon.service.EntropyVisualStateService;
 import by.sapphirus.entropy_ice_dragon.utils.PlayerUtil;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
@@ -48,13 +48,16 @@ public final class EntropyChaosBreathParticle extends TextureSheetParticle {
     this.alpha = 1.0F;
     this.roll = this.random.nextFloat() * (float) (Math.PI * 2.0);
     this.oRoll = this.roll;
-    this.rollSpeed = (this.random.nextBoolean() ? 1.0F : -1.0F)
-        * (0.015F + this.random.nextFloat() * 0.025F);
+    this.rollSpeed =
+        (this.random.nextBoolean() ? 1.0F : -1.0F) * (0.015F + this.random.nextFloat() * 0.025F);
 
     Player caster = findCaster(level, x, y, z);
     float[] color =
-        colorForEntropy(caster == null ? 0.0
-            : EntropyFoodService.breathEntropy(caster, EntropyAttachmentHandler.getEntropy(caster)));
+        colorForEntropy(
+            caster == null
+                ? 0.0
+                : EntropyFoodService.breathEntropy(
+                    caster, EntropyAttachmentHandler.getEntropy(caster)));
     float brightness = 0.9F + this.random.nextFloat() * 0.1F;
     this.targetRed = color[0] * brightness;
     this.targetGreen = color[1] * brightness;

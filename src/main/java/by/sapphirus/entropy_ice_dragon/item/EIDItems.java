@@ -27,8 +27,11 @@ public class EIDItems {
       ITEMS.register("entropy_frost_berry", () -> new SpecialFoodItem(new Item.Properties()));
 
   public static final DeferredItem<Item> ENTROPY_FROST_BERRY_SEEDS =
-      ITEMS.register("entropy_frost_berry_seeds",
-          () -> new ItemNameBlockItem(EIDBlocks.ENTROPY_FROST_BERRY_BUSH.get(), new Item.Properties()));
+      ITEMS.register(
+          "entropy_frost_berry_seeds",
+          () ->
+              new ItemNameBlockItem(
+                  EIDBlocks.ENTROPY_FROST_BERRY_BUSH.get(), new Item.Properties()));
   public static final DeferredItem<Item> CRYSTALLINE_MINT = registerIngredient("crystalline_mint");
   public static final DeferredItem<Item> FROST_HONEY = registerIngredient("frost_honey");
   public static final DeferredItem<Item> ECHO_ICE_MARROW = registerIngredient("echo_ice_marrow");

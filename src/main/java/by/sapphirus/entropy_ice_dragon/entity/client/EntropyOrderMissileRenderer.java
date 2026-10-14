@@ -34,6 +34,8 @@ public class EntropyOrderMissileRenderer extends EntityRenderer<EntropyOrderMiss
       MultiBufferSource buffer,
       int packedLight) {
     poseStack.pushPose();
+    Vec3 releaseOffset = EntropyOrderMissileChargeRenderer.launchOffset(entity, partialTicks);
+    poseStack.translate(releaseOffset.x, releaseOffset.y, releaseOffset.z);
 
     if (!entity.isGrounded()) {
       // 首先旋转到面对速度方向

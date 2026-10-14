@@ -42,7 +42,7 @@ public class OrbitingEntropyOrderMissileItemDisplayManager {
     display.setTargetOwner(owner);
     display.setTargetProjectile(projectile.getUUID());
     display.setOrbit(owner.getLookAngle(), speed, startAngle, Math.max(1.0, time));
-    display.setPos(projectile.position());
+    display.initializeOrbit(projectile);
     level.addFreshEntity(display);
     registerDisplay(projectile.getUUID(), display);
     return display;

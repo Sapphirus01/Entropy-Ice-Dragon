@@ -37,22 +37,23 @@ public class EntropyIcicleRenderer extends EntityRenderer<EntropyIcicleEntity> {
       MultiBufferSource buffer,
       int packedLight) {
     poseStack.pushPose();
+    Vec3 offset = entity.getRenderOffset(partialTicks);
+    poseStack.translate(offset.x, offset.y, offset.z);
 
     // 缩放效果
-    if (entity.isGrowing()) {
-      float scale = entity.getScale(partialTicks);
-      poseStack.scale(scale, scale, scale);
-    }
+    float scale = entity.getScale(partialTicks);
+    poseStack.scale(scale, scale, scale);
 
-    Vec3 direction = entity.getVisualDirection();
+    Vec3 direction = entity.getVisualDirection(partialTicks);
     if (direction.lengthSqr() > 0.0) {
       double yaw = Math.atan2(direction.x, direction.z);
       double horizontalLength = Math.sqrt(direction.x * direction.x + direction.z * direction.z);
       double pitch = -Math.atan2(direction.y, horizontalLength);
       poseStack.mulPose(Axis.YP.rotationDegrees((float) Math.toDegrees(yaw)));
       poseStack.mulPose(Axis.XP.rotationDegrees((float) Math.toDegrees(pitch)));
-      if (!entity.isGrowing()) {
-        poseStack.mulPose(Axis.ZP.rotationDegrees(entity.getRenderingRotation(partialTicks) * 5.0F));
+      if (!entity.isPreparing()) {
+        poseStack.mulPose(
+            Axis.ZP.rotationDegrees(entity.getRenderingRotation(partialTicks) * 5.0F));
       }
     }
     float ownerScale =

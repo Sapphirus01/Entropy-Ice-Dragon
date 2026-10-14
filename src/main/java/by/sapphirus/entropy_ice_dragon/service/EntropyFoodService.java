@@ -16,36 +16,53 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.network.PacketDistributor;
 
-/** Persistent, server-owned meal windows. Expended food is deliberately outside rewind snapshots. */
+/**
+ * Persistent, server-owned meal windows. Expended food is deliberately outside rewind snapshots.
+ */
 public final class EntropyFoodService {
   public static final String STATE_TAG = Entropy_ice_dragon.MODID + ":food_state";
   public static final float MAXIMUM_STORED_MANA = 12.0F;
   private static final int THERMAL_RECOVERY_TICKS = 40;
-  private static final Map<String, FoodProfile> FOODS = Map.ofEntries(
-      Map.entry("minecraft:ice", entropy(-1)),
-      Map.entry("minecraft:packed_ice", entropy(-2)),
-      Map.entry("minecraft:blue_ice", entropy(-4)),
-      Map.entry("minecraft:snow", entropy(-1)),
-      Map.entry("minecraft:snow_block", entropy(-2)),
-      Map.entry(id("entropy_frost_berry"), entropy(-1)),
-      Map.entry(id("entropy_ice_dragon_treat"), entropy(-4)),
-      Map.entry(id("rift_pepper_skewer"), slowEntropy(0, 2, 160)),
-      Map.entry(id("chaos_crystal_candy"), entropy(4)),
-      Map.entry(id("void_berry_pie"), slowEntropy(0, 6, 240)),
-      Map.entry(id("unstable_core_feast"), entropy(9)),
-      Map.entry(id("ordered_snow_jelly"), slowEntropy(-1, -1, 80)),
-      Map.entry(id("crystalline_mint_cake"), entropy(-4)),
-      Map.entry(id("timeline_sorbet"), new FoodProfile(-6, 0, 0, 0, 0, 0, 0, 160, false, Protection.NONE, 0)),
-      Map.entry(id("absolute_zero_platter"), new FoodProfile(-10, 0, 0, 0, 0, 0, 0, 0, true, Protection.NONE, 0)),
-      Map.entry(id("mana_frost_cookie"), new FoodProfile(0, 0, 0, 3, 0, 0, 0, 0, false, Protection.NONE, 0)),
-      Map.entry(id("arcane_ice_pudding"), new FoodProfile(0, 0, 0, 0, 7, 200, 0, 0, false, Protection.NONE, 0)),
-      Map.entry(id("condensed_mana_ice_crystal"), new FoodProfile(0, 0, 0, 0, 0, 0, 12, 0, false, Protection.NONE, 0)),
-      Map.entry(id("core_stabilizer_tart"), protection(Protection.CORE_STABILITY, 2400)),
-      Map.entry(id("thermal_seal_jelly"), protection(Protection.THERMAL_SEAL, 3600)),
-      Map.entry(id("golden_scale_crisp"), new FoodProfile(-2, 0, 0, 0, 0, 0, 0, 0, false, Protection.CRYSTAL_SHELL, 80)),
-      Map.entry(id("frost_berry_fish"), slowEntropy(-2, -2, 160)),
-      Map.entry(id("echo_marrow_soup"), new FoodProfile(0, 0, 0, 0, 6, 200, 4, 0, false, Protection.NONE, 0)),
-      Map.entry(id("dual_phase_cup"), slowEntropy(0, 4, 160)));
+  private static final Map<String, FoodProfile> FOODS =
+      Map.ofEntries(
+          Map.entry("minecraft:ice", entropy(-1)),
+          Map.entry("minecraft:packed_ice", entropy(-2)),
+          Map.entry("minecraft:blue_ice", entropy(-4)),
+          Map.entry("minecraft:snow", entropy(-1)),
+          Map.entry("minecraft:snow_block", entropy(-2)),
+          Map.entry(id("entropy_frost_berry"), entropy(-1)),
+          Map.entry(id("entropy_ice_dragon_treat"), entropy(-4)),
+          Map.entry(id("rift_pepper_skewer"), slowEntropy(0, 2, 160)),
+          Map.entry(id("chaos_crystal_candy"), entropy(4)),
+          Map.entry(id("void_berry_pie"), slowEntropy(0, 6, 240)),
+          Map.entry(id("unstable_core_feast"), entropy(9)),
+          Map.entry(id("ordered_snow_jelly"), slowEntropy(-1, -1, 80)),
+          Map.entry(id("crystalline_mint_cake"), entropy(-4)),
+          Map.entry(
+              id("timeline_sorbet"),
+              new FoodProfile(-6, 0, 0, 0, 0, 0, 0, 160, false, Protection.NONE, 0)),
+          Map.entry(
+              id("absolute_zero_platter"),
+              new FoodProfile(-10, 0, 0, 0, 0, 0, 0, 0, true, Protection.NONE, 0)),
+          Map.entry(
+              id("mana_frost_cookie"),
+              new FoodProfile(0, 0, 0, 3, 0, 0, 0, 0, false, Protection.NONE, 0)),
+          Map.entry(
+              id("arcane_ice_pudding"),
+              new FoodProfile(0, 0, 0, 0, 7, 200, 0, 0, false, Protection.NONE, 0)),
+          Map.entry(
+              id("condensed_mana_ice_crystal"),
+              new FoodProfile(0, 0, 0, 0, 0, 0, 12, 0, false, Protection.NONE, 0)),
+          Map.entry(id("core_stabilizer_tart"), protection(Protection.CORE_STABILITY, 2400)),
+          Map.entry(id("thermal_seal_jelly"), protection(Protection.THERMAL_SEAL, 3600)),
+          Map.entry(
+              id("golden_scale_crisp"),
+              new FoodProfile(-2, 0, 0, 0, 0, 0, 0, 0, false, Protection.CRYSTAL_SHELL, 80)),
+          Map.entry(id("frost_berry_fish"), slowEntropy(-2, -2, 160)),
+          Map.entry(
+              id("echo_marrow_soup"),
+              new FoodProfile(0, 0, 0, 0, 6, 200, 4, 0, false, Protection.NONE, 0)),
+          Map.entry(id("dual_phase_cup"), slowEntropy(0, 4, 160)));
 
   private EntropyFoodService() {}
 
@@ -73,7 +90,8 @@ public final class EntropyFoodService {
       state.putInt("breathTicks", food.breathLockTicks());
     }
     if (food.immediateEntropy() != 0) {
-      double actual = EntropyAttachmentHandler.addEntropy(player, food.immediateEntropy()).actualDelta();
+      double actual =
+          EntropyAttachmentHandler.addEntropy(player, food.immediateEntropy()).actualDelta();
       if (food.crystallizes()) {
         EntropyIceStackService.addStacks(player, (int) Math.floor(Math.max(0.0, -actual) / 2.0));
       }
@@ -93,21 +111,28 @@ public final class EntropyFoodService {
       state.putFloat("storedMana", Math.min(MAXIMUM_STORED_MANA, food.storedMana()));
     }
     if (food.protection() == Protection.CORE_STABILITY) {
-      player.addEffect(new MobEffectInstance(EIDEffects.CORE_STABILITY_EFFECT, food.protectionTicks()));
+      player.addEffect(
+          new MobEffectInstance(EIDEffects.CORE_STABILITY_EFFECT, food.protectionTicks()));
       EntropyCoreService.stabilize(player);
       state.putBoolean("coreWarned", false);
     } else if (food.protection() == Protection.THERMAL_SEAL) {
-      player.addEffect(new MobEffectInstance(EIDEffects.THERMAL_SEAL_EFFECT, food.protectionTicks()));
+      player.addEffect(
+          new MobEffectInstance(EIDEffects.THERMAL_SEAL_EFFECT, food.protectionTicks()));
       state.putBoolean("sealWarned", false);
       state.putBoolean("sealed", true);
       state.putInt("thermalRecovery", 0);
     } else if (food.protection() == Protection.CRYSTAL_SHELL) {
-      player.addEffect(new MobEffectInstance(EIDEffects.RESIDUAL_SHELL_EFFECT, food.protectionTicks()));
+      player.addEffect(
+          new MobEffectInstance(EIDEffects.RESIDUAL_SHELL_EFFECT, food.protectionTicks()));
     }
     save(player, state);
     // The already captured profile is authoritative even if this meal crossed a phase boundary.
-    PacketDistributor.sendToPlayersTrackingEntityAndSelf(player,
-        new EntropyMealVisualPayload(player.getId(), player.getUUID(), player.level().dimension().location(),
+    PacketDistributor.sendToPlayersTrackingEntityAndSelf(
+        player,
+        new EntropyMealVisualPayload(
+            player.getId(),
+            player.getUUID(),
+            player.level().dimension().location(),
             EntropyMealVisualPayload.MealTone.forFood(food)));
     return true;
   }
@@ -141,15 +166,19 @@ public final class EntropyFoodService {
       state.putInt("manaTicks", manaTicks - 1);
     }
     state.putInt("breathTicks", Math.max(0, Math.min(160, state.getInt("breathTicks")) - 1));
-    warnBeforeExpiry(player, state, "coreWarned", player.getEffect(EIDEffects.CORE_STABILITY_EFFECT), "core");
-    warnBeforeExpiry(player, state, "sealWarned", player.getEffect(EIDEffects.THERMAL_SEAL_EFFECT), "seal");
+    warnBeforeExpiry(
+        player, state, "coreWarned", player.getEffect(EIDEffects.CORE_STABILITY_EFFECT), "core");
+    warnBeforeExpiry(
+        player, state, "sealWarned", player.getEffect(EIDEffects.THERMAL_SEAL_EFFECT), "seal");
     boolean sealed = player.hasEffect(EIDEffects.THERMAL_SEAL_EFFECT);
     if (sealed) {
       state.putInt("thermalRecovery", 0);
     } else if (state.getBoolean("sealed")) {
       state.putInt("thermalRecovery", THERMAL_RECOVERY_TICKS);
     } else {
-      state.putInt("thermalRecovery", Math.max(0, Math.min(THERMAL_RECOVERY_TICKS, state.getInt("thermalRecovery")) - 1));
+      state.putInt(
+          "thermalRecovery",
+          Math.max(0, Math.min(THERMAL_RECOVERY_TICKS, state.getInt("thermalRecovery")) - 1));
     }
     state.putBoolean("sealed", sealed);
     save(player, state);
@@ -179,7 +208,9 @@ public final class EntropyFoodService {
 
   public static float previewInitialCost(Player player, float cost) {
     float validCost = Float.isFinite(cost) ? Math.max(0, cost) : 0;
-    return PlayerUtil.playerIsEntropyIceDragon(player) ? Math.max(0, validCost - storedMana(player)) : validCost;
+    return PlayerUtil.playerIsEntropyIceDragon(player)
+        ? Math.max(0, validCost - storedMana(player))
+        : validCost;
   }
 
   /** Returns the remaining amount to charge to Dragon Survival; never spends on client previews. */
@@ -200,11 +231,17 @@ public final class EntropyFoodService {
       return 0;
     }
     int remaining = Math.clamp(state(player).getInt("thermalRecovery"), 0, THERMAL_RECOVERY_TICKS);
-    return EntropyExperienceMath.smoothstep(0, THERMAL_RECOVERY_TICKS, THERMAL_RECOVERY_TICKS - remaining);
+    return EntropyExperienceMath.smoothstep(
+        0, THERMAL_RECOVERY_TICKS, THERMAL_RECOVERY_TICKS - remaining);
   }
 
-  public static void installClientView(Player player, double entropy, float mana, float stored,
-      int breathTicks, double breathEntropy) {
+  public static void installClientView(
+      Player player,
+      double entropy,
+      float mana,
+      float stored,
+      int breathTicks,
+      double breathEntropy) {
     if (!player.level().isClientSide) {
       return;
     }
@@ -243,16 +280,19 @@ public final class EntropyFoodService {
   }
 
   private static boolean canAdvance(Player player) {
-    return !player.level().isClientSide && player.isAlive() && !player.isSpectator()
+    return !player.level().isClientSide
+        && player.isAlive()
+        && !player.isSpectator()
         && PlayerUtil.playerIsEntropyIceDragon(player);
   }
 
-  private static void warnBeforeExpiry(Player player, CompoundTag state, String key,
-      MobEffectInstance effect, String name) {
+  private static void warnBeforeExpiry(
+      Player player, CompoundTag state, String key, MobEffectInstance effect, String name) {
     if (effect == null || effect.getDuration() > 100 || effect.isInfiniteDuration()) {
       state.putBoolean(key, false);
     } else if (!state.getBoolean(key)) {
-      player.displayClientMessage(Component.translatable("message.entropy_ice_dragon.food." + name + "_ending"), true);
+      player.displayClientMessage(
+          Component.translatable("message.entropy_ice_dragon.food." + name + "_ending"), true);
       state.putBoolean(key, true);
     }
   }
@@ -260,7 +300,8 @@ public final class EntropyFoodService {
   private static void restoreMana(Player player, float amount, boolean sync) {
     ManaHandler.replenishMana(player, amount);
     if (sync && player instanceof ServerPlayer serverPlayer) {
-      PacketDistributor.sendToPlayer(serverPlayer, new SyncMana(MagicData.getData(player).getCurrentMana()));
+      PacketDistributor.sendToPlayer(
+          serverPlayer, new SyncMana(MagicData.getData(player).getCurrentMana()));
     }
   }
 
@@ -292,10 +333,24 @@ public final class EntropyFoodService {
     return new FoodProfile(0, 0, 0, 0, 0, 0, 0, 0, false, protection, ticks);
   }
 
-  public enum Protection { NONE, CORE_STABILITY, THERMAL_SEAL, CRYSTAL_SHELL }
+  public enum Protection {
+    NONE,
+    CORE_STABILITY,
+    THERMAL_SEAL,
+    CRYSTAL_SHELL
+  }
 
   /** Single source for consumption and predictive item tooltips. Durations are game ticks. */
-  public record FoodProfile(double immediateEntropy, double slowEntropy, int entropyTicks,
-      float immediateMana, float slowMana, int manaTicks, float storedMana, int breathLockTicks,
-      boolean crystallizes, Protection protection, int protectionTicks) {}
+  public record FoodProfile(
+      double immediateEntropy,
+      double slowEntropy,
+      int entropyTicks,
+      float immediateMana,
+      float slowMana,
+      int manaTicks,
+      float storedMana,
+      int breathLockTicks,
+      boolean crystallizes,
+      Protection protection,
+      int protectionTicks) {}
 }

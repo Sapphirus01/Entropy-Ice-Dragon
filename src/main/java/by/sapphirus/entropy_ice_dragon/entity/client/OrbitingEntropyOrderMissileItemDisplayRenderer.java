@@ -8,6 +8,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.DisplayRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.world.entity.Display;
+import net.minecraft.world.phys.Vec3;
 
 public class OrbitingEntropyOrderMissileItemDisplayRenderer
     extends DisplayRenderer.ItemDisplayRenderer {
@@ -15,6 +16,41 @@ public class OrbitingEntropyOrderMissileItemDisplayRenderer
 
   public OrbitingEntropyOrderMissileItemDisplayRenderer(EntityRendererProvider.Context context) {
     super(context);
+  }
+
+  @Override
+  public void render(
+      Display.ItemDisplay entity,
+      float entityYaw,
+      float partialTick,
+      PoseStack poseStack,
+      MultiBufferSource bufferSource,
+      int packedLight) {
+    if (!(entity instanceof OrbitingEntropyOrderMissileItemDisplayEntity display)) {
+      super.render(entity, entityYaw, partialTick, poseStack, bufferSource, packedLight);
+      return;
+    }
+    Vec3 position = display.visualPosition(partialTick);
+    if (position == null) {
+      if (display.tickCount <= 2) {
+        // Allow parent spawn/data packets to arrive before exposing the full-size fallback orbit.
+        return;
+      }
+      // Displays have a wider tracking range than their parent; retain the network-only fallback.
+      super.render(entity, entityYaw, partialTick, poseStack, bufferSource, packedLight);
+      return;
+    }
+    poseStack.pushPose();
+    try {
+      position =
+          EntropyOrderMissileChargeRenderer.fragmentPosition(
+              display.getResolvedProjectile(), position, partialTick);
+      OrbitingDisplayRenderTransforms.apply(
+          poseStack, entity, partialTick, position, display.visualTangent(partialTick));
+      super.render(entity, entityYaw, partialTick, poseStack, bufferSource, packedLight);
+    } finally {
+      poseStack.popPose();
+    }
   }
 
   @Override

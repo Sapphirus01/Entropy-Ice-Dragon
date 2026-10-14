@@ -2,8 +2,8 @@ package by.sapphirus.entropy_ice_dragon.event;
 
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.damagetype.EIDDamageTypes;
-import by.sapphirus.entropy_ice_dragon.service.EntropyTransitionService;
 import by.sapphirus.entropy_ice_dragon.service.EntropyCoreService;
+import by.sapphirus.entropy_ice_dragon.service.EntropyTransitionService;
 import by.sapphirus.entropy_ice_dragon.utils.PlayerUtil;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.EventPriority;
@@ -33,7 +33,8 @@ public final class EntropyTransitionEvent {
         || EIDDamageTypes.isCondensationChaosIcicle(event.getSource())) {
       return;
     }
-    event.setAmount((float) (event.getAmount() * EntropyTransitionService.defensiveMultiplier(player)));
+    event.setAmount(
+        (float) (event.getAmount() * EntropyTransitionService.defensiveMultiplier(player)));
   }
 
   @SubscribeEvent(priority = EventPriority.LOWEST)

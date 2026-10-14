@@ -44,6 +44,7 @@ public final class EntropyIceAreaService {
   private static final int TARGET_EFFECT_DURATION_TICKS = 15;
   private static final int DAMAGE_INTERVAL_TICKS = 32;
   private static final float DAMAGE_INTERVAL_SECONDS = DAMAGE_INTERVAL_TICKS / 20.0F;
+  private static final float REDUCTION_PROJECTION_DAMAGE_MULTIPLIER = 0.5F;
   private static final int STACK_INTERVAL_TICKS = 100;
   private static final int PARTICLE_INTERVAL_TICKS = 5;
   private static final int COLORED_PARTICLE_COUNT = 24;
@@ -222,8 +223,10 @@ public final class EntropyIceAreaService {
   }
 
   public static int particlesPerEmission() {
-    return COLORED_PARTICLE_COUNT + BOUNDARY_PARTICLE_COUNT
-        + FROST_PARTICLE_COUNT + ACCENT_PARTICLE_COUNT;
+    return COLORED_PARTICLE_COUNT
+        + BOUNDARY_PARTICLE_COUNT
+        + FROST_PARTICLE_COUNT
+        + ACCENT_PARTICLE_COUNT;
   }
 
   private static AreaEffectProfile profile(int skillIndex, EntropyBand band) {
@@ -295,6 +298,11 @@ public final class EntropyIceAreaService {
   private static void spawnReductionProjection(
       ServerPlayer caster, LivingEntity target, AreaEffectProfile profile) {
     ServerLevel level = caster.serverLevel();
+    float strikeDamage =
+        (float)
+            (profile.reductionDamage()
+                * DAMAGE_INTERVAL_SECONDS
+                * REDUCTION_PROJECTION_DAMAGE_MULTIPLIER);
     double angle = level.random.nextDouble() * Math.PI * 2.0;
     double horizontalRadius = 2.5 + level.random.nextDouble() * 1.5;
     double verticalOffset = 4.0 + level.random.nextDouble() * 1.5;
@@ -308,26 +316,13 @@ public final class EntropyIceAreaService {
     EntropyAreaDragonProjectionEntity projection =
         EIDEntities.ENTROPY_AREA_DRAGON_PROJECTION.get().create(level);
     if (projection == null) {
-      completeReductionStrike(
-          caster,
-          target,
-          (float) (profile.reductionDamage() * DAMAGE_INTERVAL_SECONDS),
-          profile.band());
+      completeReductionStrike(caster, target, strikeDamage, profile.band());
       return;
     }
 
-    projection.configure(
-        caster,
-        target,
-        profile.band(),
-        start,
-        (float) (profile.reductionDamage() * DAMAGE_INTERVAL_SECONDS));
+    projection.configure(caster, target, profile.band(), start, strikeDamage);
     if (!level.addFreshEntity(projection)) {
-      completeReductionStrike(
-          caster,
-          target,
-          (float) (profile.reductionDamage() * DAMAGE_INTERVAL_SECONDS),
-          profile.band());
+      completeReductionStrike(caster, target, strikeDamage, profile.band());
     }
   }
 
@@ -596,8 +591,12 @@ public final class EntropyIceAreaService {
 
   /** Three dotted great circles make the actual spherical gameplay boundary readable. */
   private static void spawnBoundaryParticles(
-      Player caster, Vec3 center, double radius, DustParticleOptions dust,
-      Mode mode, int elapsedTicks) {
+      Player caster,
+      Vec3 center,
+      double radius,
+      DustParticleOptions dust,
+      Mode mode,
+      int elapsedTicks) {
     int points = Math.max(8, DragonVisualScale.particleCount(caster, BOUNDARY_PARTICLE_COUNT) / 3);
     double phase = elapsedTicks * (mode == Mode.REDUCTION ? -0.012 : 0.018);
     for (int ring = 0; ring < 3; ring++) {
@@ -605,11 +604,12 @@ public final class EntropyIceAreaService {
         double angle = Math.PI * 2.0 * index / points + phase;
         double cosine = Math.cos(angle) * radius;
         double sine = Math.sin(angle) * radius;
-        Vec3 offset = switch (ring) {
-          case 0 -> new Vec3(cosine, 0.0, sine);
-          case 1 -> new Vec3(cosine, sine, 0.0);
-          default -> new Vec3(0.0, cosine, sine);
-        };
+        Vec3 offset =
+            switch (ring) {
+              case 0 -> new Vec3(cosine, 0.0, sine);
+              case 1 -> new Vec3(cosine, sine, 0.0);
+              default -> new Vec3(0.0, cosine, sine);
+            };
         Vec3 position = center.add(offset);
         // Stationary motes describe the boundary; inner frost retains each mode's flow.
         caster.level().addParticle(dust, position.x, position.y, position.z, 0.0, 0.0, 0.0);

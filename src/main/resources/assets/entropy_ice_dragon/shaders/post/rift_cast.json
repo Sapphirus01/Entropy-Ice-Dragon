@@ -1,0 +1,16 @@
+{
+  "targets": ["rift_swap"],
+  "passes": [
+    {
+      "name": "entropy_ice_dragon:rift_cast",
+      "intarget": "minecraft:main",
+      "outtarget": "rift_swap",
+      "use_linear_filter": true
+    },
+    {
+      "name": "minecraft:blit",
+      "intarget": "rift_swap",
+      "outtarget": "minecraft:main"
+    }
+  ]
+}

@@ -129,7 +129,8 @@ public class OrbitingEntropyIceScaleItemDisplayEntity extends Display.ItemDispla
         this.clientReturnRadius = smooth(this.clientEntryTicks / (double) ENTRY_TICKS);
       }
       this.clientReturnTicks = Math.min(RETURN_TICKS, this.clientReturnTicks + 1);
-      scale = this.clientReturnRadius * (1.0 - smooth(this.clientReturnTicks / (double) RETURN_TICKS));
+      scale =
+          this.clientReturnRadius * (1.0 - smooth(this.clientReturnTicks / (double) RETURN_TICKS));
     } else {
       this.clientEntryTicks = Math.min(ENTRY_TICKS, this.clientEntryTicks + 1);
       scale = smooth(this.clientEntryTicks / (double) ENTRY_TICKS);
@@ -141,12 +142,18 @@ public class OrbitingEntropyIceScaleItemDisplayEntity extends Display.ItemDispla
     this.lookAt(EntityAnchorArgument.Anchor.EYES, center);
 
     if (++this.clientParticleTimer
-            >= DragonVisualScale.particleInterval(target, PARTICLE_INTERVAL_TICKS)) {
+        >= DragonVisualScale.particleInterval(target, PARTICLE_INTERVAL_TICKS)) {
       this.clientParticleTimer = 0;
       Vec3 motion = isReturning() ? center.subtract(position).scale(0.08) : Vec3.ZERO;
       this.level()
-          .addParticle(isReturning() ? ParticleTypes.REVERSE_PORTAL : ParticleTypes.DRAGON_BREATH,
-              this.getX(), this.getY(), this.getZ(), motion.x, motion.y, motion.z);
+          .addParticle(
+              isReturning() ? ParticleTypes.REVERSE_PORTAL : ParticleTypes.DRAGON_BREATH,
+              this.getX(),
+              this.getY(),
+              this.getZ(),
+              motion.x,
+              motion.y,
+              motion.z);
     }
   }
 
@@ -190,10 +197,14 @@ public class OrbitingEntropyIceScaleItemDisplayEntity extends Display.ItemDispla
 
   /** Pure render interpolation; rendering never advances the orbit or its lifecycle. */
   public float appearanceScale(float partialTick) {
-    double entry = this.clientEntryTicks >= ENTRY_TICKS ? 1.0
-        : smooth((this.clientEntryTicks - 1.0 + partialTick) / ENTRY_TICKS);
-    double returning = isReturning()
-        ? 1.0 - smooth((this.clientReturnTicks - 1.0 + partialTick) / RETURN_TICKS) : 1.0;
+    double entry =
+        this.clientEntryTicks >= ENTRY_TICKS
+            ? 1.0
+            : smooth((this.clientEntryTicks - 1.0 + partialTick) / ENTRY_TICKS);
+    double returning =
+        isReturning()
+            ? 1.0 - smooth((this.clientReturnTicks - 1.0 + partialTick) / RETURN_TICKS)
+            : 1.0;
     return (float) ((0.2 + 0.8 * entry) * returning);
   }
 

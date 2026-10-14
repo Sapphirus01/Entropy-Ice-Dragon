@@ -34,7 +34,8 @@ public final class EntropyFoodEvent {
 
   @SubscribeEvent(priority = EventPriority.LOWEST)
   public static void onDeath(LivingDeathEvent event) {
-    if (!event.isCanceled() && !event.getEntity().level().isClientSide
+    if (!event.isCanceled()
+        && !event.getEntity().level().isClientSide
         && event.getEntity() instanceof Player player) {
       EntropyFoodService.clear(player);
     }

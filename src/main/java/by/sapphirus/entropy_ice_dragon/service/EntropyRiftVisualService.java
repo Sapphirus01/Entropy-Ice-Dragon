@@ -37,9 +37,16 @@ public final class EntropyRiftVisualService {
     }
     right = right.normalize();
     Vec3 up = forward.cross(right).normalize();
-    RiftVisual visual = new RiftVisual(player.level().dimension(), player.level().getGameTime(),
-        origin, destination, right, up, scale,
-        Math.clamp(DragonVisualScale.particleCount(player, 12), 8, 24));
+    RiftVisual visual =
+        new RiftVisual(
+            player.level().dimension(),
+            player.level().getGameTime(),
+            origin,
+            destination,
+            right,
+            up,
+            scale,
+            Math.clamp(DragonVisualScale.particleCount(player, 12), 8, 24));
     ACTIVE.put(player.getUUID(), visual);
     emit(player.serverLevel(), visual, 0);
   }
@@ -54,9 +61,13 @@ public final class EntropyRiftVisualService {
       return;
     }
     long age = player.level().getGameTime() - visual.startedAt();
-    if (age < 0 || age >= LIFETIME_TICKS || !player.isAlive() || player.isRemoved()
+    if (age < 0
+        || age >= LIFETIME_TICKS
+        || !player.isAlive()
+        || player.isRemoved()
         || !player.level().dimension().equals(visual.dimension())
-        || ExileService.isExiled(player) || !PlayerUtil.playerIsEntropyIceDragon(player)) {
+        || ExileService.isExiled(player)
+        || !PlayerUtil.playerIsEntropyIceDragon(player)) {
       ACTIVE.remove(player.getUUID());
       return;
     }
@@ -70,24 +81,39 @@ public final class EntropyRiftVisualService {
     double expansion = 0.15 + 0.85 * smooth(age / 8.0);
     double close = smooth((LIFETIME_TICKS - age) / 6.0);
     emitRing(level, visual, visual.origin(), 1.15 * visual.scale() * collapse, age, true);
-    emitRing(level, visual, visual.destination(), 1.4 * visual.scale() * expansion * close, age, false);
+    emitRing(
+        level, visual, visual.destination(), 1.4 * visual.scale() * expansion * close, age, false);
   }
 
   private static void emitRing(
-      ServerLevel level, RiftVisual visual, Vec3 center, double radius, int age, boolean collapsing) {
-    DustParticleOptions dust = new DustParticleOptions(
-        collapsing ? new Vector3f(0.12F, 0.28F, 0.68F) : new Vector3f(0.58F, 0.88F, 1.0F),
-        (float) (0.45 + 0.55 * smooth((LIFETIME_TICKS - age) / 6.0)));
+      ServerLevel level,
+      RiftVisual visual,
+      Vec3 center,
+      double radius,
+      int age,
+      boolean collapsing) {
+    DustParticleOptions dust =
+        new DustParticleOptions(
+            collapsing ? new Vector3f(0.12F, 0.28F, 0.68F) : new Vector3f(0.58F, 0.88F, 1.0F),
+            (float) (0.45 + 0.55 * smooth((LIFETIME_TICKS - age) / 6.0)));
     for (int index = 0; index < visual.points(); index++) {
       double angle = Math.PI * 2.0 * index / visual.points() + age * (collapsing ? -0.11 : 0.11);
       Vec3 radial = visual.right().scale(Math.cos(angle)).add(visual.up().scale(Math.sin(angle)));
       Vec3 position = center.add(radial.scale(radius));
       Vec3 motion = radial.scale(collapsing || age > 12 ? -0.065 : 0.035);
-      level.sendParticles(dust, position.x, position.y, position.z,
-          0, motion.x, motion.y, motion.z, 1.0);
+      level.sendParticles(
+          dust, position.x, position.y, position.z, 0, motion.x, motion.y, motion.z, 1.0);
       if (index % 4 == 0) {
-        level.sendParticles(collapsing ? ParticleTypes.REVERSE_PORTAL : ParticleTypes.SNOWFLAKE,
-            position.x, position.y, position.z, 0, motion.x, motion.y, motion.z, 1.0);
+        level.sendParticles(
+            collapsing ? ParticleTypes.REVERSE_PORTAL : ParticleTypes.SNOWFLAKE,
+            position.x,
+            position.y,
+            position.z,
+            0,
+            motion.x,
+            motion.y,
+            motion.z,
+            1.0);
       }
     }
   }
@@ -138,6 +164,13 @@ public final class EntropyRiftVisualService {
     ACTIVE.clear();
   }
 
-  private record RiftVisual(ResourceKey<Level> dimension, long startedAt,
-      Vec3 origin, Vec3 destination, Vec3 right, Vec3 up, double scale, int points) {}
+  private record RiftVisual(
+      ResourceKey<Level> dimension,
+      long startedAt,
+      Vec3 origin,
+      Vec3 destination,
+      Vec3 right,
+      Vec3 up,
+      double scale,
+      int points) {}
 }

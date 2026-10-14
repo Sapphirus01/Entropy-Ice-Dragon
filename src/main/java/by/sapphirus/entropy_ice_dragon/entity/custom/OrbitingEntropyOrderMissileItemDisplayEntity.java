@@ -4,13 +4,13 @@ import by.sapphirus.entropy_ice_dragon.utils.DragonVisualScale;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
-import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Display;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -70,6 +70,9 @@ public class OrbitingEntropyOrderMissileItemDisplayEntity extends Display.ItemDi
   private int serverAge;
   private int missingTargetTicks;
   private double clientParticleBudget;
+  private EntropyOrderMissileEntity cachedProjectile;
+  private long lastClientResolveTick = Long.MIN_VALUE;
+  private boolean clientOrbitInitialized;
 
   public OrbitingEntropyOrderMissileItemDisplayEntity(EntityType<?> entityType, Level level) {
     super(entityType, level);
@@ -104,6 +107,14 @@ public class OrbitingEntropyOrderMissileItemDisplayEntity extends Display.ItemDi
       tickClient();
     } else {
       tickServer();
+    }
+  }
+
+  @Override
+  public void lerpTo(double x, double y, double z, float yRot, float xRot, int steps) {
+    // A resolved parent owns the visual orbit. Display's network target would reset its history.
+    if (!this.level().isClientSide || getResolvedProjectile() == null) {
+      super.lerpTo(x, y, z, yRot, xRot, steps);
     }
   }
 
@@ -167,33 +178,17 @@ public class OrbitingEntropyOrderMissileItemDisplayEntity extends Display.ItemDi
       return;
     }
 
-    List<EntropyOrderMissileEntity> projectiles =
-        this.level()
-            .getEntitiesOfClass(
-                EntropyOrderMissileEntity.class,
-                this.getBoundingBox().inflate(SEARCH_DISTANCE),
-                projectile -> projectile.getUUID().equals(projectileUuid));
-    if (projectiles.isEmpty()) {
+    EntropyOrderMissileEntity projectile = getResolvedProjectile();
+    if (projectile == null || !projectile.hasOrbitEpoch()) {
       return;
     }
-
-    EntropyOrderMissileEntity projectile = projectiles.getFirst();
-    double elapsedTicks = projectile.getOrbitElapsedTicks();
-    double safeTime = Math.max(1.0F, this.entityData.get(DATA_TIME));
-    double radius = orbitRadius(elapsedTicks, safeTime, getTargetOwner());
-    double angle = this.entityData.get(DATA_SPEED) * elapsedTicks;
-
-    Vector3f axisVector = this.entityData.get(DATA_AXIS);
-    Vector3f offsetVector = this.entityData.get(DATA_START_OFFSET);
-    Vec3 syncedAxis =
-        normalizeOrDefault(
-            new Vec3(axisVector.x, axisVector.y, axisVector.z), new Vec3(0.0, 1.0, 0.0));
-    Vec3 syncedOffset =
-        normalizeOrDefault(
-            new Vec3(offsetVector.x, offsetVector.y, offsetVector.z), new Vec3(1.0, 0.0, 0.0));
-    Vec3 center = projectile.position();
-    Vec3 direction = rotateAroundAxis(syncedOffset, syncedAxis, angle);
-    Vec3 newPos = center.add(direction.scale(radius));
+    double elapsed = projectile.getOrbitElapsedTicks();
+    this.setPos(projectile.position().add(orbitOffset(elapsed)));
+    faceTangent(orbitTangent(elapsed));
+    if (!this.clientOrbitInitialized) {
+      this.setOldPosAndRot();
+      this.clientOrbitInitialized = true;
+    }
 
     this.clientParticleBudget += DragonVisualScale.orderFragmentParticlesPerTick(getTargetOwner());
     while (this.clientParticleBudget >= 1.0) {
@@ -201,16 +196,99 @@ public class OrbitingEntropyOrderMissileItemDisplayEntity extends Display.ItemDi
       this.level()
           .addParticle(ParticleTypes.DRAGON_BREATH, this.getX(), this.getY(), this.getZ(), 0, 0, 0);
     }
+  }
 
-    this.setOldPosAndRot();
-    this.setPos(newPos);
-
-    Vec3 tangent = syncedAxis.cross(direction);
-    if (this.entityData.get(DATA_SPEED) < 0.0F) {
-      tangent = tangent.scale(-1.0);
+  public EntropyOrderMissileEntity getResolvedProjectile() {
+    boolean valid =
+        this.cachedProjectile != null
+            && !this.cachedProjectile.isRemoved()
+            && this.cachedProjectile.level() == this.level()
+            && this.entityData
+                .get(DATA_TARGET_PROJECTILE_UUID)
+                .filter(this.cachedProjectile.getUUID()::equals)
+                .isPresent();
+    if (valid) {
+      return this.cachedProjectile;
     }
+    this.cachedProjectile = null;
+    UUID projectileUuid = this.entityData.get(DATA_TARGET_PROJECTILE_UUID).orElse(null);
+    if (this.level().isClientSide
+        && projectileUuid != null
+        && this.lastClientResolveTick != this.level().getGameTime()) {
+      // Resolve on the first render as well as ticks: spawn packets can precede the first tick.
+      // At most one search per tick, even when a frame has multiple rendering passes.
+      this.lastClientResolveTick = this.level().getGameTime();
+      List<EntropyOrderMissileEntity> projectiles =
+          this.level()
+              .getEntitiesOfClass(
+                  EntropyOrderMissileEntity.class,
+                  this.getBoundingBox().inflate(SEARCH_DISTANCE),
+                  projectile ->
+                      !projectile.isRemoved() && projectile.getUUID().equals(projectileUuid));
+      this.cachedProjectile = projectiles.isEmpty() ? null : projectiles.getFirst();
+    }
+    return this.cachedProjectile;
+  }
+
+  /** Called before tracking starts, using exactly the same orbit as the client. */
+  public void initializeOrbit(EntropyOrderMissileEntity projectile) {
+    this.cachedProjectile = projectile;
+    double elapsed = projectile.getOrbitElapsedTicks();
+    this.setPos(projectile.position().add(orbitOffset(elapsed)));
+    faceTangent(orbitTangent(elapsed));
+    this.setOldPosAndRot();
+  }
+
+  public Vec3 visualPosition(float partialTick) {
+    EntropyOrderMissileEntity projectile = getResolvedProjectile();
+    if (projectile == null || !projectile.hasOrbitEpoch()) {
+      return null;
+    }
+    double elapsed = Math.max(0.0, projectile.getOrbitElapsedTicks() - 1.0 + partialTick);
+    Vec3 center =
+        projectile.tickCount == 0
+            ? projectile.position()
+            : new Vec3(
+                Mth.lerp(partialTick, projectile.xOld, projectile.getX()),
+                Mth.lerp(partialTick, projectile.yOld, projectile.getY()),
+                Mth.lerp(partialTick, projectile.zOld, projectile.getZ()));
+    return center.add(orbitOffset(elapsed));
+  }
+
+  public Vec3 visualTangent(float partialTick) {
+    EntropyOrderMissileEntity projectile = getResolvedProjectile();
+    return orbitTangent(
+        projectile == null
+            ? 0.0
+            : Math.max(0.0, projectile.getOrbitElapsedTicks() - 1.0 + partialTick));
+  }
+
+  private Vec3 orbitAxis() {
+    Vector3f value = this.entityData.get(DATA_AXIS);
+    return normalizeOrDefault(new Vec3(value.x, value.y, value.z), new Vec3(0, 1, 0));
+  }
+
+  private Vec3 orbitDirection(double elapsed) {
+    Vector3f value = this.entityData.get(DATA_START_OFFSET);
+    Vec3 offset = normalizeOrDefault(new Vec3(value.x, value.y, value.z), new Vec3(1, 0, 0));
+    return rotateAroundAxis(offset, orbitAxis(), this.entityData.get(DATA_SPEED) * elapsed);
+  }
+
+  private Vec3 orbitOffset(double elapsed) {
+    return orbitDirection(elapsed)
+        .scale(orbitRadius(elapsed, this.entityData.get(DATA_TIME), getTargetOwner()));
+  }
+
+  private Vec3 orbitTangent(double elapsed) {
+    return orbitAxis()
+        .cross(orbitDirection(elapsed))
+        .scale(this.entityData.get(DATA_SPEED) < 0.0F ? -1.0 : 1.0);
+  }
+
+  private void faceTangent(Vec3 tangent) {
     if (tangent.lengthSqr() > 1.0E-12) {
-      this.lookAt(EntityAnchorArgument.Anchor.FEET, newPos.add(tangent.normalize()));
+      this.setYRot((float) Math.toDegrees(Math.atan2(-tangent.x, tangent.z)));
+      this.setXRot((float) -Math.toDegrees(Math.atan2(tangent.y, tangent.horizontalDistance())));
     }
   }
 
@@ -238,21 +316,8 @@ public class OrbitingEntropyOrderMissileItemDisplayEntity extends Display.ItemDi
     }
 
     this.missingTargetTicks = 0;
-    double elapsedTicks = orderProjectile.getOrbitElapsedTicks();
-    Vector3f axisVector = this.entityData.get(DATA_AXIS);
-    Vector3f offsetVector = this.entityData.get(DATA_START_OFFSET);
-    Vec3 safeAxis =
-        normalizeOrDefault(
-            new Vec3(axisVector.x, axisVector.y, axisVector.z), new Vec3(0.0, 1.0, 0.0));
-    Vec3 safeOffset =
-        normalizeOrDefault(
-            new Vec3(offsetVector.x, offsetVector.y, offsetVector.z), new Vec3(1.0, 0.0, 0.0));
-    double angle = this.entityData.get(DATA_SPEED) * elapsedTicks;
-    double radius = orbitRadius(elapsedTicks, this.entityData.get(DATA_TIME), owner);
-    Vec3 direction = rotateAroundAxis(safeOffset, safeAxis, angle);
-    // Keep network tracking on the same orbit as client prediction. Sending the projectile center
-    // made Display.lerpTo pull the fragment inward before the client pushed it back onto its orbit.
-    this.setPos(orderProjectile.position().add(direction.scale(radius)));
+    this.setPos(
+        orderProjectile.position().add(orbitOffset(orderProjectile.getOrbitElapsedTicks())));
   }
 
   public void setTargetOwner(LivingEntity owner) {

@@ -51,8 +51,7 @@ public abstract class DragonAbilityCastingMixin implements EntropyCastingState {
 
     this.entropyIceDragon$pulse = pulse;
     this.entropyIceDragon$pulseExpiresAt = entropyIceDragon$expiresAt(player, pulse);
-    this.entropyIceDragon$effectiveCastTime =
-        Math.max(1, (int) Math.ceil(originalCastTime * 0.65));
+    this.entropyIceDragon$effectiveCastTime = Math.max(1, (int) Math.ceil(originalCastTime * 0.65));
     this.entropyIceDragon$pendingOffset =
         originalCastTime - this.entropyIceDragon$effectiveCastTime;
   }

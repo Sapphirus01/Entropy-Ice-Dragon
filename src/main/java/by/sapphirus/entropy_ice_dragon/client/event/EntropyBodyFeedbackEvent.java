@@ -92,13 +92,16 @@ public final class EntropyBodyFeedbackEvent {
     // Its default cache contains only BreathSource. Do not assume other skins expose body bones.
     feedback.chest = bone(bones, player, "chest", "body", "torso");
     feedback.leftWing = bone(bones, player, "leftwingroot", "wingrootleft", "leftwing", "wingleft");
-    feedback.rightWing = bone(bones, player, "rightwingroot", "wingrootright", "rightwing", "wingright");
+    feedback.rightWing =
+        bone(bones, player, "rightwingroot", "wingrootright", "rightwing", "wingright");
     feedback.tail = bone(bones, player, "tail1", "tailroot", "tail", "tailbase");
     feedback.boneOrigin = player.position();
     feedback.boneTick = player.level().getGameTime();
   }
 
-  /** Called only by the server-confirmed meal packet; local Finish does not reach other observers. */
+  /**
+   * Called only by the server-confirmed meal packet; local Finish does not reach other observers.
+   */
   public static void onMealCompleted(Player player, MealTone tone) {
     Minecraft minecraft = Minecraft.getInstance();
     enterWorld(minecraft.level);
@@ -114,8 +117,11 @@ public final class EntropyBodyFeedbackEvent {
     Vec3 forward = Vec3.directionFromRotation(0.0F, player.yBodyRot);
     Vec3 side = new Vec3(-forward.z, 0.0, forward.x);
     double size = Math.clamp(player.getBbWidth(), 0.3, 5.0);
-    Vec3 chestFallback = player.position().add(0.0, player.getBbHeight() * 0.57, 0.0)
-        .add(forward.scale(size * 0.18));
+    Vec3 chestFallback =
+        player
+            .position()
+            .add(0.0, player.getBbHeight() * 0.57, 0.0)
+            .add(forward.scale(size * 0.18));
     Vec3 chest = anchor(feedback.chest, chestFallback, player, feedback, now);
     double phase = now * 0.16 + player.getId() * 0.73;
     long cadence = now + player.getId();
@@ -136,8 +142,8 @@ public final class EntropyBodyFeedbackEvent {
     if (food != null) {
       feedback.mealColor = colorForMeal(food);
       if (Math.floorMod(cadence, 8) == 0) {
-        Vec3 start = chest.add(side.scale(Math.cos(phase) * size * 0.27))
-            .add(0.0, size * 0.13, 0.0);
+        Vec3 start =
+            chest.add(side.scale(Math.cos(phase) * size * 0.27)).add(0.0, size * 0.13, 0.0);
         particle(level, feedback.mealColor, start, chest.subtract(start).scale(0.07), 0.40F);
       }
       return;
@@ -150,20 +156,24 @@ public final class EntropyBodyFeedbackEvent {
     if (region == 0) {
       // Pressure changes the amplitude, not the phase: changing pressure cannot jump the pulse.
       double radius = size * (0.10 + 0.035 * (1.0 + feedback.pressure * 0.7) * Math.sin(phase));
-      Vec3 start = chest.add(side.scale(Math.cos(phase) * radius))
-          .add(0.0, Math.sin(phase) * radius, 0.0);
+      Vec3 start =
+          chest.add(side.scale(Math.cos(phase) * radius)).add(0.0, Math.sin(phase) * radius, 0.0);
       particle(level, color, start, new Vec3(0.0, 0.004 + feedback.pressure * 0.008, 0.0), 0.42F);
     } else if (region == 1) {
       for (int sign : new int[] {-1, 1}) {
-        Vec3 fallback = chestFallback.add(side.scale(sign * size * 0.42))
-            .subtract(forward.scale(size * 0.16));
-        Vec3 wing = anchor(sign < 0 ? feedback.leftWing : feedback.rightWing,
-            fallback, player, feedback, now);
+        Vec3 fallback =
+            chestFallback.add(side.scale(sign * size * 0.42)).subtract(forward.scale(size * 0.16));
+        Vec3 wing =
+            anchor(
+                sign < 0 ? feedback.leftWing : feedback.rightWing, fallback, player, feedback, now);
         particle(level, color, wing, side.scale(sign * 0.012).add(0.0, 0.004, 0.0), 0.36F);
       }
     } else {
-      Vec3 fallback = player.position().add(0.0, player.getBbHeight() * 0.35, 0.0)
-          .subtract(forward.scale(size * 0.70));
+      Vec3 fallback =
+          player
+              .position()
+              .add(0.0, player.getBbHeight() * 0.35, 0.0)
+              .subtract(forward.scale(size * 0.70));
       Vec3 tail = anchor(feedback.tail, fallback, player, feedback, now);
       particle(level, color, tail, forward.scale(-0.012).add(0.0, 0.005, 0.0), 0.36F);
     }
@@ -175,9 +185,15 @@ public final class EntropyBodyFeedbackEvent {
     }
     UseAnim animation = stack.getUseAnimation();
     // DS maps edible diet entries to EAT inside LivingEntity; the ItemStack itself may return NONE.
-    boolean eating = animation == UseAnim.EAT || animation == UseAnim.DRINK
-        || (!DragonFoodHandler.dragonFoodHandlingIsDisabled() && DragonFoodHandler.isEdible(player, stack));
-    return eating ? EntropyFoodService.profile(player, BuiltInRegistries.ITEM.getKey(stack.getItem()).toString()) : null;
+    boolean eating =
+        animation == UseAnim.EAT
+            || animation == UseAnim.DRINK
+            || (!DragonFoodHandler.dragonFoodHandlingIsDisabled()
+                && DragonFoodHandler.isEdible(player, stack));
+    return eating
+        ? EntropyFoodService.profile(
+            player, BuiltInRegistries.ITEM.getKey(stack.getItem()).toString())
+        : null;
   }
 
   private static Vector3f colorForMeal(FoodProfile food) {
@@ -197,14 +213,17 @@ public final class EntropyBodyFeedbackEvent {
     double threshold = EntropyVisualStateService.coreThreshold(player);
     Vector3f middle = new Vector3f(0.23F, 0.53F, 0.96F);
     return entropy <= threshold
-        ? new Vector3f(0.67F, 0.93F, 1.0F).lerp(middle, (float) Math.clamp(entropy / threshold, 0.0, 1.0))
-        : middle.lerp(new Vector3f(0.61F, 0.29F, 0.86F),
+        ? new Vector3f(0.67F, 0.93F, 1.0F)
+            .lerp(middle, (float) Math.clamp(entropy / threshold, 0.0, 1.0))
+        : middle.lerp(
+            new Vector3f(0.61F, 0.29F, 0.86F),
             (float) Math.clamp((entropy - threshold) / (20.0 - threshold), 0.0, 1.0));
   }
 
   private static double pressure(Player player, Player observer) {
     if (player == observer) {
-      EntropyExperienceView view = player.getExistingDataOrNull(EIDAttachments.ENTROPY_EXPERIENCE_VIEW);
+      EntropyExperienceView view =
+          player.getExistingDataOrNull(EIDAttachments.ENTROPY_EXPERIENCE_VIEW);
       return view == null ? 0.0 : view.corePressure();
     }
     var strain = player.getEffect(EIDEffects.CORE_STRAIN_EFFECT);
@@ -220,8 +239,11 @@ public final class EntropyBodyFeedbackEvent {
       for (Map.Entry<String, Vec3> entry : bones.entrySet()) {
         String key = entry.getKey().toLowerCase(Locale.ROOT).replace("_", "").replace("-", "");
         Vec3 point = entry.getValue();
-        if (name.equals(key) && point != null && Double.isFinite(point.x)
-            && Double.isFinite(point.y) && Double.isFinite(point.z)
+        if (name.equals(key)
+            && point != null
+            && Double.isFinite(point.x)
+            && Double.isFinite(point.y)
+            && Double.isFinite(point.z)
             && point.distanceToSqr(player.position()) <= range * range) {
           return point;
         }
@@ -232,19 +254,32 @@ public final class EntropyBodyFeedbackEvent {
 
   private static Vec3 anchor(Vec3 bone, Vec3 fallback, Player player, Feedback feedback, long now) {
     return bone != null && now >= feedback.boneTick && now - feedback.boneTick <= 2
-        ? bone.add(player.position().subtract(feedback.boneOrigin)) : fallback;
+        ? bone.add(player.position().subtract(feedback.boneOrigin))
+        : fallback;
   }
 
-  private static void particle(ClientLevel level, Vector3f color, Vec3 point, Vec3 motion, float size) {
-    level.addParticle(new DustParticleOptions(color, size), point.x, point.y, point.z,
-        motion.x, motion.y, motion.z);
+  private static void particle(
+      ClientLevel level, Vector3f color, Vec3 point, Vec3 motion, float size) {
+    level.addParticle(
+        new DustParticleOptions(color, size),
+        point.x,
+        point.y,
+        point.z,
+        motion.x,
+        motion.y,
+        motion.z);
   }
 
   private static boolean isVisible(Player player, Minecraft minecraft) {
     Player observer = minecraft.player;
-    return observer != null && player.level() == minecraft.level && player.isAlive()
-        && !player.isRemoved() && !player.isSpectator() && !player.isInvisibleTo(observer)
-        && !player.hasEffect(EIDEffects.EXILE_EFFECT) && player.distanceToSqr(observer) <= MAX_DISTANCE_SQUARED
+    return observer != null
+        && player.level() == minecraft.level
+        && player.isAlive()
+        && !player.isRemoved()
+        && !player.isSpectator()
+        && !player.isInvisibleTo(observer)
+        && !player.hasEffect(EIDEffects.EXILE_EFFECT)
+        && player.distanceToSqr(observer) <= MAX_DISTANCE_SQUARED
         && !(player == observer && minecraft.options.getCameraType().isFirstPerson())
         && PlayerUtil.playerIsEntropyIceDragon(player);
   }

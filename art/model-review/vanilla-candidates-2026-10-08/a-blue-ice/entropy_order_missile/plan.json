@@ -1,0 +1,839 @@
+{
+  "name": "a-blue-ice_entropy_order_missile",
+  "model_identifier": "entropy_candidates:a-blue-ice/entropy_order_missile",
+  "model_format": "free",
+  "format_version": "5.0",
+  "target_size": {
+    "blockbench_units": [
+      8,
+      8,
+      18.5
+    ],
+    "minecraft_blocks": [
+      0.5,
+      0.5,
+      1.15625
+    ],
+    "fit_policy": "Keep the complete rotated geometry inside the present model budget. Renderer scales are metadata, never baked into cubes."
+  },
+  "texture_width": 32,
+  "texture_height": 32,
+  "axis": "+Z",
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "renderer": {
+    "extra_scale": 1.7,
+    "owner_scale": "modelRelativeTo(owner, SCALE_AT_GROWTH_50)",
+    "crystal_tint": "0xE6FFFFFF"
+  },
+  "original_paths": [
+    "src/main/java/by/sapphirus/entropy_ice_dragon/entity/client/EntropyOrderMissileModel.java",
+    "src/main/resources/assets/entropy_ice_dragon/textures/entity/entropy_order_missile/entropy_order_missile.png"
+  ],
+  "palette": {
+    "base": "#88b0ca",
+    "side": "#779bb7",
+    "light": "#b9d2df",
+    "dark": "#6d8da6",
+    "purple": "#8e82a9"
+  },
+  "textures": [
+    {
+      "name": "ice.png",
+      "path": "textures/ice.png",
+      "relative_path": "textures/ice.png",
+      "width": 32,
+      "height": 32,
+      "uv_width": 32,
+      "uv_height": 32,
+      "id": "0",
+      "uuid": "a307d17f-37aa-41fb-aafc-024d38c5c81d",
+      "mode": "bitmap",
+      "render_mode": "default",
+      "visible": true,
+      "saved": true,
+      "particle": true
+    },
+    {
+      "name": "snow.png",
+      "path": "textures/snow.png",
+      "relative_path": "textures/snow.png",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "id": "1",
+      "uuid": "77f261c0-5d4c-42ae-ab19-7790b6f4c012",
+      "mode": "bitmap",
+      "render_mode": "default",
+      "visible": true,
+      "saved": true,
+      "particle": false
+    }
+  ],
+  "cubes": [
+    {
+      "name": "ice_core",
+      "from": [
+        -2.828427,
+        -2.828427,
+        -1
+      ],
+      "to": [
+        2.828427,
+        2.828427,
+        6
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        45
+      ],
+      "material": "clear",
+      "faces": {
+        "north": {
+          "uv": [
+            5.171573,
+            24,
+            10.828427,
+            29.656854
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            17.171573,
+            5,
+            22.828427,
+            12
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            5.171573,
+            24,
+            10.828427,
+            29.656854
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            17.171573,
+            5,
+            22.828427,
+            12
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            5.171573,
+            5,
+            10.828427,
+            12
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            5.171573,
+            5,
+            10.828427,
+            12
+          ],
+          "texture": 0
+        }
+      },
+      "uuid": "0e8b3bff-e0ed-4293-a7ae-c5878f30e42e"
+    },
+    {
+      "name": "tail",
+      "from": [
+        -1.4,
+        -1.4,
+        -7.5
+      ],
+      "to": [
+        1.4,
+        1.4,
+        -1
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        45
+      ],
+      "material": "clear",
+      "faces": {
+        "north": {
+          "uv": [
+            6.6,
+            24,
+            9.4,
+            26.8
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            18.6,
+            12,
+            21.4,
+            18.5
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            6.6,
+            24,
+            9.4,
+            26.8
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            18.6,
+            12,
+            21.4,
+            18.5
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            6.6,
+            12,
+            9.4,
+            18.5
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            6.6,
+            12,
+            9.4,
+            18.5
+          ],
+          "texture": 0
+        }
+      },
+      "uuid": "ee7070f4-6ddb-4521-a9b1-f80927b54967"
+    },
+    {
+      "name": "front_facet",
+      "from": [
+        -1.65,
+        -1.65,
+        6
+      ],
+      "to": [
+        1.65,
+        1.65,
+        9
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        45
+      ],
+      "material": "clear",
+      "faces": {
+        "north": {
+          "uv": [
+            6.35,
+            24,
+            9.65,
+            27.3
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            18.35,
+            2,
+            21.65,
+            5
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            6.35,
+            24,
+            9.65,
+            27.3
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            18.35,
+            2,
+            21.65,
+            5
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            6.35,
+            2,
+            9.65,
+            5
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            6.35,
+            2,
+            9.65,
+            5
+          ],
+          "texture": 0
+        }
+      },
+      "uuid": "460b37ae-28e6-4cb1-a2c7-7f3e5282d0d7"
+    },
+    {
+      "name": "nose",
+      "from": [
+        -0.55,
+        -0.55,
+        9
+      ],
+      "to": [
+        0.55,
+        0.55,
+        11
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        45
+      ],
+      "material": "clear",
+      "faces": {
+        "north": {
+          "uv": [
+            7.45,
+            24,
+            8.55,
+            25.1
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            19.45,
+            0,
+            20.55,
+            2
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            7.45,
+            24,
+            8.55,
+            25.1
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            19.45,
+            0,
+            20.55,
+            2
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            7.45,
+            0,
+            8.55,
+            2
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            7.45,
+            0,
+            8.55,
+            2
+          ],
+          "texture": 0
+        }
+      },
+      "uuid": "dee08c29-3780-4fdc-ae99-55bd064d4666"
+    },
+    {
+      "name": "snowflake_horizontal",
+      "from": [
+        -1.8,
+        -0.24,
+        1.2
+      ],
+      "to": [
+        1.8,
+        0.24,
+        1.68
+      ],
+      "origin": [
+        0,
+        0,
+        1.44
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "snow",
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "texture": 1
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "texture": 1
+        }
+      },
+      "uuid": "751bb25d-3327-4f0b-a521-f52cd4d5e880"
+    },
+    {
+      "name": "snowflake_vertical",
+      "from": [
+        -0.24,
+        -1.8,
+        1.2
+      ],
+      "to": [
+        0.24,
+        1.8,
+        1.68
+      ],
+      "origin": [
+        0,
+        0,
+        1.44
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "snow",
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "texture": 1
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "texture": 1
+        }
+      },
+      "uuid": "b9c820f6-95c5-424f-aafa-fa8948fd82e8"
+    },
+    {
+      "name": "snowflake_depth",
+      "from": [
+        -0.24,
+        -0.24,
+        -0.3
+      ],
+      "to": [
+        0.24,
+        0.24,
+        3.3
+      ],
+      "origin": [
+        0,
+        0,
+        1.5
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "snow",
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "texture": 1
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "texture": 1
+        }
+      },
+      "uuid": "ea8fa242-8e68-4474-a2b9-45e83f8591f6"
+    },
+    {
+      "name": "left_gathering_shard",
+      "from": [
+        -3.7,
+        -2.1,
+        -4.6
+      ],
+      "to": [
+        -2.9,
+        -0.9,
+        -2.2
+      ],
+      "origin": [
+        -3.3,
+        -1.5,
+        -3.4
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "frost",
+      "faces": {
+        "north": {
+          "uv": [
+            24,
+            8,
+            28,
+            24
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            24,
+            8,
+            28,
+            24
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            24,
+            8,
+            28,
+            24
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            24,
+            8,
+            28,
+            24
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            24,
+            8,
+            28,
+            24
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            24,
+            8,
+            28,
+            24
+          ],
+          "texture": 0
+        }
+      },
+      "uuid": "1373c0b6-87bb-46df-a4cf-45ff8cffefff"
+    },
+    {
+      "name": "right_gathering_shard",
+      "from": [
+        2.9,
+        0.9,
+        -4.6
+      ],
+      "to": [
+        3.7,
+        2.1,
+        -2.2
+      ],
+      "origin": [
+        3.3,
+        1.5,
+        -3.4
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "frost",
+      "faces": {
+        "north": {
+          "uv": [
+            24,
+            8,
+            28,
+            24
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            24,
+            8,
+            28,
+            24
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            24,
+            8,
+            28,
+            24
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            24,
+            8,
+            28,
+            24
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            24,
+            8,
+            28,
+            24
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            24,
+            8,
+            28,
+            24
+          ],
+          "texture": 0
+        }
+      },
+      "uuid": "9e6614cf-5877-4da8-a126-2451eb786835"
+    }
+  ],
+  "groups": [
+    {
+      "name": "熵序冰弹",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "children": [
+        "ice_core",
+        "tail",
+        "front_facet",
+        "nose",
+        "left_gathering_shard",
+        "right_gathering_shard"
+      ]
+    },
+    {
+      "name": "内嵌雪花",
+      "origin": [
+        0,
+        0,
+        1.44
+      ],
+      "children": [
+        "snowflake_horizontal",
+        "snowflake_vertical",
+        "snowflake_depth"
+      ]
+    }
+  ]
+}

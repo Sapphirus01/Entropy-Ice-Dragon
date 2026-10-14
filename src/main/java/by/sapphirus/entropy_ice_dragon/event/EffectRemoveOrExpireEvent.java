@@ -25,7 +25,21 @@ public class EffectRemoveOrExpireEvent {
   public static void Expired(MobEffectEvent.Expired event) {
     Optional.ofNullable(event.getEffectInstance())
         .ifPresent(
-            mobEffectInstance -> onEffectRemovedOrExpired(event.getEntity(), mobEffectInstance));
+            mobEffectInstance -> {
+              if (!(mobEffectInstance.getEffect().value() instanceof EntropyIceStormEffect)) {
+                onEffectRemovedOrExpired(event.getEntity(), mobEffectInstance);
+              }
+            });
+  }
+
+  @SubscribeEvent(priority = EventPriority.LOWEST)
+  public static void onStormExpired(MobEffectEvent.Expired event) {
+    MobEffectInstance effect = event.getEffectInstance();
+    if (effect != null
+        && effect.getEffect().value() instanceof EntropyIceStormEffect
+        && event.getEntity() instanceof net.minecraft.server.level.ServerPlayer player) {
+      EntropyIceStormService.onEffectExpired(player);
+    }
   }
 
   @SubscribeEvent

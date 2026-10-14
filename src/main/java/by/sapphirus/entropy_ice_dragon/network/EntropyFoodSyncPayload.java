@@ -9,7 +9,12 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 /** Private food progress and prepaid mana, also used by the client's cast eligibility check. */
 public record EntropyFoodSyncPayload(
-    int playerId, double entropy, float mana, float storedMana, int breathTicks, double breathEntropy)
+    int playerId,
+    double entropy,
+    float mana,
+    float storedMana,
+    int breathTicks,
+    double breathEntropy)
     implements CustomPacketPayload {
   public static final Type<EntropyFoodSyncPayload> TYPE =
       new Type<>(Entropy_ice_dragon.addonId("entropy_food_sync"));
@@ -25,8 +30,13 @@ public record EntropyFoodSyncPayload(
   }
 
   private EntropyFoodSyncPayload(FriendlyByteBuf buffer) {
-    this(buffer.readVarInt(), buffer.readDouble(), buffer.readFloat(), buffer.readFloat(),
-        buffer.readVarInt(), buffer.readDouble());
+    this(
+        buffer.readVarInt(),
+        buffer.readDouble(),
+        buffer.readFloat(),
+        buffer.readFloat(),
+        buffer.readVarInt(),
+        buffer.readDouble());
   }
 
   private void write(FriendlyByteBuf buffer) {
@@ -44,12 +54,18 @@ public record EntropyFoodSyncPayload(
   }
 
   public static void handle(EntropyFoodSyncPayload payload, IPayloadContext context) {
-    context.enqueueWork(() -> {
-      var player = context.player();
-      if (player.getId() == payload.playerId()) {
-        EntropyFoodService.installClientView(player, payload.entropy(), payload.mana(),
-            payload.storedMana(), payload.breathTicks(), payload.breathEntropy());
-      }
-    });
+    context.enqueueWork(
+        () -> {
+          var player = context.player();
+          if (player.getId() == payload.playerId()) {
+            EntropyFoodService.installClientView(
+                player,
+                payload.entropy(),
+                payload.mana(),
+                payload.storedMana(),
+                payload.breathTicks(),
+                payload.breathEntropy());
+          }
+        });
   }
 }

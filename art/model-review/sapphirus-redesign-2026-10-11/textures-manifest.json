@@ -1,0 +1,157 @@
+{
+  "schema": "sapphirus-pixel-materials/1",
+  "source": "generate-textures.mjs",
+  "size": [
+    32,
+    32
+  ],
+  "format": "PNG RGBA8, non-interlaced",
+  "sampling": "nearest",
+  "rules": [
+    "All features are authored directly on the 32x32 pixel grid.",
+    "Fixed polygons and stepped lines; no noise, blur, smooth gradients, or emission.",
+    "Use actual per-face UV crops. Never sample an averaged texture color.",
+    "Unrotated scale bands use position-based UV crops; rotated facets have independent UVs and may stretch or break pattern continuity.",
+    "Gold belongs only to the scale candidate."
+  ],
+  "reference_paths": [
+    "C:/Users/Administrator/Desktop/Assets/Dragon Survival/Sapphirus.zip",
+    "D:/longtu/凌翼/南海老师的美味设定图/改二/1D932C6E966B3F865BBC79205291A0D7.png",
+    "D:/longtu/凌翼/礼物/桐屿送的精致像素（名片）.png"
+  ],
+  "materials": [
+    {
+      "name": "ice",
+      "path": "materials/ice.png",
+      "purpose": "Opaque cobalt ice planes; primary material for at least 70 percent of most silhouettes.",
+      "main_uv": [
+        8,
+        0,
+        24,
+        32
+      ],
+      "side_uv": [
+        0,
+        0,
+        8,
+        32
+      ],
+      "rgba_colors": 10,
+      "alpha_values": [
+        255
+      ]
+    },
+    {
+      "name": "edge",
+      "path": "materials/edge.png",
+      "purpose": "Sharper cyan facet accents; highlights are small pixel clusters, not glow.",
+      "main_uv": [
+        8,
+        8,
+        24,
+        24
+      ],
+      "side_uv": [
+        0,
+        8,
+        8,
+        24
+      ],
+      "rgba_colors": 11,
+      "alpha_values": [
+        255
+      ]
+    },
+    {
+      "name": "core",
+      "path": "materials/core.png",
+      "purpose": "Opaque amethyst lens with upper-left reflection and dark carved facets.",
+      "main_uv": [
+        8,
+        8,
+        24,
+        24
+      ],
+      "side_uv": [
+        0,
+        8,
+        8,
+        24
+      ],
+      "rgba_colors": 14,
+      "alpha_values": [
+        255
+      ]
+    },
+    {
+      "name": "scale",
+      "path": "materials/scale.png",
+      "purpose": "Overlapping V scales with two short time-cut marks and minimal gold nicks.",
+      "main_uv": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "side_uv": [
+        8,
+        0,
+        24,
+        32
+      ],
+      "rgba_colors": 13,
+      "alpha_values": [
+        255
+      ]
+    },
+    {
+      "name": "gold",
+      "path": "materials/gold.png",
+      "purpose": "Only for the scale candidate small edge caps. Do not apply to crystal models.",
+      "main_uv": [
+        8,
+        8,
+        24,
+        24
+      ],
+      "side_uv": [
+        0,
+        8,
+        8,
+        24
+      ],
+      "rgba_colors": 10,
+      "alpha_values": [
+        255
+      ]
+    },
+    {
+      "name": "glass",
+      "path": "materials/glass.png",
+      "purpose": "Only one thin cyan pane in front of a lens, or a few projectile shell panels. Keep main ice opaque.",
+      "main_uv": [
+        8,
+        8,
+        24,
+        24
+      ],
+      "side_uv": [
+        0,
+        8,
+        8,
+        24
+      ],
+      "rgba_colors": 8,
+      "alpha_values": [
+        120,
+        124,
+        128,
+        144,
+        152,
+        160,
+        208
+      ]
+    }
+  ],
+  "contact_sheet": "materials/texture-sheet.png"
+}

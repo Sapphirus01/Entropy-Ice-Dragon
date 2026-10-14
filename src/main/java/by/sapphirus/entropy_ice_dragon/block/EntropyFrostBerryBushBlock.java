@@ -42,11 +42,14 @@ public final class EntropyFrostBerryBushBlock extends CropBlock {
       return InteractionResult.PASS;
     }
     if (!level.isClientSide) {
-      popResource(level, pos, new ItemStack(EIDItems.ENTROPY_FROST_BERRY.get(), 2 + level.random.nextInt(2)));
+      popResource(
+          level,
+          pos,
+          new ItemStack(EIDItems.ENTROPY_FROST_BERRY.get(), 2 + level.random.nextInt(2)));
       BlockState harvested = getStateForAge(1);
       level.setBlock(pos, harvested, 2);
-      level.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES,
-          SoundSource.BLOCKS, 1.0F, 1.15F);
+      level.playSound(
+          null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1.0F, 1.15F);
       level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, harvested));
     }
     return InteractionResult.sidedSuccess(level.isClientSide);

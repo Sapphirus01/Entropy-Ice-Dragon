@@ -1,0 +1,98 @@
+{
+  "format": "16x16 manually authored pixel maps; dot is transparent; every other pixel is opaque",
+  "palette": {
+    ".": "00000000", "O": "1b2445ff", "N": "213866ff", "B": "2754a5ff", "b": "3d75ceff",
+    "C": "51b8d5ff", "c": "85d9e5ff", "W": "d9f2ecff", "P": "603b82ff", "p": "9a61b5ff",
+    "v": "cf98dcff", "G": "e2be62ff", "g": "ab793bff", "A": "f4d996ff", "R": "62442fff",
+    "r": "956236ff", "t": "c08a45ff", "H": "e5ad61ff", "L": "3b7977ff", "l": "5dad9cff",
+    "E": "fff0ceff", "K": "101524ff"
+  },
+  "items": {
+    "crystalline_mint": [
+      "................", ".........N......", "........NcCN....", ".......NcWClN...",
+      "...N..NcWClN....", "..NcNNcWCllN....", ".NcWClNCllN.....", ".NWClLNCNlN.....",
+      "..NClLCNNC......", "...NLLCNNC..N...", "....NNCNNNClcN..", ".....NCNNlCWcN..",
+      "......NClCWcN...", "......NCllNN....", "......NCNN......", "......NN........"
+    ],
+    "frost_honey": [
+      "................", ".....rrrrrr.....", ".....rAtggr.....", ".....rrrrrr.....",
+      ".....NWccN......", "....NWcAccN.....", "...NWcGGAccN....", "...NWcAGGgcN....",
+      "...NWAGGggcN....", "...NcAGGGgcN....", "...NcGWGggcN....", "...NccWcGgcN....",
+      "...NccGcggcN....", "....NccCccN.....", ".....NNNNN......", "................"
+    ],
+    "echo_ice_marrow": [
+      "................", "..........NN....", ".........NWcN...", "........NWccBN..",
+      ".......NWcvpBN..", "......NWcvpPN...", ".....NWcvpPBN...", "....NWcvpPBN....",
+      "...NWcvpPBN.....", "..NWcvpPBN......", ".NWcvpPBN.......", ".NccvpBN........",
+      "..NCCBN.........", "...NNN..........", "................", "................"
+    ],
+    "entropy_frost_berry_seeds": [
+      "................", ".....r..r.......", ".....rAAgr......", ".....rggr.......",
+      "....rHtHHr......", "...rHAHHttr.....", "...rHAAHHtr.....", "..rHAAHLHHtr....",
+      "..rHAHLCbHtr....", "..rHAHbWbHtr....", "..rHAHBPBHtr....", "..rHHAHBHHtr....",
+      "...rHHtHttr.....", "...rrttttrr.....", "....rrrrrr......", "................"
+    ],
+    "golden_scale_crisp": [
+      "................", "................", ".......rr.......", "......rAAr......",
+      ".....rAGGAr.....", "....rAGcCGAr....", "...rAGcBbCGAr...", "..rAGcBbNbCGAr..",
+      "..rHGcBNBNcGtr..", "...rHGcBBcGtr...", "....rHGccGtr....", ".....rHGGtr.....",
+      "......rHtr......", ".......rr.......", "................", "................"
+    ],
+    "frost_berry_fish": [
+      "................", "................", "................", ".........NN.....",
+      "....NNNNNCN.....", "...NWWccCBN...N.", "..NcWcPbCBCN.NcN", ".NcKccpPBbBCNBcN",
+      ".NWccWWpBBbCCCBN", "..NcWWcccBBbNBcN", "...NcccCBbN..NcN", "....NNNCBN....N.",
+      ".......NN.......", "................", "................", "................"
+    ],
+    "echo_marrow_soup": [
+      "................", ".............r..", "............rt..", ".....NN....rt...",
+      "....NWcN..rt....", "...rrccNrrt.....", "..rAArNAArtrr...", ".rAAWcAAvpAAAr..",
+      ".rEWccAPvWAEAr..", ".rrAAAPPWcAAtr..", ".rtrAAAAAAAtrr..", "..rtrtttttrrr...",
+      "..rHtHtttrrrr...", "...rttttrrrr....", "....rrrrrrr.....", "................"
+    ],
+    "dual_phase_cup": [
+      "................", "................", "...........L....", ".....cc...Ll....",
+      "....cWWC.ppv....", "...cWWCCpvvpP...", "...WccCCvppPP...", "..rGGGGGGGGGGr..",
+      "..rGWccCBppPGr..", "...NccCBppPN....", "...NWcCBppPN....", "....NcCBpPN.....",
+      ".....NBBPN......", "......GGr.......", "....rGGAGGr.....", "................"
+    ],
+    "chaos_crystal_candy": [
+      "................", "............CN..", "...........CWCN.", "...........NCBN.",
+      ".......PP.NCBN..", "......PvvPNBN...", ".....PvvvppN....", "....PvvpppPP....",
+      "....PcpppPP.....", "...NBPppPP......", "..NBCNPP........", ".NBCWN..........",
+      ".NCCN...........", "..NN............", "................", "................"
+    ],
+    "entropy_ice_dragon_treat": [
+      "................", "................", ".....rrrrrr.....", "...rrAHHHHtr....",
+      "..rAWWccWWttr...", "..rWcBBccWWtr...", ".rAWcBbcBBcttr..", ".rHWcBBcBbCttr..",
+      ".rHWccWWccCtrr..", ".rHAcWGGWcCtrr..", "..rHAccWWcCr....", "..rHtAcCCtr.....",
+      "...rHttttr......", "....rrrrr.......", "................", "................"
+    ]
+  },
+  "blocks": {
+    "entropy_frost_berry_stage0": [
+      "................", "................", "................", "................",
+      "................", "................", "................", "................",
+      "................", "................", "....L.....L.....", "....LcL.LcL.....",
+      ".....LcLcL......", "......LLL.......", ".......L........", ".......R........"
+    ],
+    "entropy_frost_berry_stage1": [
+      "................", "................", "................", "................",
+      "................", ".......L........", "......LcL.......", "...L..LcL..L....",
+      "...LcL.L.LcL....", "....LcLLLcL.....", "..L..LLLLL..L...", "..LcL.LLL.LcL...",
+      "...LcLLLLLcL....", ".....LLRLL......", "......LRL.......", ".......R........"
+    ],
+    "entropy_frost_berry_stage2": [
+      "................", "................", ".......L........", "......LcL.......",
+      "...L..LcL...L...", "..LcL..L..LcL...", "..LcL.LcLLLcL...", "....LLLLcLL.....",
+      ".L.LLLGLLLGLL.L.", ".LcLLLGLLLLLLcL.", "..LLcLLRLLLcLL..", "...LLLGLLGLLL...",
+      "....LLLLLLLL....", ".....LLRLL......", "......LRL.......", ".......R........"
+    ],
+    "entropy_frost_berry_stage3": [
+      "................", ".......L........", "......LcL.......", "...L..LcL..L....",
+      "..LcL..L..LcL...", "..LcLLLcLLLcL...", "...LLBcBLLLcL...", "..LLLcWbLLBLLL..",
+      ".LcLLBbBLLcWbLL.", ".LLLLLLBLLLbBLL.", "..LcWbLRLcLLLcL.", "..LLbBLLLLBcBLL.",
+      "...LLLcLLLcWbL..", "....LLLLLLLbL...", ".....LLRLLL.....", ".......R........"
+    ]
+  }
+}

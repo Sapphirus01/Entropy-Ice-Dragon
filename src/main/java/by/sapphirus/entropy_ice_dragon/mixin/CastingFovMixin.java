@@ -13,8 +13,7 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(value = FOVHandler.class, remap = false)
 public abstract class CastingFovMixin {
   @ModifyExpressionValue(
-      method =
-          "onFovEvent(Lnet/neoforged/neoforge/client/event/ComputeFovModifierEvent;)V",
+      method = "onFovEvent(Lnet/neoforged/neoforge/client/event/ComputeFovModifierEvent;)V",
       at =
           @At(
               value = "INVOKE",
@@ -24,16 +23,14 @@ public abstract class CastingFovMixin {
       remap = false)
   private static int entropyIceDragon$displayCurrentTick(
       int originalTick, ComputeFovModifierEvent event) {
-    DragonAbilityInstance instance =
-        MagicData.getData(event.getPlayer()).getCurrentlyCasting();
+    DragonAbilityInstance instance = MagicData.getData(event.getPlayer()).getCurrentlyCasting();
     return instance == null
         ? originalTick
         : EntropyCastingSupport.state(instance).entropyIceDragon$displayCurrentTick(originalTick);
   }
 
   @ModifyExpressionValue(
-      method =
-          "onFovEvent(Lnet/neoforged/neoforge/client/event/ComputeFovModifierEvent;)V",
+      method = "onFovEvent(Lnet/neoforged/neoforge/client/event/ComputeFovModifierEvent;)V",
       at =
           @At(
               value = "INVOKE",
@@ -43,8 +40,7 @@ public abstract class CastingFovMixin {
       remap = false)
   private static int entropyIceDragon$displayCastTime(
       int originalCastTime, ComputeFovModifierEvent event) {
-    DragonAbilityInstance instance =
-        MagicData.getData(event.getPlayer()).getCurrentlyCasting();
+    DragonAbilityInstance instance = MagicData.getData(event.getPlayer()).getCurrentlyCasting();
     return instance == null
         ? originalCastTime
         : EntropyCastingSupport.state(instance).entropyIceDragon$displayCastTime(originalCastTime);

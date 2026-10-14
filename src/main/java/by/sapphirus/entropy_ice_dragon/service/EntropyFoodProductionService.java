@@ -24,8 +24,8 @@ public final class EntropyFoodProductionService {
 
   private EntropyFoodProductionService() {}
 
-  public static void processPulse(ServerPlayer player, EntropyBreathCone cone,
-      EntropyChaosBreathService.EntropyBand band) {
+  public static void processPulse(
+      ServerPlayer player, EntropyBreathCone cone, EntropyChaosBreathService.EntropyBand band) {
     if (band != EntropyChaosBreathService.EntropyBand.LOW) {
       return;
     }
@@ -38,27 +38,33 @@ public final class EntropyFoodProductionService {
         break;
       }
       ItemStack input = source.getItem();
-      Item outputItem = input.is(Items.HONEY_BOTTLE) ? EIDItems.FROST_HONEY.get()
-          : input.is(Items.ECHO_SHARD) ? EIDItems.ECHO_ICE_MARROW.get() : null;
+      Item outputItem =
+          input.is(Items.HONEY_BOTTLE)
+              ? EIDItems.FROST_HONEY.get()
+              : input.is(Items.ECHO_SHARD) ? EIDItems.ECHO_ICE_MARROW.get() : null;
       if (outputItem == null) {
         continue;
       }
       if (++candidates > MAXIMUM_CANDIDATES) {
         break;
       }
-      if (!source.isAlive() || !source.onGround()
-          || !cone.contains(source.position()) || !canProcess(player, source)
+      if (!source.isAlive()
+          || !source.onGround()
+          || !cone.contains(source.position())
+          || !canProcess(player, source)
           || !hasLineOfSight(player, cone.origin(), source.position())) {
         continue;
       }
       CompoundTag data = source.getPersistentData();
-      if (data.contains(LAST_PROCESSED) && now - data.getLong(LAST_PROCESSED) < ENTITY_COOLDOWN_TICKS) {
+      if (data.contains(LAST_PROCESSED)
+          && now - data.getLong(LAST_PROCESSED) < ENTITY_COOLDOWN_TICKS) {
         continue;
       }
 
       // Spawn exactly one output first; a cancelled spawn must not consume the ingredient.
-      ItemEntity output = new ItemEntity(level, source.getX(), source.getY() + 0.1,
-          source.getZ(), new ItemStack(outputItem));
+      ItemEntity output =
+          new ItemEntity(
+              level, source.getX(), source.getY() + 0.1, source.getZ(), new ItemStack(outputItem));
       output.setTarget(source.getTarget());
       output.setThrower(player);
       output.setDefaultPickUpDelay();
@@ -78,8 +84,16 @@ public final class EntropyFoodProductionService {
           player.drop(bottle, false);
         }
       }
-      level.sendParticles(ParticleTypes.SNOWFLAKE, output.getX(), output.getY() + 0.15,
-          output.getZ(), 8, 0.15, 0.12, 0.15, 0.015);
+      level.sendParticles(
+          ParticleTypes.SNOWFLAKE,
+          output.getX(),
+          output.getY() + 0.15,
+          output.getZ(),
+          8,
+          0.15,
+          0.12,
+          0.15,
+          0.015);
       converted++;
     }
   }
@@ -95,7 +109,12 @@ public final class EntropyFoodProductionService {
   }
 
   private static boolean hasLineOfSight(ServerPlayer player, Vec3 origin, Vec3 target) {
-    return player.level().clip(new ClipContext(origin, target, ClipContext.Block.COLLIDER,
-        ClipContext.Fluid.NONE, player)).getType() == HitResult.Type.MISS;
+    return player
+            .level()
+            .clip(
+                new ClipContext(
+                    origin, target, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player))
+            .getType()
+        == HitResult.Type.MISS;
   }
 }

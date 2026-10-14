@@ -9,6 +9,7 @@ import by.dragonsurvivalteam.dragonsurvival.registry.attachments.MovementData;
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.function.Function;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -25,7 +26,12 @@ public final class TemporalDragonProjectionRenderer {
   private final TintedDragonRenderer renderer;
 
   public TemporalDragonProjectionRenderer(EntityRendererProvider.Context context) {
-    this.renderer = new TintedDragonRenderer(context);
+    this(context, texture -> RenderType.entityTranslucentEmissive(texture, false));
+  }
+
+  public TemporalDragonProjectionRenderer(
+      EntityRendererProvider.Context context, Function<ResourceLocation, RenderType> renderType) {
+    this.renderer = new TintedDragonRenderer(context, renderType);
   }
 
   public void render(
@@ -166,9 +172,12 @@ public final class TemporalDragonProjectionRenderer {
 
   private static final class TintedDragonRenderer extends DragonRenderer {
     private Color color = Color.ofRGBA(98, 210, 255, 96);
+    private final Function<ResourceLocation, RenderType> renderType;
 
-    private TintedDragonRenderer(EntityRendererProvider.Context context) {
+    private TintedDragonRenderer(
+        EntityRendererProvider.Context context, Function<ResourceLocation, RenderType> renderType) {
       super(context, DragonSurvivalClient.DRAGON_MODEL);
+      this.renderType = renderType;
       this.shadowRadius = 0.0F;
       this.getRenderLayers().clear();
     }
@@ -188,7 +197,7 @@ public final class TemporalDragonProjectionRenderer {
         ResourceLocation texture,
         @Nullable MultiBufferSource bufferSource,
         float partialTick) {
-      return RenderType.entityTranslucentEmissive(texture, false);
+      return this.renderType.apply(texture);
     }
   }
 }

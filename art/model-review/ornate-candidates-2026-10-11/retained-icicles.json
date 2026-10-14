@@ -1,0 +1,18 @@
+[
+  {
+    "asset": "entropy_icicle",
+    "chosen_variant": "frostwhite",
+    "geometry_identical": true,
+    "embedded_textures_identical": true,
+    "source_sha256": "c88b64443ac64faa8ea93fc3f59aac530ca8c9c1e8d600719c5bdb6c08971bb7",
+    "output_sha256": "90118d5690537f45229cecaaaf7de049515adcaf9a8e4d5e5c0aab0d83dee548"
+  },
+  {
+    "asset": "entropy_chaos_icicle",
+    "chosen_variant": "amethyst",
+    "geometry_identical": true,
+    "embedded_textures_identical": true,
+    "source_sha256": "5439aff6dc42cfd6e057d91bfb972d06d4f3a499ca11ef761989f95a812723eb",
+    "output_sha256": "0cfe78f6225337d8bd3e7a63e7f27b29151e39863d8780d143701d876c7d595f"
+  }
+]

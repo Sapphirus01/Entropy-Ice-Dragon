@@ -4,6 +4,7 @@ import by.dragonsurvivalteam.dragonsurvival.registry.attachments.MagicData;
 import by.dragonsurvivalteam.dragonsurvival.registry.dragon.ability.DragonAbilityInstance;
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.attachment.EntropyAttachmentHandler;
+import by.sapphirus.entropy_ice_dragon.entity.client.EntropyOrderMissileChargeRenderer;
 import by.sapphirus.entropy_ice_dragon.utils.PlayerUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -22,7 +23,7 @@ import org.joml.Vector3f;
 public final class EntropyOrderMissileCastVisualEvent {
   private static final ResourceLocation ABILITY =
       Entropy_ice_dragon.dragonSurvivalId("entropy_order_missile");
-  private static final int CAST_TICKS = 12;
+  private static final int CAST_TICKS = 20;
   private static final DustParticleOptions ORDER_DUST =
       new DustParticleOptions(new Vector3f(0.40F, 0.80F, 1.0F), 0.45F);
   private static final DustParticleOptions CHAOS_DUST =
@@ -39,8 +40,11 @@ public final class EntropyOrderMissileCastVisualEvent {
       return;
     }
     for (Player player : level.players()) {
-      if (!player.isAlive() || player.isRemoved() || player.isSpectator()
-          || player.isInvisibleTo(observer) || player.distanceToSqr(observer) > 64.0 * 64.0
+      if (!player.isAlive()
+          || player.isRemoved()
+          || player.isSpectator()
+          || player.isInvisibleTo(observer)
+          || player.distanceToSqr(observer) > 64.0 * 64.0
           || !PlayerUtil.playerIsEntropyIceDragon(player)) {
         continue;
       }
@@ -66,13 +70,11 @@ public final class EntropyOrderMissileCastVisualEvent {
     }
     Vec3 up = right.cross(forward).normalize();
     double scale = Math.clamp(player.getScale(), 0.5F, 3.0F);
-    // Eye/view anchoring also works for skins without the standard mouth bone.
-    Vec3 mouth = player.getEyePosition().add(forward.scale(0.65 * scale))
-        .add(0.0, -0.08 * scale, 0.0);
+    Vec3 mouth = EntropyOrderMissileChargeRenderer.mouth(player, 1.0F, forward);
     double progress = (double) tick / CAST_TICKS;
     double radius = (0.42 * (1.0 - progress) + 0.08) * scale;
-    DustParticleOptions dust = EntropyAttachmentHandler.getEntropy(player) >= 12.0
-        ? CHAOS_DUST : ORDER_DUST;
+    DustParticleOptions dust =
+        EntropyAttachmentHandler.getEntropy(player) >= 12.0 ? CHAOS_DUST : ORDER_DUST;
     for (int arm = 0; arm < 3; arm++) {
       double angle = tick * 0.52 + arm * Math.PI * 2.0 / 3.0;
       Vec3 radial = right.scale(Math.cos(angle)).add(up.scale(Math.sin(angle)));

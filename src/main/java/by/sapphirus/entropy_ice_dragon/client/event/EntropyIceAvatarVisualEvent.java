@@ -6,7 +6,6 @@ import by.dragonsurvivalteam.dragonsurvival.client.render.entity.dragon.DragonRe
 import by.dragonsurvivalteam.dragonsurvival.common.capability.DragonStateProvider;
 import by.dragonsurvivalteam.dragonsurvival.common.entity.DragonEntity;
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
-import by.sapphirus.entropy_ice_dragon.attachment.EIDAttachments;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
 import by.sapphirus.entropy_ice_dragon.service.EntropyIceAvatarService;
 import by.sapphirus.entropy_ice_dragon.utils.DragonVisualScale;
@@ -14,7 +13,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
-import java.util.Locale;
 import java.util.Set;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -26,7 +24,6 @@ import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
@@ -72,17 +69,10 @@ public final class EntropyIceAvatarVisualEvent {
     boolean highEntropy = EntropyIceAvatarService.isHighEntropyVisual(player);
     var effect = player.getEffect(EIDEffects.ENTROPY_ICE_AVATAR_EFFECT);
     int remaining = effect == null ? 0 : Math.max(0, effect.getDuration());
-    float debt = player.getData(EIDAttachments.ENTROPY_EXPERIENCE_VIEW).avatarDamage();
     GuiGraphics graphics = event.getGuiGraphics();
     if (minecraft.options.getCameraType().isFirstPerson()) {
       renderFrostEdges(graphics, highEntropy, remaining);
     }
-    Component label = Component.translatable("hud.entropy_ice_dragon.avatar_debt",
-        String.format(Locale.ROOT, "%.1f", debt),
-        String.format(Locale.ROOT, "%.1f", remaining / 20.0));
-    int color = remaining <= 100 ? 0xFFFFD17E : 0xFFC0E9FF;
-    graphics.drawString(minecraft.font, label,
-        Math.max(4, graphics.guiWidth() - minecraft.font.width(label) - 8), 58, color, true);
   }
 
   /** Edge-only frost: the crosshair and central view remain clear throughout the ability. */
@@ -143,7 +133,8 @@ public final class EntropyIceAvatarVisualEvent {
     for (int previous : VISIBLE_AVATARS) {
       if (!visibleNow.contains(previous)
           && level.getEntity(previous) instanceof Player avatar
-          && avatar.isAlive() && !avatar.isInvisibleTo(observer)
+          && avatar.isAlive()
+          && !avatar.isInvisibleTo(observer)
           && !avatar.hasEffect(EIDEffects.EXILE_EFFECT)
           && !avatar.hasEffect(EIDEffects.ENTROPY_ICE_AVATAR_EFFECT)) {
         spawnDeactivationBurst(level, avatar);
@@ -193,21 +184,24 @@ public final class EntropyIceAvatarVisualEvent {
           dragon,
           Vec3.ZERO,
           1.012F,
-          highEntropy ? Color.ofRGBA(132, 78, 246, (int) (94 * envelope))
+          highEntropy
+              ? Color.ofRGBA(132, 78, 246, (int) (94 * envelope))
               : Color.ofRGBA(92, 202, 255, (int) (88 * envelope)));
       renderShellPass(
           event,
           dragon,
           new Vec3(x, 0.008, z),
           1.018F,
-          highEntropy ? Color.ofRGBA(158, 102, 255, (int) (36 * envelope))
+          highEntropy
+              ? Color.ofRGBA(158, 102, 255, (int) (36 * envelope))
               : Color.ofRGBA(126, 224, 255, (int) (34 * envelope)));
       renderShellPass(
           event,
           dragon,
           new Vec3(-x, -0.006, -z),
           1.022F,
-          highEntropy ? Color.ofRGBA(116, 68, 226, (int) (30 * envelope))
+          highEntropy
+              ? Color.ofRGBA(116, 68, 226, (int) (30 * envelope))
               : Color.ofRGBA(74, 170, 246, (int) (30 * envelope)));
     } finally {
       if (previousBonePositions == null) {

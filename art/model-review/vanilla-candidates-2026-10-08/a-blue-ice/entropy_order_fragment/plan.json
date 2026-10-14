@@ -1,0 +1,490 @@
+{
+  "name": "a-blue-ice_entropy_order_fragment",
+  "model_identifier": "entropy_candidates:a-blue-ice/entropy_order_fragment",
+  "model_format": "free",
+  "format_version": "5.0",
+  "target_size": {
+    "blockbench_units": [
+      7.778175,
+      11,
+      7.778175
+    ],
+    "minecraft_blocks": [
+      0.486136,
+      0.6875,
+      0.486136
+    ],
+    "fit_policy": "Keep the complete rotated geometry inside the present model budget. Renderer scales are metadata, never baked into cubes."
+  },
+  "texture_width": 32,
+  "texture_height": 32,
+  "axis": "+Y",
+  "pivot": [
+    8,
+    8,
+    8
+  ],
+  "renderer": {
+    "extra_scale": 1.05,
+    "owner_scale": "modelRelativeTo(owner, SCALE_AT_GROWTH_50)",
+    "item_fixed_scale": 1.15,
+    "item_fixed_rotation": [
+      90,
+      0,
+      0
+    ]
+  },
+  "original_paths": [
+    "src/main/resources/assets/entropy_ice_dragon/models/item/entropy_order_fragment.json",
+    "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_order_fragment.png"
+  ],
+  "palette": {
+    "base": "#88b0ca",
+    "side": "#779bb7",
+    "light": "#b9d2df",
+    "dark": "#6d8da6",
+    "purple": "#8e82a9"
+  },
+  "textures": [
+    {
+      "name": "ice.png",
+      "path": "textures/ice.png",
+      "relative_path": "textures/ice.png",
+      "width": 32,
+      "height": 32,
+      "uv_width": 32,
+      "uv_height": 32,
+      "id": "0",
+      "uuid": "a42870bd-0d50-4da4-a7e6-e28af952445a",
+      "mode": "bitmap",
+      "render_mode": "default",
+      "visible": true,
+      "saved": true,
+      "particle": true
+    }
+  ],
+  "cubes": [
+    {
+      "name": "broken_heel",
+      "from": [
+        6.4,
+        2.5,
+        6.4
+      ],
+      "to": [
+        9.6,
+        4.5,
+        9.6
+      ],
+      "origin": [
+        8,
+        3.5,
+        8
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "material": "ice",
+      "faces": {
+        "north": {
+          "uv": [
+            6.4,
+            9,
+            9.6,
+            11
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            18.4,
+            9,
+            21.6,
+            11
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            6.4,
+            9,
+            9.6,
+            11
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            18.4,
+            9,
+            21.6,
+            11
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            6.4,
+            24,
+            9.6,
+            27.2
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            6.4,
+            24,
+            9.6,
+            27.2
+          ],
+          "texture": 0
+        }
+      },
+      "uuid": "000ca124-7dc9-41ef-afb8-e4d5e7897e17"
+    },
+    {
+      "name": "fragment_body",
+      "from": [
+        5.25,
+        4.5,
+        5.25
+      ],
+      "to": [
+        10.75,
+        9.5,
+        10.75
+      ],
+      "origin": [
+        8,
+        7,
+        8
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "material": "ice",
+      "faces": {
+        "north": {
+          "uv": [
+            5.25,
+            4,
+            10.75,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            17.25,
+            4,
+            22.75,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            5.25,
+            4,
+            10.75,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            17.25,
+            4,
+            22.75,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            5.25,
+            24,
+            10.75,
+            29.5
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            5.25,
+            24,
+            10.75,
+            29.5
+          ],
+          "texture": 0
+        }
+      },
+      "uuid": "08d0aac9-daf2-42e8-ac37-30911c05cedc"
+    },
+    {
+      "name": "broken_point",
+      "from": [
+        6.45,
+        9.5,
+        6.3
+      ],
+      "to": [
+        9.85,
+        12,
+        9.7
+      ],
+      "origin": [
+        8.15,
+        10.75,
+        8
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "material": "ice",
+      "faces": {
+        "north": {
+          "uv": [
+            6.3,
+            1.5,
+            9.7,
+            4
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            18.3,
+            1.5,
+            21.7,
+            4
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            6.3,
+            1.5,
+            9.7,
+            4
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            18.3,
+            1.5,
+            21.7,
+            4
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            6.3,
+            24,
+            9.7,
+            27.4
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            6.3,
+            24,
+            9.7,
+            27.4
+          ],
+          "texture": 0
+        }
+      },
+      "uuid": "e6be8e4e-e0b7-4564-aa19-ef056a7d7e5c"
+    },
+    {
+      "name": "tip",
+      "from": [
+        7.55,
+        12,
+        7.35
+      ],
+      "to": [
+        8.85,
+        13.5,
+        8.65
+      ],
+      "origin": [
+        8.2,
+        12.75,
+        8
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "material": "ice",
+      "faces": {
+        "north": {
+          "uv": [
+            7.35,
+            0,
+            8.65,
+            1.5
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            19.35,
+            0,
+            20.65,
+            1.5
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            7.35,
+            0,
+            8.65,
+            1.5
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            19.35,
+            0,
+            20.65,
+            1.5
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            7.35,
+            24,
+            8.65,
+            25.3
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            7.35,
+            24,
+            8.65,
+            25.3
+          ],
+          "texture": 0
+        }
+      },
+      "uuid": "ad9f8747-072d-42d3-a1f7-4746d3fb3842"
+    },
+    {
+      "name": "small_break_face",
+      "from": [
+        9,
+        5.2,
+        6.8
+      ],
+      "to": [
+        10.4,
+        7.2,
+        8.1
+      ],
+      "origin": [
+        9.7,
+        6.2,
+        7.45
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "frost",
+      "faces": {
+        "north": {
+          "uv": [
+            24,
+            8,
+            28,
+            24
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            24,
+            8,
+            28,
+            24
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            24,
+            8,
+            28,
+            24
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            24,
+            8,
+            28,
+            24
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            24,
+            8,
+            28,
+            24
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            24,
+            8,
+            28,
+            24
+          ],
+          "texture": 0
+        }
+      },
+      "uuid": "a87183f6-5e40-4f6a-a0dd-b502b965a022"
+    }
+  ],
+  "groups": [
+    {
+      "name": "熵序碎片",
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "children": [
+        "broken_heel",
+        "fragment_body",
+        "broken_point",
+        "tip",
+        "small_break_face"
+      ]
+    }
+  ]
+}

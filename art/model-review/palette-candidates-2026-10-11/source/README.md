@@ -1,0 +1,3 @@
+# Frozen geometry input
+
+geometry.json is an input snapshot of the sibling sapphirus-redesign-2026-10-11/geometry.json taken for the four palette studies on 2026-10-11. Geometry, UV rectangles, dimensions, pivots and renderer metadata are retained. glass-alpha.json stores the 32×32 alpha channel of that same candidate set’s materials/glass.png, in row-major order; every palette uses this identical alpha channel. New variants only change RGB texture pixels, UUIDs, names and palette metadata. generate-variants.mjs reads these local snapshots and never writes or rereads the previous candidate set.

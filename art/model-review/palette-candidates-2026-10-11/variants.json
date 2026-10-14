@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "created": "2026-10-11",
+  "geometry_source": "source/geometry.json",
+  "variants": [
+    {
+      "id": "frostwhite",
+      "label": "A · 霜白冰蓝",
+      "description": "霜白主晶面、天青过渡和成片钴蓝冰影相接，浅紫内芯。鳞面由浅色冰鳞和偏右的蓝色阴面构成。",
+      "path": "frostwhite",
+      "palette": {
+        "shadow": "#244785",
+        "body": "#b3dceb",
+        "transition": "#54a4c5",
+        "light": "#edf9f6",
+        "edge": "#79cfe2",
+        "core": "#ccb3ee",
+        "gold": "#eab85e"
+      },
+      "structure": "左上霜白、中央天青，右下有约四分之一的钴蓝斜切晶面。"
+    },
+    {
+      "id": "amethyst",
+      "label": "B · 靛蓝紫晶",
+      "description": "深靛底壳配宝石蓝侧晶和较大的紫晶面，冰青切口、玫紫内芯。鳞面交错呈现蓝晶阴面与紫色盾状切面。",
+      "path": "amethyst",
+      "palette": {
+        "shadow": "#191c45",
+        "body": "#363064",
+        "blue": "#235d98",
+        "facet": "#8256b2",
+        "edge": "#75cfda",
+        "core": "#e178c5",
+        "gold": "#c89559"
+      },
+      "structure": "暗靛底壳；宝石蓝侧晶、中央紫晶楔面和少量青亮切口。"
+    },
+    {
+      "id": "glacier",
+      "label": "C · 青碧冰川",
+      "description": "青碧主体上有成片深海蓝对切面与局部霜白断层，紫色内芯。鳞面用青碧叠层、海蓝阴面和薄霜白边呈现冰川质感。",
+      "path": "glacier",
+      "palette": {
+        "shadow": "#163e69",
+        "body": "#218d98",
+        "facet": "#32a5ad",
+        "light": "#d0ece9",
+        "edge": "#c6efee",
+        "core": "#8750bb",
+        "gold": "#dcaf54"
+      },
+      "structure": "中明度青碧主体；左上深海蓝斜面，右中部有霜白断层。"
+    },
+    {
+      "id": "moonstone",
+      "label": "D · 月白堇紫",
+      "description": "蓝紫、雾紫与珍珠色组成连续的三档晶面转折，亮面集中在晶体下半和鳞片右侧；青晶棱、紫粉内芯。",
+      "path": "moonstone",
+      "palette": {
+        "shadow": "#393569",
+        "body": "#655d91",
+        "mist": "#9692b9",
+        "light": "#dddff3",
+        "edge": "#61bccb",
+        "core": "#d0a0db",
+        "gold": "#dfb87c"
+      },
+      "structure": "上部蓝紫、中部雾紫、下部月白的三档斜切晶面，和A明暗重心相反。"
+    }
+  ]
+}

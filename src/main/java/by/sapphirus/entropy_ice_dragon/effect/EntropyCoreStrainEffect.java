@@ -65,15 +65,19 @@ public final class EntropyCoreStrainEffect extends MobEffect {
   /** Registered zero modifiers retain vanilla removal bookkeeping; pressure supplies the value. */
   public static void updateModifiers(Player player, double pressure) {
     double normalized = Math.round(Math.clamp(pressure, 0.0, 1.0) * 1000.0) / 1000.0;
-    updateModifier(player.getAttribute(Attributes.ATTACK_DAMAGE), ATTACK_MODIFIER, -0.30 * normalized);
-    updateModifier(player.getAttribute(Attributes.BLOCK_BREAK_SPEED), MINING_MODIFIER, -0.45 * normalized);
+    updateModifier(
+        player.getAttribute(Attributes.ATTACK_DAMAGE), ATTACK_MODIFIER, -0.30 * normalized);
+    updateModifier(
+        player.getAttribute(Attributes.BLOCK_BREAK_SPEED), MINING_MODIFIER, -0.45 * normalized);
   }
 
-  private static void updateModifier(AttributeInstance attribute, ResourceLocation id, double amount) {
+  private static void updateModifier(
+      AttributeInstance attribute, ResourceLocation id, double amount) {
     if (attribute == null) {
       return;
     }
-    var modifier = new AttributeModifier(id, amount, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+    var modifier =
+        new AttributeModifier(id, amount, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
     if (!modifier.equals(attribute.getModifier(id))) {
       attribute.removeModifier(id);
       attribute.addTransientModifier(modifier);

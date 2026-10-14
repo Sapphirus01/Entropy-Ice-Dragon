@@ -37,7 +37,8 @@ public final class EntropyExperienceSyncEvent {
                 Math.round(EntropyCoreService.getPressure(player) * 100.0) / 100.0,
                 EntropyCoreService.getGraceTicks(player),
                 EntropyIcePowerEffect.getProgress(player),
-                Math.round(EntropyIceAvatarService.projectedSettlementDamage(player) * 10.0F) / 10.0F)
+                Math.round(EntropyIceAvatarService.projectedSettlementDamage(player) * 10.0F)
+                    / 10.0F)
             : EntropyExperienceView.EMPTY;
     var payload = new EntropyExperienceSyncPayload(player.getId(), view);
     if (!payload.equals(LAST_SENT.put(player.getUUID(), payload))) {

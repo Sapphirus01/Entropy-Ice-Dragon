@@ -5,12 +5,12 @@ import by.sapphirus.entropy_ice_dragon.item.EIDItems;
 import by.sapphirus.entropy_ice_dragon.utils.DragonVisualScale;
 import java.util.Optional;
 import java.util.UUID;
-import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Display;
 import net.minecraft.world.entity.EntityType;
@@ -19,6 +19,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3f;
 
 public class OrbitingEntropyIcicleItemDisplayEntity extends Display.ItemDisplay {
@@ -92,17 +93,26 @@ public class OrbitingEntropyIcicleItemDisplayEntity extends Display.ItemDisplay 
     }
   }
 
+  @Override
+  public void lerpTo(double x, double y, double z, float yRot, float xRot, int steps) {
+    // Use network tracking while the owner is outside the client's tracking range.
+    Player owner = getTargetPlayer();
+    if (!this.level().isClientSide || owner == null || !owner.isAlive() || owner.isRemoved()) {
+      super.lerpTo(x, y, z, yRot, xRot, steps);
+    }
+  }
+
   // 5.新增客户端tick逻辑，每个客户端独立计算物品位置，无网络延迟
   private void tickClient() {
     // 从同步数据中获取目标玩家UUID
     Optional<UUID> targetPlayerUUID = this.entityData.get(DATA_TARGET_PLAYER_UUID);
-    // 如果没有目标玩家，则不渲染
+    // 如果目标玩家尚未同步，保留网络同步位姿。
     if (targetPlayerUUID.isEmpty()) {
       return;
     }
     // 获取目标玩家，倘若未获取到目标玩家或目标玩家死亡，则返回
     Player targetPlayer = level().getPlayerByUUID(targetPlayerUUID.get());
-    if (targetPlayer == null || !targetPlayer.isAlive()) {
+    if (targetPlayer == null || !targetPlayer.isAlive() || targetPlayer.isRemoved()) {
       return;
     }
 
@@ -113,9 +123,9 @@ public class OrbitingEntropyIcicleItemDisplayEntity extends Display.ItemDisplay 
     }
     Vec3 tangent = orbitTangent(0.0F);
     if (tangent.lengthSqr() > 1.0E-12) {
-      // newPos is the display origin. Using EYES here injects the display entity's eye-height
-      // into an otherwise origin-relative target and can turn the icicle broadside on steep orbits.
-      this.lookAt(EntityAnchorArgument.Anchor.FEET, newPos.add(tangent.normalize()));
+      // ClientLevel already saved the previous pose; lookAt would overwrite those old angles.
+      this.setYRot((float) Math.toDegrees(Math.atan2(-tangent.x, tangent.z)));
+      this.setXRot((float) -Math.toDegrees(Math.atan2(tangent.y, tangent.horizontalDistance())));
     }
   }
 
@@ -147,7 +157,9 @@ public class OrbitingEntropyIcicleItemDisplayEntity extends Display.ItemDisplay 
       return;
     }
     Player targetPlayer = level().getPlayerByUUID(this.targetPlayerUUID);
-    if (targetPlayer == null || !targetPlayer.isAlive() || targetPlayer.isRemoved()
+    if (targetPlayer == null
+        || !targetPlayer.isAlive()
+        || targetPlayer.isRemoved()
         || !targetPlayer.hasEffect(EIDEffects.ENTROPY_ICE_STORM_EFFECT)) {
       this.discard();
       return;
@@ -158,25 +170,62 @@ public class OrbitingEntropyIcicleItemDisplayEntity extends Display.ItemDisplay 
   }
 
   public Vec3 orbitPosition(Player player, float partialTick) {
-    double orbitRadius = this.entityData.get(DATA_RADIUS)
+    return player
+        .position()
+        .add(0.0, player.getEyeHeight() * 0.5, 0.0)
+        .add(orbitDirection(partialTick).scale(orbitRadius(player)));
+  }
+
+  private double orbitRadius(Player player) {
+    return this.entityData.get(DATA_RADIUS)
         * DragonVisualScale.relativeTo(player, DragonVisualScale.SCALE_AT_GROWTH_70);
-    return player.position().add(0.0, player.getEyeHeight() * 0.5, 0.0)
-        .add(orbitDirection(partialTick).scale(orbitRadius));
+  }
+
+  /** Relative orbit velocity in blocks per tick, including the signed angular speed. */
+  public Vec3 orbitVelocity(Player owner, float tickOffset) {
+    return orbitTangent(tickOffset)
+        .scale(orbitRadius(owner) * Math.abs(this.entityData.get(DATA_SPEED)));
+  }
+
+  /** Samples the same previous-to-current interval as the owner's rendered position. */
+  @Nullable
+  public Vec3 renderOrbitPosition(float partialTick) {
+    Player owner = getTargetPlayer();
+    if (owner == null || !owner.isAlive() || owner.isRemoved()) {
+      return null;
+    }
+    float frameTick = Math.clamp(partialTick, 0.0F, 1.0F);
+    Vec3 center =
+        new Vec3(
+            Mth.lerp(frameTick, owner.xOld, owner.getX()),
+            Mth.lerp(frameTick, owner.yOld, owner.getY()),
+            Mth.lerp(frameTick, owner.zOld, owner.getZ()));
+    return center
+        .add(0.0, owner.getEyeHeight() * 0.5, 0.0)
+        .add(orbitDirection(frameTick - 1.0F).scale(orbitRadius(owner)));
+  }
+
+  public Vec3 renderOrbitTangent(float partialTick) {
+    return orbitTangent(Math.clamp(partialTick, 0.0F, 1.0F) - 1.0F);
   }
 
   private Vec3 orbitDirection(float partialTick) {
     Vector3f start = this.entityData.get(DATA_START_OFFSET);
     Vector3f rotationAxis = this.entityData.get(DATA_AXIS);
-    double angle = (level().getGameTime() - this.entityData.get(DATA_ORBIT_EPOCH)
-        + partialTick) * this.entityData.get(DATA_SPEED);
-    return rotateAroundAxis(new Vec3(start.x, start.y, start.z),
-        new Vec3(rotationAxis.x, rotationAxis.y, rotationAxis.z), angle);
+    double angle =
+        (level().getGameTime() - this.entityData.get(DATA_ORBIT_EPOCH) + partialTick)
+            * this.entityData.get(DATA_SPEED);
+    return rotateAroundAxis(
+        new Vec3(start.x, start.y, start.z),
+        new Vec3(rotationAxis.x, rotationAxis.y, rotationAxis.z),
+        angle);
   }
 
   public Vec3 orbitTangent(float partialTick) {
     Vector3f rotationAxis = this.entityData.get(DATA_AXIS);
     return new Vec3(rotationAxis.x, rotationAxis.y, rotationAxis.z)
-        .cross(orbitDirection(partialTick)).normalize()
+        .cross(orbitDirection(partialTick))
+        .normalize()
         .scale(this.entityData.get(DATA_SPEED) < 0.0F ? -1.0 : 1.0);
   }
 
@@ -186,9 +235,13 @@ public class OrbitingEntropyIcicleItemDisplayEntity extends Display.ItemDisplay 
 
   /** The handed-off icicle leaves an empty slot, then a new crystal grows into its orbit. */
   public float refillScale(float partialTick) {
-    float progress = (float) Math.clamp(
-        (level().getGameTime() - this.entityData.get(DATA_REFILL_EPOCH) + partialTick - 8.0) / 12.0,
-        0.0, 1.0);
+    float progress =
+        (float)
+            Math.clamp(
+                (level().getGameTime() - this.entityData.get(DATA_REFILL_EPOCH) + partialTick - 8.0)
+                    / 12.0,
+                0.0,
+                1.0);
     return progress * progress * (3.0F - 2.0F * progress);
   }
 

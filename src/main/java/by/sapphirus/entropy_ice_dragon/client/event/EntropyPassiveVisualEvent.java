@@ -74,7 +74,8 @@ public final class EntropyPassiveVisualEvent {
     // fall through to the high-entropy presentation.
     if (entropy < EntropyAttachmentHandler.LOW_ENTROPY_LIMIT) {
       if (player.tickCount % DragonVisualScale.particleInterval(player, 20) == 0) {
-        spawnRadialMotion(level, center, dust, player.tickCount * 0.17, 0.9 * rangeMultiplier, true);
+        spawnRadialMotion(
+            level, center, dust, player.tickCount * 0.17, 0.9 * rangeMultiplier, true);
       }
     } else if (entropy <= coreThreshold) {
       if (player.tickCount % DragonVisualScale.particleInterval(player, 26) == 0) {

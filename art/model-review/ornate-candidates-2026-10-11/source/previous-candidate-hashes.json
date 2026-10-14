@@ -1,0 +1,578 @@
+﻿[
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\generate-variants.mjs",
+        "Hash":  "A55D29A376EFBDEB9C572B3B6F1E6C3E7FE969690C1FD7772773BBF68E33F73F"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\measure-palette-structure.mjs",
+        "Hash":  "B30AB67DECFDB791DB8E9C381B26D73482C4EE9BCA66D0FBC6DC64210C670A47"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\palette-differences.json",
+        "Hash":  "666B798145AA586AD6F3411890C656941956F602CA052800C3D3F3D08F2D3092"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\palette-differences.md",
+        "Hash":  "EB9B1E2CAD2AB5292F8EFE674AF5A2E0DD7C214BE9AB8EF321BF56AA0D242CB3"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\preview-core.mjs",
+        "Hash":  "3C68605161FE8657186E870C7141364ED11FF42276223315CE9EFA77074F0B19"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\preview.html",
+        "Hash":  "8678AF49F5C60A2A2B5C3E41FB23190935DEB0207EAEBB538F171DD297623638"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\preview.png",
+        "Hash":  "BBB0FE3024643DD4CE408DE065ACC6D58FA6AAF21266BA47C2C9016239C850A7"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\preview.svg",
+        "Hash":  "6D667C4F369E5DDBB94FD1AEDC1A847DD685D64B21E1821ADE4DDE561FD63794"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\README.md",
+        "Hash":  "54A448476FCA2E859166FC9B679256A71A74C0B1C8AA7695B3F0100468AF9EE8"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\render-palettes.mjs",
+        "Hash":  "125A9D55142A438239111ABEDD1AEAAF62DD12E332B09C1EED6C4A0AA96F2CFC"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\variants.json",
+        "Hash":  "145B9A800330C998FC6C5B608F4EDCF6EC936B83A765ABE9CA6E073D94A57E72"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\amethyst\\manifest.json",
+        "Hash":  "7D226DBC5403BA470D6C2922CA822CF48E56DA84F75CC22216FC27B9E408CB35"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\amethyst\\notes.md",
+        "Hash":  "02F7ACCFB98EA3667C42E192E2B1F92AEBA86AC6D26E9FF21E9089A56BE0DDAA"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\amethyst\\entropy_chaos_icicle\\model.bbmodel",
+        "Hash":  "5439AFF6DC42CFD6E057D91BFB972D06D4F3A499CA11EF761989F95A812723EB"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\amethyst\\entropy_chaos_icicle\\notes.md",
+        "Hash":  "32166C5888CF1CDD6129CD39D072786E31DA4760FBC96312513EE35BDC7FD9EC"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\amethyst\\entropy_chaos_icicle\\plan.json",
+        "Hash":  "16A917FA3FCFF60EEC63E335DB6DCCBC645A6F93494590196DB35512DA2DDA46"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\amethyst\\entropy_ice_scale\\model.bbmodel",
+        "Hash":  "4420A9A58F0DFF716F11E33C81543BA1273B0777F48C51AF275A019FFB9D6F59"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\amethyst\\entropy_ice_scale\\notes.md",
+        "Hash":  "331CC816536747EE04F38A2B41E917D8F0BBF548416339A7E046EC6F125E4B8C"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\amethyst\\entropy_ice_scale\\plan.json",
+        "Hash":  "62DDD930ABD853201EEA7959A81454F239A6774F3879BBFF103FE417A65EF8CA"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\amethyst\\entropy_icicle\\model.bbmodel",
+        "Hash":  "E2D4F013842394D54F29DD5B2EC8AE92BC83222CD61894D57DE9182BABC0869E"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\amethyst\\entropy_icicle\\notes.md",
+        "Hash":  "41D91921A118441D851E83EA99995C3B114FDA42B3A741F2AEDE8BC291B547A0"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\amethyst\\entropy_icicle\\plan.json",
+        "Hash":  "6A37CBC4B253526EDEBE9B093F9344448C601473D7E222EEE91D624982D48F2B"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\amethyst\\entropy_order_fragment\\model.bbmodel",
+        "Hash":  "44F3BE75A5586B9C819BE741E71BAF585ECF484B1B9859C778B5366373FA4879"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\amethyst\\entropy_order_fragment\\notes.md",
+        "Hash":  "BE798758E14571CC47FBCA880F8A7A14B2DE50A2582CBF0F5F06A2412F530773"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\amethyst\\entropy_order_fragment\\plan.json",
+        "Hash":  "E56F987EA58648FA8F21240C998F7E2C2FF75390EABE63AAB7C455ED0F641371"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\amethyst\\entropy_order_missile\\model.bbmodel",
+        "Hash":  "C822362E384D34EE1582F83304CF32BEC8C76FE6E0F9EFA1E6D3E8937298FB29"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\amethyst\\entropy_order_missile\\notes.md",
+        "Hash":  "887F3DF4CAA9128AD84212BECF09552E05C52AA9EF5D9FBE7E7FE737521A4100"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\amethyst\\entropy_order_missile\\plan.json",
+        "Hash":  "4C11D6D0ECF0F7B2259AE8E65174DBAF876AE6FB8A68B5BA4344B61A87313B8B"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\amethyst\\materials\\core.png",
+        "Hash":  "70D85EB5F4986E4DE5FB542FFBD1A54C89A63AEACFB8158FB55F678533F34383"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\amethyst\\materials\\edge.png",
+        "Hash":  "851EE8B22A133F50A5E3359856B3033F4ED30A3387E3BEFD1C0D17294935C205"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\amethyst\\materials\\glass.png",
+        "Hash":  "8B7F5539C6936072FF376F6B60335D819889AB58987B7F301C0F1894EAE4E38C"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\amethyst\\materials\\gold.png",
+        "Hash":  "125208D537D63479B7615391B0D2BE344720727D0773AC7BBD3FF193BDE2DF61"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\amethyst\\materials\\ice.png",
+        "Hash":  "539B03901619D33E4D937EC9E0736FBA6781E4E492D2D4010B9C5C7BA1413E88"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\amethyst\\materials\\scale.png",
+        "Hash":  "F3A2365E615705C7C51022D8785D96E4368A5CE4057C5AB1DE4BE64DD56EDACA"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\amethyst\\materials\\texture-sheet.png",
+        "Hash":  "BBABF37D5D493A2B63E2CF6B8A28B3D397B7ECE7197917B6F162E208E3C8957D"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\frostwhite\\manifest.json",
+        "Hash":  "B9A566F34AEFD56E76F257A145F86C1DAEB79C3B10E39C40CF0306AD6F573366"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\frostwhite\\notes.md",
+        "Hash":  "E9A63D0E9A686980CE353AB562E34E4CDA8FA6D2A6F91BBB3442AB07BD7C9A6A"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\frostwhite\\entropy_chaos_icicle\\model.bbmodel",
+        "Hash":  "3D3F00BE9752900BE69147B616CA7F17DD7E390A09D2E8FDD9BEA3CD5C55CF2E"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\frostwhite\\entropy_chaos_icicle\\notes.md",
+        "Hash":  "DDF55F7268BBC8F7796CFB77D10E26802ED2E7E7E7130436AAC3A3AD98B05BE5"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\frostwhite\\entropy_chaos_icicle\\plan.json",
+        "Hash":  "EA47EC5B41B6154B9947D4E50DC4C745FA58070E2E602844C0F0F85FCC4897E4"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\frostwhite\\entropy_ice_scale\\model.bbmodel",
+        "Hash":  "683EC5FE50429935FA1FBEE4134E8E3BC10D135F3C3E03D4F31DDB3FF464B5FC"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\frostwhite\\entropy_ice_scale\\notes.md",
+        "Hash":  "390D09F9F28195F9F6EC139E700D085741AE0FFD33A888E6225D38B148D8F0C0"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\frostwhite\\entropy_ice_scale\\plan.json",
+        "Hash":  "AEF6E9E093741145231485C2C37DB4EAD8BB51D856E1DA8B18EA01D12ACD88D5"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\frostwhite\\entropy_icicle\\model.bbmodel",
+        "Hash":  "C88B64443AC64FAA8EA93FC3F59AAC530CA8C9C1E8D600719C5BDB6C08971BB7"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\frostwhite\\entropy_icicle\\notes.md",
+        "Hash":  "FAB760047D414A431530A4CF0D138AF76CA5E98BB099231170BE55742368B6F8"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\frostwhite\\entropy_icicle\\plan.json",
+        "Hash":  "701B13AA0B9C093EC23CE810AB40181AA65F1E5E4F24AC320CA2E1C6D6FCF9BA"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\frostwhite\\entropy_order_fragment\\model.bbmodel",
+        "Hash":  "9DAD67DFE74C87508A84A4B90CA31AAB6AD24ADFC033E93AC294B798654657A5"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\frostwhite\\entropy_order_fragment\\notes.md",
+        "Hash":  "833D10ED81746274658CDFA5213811FED6E9443ACF262221E898BB6931AB4FD4"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\frostwhite\\entropy_order_fragment\\plan.json",
+        "Hash":  "08B98A8F08D8D35FB461F0C2F97A45ECE4FCCD552F1721D4CD0EE4E9CD748EAE"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\frostwhite\\entropy_order_missile\\model.bbmodel",
+        "Hash":  "507E514DBCE0A21787004A735B56C0395821F7374BFECF47834A1D698C6CC6C9"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\frostwhite\\entropy_order_missile\\notes.md",
+        "Hash":  "F687472BF1896AB3F3A451B37D1EFD898D9982DE0CA8040DD8E80FEE94A32D64"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\frostwhite\\entropy_order_missile\\plan.json",
+        "Hash":  "29D622BF38F7FB005B4C9E5BA7FDAE70FAA5A2CC37B573212C0D9ADB611E550B"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\frostwhite\\materials\\core.png",
+        "Hash":  "5D9C76108C884860B006DB637EBE8FD2731F21F36577B6E8A4C517CCEF0AA4ED"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\frostwhite\\materials\\edge.png",
+        "Hash":  "C77A6E0B08E2EEB17A2B10E7C52B13C54E9094A5C7582E6020D13E4363B6F955"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\frostwhite\\materials\\glass.png",
+        "Hash":  "A24AD899D612B3567163743337E470B175D40FAD9EA39C893E873063774A338F"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\frostwhite\\materials\\gold.png",
+        "Hash":  "DB1BD5F56E8A1CFB8D518196DEDEADFE7CD18CB7480EAC16E23E434D94598530"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\frostwhite\\materials\\ice.png",
+        "Hash":  "506DFE6C9B651E8EAE5B19F3C4D541A02BE040DEB36D51A17729CECB07B405B3"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\frostwhite\\materials\\scale.png",
+        "Hash":  "0C1D5BEE8EF11FC1CCDDE29000551BCD8BBBC2F89769D01A91EB8A83BE07D2E9"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\frostwhite\\materials\\texture-sheet.png",
+        "Hash":  "7A1B57D78BD10065799C51EA53A2287672B840DBD07E654DDB633DD5AA45749E"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\glacier\\manifest.json",
+        "Hash":  "D738F181E2FCF0247EDA36D8EAF4FF819F21B255D921A566724309971C7B5DE2"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\glacier\\notes.md",
+        "Hash":  "DF00CE8DB02DD3044DBFA0030320E693CAC3A1E818B41E698B2F3679854826EC"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\glacier\\entropy_chaos_icicle\\model.bbmodel",
+        "Hash":  "BF7EB792630181131B529E8A151138ABFED232D5C1F3C99D80AFC2070DF4C166"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\glacier\\entropy_chaos_icicle\\notes.md",
+        "Hash":  "621109058AA095571EF07125F48F8DA68DA2836ACADB1B4086533763D2A695F5"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\glacier\\entropy_chaos_icicle\\plan.json",
+        "Hash":  "2A1494673633E344E28A23B41526738A9D3DB4F91A9E6C87018BACD7CF59EB4C"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\glacier\\entropy_ice_scale\\model.bbmodel",
+        "Hash":  "97846C8B5AEAC5ABCE3D1C27A3CA5E6EF3C4636BA46DAF4B1BDD59642D02A270"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\glacier\\entropy_ice_scale\\notes.md",
+        "Hash":  "CDFB9FC58EA406F29DA9FE5082ED8CDABC10E3D66357ABA7AE982CA4E1D07E70"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\glacier\\entropy_ice_scale\\plan.json",
+        "Hash":  "95E019891BBE5BB2585FC1F676AAD9588A23100032C5D4EDB4F5CA4881C05474"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\glacier\\entropy_icicle\\model.bbmodel",
+        "Hash":  "4F967333CF548045282356B9A1A6895A9328573A0D5CB23046A5D3CF9143411E"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\glacier\\entropy_icicle\\notes.md",
+        "Hash":  "80B7BB03C982BB358DA019CD1C3E8F7495F84B6B39AAB319B0EE9E5695095FE6"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\glacier\\entropy_icicle\\plan.json",
+        "Hash":  "88504B3C2DFA9F1780D4CEF3D217FD445C4856533946783A9544976A52CDB50D"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\glacier\\entropy_order_fragment\\model.bbmodel",
+        "Hash":  "FB5FCD1D5B56E94C24F8FB3491C81037BDCF90200A314679104D8C06E3CD5231"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\glacier\\entropy_order_fragment\\notes.md",
+        "Hash":  "9D6C32120CF46B8737B8AD29E7E585B256AFCDE705C25DD79AE2EFE95FEE3946"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\glacier\\entropy_order_fragment\\plan.json",
+        "Hash":  "8D03409643B67178E846B628990313D7C494149E674727539889625F8579EA9E"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\glacier\\entropy_order_missile\\model.bbmodel",
+        "Hash":  "772918544255ADFCC8B9F84DBFFF941512733259D165E627789FBEDBBAF39A49"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\glacier\\entropy_order_missile\\notes.md",
+        "Hash":  "FB826D4A859A8A10B98A91E76FCD73105296136DE191D2F68D6723637C43CB6C"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\glacier\\entropy_order_missile\\plan.json",
+        "Hash":  "54C241D1B7220D47EEB9FBC7BF711FD93ED65AC576114C563D4DFDE62E325E34"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\glacier\\materials\\core.png",
+        "Hash":  "0FE41267D2A6CDEAE681F527C255573B37CFFE97BB2C56C1D46315105EBB5026"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\glacier\\materials\\edge.png",
+        "Hash":  "40306A0A5B1F8C0E780E45287D8854912E9500EC1F581F11C51693767403A842"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\glacier\\materials\\glass.png",
+        "Hash":  "6C30F5A3AB0B8075D6C87786864D12DDE54C67AC97D197839D7A676D3BBC9794"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\glacier\\materials\\gold.png",
+        "Hash":  "4A1E8D6FAF1B4E01BC9D6B45DEAB90ACAB7A65E5A7AB70FE2B6314C04A5B2EDD"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\glacier\\materials\\ice.png",
+        "Hash":  "84097D2EC419AC2141DA998D457CDCA6F1DFC3BE07E63EFC2E554E27B9FA43E1"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\glacier\\materials\\scale.png",
+        "Hash":  "ED4EA7A330FF817BC4F0EA517C715BF33B356032A6F63E405315F68CA93D0EDF"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\glacier\\materials\\texture-sheet.png",
+        "Hash":  "AA7C3E1BB7E815D4D6C9BB7781558D04CA1555EEE1CB32A2E8E5C1E027E8E2EC"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\moonstone\\manifest.json",
+        "Hash":  "A5D76BB446D80E9D1368C7C22EA3A23D18569E699A5261BDA515FDA4A309CCF1"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\moonstone\\notes.md",
+        "Hash":  "5BB6F2FC8F03E53D28F9543A47C92F6A57D5032FEE83D929D2A4997E48F7569D"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\moonstone\\entropy_chaos_icicle\\model.bbmodel",
+        "Hash":  "9CB5532B69605B9EA9F92AB8BA21F848FAE471BA3FC1541B4AD5BDABDD2D4D2F"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\moonstone\\entropy_chaos_icicle\\notes.md",
+        "Hash":  "CCF6BDC9026A82F33F08EBBEA7BA797A89D287BF6E970E3633E68827DD0CCFDE"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\moonstone\\entropy_chaos_icicle\\plan.json",
+        "Hash":  "835C21C1D2C2F166394915E013515FDB9B5F0C3C268ED11786289E0B587BCB20"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\moonstone\\entropy_ice_scale\\model.bbmodel",
+        "Hash":  "C243732F024A6DB734F48805073F5D0647BAAE8EE713FF55418C5B24C0D606F4"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\moonstone\\entropy_ice_scale\\notes.md",
+        "Hash":  "4D3DB1F4C77046E2653AF8C88B262FE839F246CA15D387E4A3307248DE238B5F"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\moonstone\\entropy_ice_scale\\plan.json",
+        "Hash":  "2D5E2D3B48CEB43EE27715E1A17BF8EBD1B311A8056C75817DBC7DB31D8F66BF"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\moonstone\\entropy_icicle\\model.bbmodel",
+        "Hash":  "6548EEDDA464262D0D88D4659199AD238222DA42D8EB1FA24A1DDB608025F9A8"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\moonstone\\entropy_icicle\\notes.md",
+        "Hash":  "8885E8E27593551C6196E17131FD451B8338945F39D4C8FFD26CBA8B43027493"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\moonstone\\entropy_icicle\\plan.json",
+        "Hash":  "09C88BB66CB25B2209C3DD1EFC0797FD95CB0B2BB586ECBA24C4049EE3D50B81"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\moonstone\\entropy_order_fragment\\model.bbmodel",
+        "Hash":  "1696AAF5F89B0A7CD82ECBED4EEF992733A742EF7C80B3BE41A89E27498DA8F7"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\moonstone\\entropy_order_fragment\\notes.md",
+        "Hash":  "ADA485624D602165C5708EC99469863319B1061E0870EA90737A0E725CC5023F"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\moonstone\\entropy_order_fragment\\plan.json",
+        "Hash":  "3F4D98BB9750835959CB779A5ACC1246BD085287EE6107861602AD614B8511DD"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\moonstone\\entropy_order_missile\\model.bbmodel",
+        "Hash":  "CFA9BCB0EB95190AF1CAE81C7455148BA5527FCDE2212C4BDF8B968D39331DD3"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\moonstone\\entropy_order_missile\\notes.md",
+        "Hash":  "98493912D46DEA35C44B1F60F8DB8FC3017CE76A501AFB582AD740D53A112BA4"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\moonstone\\entropy_order_missile\\plan.json",
+        "Hash":  "A9CCD2F0751E506AA3C3EA7014A451404A38B13FD4BDF7951E3BF1ED00315B27"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\moonstone\\materials\\core.png",
+        "Hash":  "EFD195F292352886A1129BCE92257F4D86B68CA56268FCCCE5E971C90B747D63"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\moonstone\\materials\\edge.png",
+        "Hash":  "419EFA2A135A196EABDF3E3EB75333E72221FF3930283DCE625675B1DDCB2EBF"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\moonstone\\materials\\glass.png",
+        "Hash":  "A6B93960B47E097FA9AF19566D5C677A9F730BF34CCB9511E7D8A85CB8DE2B0D"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\moonstone\\materials\\gold.png",
+        "Hash":  "CBE1F3746B589B88D3CB73B4BE51AEF4B58181C7C8F0419385A9498C7A427BE0"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\moonstone\\materials\\ice.png",
+        "Hash":  "9579B8019F6248151CD35BAB8666D184D5187997B8B3DF45A3DC3A5C51EEB77D"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\moonstone\\materials\\scale.png",
+        "Hash":  "EB40DC8A47C4BCC6B76AC5E18ED32A91FBB2EF042F435AD5AA31FF4198DF8F35"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\moonstone\\materials\\texture-sheet.png",
+        "Hash":  "98C6810470F60EECD805C7A19B861292561D5F74B23A6249663202678FB066DF"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\source\\geometry.json",
+        "Hash":  "2D7EDC1B586AF1FD696B04DEBF76F4AD212B4CE19A0356C9D2BFFEBE4819EC5F"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\source\\glass-alpha.json",
+        "Hash":  "5BC0408E968E552BF451D4DB43C964F2784E12C503772C58FB6E70F988462AD1"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\palette-candidates-2026-10-11\\source\\README.md",
+        "Hash":  "6DDF2494832E5DACFC35A104508E706E673CA3B6D8ABC1DE653ECF9391CB2415"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\sapphirus-redesign-2026-10-11\\generate-models.mjs",
+        "Hash":  "BA50485EA107BFD86AE2AEE1DD3A81C5B523A436DE3E3F6E5AD5DA44706F0EFC"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\sapphirus-redesign-2026-10-11\\generate-textures.mjs",
+        "Hash":  "7D5FD786304F30D41BC77042A0017EEB99F3C5421D579156795411FAB4A6A6B9"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\sapphirus-redesign-2026-10-11\\geometry.json",
+        "Hash":  "2D7EDC1B586AF1FD696B04DEBF76F4AD212B4CE19A0356C9D2BFFEBE4819EC5F"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\sapphirus-redesign-2026-10-11\\manifest.json",
+        "Hash":  "C17CBD5ACA305C76227ECE69631394ECA5D0BA0B12D4F5F6FEB3E3977AFED78B"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\sapphirus-redesign-2026-10-11\\preview.html",
+        "Hash":  "ECBC3B588E459399F4495E1D5938AEBB53631ABE800E7DC713A5CDDAC22511F3"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\sapphirus-redesign-2026-10-11\\preview.png",
+        "Hash":  "EA70FFBC0AB47DEB5CB124A0465464FED6E63717D25F5B986A47F5A9A11A6396"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\sapphirus-redesign-2026-10-11\\preview.svg",
+        "Hash":  "1400AF24901FD253282BB76FF9F057FD31C8ACABD81E97B66766414DA17C0627"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\sapphirus-redesign-2026-10-11\\README.md",
+        "Hash":  "644F3496A579DE5203C8442EBF2C625F9DC955CBA683C8275992427059F06D00"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\sapphirus-redesign-2026-10-11\\reference-notes.md",
+        "Hash":  "998FBFB5B268981CBABAF53967008ED75B3470A69592EED56776865600528FC8"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\sapphirus-redesign-2026-10-11\\render-preview.mjs",
+        "Hash":  "8582520805ECC68A4755CA5F86F81A1987C28E8F4D0A1A88E236ABDE8718DDB5"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\sapphirus-redesign-2026-10-11\\source-metadata.json",
+        "Hash":  "910DA4EC3FC685FDCA4C0CDF84357FC5E762A92CEF15CCCB1CFEB8F95AC2A6C7"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\sapphirus-redesign-2026-10-11\\textures-manifest.json",
+        "Hash":  "168D9F7FF0C2B9748F1765573BDB219CB82370B13F2EC08B74AD346C5F246F50"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\sapphirus-redesign-2026-10-11\\entropy_chaos_icicle\\model.bbmodel",
+        "Hash":  "8941F3F018A402DD58D20B2AFBCFBCD937BA5DB8D565E6F53EB464136BEDF8F5"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\sapphirus-redesign-2026-10-11\\entropy_chaos_icicle\\notes.md",
+        "Hash":  "6889B8BF643CDC670A27CA43344A2C0647DD5BC047E05687425F85BC7A808F9F"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\sapphirus-redesign-2026-10-11\\entropy_chaos_icicle\\plan.json",
+        "Hash":  "5B2CBAF0AD4FC9D5747A93D603DB109B3942349CD6A6F15502E9B52288937F1B"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\sapphirus-redesign-2026-10-11\\entropy_ice_scale\\model.bbmodel",
+        "Hash":  "6AF4F603CA5C9D1FB9D4660A79168AE72D473C0E9F128F8CC58A505B42E81E54"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\sapphirus-redesign-2026-10-11\\entropy_ice_scale\\notes.md",
+        "Hash":  "087E5000F2073063A4553F3D3CC52F15952934236552773D5A747C294EA0DA5A"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\sapphirus-redesign-2026-10-11\\entropy_ice_scale\\plan.json",
+        "Hash":  "3EE1E3E5133B48AB4868ACFE53356129B00A0839F9B50CD0D6F010D96D1593B9"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\sapphirus-redesign-2026-10-11\\entropy_icicle\\model.bbmodel",
+        "Hash":  "9599FFDCC913AC30A06D63C4354AEBEF17184201F7C0491CD8A1BA65D6E96614"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\sapphirus-redesign-2026-10-11\\entropy_icicle\\notes.md",
+        "Hash":  "76F2A4394C9EC5F05E90805CD2B06BF2B562EA5677CF9E1741BBF79E68AF5F30"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\sapphirus-redesign-2026-10-11\\entropy_icicle\\plan.json",
+        "Hash":  "261CBB6CBB50DEC1C11960C435079CC4484692A312AD44A47296FC1EF9BC773F"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\sapphirus-redesign-2026-10-11\\entropy_order_fragment\\model.bbmodel",
+        "Hash":  "D7A6337F02F678957946642C6DC1E29328024AF002E5ECC147979BF1A6386219"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\sapphirus-redesign-2026-10-11\\entropy_order_fragment\\notes.md",
+        "Hash":  "0A057806313792D5701A66DB74711B22FE411D9CA1E005119604655E597F0E11"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\sapphirus-redesign-2026-10-11\\entropy_order_fragment\\plan.json",
+        "Hash":  "623464FE0DC497098D1E6FA8699D143007339B140EAB0538B20B12403AEBF580"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\sapphirus-redesign-2026-10-11\\entropy_order_missile\\model.bbmodel",
+        "Hash":  "606E2269842A1AFF2F075D5B9851F8A318C05D3650DDE1DC64C5BDF426C8A5A5"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\sapphirus-redesign-2026-10-11\\entropy_order_missile\\notes.md",
+        "Hash":  "1C06F0861E9C9D6468646AA67A4AB96B8D9E0E2DA0411E5290199DE35F5506D3"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\sapphirus-redesign-2026-10-11\\entropy_order_missile\\plan.json",
+        "Hash":  "49A9953B9D88DC077C4C28F841E0EF35221C1E8528314F6C128B29EDA6175BA4"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\sapphirus-redesign-2026-10-11\\materials\\core.png",
+        "Hash":  "10FFEE813757CFBA6BAABD2E82DC4B404BA23644179FDCB142BCB8BD174F0FA6"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\sapphirus-redesign-2026-10-11\\materials\\edge.png",
+        "Hash":  "DC2461D9090AB33187C5174FD641841BE8C231692D3A101EFC072F97BD525064"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\sapphirus-redesign-2026-10-11\\materials\\glass.png",
+        "Hash":  "95C73B1A76C1A1F1A504E30C9D2C2799D1E7D4CC5BDDA92A4B065B04BD5F5B64"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\sapphirus-redesign-2026-10-11\\materials\\gold.png",
+        "Hash":  "DC555CA963A10C15470B571E2CCCD7140F237C6B813D9A00C12BFAA13BBEDD43"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\sapphirus-redesign-2026-10-11\\materials\\ice.png",
+        "Hash":  "B836D59DF8005D91F08414F424AC541D8F06FE17A0BB32F8D0FBBE97AE90F169"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\sapphirus-redesign-2026-10-11\\materials\\scale.png",
+        "Hash":  "64FE63438EAA101348E9757F809F2EAC0A3C349C591B00F2E738897185555962"
+    },
+    {
+        "Path":  "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\art\\model-review\\sapphirus-redesign-2026-10-11\\materials\\texture-sheet.png",
+        "Hash":  "4938AF753270CB8D6F8CB72567607E0A556308B0BBC4FC398885D45A09B731F2"
+    }
+]

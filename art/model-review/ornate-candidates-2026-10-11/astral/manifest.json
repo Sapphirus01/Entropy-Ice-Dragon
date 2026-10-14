@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "created": "2026-10-11",
+  "variant": {
+    "id": "astral",
+    "path": "astral",
+    "label": "C · 紫晶星辉",
+    "description": "暗靛紫衬出薰衣草晶面、青白短纹和玫紫核心。",
+    "palette": {
+      "body": "#292449",
+      "facet": "#8d76ba",
+      "edge": "#aee8e9",
+      "core": "#ea83c9"
+    }
+  },
+  "design": "暗靛紫衬出薰衣草晶面、青白短纹和玫紫核心。",
+  "models": [
+    {
+      "asset": "entropy_order_missile",
+      "axis": "+Z",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "target_size": {
+        "blockbench_units": [
+          8,
+          8,
+          18.5
+        ],
+        "minecraft_blocks": [
+          0.5,
+          0.5,
+          1.15625
+        ],
+        "fit_policy": "Keep the complete rotated geometry inside the present model budget. Renderer scales are metadata, never baked into cubes."
+      },
+      "renderer": {
+        "extra_scale": 1.7,
+        "owner_scale": "modelRelativeTo(owner, SCALE_AT_GROWTH_50)",
+        "crystal_tint": "0xE6FFFFFF"
+      },
+      "original_paths": [
+        "src/main/java/by/sapphirus/entropy_ice_dragon/entity/client/EntropyOrderMissileModel.java",
+        "src/main/resources/assets/entropy_ice_dragon/textures/entity/entropy_order_missile/entropy_order_missile.png"
+      ],
+      "palette": {
+        "dark": "#271d58",
+        "body": "#563491",
+        "mid": "#9367bd",
+        "light": "#c2b0ed",
+        "edge": "#b1daec",
+        "violet": "#4b256f",
+        "rose": "#f395d8",
+        "core": "#df6aca",
+        "white": "#e8f5ff",
+        "accent": "#927ee0"
+      },
+      "variant": "astral",
+      "label": "熵序冰弹",
+      "model_path": "entropy_order_missile/model.bbmodel",
+      "plan_path": "entropy_order_missile/plan.json",
+      "texture_paths": [
+        "entropy_order_missile/materials/long_shell.png",
+        "entropy_order_missile/materials/short_shell.png",
+        "entropy_order_missile/materials/nucleus.png",
+        "entropy_order_missile/materials/core.png",
+        "entropy_order_missile/materials/edge.png",
+        "entropy_order_missile/materials/glass.png"
+      ],
+      "cube_count": 15,
+      "bounds": {
+        "from": [
+          -3.409095,
+          -3.30894,
+          -7.44
+        ],
+        "to": [
+          3.409095,
+          3.30894,
+          10.738613
+        ],
+        "size": [
+          6.81819,
+          6.61788,
+          18.178613
+        ]
+      },
+      "design": "靛紫壳面承托薰衣草晶棱，青白短星纹和玫紫核集中在切面交界。",
+      "structure": "长瓣上半部薰衣草亮面、下半部靛紫；短瓣反向分区，形成环抱星核的明暗节奏。"
+    },
+    {
+      "asset": "entropy_ice_scale",
+      "axis": "+Y",
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "target_size": {
+        "blockbench_units": [
+          16.5,
+          21.5,
+          2.7
+        ],
+        "minecraft_blocks": [
+          1.03125,
+          1.34375,
+          0.16875
+        ],
+        "fit_policy": "Keep the complete rotated geometry inside the present model budget. Renderer scales are metadata, never baked into cubes."
+      },
+      "renderer": {
+        "extra_scale": 1,
+        "owner_scale": "lowGrowthModelRelativeTo(owner, SCALE_AT_GROWTH_70)",
+        "item_fixed_scale": 1.35,
+        "item_fixed_rotation": [
+          0,
+          180,
+          0
+        ]
+      },
+      "original_paths": [
+        "src/main/resources/assets/entropy_ice_dragon/models/item/entropy_ice_scale.json",
+        "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_ice_scale.png"
+      ],
+      "palette": {
+        "shadow": "#1e1c49",
+        "body": "#49326d",
+        "mid": "#b5a0df",
+        "edge": "#98dfe7",
+        "white": "#f2f5ff",
+        "core": "#e697d7",
+        "gold": "#d7b36b"
+      },
+      "variant": "astral",
+      "label": "熵冰鳞",
+      "model_path": "entropy_ice_scale/model.bbmodel",
+      "plan_path": "entropy_ice_scale/plan.json",
+      "texture_paths": [
+        "entropy_ice_scale/materials/front.png",
+        "entropy_ice_scale/materials/back.png",
+        "entropy_ice_scale/materials/rim.png",
+        "entropy_ice_scale/materials/edge.png",
+        "entropy_ice_scale/materials/core.png",
+        "entropy_ice_scale/materials/gold.png"
+      ],
+      "cube_count": 18,
+      "bounds": {
+        "from": [
+          -0.25,
+          -2.75,
+          7.3
+        ],
+        "to": [
+          16.25,
+          18.75,
+          9.075
+        ],
+        "size": [
+          16.5,
+          21.5,
+          1.775
+        ]
+      },
+      "design": "暗靛紫上冠接宽大的薰衣草下翼，紫粉中央结晶配青白短星纹，细金脉呼应内层菱纹。",
+      "structure": "上半为深暗靛紫，下半大面积薰衣草亮翼，明暗重心下移。",
+      "material_mapping": "south/front; north/back; side/rim. Four variants have identical geometry, face UV and opaque alpha."
+    }
+  ]
+}

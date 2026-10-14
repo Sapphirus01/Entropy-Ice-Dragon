@@ -1,0 +1,398 @@
+{
+  "applied": true,
+  "scope": "23 registered food and ingredient item textures only",
+  "method": "deterministic HSV hue/saturation mapping; preserve each pixel's alpha and maximum RGB channel",
+  "items": [
+    {
+      "name": "absolute_zero_platter",
+      "backup": "art/food-review/palette-harmony-2026-10-14/backup/absolute_zero_platter.png",
+      "source_sha256": "362a5fce75a619e02c4de452fe0c0640ebee501e346f2a329d625e2d8e0db580",
+      "size": [
+        16,
+        16
+      ],
+      "alpha_identical": true,
+      "nontransparent_mask_identical": true,
+      "pixel_brightness_max_identical": true,
+      "changed_pixels": 70,
+      "output_sha256": "4cd20385eb24512da841e533a661d1c5ce457c2d45aeef26d566cd61c560380a",
+      "readback_alpha_identical": true,
+      "readback_size_identical": true,
+      "readback_pixels_identical": true
+    },
+    {
+      "name": "arcane_ice_pudding",
+      "backup": "art/food-review/palette-harmony-2026-10-14/backup/arcane_ice_pudding.png",
+      "source_sha256": "13ff5d0fcb55349373f77e43696473d3d785d84d7120f51801053d301fee965c",
+      "size": [
+        16,
+        16
+      ],
+      "alpha_identical": true,
+      "nontransparent_mask_identical": true,
+      "pixel_brightness_max_identical": true,
+      "changed_pixels": 100,
+      "output_sha256": "a5bd59f6289d27c1929ec01328f7c2238a68ae4fe75ca24e9f57d0728c0e5a0f",
+      "readback_alpha_identical": true,
+      "readback_size_identical": true,
+      "readback_pixels_identical": true
+    },
+    {
+      "name": "chaos_crystal_candy",
+      "backup": "art/food-review/palette-harmony-2026-10-14/backup/chaos_crystal_candy.png",
+      "source_sha256": "32ee5b6d5357eaa56377f2ec521c10c4661de132adb8fb49e4281bf45b67e985",
+      "size": [
+        16,
+        16
+      ],
+      "alpha_identical": true,
+      "nontransparent_mask_identical": true,
+      "pixel_brightness_max_identical": true,
+      "changed_pixels": 75,
+      "output_sha256": "f12bb7604d675192f0e2e49c592bb0bc7ef948a2e8b29653cd7eda4ee818e7df",
+      "readback_alpha_identical": true,
+      "readback_size_identical": true,
+      "readback_pixels_identical": true
+    },
+    {
+      "name": "condensed_mana_ice_crystal",
+      "backup": "art/food-review/palette-harmony-2026-10-14/backup/condensed_mana_ice_crystal.png",
+      "source_sha256": "7938e924033ea875860f957f6a8b94a14bd8bf6c17de98c8f87ba386c50c4ac4",
+      "size": [
+        16,
+        16
+      ],
+      "alpha_identical": true,
+      "nontransparent_mask_identical": true,
+      "pixel_brightness_max_identical": true,
+      "changed_pixels": 56,
+      "output_sha256": "30165b227a38e468279f24e0aa7fb7a634598ce9965deac75a745bb9eec98417",
+      "readback_alpha_identical": true,
+      "readback_size_identical": true,
+      "readback_pixels_identical": true
+    },
+    {
+      "name": "core_stabilizer_tart",
+      "backup": "art/food-review/palette-harmony-2026-10-14/backup/core_stabilizer_tart.png",
+      "source_sha256": "d58a010d6b9ef28d631c56c849eaacc1a0f7eaa62ab24d42c37df08f7561ac38",
+      "size": [
+        16,
+        16
+      ],
+      "alpha_identical": true,
+      "nontransparent_mask_identical": true,
+      "pixel_brightness_max_identical": true,
+      "changed_pixels": 96,
+      "output_sha256": "e20a1548eef087792aa4ae320b58dedcd7c034d607a5590b429a03cdf7601732",
+      "readback_alpha_identical": true,
+      "readback_size_identical": true,
+      "readback_pixels_identical": true
+    },
+    {
+      "name": "crystalline_mint",
+      "backup": "art/food-review/palette-harmony-2026-10-14/backup/crystalline_mint.png",
+      "source_sha256": "2f0586682654a9b7dd4877521fefd6207062b4d052ebd50766d2570f2c73ffaa",
+      "size": [
+        16,
+        16
+      ],
+      "alpha_identical": true,
+      "nontransparent_mask_identical": true,
+      "pixel_brightness_max_identical": true,
+      "changed_pixels": 72,
+      "output_sha256": "356a6daea8d144c03ac3bc98359573581b386a091a6b903736c6d010c87b9069",
+      "readback_alpha_identical": true,
+      "readback_size_identical": true,
+      "readback_pixels_identical": true
+    },
+    {
+      "name": "crystalline_mint_cake",
+      "backup": "art/food-review/palette-harmony-2026-10-14/backup/crystalline_mint_cake.png",
+      "source_sha256": "fc05694afab85a92f300c06e551b31273186fd1565937d53603705b0670fdba2",
+      "size": [
+        16,
+        16
+      ],
+      "alpha_identical": true,
+      "nontransparent_mask_identical": true,
+      "pixel_brightness_max_identical": true,
+      "changed_pixels": 96,
+      "output_sha256": "188d0e6920857024847b47e3e5cc053793b894b5a0d8236ff1d525566b222ec6",
+      "readback_alpha_identical": true,
+      "readback_size_identical": true,
+      "readback_pixels_identical": true
+    },
+    {
+      "name": "dual_phase_cup",
+      "backup": "art/food-review/palette-harmony-2026-10-14/backup/dual_phase_cup.png",
+      "source_sha256": "e06d28cff5431bc9d7d77efc7cbd2d29c10c5bfaa611a2f143e571793ca134f1",
+      "size": [
+        16,
+        16
+      ],
+      "alpha_identical": true,
+      "nontransparent_mask_identical": true,
+      "pixel_brightness_max_identical": true,
+      "changed_pixels": 113,
+      "output_sha256": "e3f8324589d97f71692358c83ab970a9cfcbb32139cdef14164b2a6c950f9b8f",
+      "readback_alpha_identical": true,
+      "readback_size_identical": true,
+      "readback_pixels_identical": true
+    },
+    {
+      "name": "echo_ice_marrow",
+      "backup": "art/food-review/palette-harmony-2026-10-14/backup/echo_ice_marrow.png",
+      "source_sha256": "95a30216246d00b79ec0cf61a2fa17e7e368c8ef75f91dc05c634535dbf1afd6",
+      "size": [
+        16,
+        16
+      ],
+      "alpha_identical": true,
+      "nontransparent_mask_identical": true,
+      "pixel_brightness_max_identical": true,
+      "changed_pixels": 105,
+      "output_sha256": "48aaad7a80773dd5624df184bdae45def2b8182c14871d38bd6b832540de79c7",
+      "readback_alpha_identical": true,
+      "readback_size_identical": true,
+      "readback_pixels_identical": true
+    },
+    {
+      "name": "echo_marrow_soup",
+      "backup": "art/food-review/palette-harmony-2026-10-14/backup/echo_marrow_soup.png",
+      "source_sha256": "61a3821e570dc0be56ee18511ef0abdae0276b13b46be8cfe6d330ee324cf83b",
+      "size": [
+        16,
+        16
+      ],
+      "alpha_identical": true,
+      "nontransparent_mask_identical": true,
+      "pixel_brightness_max_identical": true,
+      "changed_pixels": 114,
+      "output_sha256": "d650fc04758adc7d83bec4ca0f6d8a24221f29b2305e0d5a3fc2ad9cd8815eb8",
+      "readback_alpha_identical": true,
+      "readback_size_identical": true,
+      "readback_pixels_identical": true
+    },
+    {
+      "name": "entropy_frost_berry",
+      "backup": "art/food-review/palette-harmony-2026-10-14/backup/entropy_frost_berry.png",
+      "source_sha256": "b87f1f56ac0683b5a4e4a687f56dae330d59e3ed6365a4bc0c6ac2a296373d1b",
+      "size": [
+        16,
+        16
+      ],
+      "alpha_identical": true,
+      "nontransparent_mask_identical": true,
+      "pixel_brightness_max_identical": true,
+      "changed_pixels": 69,
+      "output_sha256": "d9c3e2f22b4f1e7fffa93c7d08ce587623b66f951929f7ee48c4adab252dddf2",
+      "readback_alpha_identical": true,
+      "readback_size_identical": true,
+      "readback_pixels_identical": true
+    },
+    {
+      "name": "entropy_frost_berry_seeds",
+      "backup": "art/food-review/palette-harmony-2026-10-14/backup/entropy_frost_berry_seeds.png",
+      "source_sha256": "02a6f8187df7c9d1e0eb200e233bf2cf06e2a35199770b0d9ccca3c827f1be04",
+      "size": [
+        16,
+        16
+      ],
+      "alpha_identical": true,
+      "nontransparent_mask_identical": true,
+      "pixel_brightness_max_identical": true,
+      "changed_pixels": 93,
+      "output_sha256": "890a51539c30785a6d440966755b7315600dfe4136a5e91d88165818f85652d1",
+      "readback_alpha_identical": true,
+      "readback_size_identical": true,
+      "readback_pixels_identical": true
+    },
+    {
+      "name": "entropy_ice_dragon_treat",
+      "backup": "art/food-review/palette-harmony-2026-10-14/backup/entropy_ice_dragon_treat.png",
+      "source_sha256": "5b617505e96525879785993e344f8b9e0d8ccf36754e747b8340155ad390273f",
+      "size": [
+        16,
+        16
+      ],
+      "alpha_identical": true,
+      "nontransparent_mask_identical": true,
+      "pixel_brightness_max_identical": true,
+      "changed_pixels": 96,
+      "output_sha256": "ebe37fa6d4e18ff11a13273b7cc25a4af71e03f46744455ebe8825a89430c273",
+      "readback_alpha_identical": true,
+      "readback_size_identical": true,
+      "readback_pixels_identical": true
+    },
+    {
+      "name": "frost_berry_fish",
+      "backup": "art/food-review/palette-harmony-2026-10-14/backup/frost_berry_fish.png",
+      "source_sha256": "fc78440bf6d7c526a8e92c9da0a645fe0013d6ee3a5b6c262098ad935cac90a3",
+      "size": [
+        16,
+        16
+      ],
+      "alpha_identical": true,
+      "nontransparent_mask_identical": true,
+      "pixel_brightness_max_identical": true,
+      "changed_pixels": 84,
+      "output_sha256": "9fff48896af3e958943a50030aa1e7ae4a8ba8cc7317ae0e825a4f6b59b9fbc7",
+      "readback_alpha_identical": true,
+      "readback_size_identical": true,
+      "readback_pixels_identical": true
+    },
+    {
+      "name": "frost_honey",
+      "backup": "art/food-review/palette-harmony-2026-10-14/backup/frost_honey.png",
+      "source_sha256": "ad704835dddde3c152d303741f5d0d1c265b94ef98074f2c1bf59b2d5e136fb1",
+      "size": [
+        16,
+        16
+      ],
+      "alpha_identical": true,
+      "nontransparent_mask_identical": true,
+      "pixel_brightness_max_identical": true,
+      "changed_pixels": 104,
+      "output_sha256": "8e5e687bd4a13ab3c5b90e66078799e2633881b5ae34bca0187d927929681ff3",
+      "readback_alpha_identical": true,
+      "readback_size_identical": true,
+      "readback_pixels_identical": true
+    },
+    {
+      "name": "golden_scale_crisp",
+      "backup": "art/food-review/palette-harmony-2026-10-14/backup/golden_scale_crisp.png",
+      "source_sha256": "766c5ac5e59a22cbbec7a3094c4fdc3799aaaffad151b5ee7c6f87292c23fed7",
+      "size": [
+        16,
+        16
+      ],
+      "alpha_identical": true,
+      "nontransparent_mask_identical": true,
+      "pixel_brightness_max_identical": true,
+      "changed_pixels": 77,
+      "output_sha256": "73ae5ba66ab71e610ddecbd0f206cf41895bc6ca04e0f9b371048fdef532935c",
+      "readback_alpha_identical": true,
+      "readback_size_identical": true,
+      "readback_pixels_identical": true
+    },
+    {
+      "name": "mana_frost_cookie",
+      "backup": "art/food-review/palette-harmony-2026-10-14/backup/mana_frost_cookie.png",
+      "source_sha256": "6c218b48a1b554c0e4d0de440f739faceacbc1fc2a23059f8b0c9c656b1e370a",
+      "size": [
+        16,
+        16
+      ],
+      "alpha_identical": true,
+      "nontransparent_mask_identical": true,
+      "pixel_brightness_max_identical": true,
+      "changed_pixels": 90,
+      "output_sha256": "aeb0d13c14d53de331534a35fd1583ec6a176cc6816b99ab69a7a9fbe308b9d5",
+      "readback_alpha_identical": true,
+      "readback_size_identical": true,
+      "readback_pixels_identical": true
+    },
+    {
+      "name": "ordered_snow_jelly",
+      "backup": "art/food-review/palette-harmony-2026-10-14/backup/ordered_snow_jelly.png",
+      "source_sha256": "693bc915f63fb85236c8cbce88ee8e540a696843b13bfb122d450ed5a1fb7f03",
+      "size": [
+        16,
+        16
+      ],
+      "alpha_identical": true,
+      "nontransparent_mask_identical": true,
+      "pixel_brightness_max_identical": true,
+      "changed_pixels": 76,
+      "output_sha256": "7bbd90a4012cb5fc2c8b8be26267b803c8deec84c263c4a769e9a1fc4b3a705f",
+      "readback_alpha_identical": true,
+      "readback_size_identical": true,
+      "readback_pixels_identical": true
+    },
+    {
+      "name": "rift_pepper_skewer",
+      "backup": "art/food-review/palette-harmony-2026-10-14/backup/rift_pepper_skewer.png",
+      "source_sha256": "89fb1a57a9dfc6766415f055c222cc2b494f164b3882d6cd656d13a583c7473a",
+      "size": [
+        16,
+        16
+      ],
+      "alpha_identical": true,
+      "nontransparent_mask_identical": true,
+      "pixel_brightness_max_identical": true,
+      "changed_pixels": 52,
+      "output_sha256": "c2c3b744d368849036ba3171efc4645a2d6d24b7ea8255d79d161e8b3fc2e14a",
+      "readback_alpha_identical": true,
+      "readback_size_identical": true,
+      "readback_pixels_identical": true
+    },
+    {
+      "name": "thermal_seal_jelly",
+      "backup": "art/food-review/palette-harmony-2026-10-14/backup/thermal_seal_jelly.png",
+      "source_sha256": "71d8cf7b86c928aa419203e78a21594daea5ea9a7a414f78e7c7191f179834f8",
+      "size": [
+        16,
+        16
+      ],
+      "alpha_identical": true,
+      "nontransparent_mask_identical": true,
+      "pixel_brightness_max_identical": true,
+      "changed_pixels": 86,
+      "output_sha256": "4f5d68f11c8d9a58aea608295bcf4a2875038bf69c75d2d72bc8ec68f1f6c644",
+      "readback_alpha_identical": true,
+      "readback_size_identical": true,
+      "readback_pixels_identical": true
+    },
+    {
+      "name": "timeline_sorbet",
+      "backup": "art/food-review/palette-harmony-2026-10-14/backup/timeline_sorbet.png",
+      "source_sha256": "6a7c1c43fa9a28eddc93aaa7fcb247624a27faff891f73e245ee5e9a703d8597",
+      "size": [
+        16,
+        16
+      ],
+      "alpha_identical": true,
+      "nontransparent_mask_identical": true,
+      "pixel_brightness_max_identical": true,
+      "changed_pixels": 69,
+      "output_sha256": "c82605870c00dc048d182f223a231a73580169c649942627a35f58a952239d2d",
+      "readback_alpha_identical": true,
+      "readback_size_identical": true,
+      "readback_pixels_identical": true
+    },
+    {
+      "name": "unstable_core_feast",
+      "backup": "art/food-review/palette-harmony-2026-10-14/backup/unstable_core_feast.png",
+      "source_sha256": "c158abdbff78b09f8a9a1e298d5986939c31da2b73b98b46ad8c9a384af45eba",
+      "size": [
+        16,
+        16
+      ],
+      "alpha_identical": true,
+      "nontransparent_mask_identical": true,
+      "pixel_brightness_max_identical": true,
+      "changed_pixels": 78,
+      "output_sha256": "10f2c63be2ba94370e87fb1a5c4fa65690a12c34fc3ac2e384bd4bb5ce902675",
+      "readback_alpha_identical": true,
+      "readback_size_identical": true,
+      "readback_pixels_identical": true
+    },
+    {
+      "name": "void_berry_pie",
+      "backup": "art/food-review/palette-harmony-2026-10-14/backup/void_berry_pie.png",
+      "source_sha256": "6db1382c32be5aef0e69a046c6af04164910d772b6283ceb4ac9b90a1e31a2bf",
+      "size": [
+        16,
+        16
+      ],
+      "alpha_identical": true,
+      "nontransparent_mask_identical": true,
+      "pixel_brightness_max_identical": true,
+      "changed_pixels": 75,
+      "output_sha256": "5b05719d820b853e03d0752a3426e4fb28e86a2417f0fe26584315231e74f600",
+      "readback_alpha_identical": true,
+      "readback_size_identical": true,
+      "readback_pixels_identical": true
+    }
+  ]
+}

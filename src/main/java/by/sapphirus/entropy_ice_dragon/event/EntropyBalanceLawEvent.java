@@ -5,8 +5,8 @@ import by.sapphirus.entropy_ice_dragon.attachment.EntropyAttachmentHandler;
 import by.sapphirus.entropy_ice_dragon.damagetype.EIDDamageTypes;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
 import by.sapphirus.entropy_ice_dragon.effect.EntropyBalanceLawEffect;
-import by.sapphirus.entropy_ice_dragon.service.EntropyExperienceMath;
 import by.sapphirus.entropy_ice_dragon.service.EntropyCoreService;
+import by.sapphirus.entropy_ice_dragon.service.EntropyExperienceMath;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -31,7 +31,8 @@ public class EntropyBalanceLawEvent {
     }
     var damageTypeKey = event.getSource().typeHolder().unwrapKey();
     if (EntropyCoreService.isApplyingDamage(player)
-        || (damageTypeKey.isPresent() && damageTypeKey.get().equals(EIDDamageTypes.ENTROPY_ICE_AVATAR))
+        || (damageTypeKey.isPresent()
+            && damageTypeKey.get().equals(EIDDamageTypes.ENTROPY_ICE_AVATAR))
         || EIDDamageTypes.isCondensationChaosIcicle(event.getSource())) {
       return;
     }

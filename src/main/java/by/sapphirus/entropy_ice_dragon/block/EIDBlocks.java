@@ -12,7 +12,9 @@ public final class EIDBlocks {
       DeferredRegister.createBlocks(Entropy_ice_dragon.MODID);
 
   public static final DeferredBlock<EntropyFrostBerryBushBlock> ENTROPY_FROST_BERRY_BUSH =
-      BLOCKS.registerBlock("entropy_frost_berry_bush", EntropyFrostBerryBushBlock::new,
+      BLOCKS.registerBlock(
+          "entropy_frost_berry_bush",
+          EntropyFrostBerryBushBlock::new,
           BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT));
 
   private EIDBlocks() {}
