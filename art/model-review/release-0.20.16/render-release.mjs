@@ -10,6 +10,9 @@ const root=path.dirname(fileURLToPath(import.meta.url));
 const repo=path.resolve(root,'../../..');
 const manifest=JSON.parse(fs.readFileSync(path.join(root,'manifest.json'),'utf8'));
 const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const title=manifest.material_revision
+  ?`熵冰龙模型 · 材质修订 ${manifest.material_revision.date}`
+  :'熵冰龙 0.20.16 · 已选模型资源';
 
 function readOBJ(relative,atlasWidth,atlasHeight){
   if(!relative)return [];
@@ -93,9 +96,9 @@ function rasterRuntime(geom,texture,width,height,frame,view,background=[59,67,81
 
 const W=2000,H=1340,bitmap=new Uint8Array(W*H*4),labels=[];
 for(let i=0;i<bitmap.length;i+=4)bitmap.set([240,243,246,255],i);
-const svg=[`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><title>0.20.16 导出资源静态预览</title><rect width="100%" height="100%" fill="#f0f3f6"/><g font-family="Microsoft YaHei,system-ui,sans-serif">`];
+const svg=[`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><title>${esc(title)}</title><rect width="100%" height="100%" fill="#f0f3f6"/><g font-family="Microsoft YaHei,system-ui,sans-serif">`];
 function label(text,x,y,size=21,color='#233449'){labels.push({text,x,y,size,color});svg.push(`<text x="${x}" y="${y+size}" font-size="${size}" fill="${color}">${esc(text)}</text>`);}
-label('熵冰龙 0.20.16 · 已选模型资源',32,20,36);
+label(title,32,20,36);
 label('导出资源静态预览，尚未游戏验收',34,70,23,'#55677b');
 label('实际 OBJ 顶点与 UV + 正式 PNG 材质；各模型独立取景，未模拟龙龄缩放。',34,108,18,'#55677b');
 models.forEach((m,index)=>{
@@ -115,9 +118,9 @@ const overlay=`$ErrorActionPreference='Stop';Add-Type -AssemblyName System.Drawi
 execFileSync('powershell.exe',['-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-EncodedCommand',Buffer.from(overlay,'utf16le').toString('base64')],{windowsHide:true,stdio:'pipe'});
 
 const DATA=models.map(({texture,...m})=>m);
-const html=`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>熵冰龙 0.20.16 导出模型</title><style>
+const html=`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f0f3f6;color:#233449;font:15px/1.65 "Microsoft YaHei",system-ui,sans-serif}main{max-width:2000px;margin:auto;padding:28px}h1{margin:0 0 6px;font-size:30px}h2{font-size:20px;margin:10px 14px}p{margin:6px 0;color:#55677b}a{color:#17659b}.controls{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:20px 0;padding:14px;background:#dde5eb;position:sticky;top:0;z-index:1}button,input{font:inherit}.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.card{border:1px solid #bdc9d4;border-radius:7px;overflow:hidden;background:#e2e8ee}canvas{display:block;width:100%;height:430px;touch-action:none;cursor:grab}.links{padding:10px 14px;display:flex;flex-wrap:wrap;gap:12px}.notice{margin:18px 0}@media(max-width:1050px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:540px){.gallery{grid-template-columns:1fr}}
-</style></head><body><main><h1>熵冰龙 0.20.16 · 已选模型资源</h1><p>导出资源静态预览，尚未游戏验收</p><p>读取正式 OBJ 顶点、逐顶点 UV 与 PNG 材质。拖动可同步旋转，滚轮可缩放。</p><div class="controls"><button id="reset">重置视角</button><button id="front">正面</button><button id="back">背面</button><label>缩放 <input id="zoom" type="range" min="0.6" max="1.6" step="0.05" value="1"></label><label>背景 <select id="background"><option value="59,67,81">深灰</option><option value="205,215,225">浅灰</option></select></label><a href="preview.png">PNG 总览</a><a href="preview.svg">SVG 总览</a></div><p id="loading">正在载入内嵌的正式材质…</p><div class="gallery" id="gallery"></div><p class="notice">四款熵冰鳞每次施放随机选取，同次技能保持同款。各模型独立取景；透明排序、游戏光照与龙龄缩放需在游戏中确认。</p></main><script>
+</style></head><body><main><h1>${esc(title)}</h1><p>导出资源静态预览，尚未游戏验收</p><p>读取正式 OBJ 顶点、逐顶点 UV 与 PNG 材质。拖动可同步旋转，滚轮可缩放。</p><div class="controls"><button id="reset">重置视角</button><button id="front">正面</button><button id="back">背面</button><label>缩放 <input id="zoom" type="range" min="0.6" max="1.6" step="0.05" value="1"></label><label>背景 <select id="background"><option value="59,67,81">深灰</option><option value="205,215,225">浅灰</option></select></label><a href="preview.png">PNG 总览</a><a href="preview.svg">SVG 总览</a></div><p id="loading">正在载入内嵌的正式材质…</p><div class="gallery" id="gallery"></div><p class="notice">四款熵冰鳞每次施放随机选取，同次技能保持同款。各模型独立取景；透明排序、游戏光照与龙龄缩放需在游戏中确认。</p></main><script>
 const DATA=${JSON.stringify(DATA).replace(/</g,'\\u003c')};
 ${[camera,project,frameFor,panelFrame,rasterRuntime].map(f=>f.toString()).join('\n')}
 const state={yaw:0,pitch:0,zoom:1,fixed:null,background:[59,67,81]},textures={};let pending=false;

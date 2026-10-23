@@ -14,6 +14,10 @@ const read=p=>JSON.parse(fs.readFileSync(p,'utf8').replace(/^\uFEFF/,''));
 const save=(p,data)=>{fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,data)};
 const json=(p,data)=>save(p,JSON.stringify(data,null,2)+'\n');
 const sha=data=>crypto.createHash('sha256').update(data).digest('hex');
+const currentManifest=path.join(root,'manifest.json');
+if(fs.existsSync(currentManifest)&&read(currentManifest).material_revision){
+  throw Error('Historical full export stopped: active selected materials have a newer revision. See ../softened-materials-2026-10-22/README.md for the texture-only revision entry point. No files were written.');
+}
 const src='../ornate-candidates-2026-10-11';
 const choices=[
   {asset:'entropy_icicle',label:'熵冰锥 · 浅霜白冰蓝',source:`${src}/locked/entropy_icicle/model.bbmodel`,meta:`${src}/source/entropy_icicle-metadata.json`,item:'entropy_icicle',entity:true},

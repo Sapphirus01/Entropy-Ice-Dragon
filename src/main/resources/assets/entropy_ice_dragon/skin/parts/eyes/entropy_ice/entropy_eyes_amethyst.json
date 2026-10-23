@@ -1,0 +1,15 @@
+{
+  "key": "entropy_eyes_amethyst",
+  "localization": {
+    "translate": "skin_part.entropy_ice_dragon.entropy_eyes_amethyst"
+  },
+  "texture": "entropy_ice_dragon:textures/dragon/components/entropy_eyes_amethyst.png",
+  "average_hue": 0.74806202,
+  "applicable_species": [
+    "dragonsurvival:entropy_ice_dragon"
+  ],
+  "is_colorable": true,
+  "is_hue_randomizable": false,
+  "include_in_randomizer": true,
+  "is_glowing": false
+}

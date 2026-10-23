@@ -1,4 +1,4 @@
-# Alpha is supplied by the PNG, rendered in separate composite passes.
+# Flat opaque ice; colors and pixel texture come from the atlas.
 newmtl artwork
 Kd 1 1 1
 Ka 0 0 0

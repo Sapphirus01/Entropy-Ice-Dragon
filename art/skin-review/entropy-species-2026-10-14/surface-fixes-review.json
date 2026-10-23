@@ -1,0 +1,1364 @@
+{
+  "review_only": true,
+  "source_jar": "D:\\DevCache\\Gradle\\caches\\modules-2\\files-2.1\\curse.maven\\dragons-survival-420799\\7296733\\996ecb9bfaed07eca7d8ac8cc74a98a1fcd5cdef\\dragons-survival-420799-7296733.jar",
+  "geometry_entry": "assets/dragonsurvival/geo/dragon_model.geo.json",
+  "geometry_sha256": "a97b09d7f21edf18d633a1facb51184eb12b5199d2e1cc90969ac098e6a11d29",
+  "texture": "D:\\Programming\\Minecraft\\Dragonsurvival-Addon\\Entropy Ice Dragon\\src\\main\\resources\\assets\\entropy_ice_dragon\\textures\\dragon\\defaults\\adult.png",
+  "texture_sha256": "60866e5d6f980b8265c8995531ad42fee57e917d6c5d50b8ab1b867dab29f3bf",
+  "texture_dimensions": [
+    512,
+    512
+  ],
+  "geometry_uv_dimensions": [
+    256,
+    256
+  ],
+  "northern_visibility": {
+    "basis_entry": "assets/dragonsurvival/animations/dragon_north.json",
+    "basis_animation": "idle",
+    "animation_sha256": "31fea4cb12da6a6e96fc88b024d71a21b6bc06a32022973bf92c49269202414d",
+    "hidden_roots": [
+      "FrontLegLeft",
+      "FrontLegRight",
+      "BackLegLeft",
+      "BackLegRight",
+      "SmallWingLeft",
+      "SmallWingRight"
+    ],
+    "hidden_subtree_bones": [
+      "BackLegLeft",
+      "BackLegLeftFoot",
+      "BackLegLeftFootClawsAdvanced",
+      "BackLegLeftFootClawsOld",
+      "BackLegLeftLower",
+      "BackLegLeftUpper",
+      "BackLegRight",
+      "BackLegRightFoot",
+      "BackLegRightFootClawsAdvanced",
+      "BackLegRightFootClawsOld",
+      "BackLegRightLower",
+      "BackLegRightUpper",
+      "FrontLegLeft",
+      "FrontLegLeftHand",
+      "FrontLegLeftHandClawsAdvanced",
+      "FrontLegLeftHandClawsAdvanced1",
+      "FrontLegLeftHandClawsAdvanced13",
+      "FrontLegLeftHandClawsAdvanced14",
+      "FrontLegLeftHandClawsAdvanced2",
+      "FrontLegLeftHandClawsAdvanced3",
+      "FrontLegLeftHandClawsAdvanced4",
+      "FrontLegLeftHandClawsAdvanced5",
+      "FrontLegLeftHandClawsAdvanced7",
+      "FrontLegLeftHandClawsAdvanced9",
+      "FrontLegLeftHandClawsOld",
+      "FrontLegLeftLower",
+      "FrontLegLeftUpper",
+      "FrontLegRight",
+      "FrontLegRightHand",
+      "FrontLegRightHandClawsAdvanced",
+      "FrontLegRightHandClawsAdvanced1",
+      "FrontLegRightHandClawsAdvanced13",
+      "FrontLegRightHandClawsAdvanced14",
+      "FrontLegRightHandClawsAdvanced2",
+      "FrontLegRightHandClawsAdvanced3",
+      "FrontLegRightHandClawsAdvanced4",
+      "FrontLegRightHandClawsAdvanced5",
+      "FrontLegRightHandClawsAdvanced6",
+      "FrontLegRightHandClawsAdvanced7",
+      "FrontLegRightHandClawsAdvanced8",
+      "FrontLegRightHandClawsAdvanced9",
+      "FrontLegRightHandClawsOld",
+      "FrontLegRightLower",
+      "FrontLegRightUpper",
+      "MolangHandlerBackLegLeftFoot",
+      "MolangHandlerBackLegLeftLower",
+      "MolangHandlerBackLegLeftUpper",
+      "MolangHandlerBackLegRightFoot",
+      "MolangHandlerBackLegRightLower",
+      "MolangHandlerBackLegRightUpper",
+      "MolangHandlerFrontLegLeftHand",
+      "MolangHandlerFrontLegLeftLower",
+      "MolangHandlerFrontLegLeftUpper",
+      "MolangHandlerFrontLegRightHand",
+      "MolangHandlerFrontLegRightLower",
+      "MolangHandlerFrontLegRightUpper",
+      "SmallWingEdgeLeft",
+      "SmallWingEdgeRight",
+      "SmallWingLeft",
+      "SmallWingRight"
+    ],
+    "source_root_entries": {
+      "FrontLegLeft": {
+        "rotation": [
+          17.5,
+          0,
+          0
+        ],
+        "position": {
+          "0.0": [
+            0,
+            0,
+            0
+          ],
+          "2.04": [
+            0,
+            0.4,
+            0
+          ],
+          "4.2": [
+            0,
+            0,
+            0
+          ]
+        },
+        "scale": 0
+      },
+      "FrontLegRight": {
+        "rotation": [
+          17.5,
+          0,
+          0
+        ],
+        "position": {
+          "0.0": [
+            0,
+            0,
+            0
+          ],
+          "2.04": [
+            0,
+            0.25,
+            0
+          ],
+          "4.2": [
+            0,
+            0,
+            0
+          ]
+        },
+        "scale": 0
+      },
+      "BackLegLeft": {
+        "position": [
+          1,
+          0,
+          -4
+        ],
+        "scale": 0
+      },
+      "BackLegRight": {
+        "position": [
+          -1,
+          0,
+          -4
+        ],
+        "scale": 0
+      },
+      "SmallWingLeft": {
+        "rotation": {
+          "0.0": [
+            0,
+            0,
+            25
+          ],
+          "2.0": [
+            0,
+            0,
+            35
+          ],
+          "4.2": [
+            0,
+            0,
+            25
+          ]
+        },
+        "scale": 0
+      },
+      "SmallWingRight": {
+        "rotation": {
+          "0.0": [
+            0,
+            0,
+            -25
+          ],
+          "2.0": [
+            0,
+            0,
+            -35
+          ],
+          "4.2": [
+            0,
+            0,
+            -25
+          ]
+        },
+        "scale": 0
+      },
+      "FrontFlipperLeft": {
+        "rotation": [
+          0,
+          0,
+          30
+        ]
+      },
+      "FrontFlipperRight": {
+        "rotation": [
+          0,
+          0,
+          -32.5
+        ]
+      },
+      "BackFlipperLeft": {
+        "rotation": {
+          "0.0": [
+            -10.82159,
+            13.27207,
+            25.44691
+          ],
+          "1.96": [
+            -10.64359,
+            8.35942,
+            26.39459
+          ],
+          "4.2": [
+            -10.82159,
+            13.27207,
+            25.44691
+          ]
+        },
+        "position": [
+          -1,
+          0,
+          0
+        ]
+      },
+      "BackFlipperRight": {
+        "rotation": {
+          "0.0": [
+            -13.07779,
+            -11.7906,
+            -27.89341
+          ],
+          "1.96": [
+            -13.16174,
+            -4.49278,
+            -29.61035
+          ],
+          "4.2": [
+            -13.07779,
+            -11.7906,
+            -27.89341
+          ]
+        },
+        "position": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    "retained_flippers": {
+      "FrontFlipperLeft": {
+        "textured_faces": 4,
+        "bone_names": [
+          "FrontFlipperEdgeLeft",
+          "FrontFlipperLeft"
+        ],
+        "unique_uv_texels": 2288,
+        "nonzero_alpha_uv_texels": 1268,
+        "uv_bounds_right_bottom_exclusive": [
+          365,
+          468,
+          417,
+          512
+        ]
+      },
+      "FrontFlipperRight": {
+        "textured_faces": 4,
+        "bone_names": [
+          "FrontFlipperEdgeRight",
+          "FrontFlipperRight"
+        ],
+        "unique_uv_texels": 2288,
+        "nonzero_alpha_uv_texels": 1268,
+        "uv_bounds_right_bottom_exclusive": [
+          365,
+          468,
+          417,
+          512
+        ]
+      },
+      "BackFlipperLeft": {
+        "textured_faces": 4,
+        "bone_names": [
+          "BackFlipperEdgeLeft",
+          "BackFlipperLeft"
+        ],
+        "unique_uv_texels": 2392,
+        "nonzero_alpha_uv_texels": 1263,
+        "uv_bounds_right_bottom_exclusive": [
+          313,
+          466,
+          365,
+          512
+        ]
+      },
+      "BackFlipperRight": {
+        "textured_faces": 4,
+        "bone_names": [
+          "BackFlipperEdgeRight",
+          "BackFlipperRight"
+        ],
+        "unique_uv_texels": 2392,
+        "nonzero_alpha_uv_texels": 1263,
+        "uv_bounds_right_bottom_exclusive": [
+          313,
+          466,
+          365,
+          512
+        ]
+      }
+    },
+    "actual_animation_transforms_applied": false
+  },
+  "panels": [
+    {
+      "label": "WING OUTER / UP UV",
+      "camera": [
+        0.02,
+        1,
+        -0.02
+      ],
+      "pose": "spread-wings",
+      "selected_bones": [
+        "WingLeft",
+        "WingLeftArm",
+        "WingLeftArm2",
+        "WingLeftClaw",
+        "WingLeftEdge",
+        "WingLeftHand",
+        "WingLeftToe",
+        "WingRight",
+        "WingRightArm",
+        "WingRightArm2",
+        "WingRightClaw",
+        "WingRightEdge",
+        "WingRightHand",
+        "WingRightToe"
+      ],
+      "membrane_uv_face": "up",
+      "preview_only_rotation_overrides": {
+        "WingLeft": [
+          0,
+          0,
+          0
+        ],
+        "WingLeftArm": [
+          0,
+          0,
+          0
+        ],
+        "WingLeftHand": [
+          0,
+          0,
+          0
+        ],
+        "WingLeftEdge": [
+          0,
+          0,
+          0
+        ],
+        "WingRight": [
+          0,
+          0,
+          0
+        ],
+        "WingRightArm": [
+          0,
+          0,
+          0
+        ],
+        "WingRightHand": [
+          0,
+          0,
+          0
+        ],
+        "WingRightEdge": [
+          0,
+          0,
+          0
+        ]
+      },
+      "textured_faces": 10,
+      "bone_names": [
+        "WingLeftArm",
+        "WingLeftArm2",
+        "WingLeftClaw",
+        "WingLeftEdge",
+        "WingLeftHand",
+        "WingRightArm",
+        "WingRightArm2",
+        "WingRightClaw",
+        "WingRightEdge",
+        "WingRightHand"
+      ],
+      "unique_uv_texels": 17302,
+      "nonzero_alpha_uv_texels": 9472,
+      "uv_bounds_right_bottom_exclusive": [
+        32,
+        296,
+        358,
+        502
+      ]
+    },
+    {
+      "label": "WING INNER / DOWN UV",
+      "camera": [
+        0.02,
+        -1,
+        -0.02
+      ],
+      "pose": "spread-wings",
+      "selected_bones": [
+        "WingLeft",
+        "WingLeftArm",
+        "WingLeftArm2",
+        "WingLeftClaw",
+        "WingLeftEdge",
+        "WingLeftHand",
+        "WingLeftToe",
+        "WingRight",
+        "WingRightArm",
+        "WingRightArm2",
+        "WingRightClaw",
+        "WingRightEdge",
+        "WingRightHand",
+        "WingRightToe"
+      ],
+      "membrane_uv_face": "down",
+      "preview_only_rotation_overrides": {
+        "WingLeft": [
+          0,
+          0,
+          0
+        ],
+        "WingLeftArm": [
+          0,
+          0,
+          0
+        ],
+        "WingLeftHand": [
+          0,
+          0,
+          0
+        ],
+        "WingLeftEdge": [
+          0,
+          0,
+          0
+        ],
+        "WingRight": [
+          0,
+          0,
+          0
+        ],
+        "WingRightArm": [
+          0,
+          0,
+          0
+        ],
+        "WingRightHand": [
+          0,
+          0,
+          0
+        ],
+        "WingRightEdge": [
+          0,
+          0,
+          0
+        ]
+      },
+      "textured_faces": 10,
+      "bone_names": [
+        "WingLeftArm",
+        "WingLeftArm2",
+        "WingLeftClaw",
+        "WingLeftEdge",
+        "WingLeftHand",
+        "WingRightArm",
+        "WingRightArm2",
+        "WingRightClaw",
+        "WingRightEdge",
+        "WingRightHand"
+      ],
+      "unique_uv_texels": 17302,
+      "nonzero_alpha_uv_texels": 9472,
+      "uv_bounds_right_bottom_exclusive": [
+        44,
+        296,
+        420,
+        502
+      ]
+    },
+    {
+      "label": "LEFT EYE / LEFT CAMERA",
+      "camera": [
+        1,
+        0.12,
+        -0.5
+      ],
+      "pose": "bind",
+      "selected_bones": [
+        "BlendHandlerEyeLeft",
+        "EyeLeft",
+        "LeftEyeBrow"
+      ],
+      "membrane_uv_face": null,
+      "preview_only_rotation_overrides": {},
+      "textured_faces": 6,
+      "bone_names": [
+        "BlendHandlerEyeLeft"
+      ],
+      "unique_uv_texels": 320,
+      "nonzero_alpha_uv_texels": 320,
+      "uv_bounds_right_bottom_exclusive": [
+        0,
+        160,
+        28,
+        176
+      ]
+    },
+    {
+      "label": "RIGHT EYE / RIGHT CAMERA",
+      "camera": [
+        -1,
+        0.12,
+        -0.5
+      ],
+      "pose": "bind",
+      "selected_bones": [
+        "BlendHandlerEyeRight",
+        "EyeRight",
+        "RightEyeBrow"
+      ],
+      "membrane_uv_face": null,
+      "preview_only_rotation_overrides": {},
+      "textured_faces": 6,
+      "bone_names": [
+        "BlendHandlerEyeRight"
+      ],
+      "unique_uv_texels": 320,
+      "nonzero_alpha_uv_texels": 320,
+      "uv_bounds_right_bottom_exclusive": [
+        66,
+        58,
+        94,
+        74
+      ]
+    },
+    {
+      "label": "FRONT PAW SOLES / BELOW",
+      "camera": [
+        0.02,
+        -1,
+        -0.25
+      ],
+      "pose": "bind",
+      "selected_bones": [
+        "FrontLegLeftHand",
+        "FrontLegLeftHandClawsAdvanced",
+        "FrontLegLeftHandClawsAdvanced1",
+        "FrontLegLeftHandClawsAdvanced2",
+        "FrontLegLeftHandClawsAdvanced3",
+        "FrontLegLeftHandClawsAdvanced4",
+        "FrontLegLeftHandClawsOld",
+        "FrontLegRightHand",
+        "FrontLegRightHandClawsAdvanced",
+        "FrontLegRightHandClawsAdvanced1",
+        "FrontLegRightHandClawsAdvanced2",
+        "FrontLegRightHandClawsAdvanced3",
+        "FrontLegRightHandClawsAdvanced4",
+        "FrontLegRightHandClawsAdvanced6",
+        "FrontLegRightHandClawsAdvanced8",
+        "FrontLegRightHandClawsOld"
+      ],
+      "membrane_uv_face": null,
+      "preview_only_rotation_overrides": {},
+      "textured_faces": 32,
+      "bone_names": [
+        "FrontLegLeftHand",
+        "FrontLegLeftHandClawsAdvanced1",
+        "FrontLegLeftHandClawsAdvanced2",
+        "FrontLegLeftHandClawsAdvanced3",
+        "FrontLegLeftHandClawsAdvanced4",
+        "FrontLegRightHand",
+        "FrontLegRightHandClawsAdvanced1",
+        "FrontLegRightHandClawsAdvanced2",
+        "FrontLegRightHandClawsAdvanced3",
+        "FrontLegRightHandClawsAdvanced4",
+        "FrontLegRightHandClawsAdvanced6",
+        "FrontLegRightHandClawsAdvanced8"
+      ],
+      "unique_uv_texels": 1952,
+      "nonzero_alpha_uv_texels": 1012,
+      "uv_bounds_right_bottom_exclusive": [
+        0,
+        128,
+        288,
+        492
+      ]
+    },
+    {
+      "label": "BACK PAW SOLES / BELOW",
+      "camera": [
+        0.02,
+        -1,
+        -0.25
+      ],
+      "pose": "bind",
+      "selected_bones": [
+        "BackLegLeftFoot",
+        "BackLegLeftFootClawsAdvanced",
+        "BackLegLeftFootClawsOld",
+        "BackLegRightFoot",
+        "BackLegRightFootClawsAdvanced",
+        "BackLegRightFootClawsOld",
+        "FrontLegLeftHandClawsAdvanced13",
+        "FrontLegLeftHandClawsAdvanced14",
+        "FrontLegLeftHandClawsAdvanced5",
+        "FrontLegLeftHandClawsAdvanced7",
+        "FrontLegLeftHandClawsAdvanced9",
+        "FrontLegRightHandClawsAdvanced13",
+        "FrontLegRightHandClawsAdvanced14",
+        "FrontLegRightHandClawsAdvanced5",
+        "FrontLegRightHandClawsAdvanced7",
+        "FrontLegRightHandClawsAdvanced9"
+      ],
+      "membrane_uv_face": null,
+      "preview_only_rotation_overrides": {},
+      "textured_faces": 32,
+      "bone_names": [
+        "BackLegLeftFoot",
+        "BackLegRightFoot",
+        "FrontLegLeftHandClawsAdvanced13",
+        "FrontLegLeftHandClawsAdvanced14",
+        "FrontLegLeftHandClawsAdvanced5",
+        "FrontLegLeftHandClawsAdvanced7",
+        "FrontLegLeftHandClawsAdvanced9",
+        "FrontLegRightHandClawsAdvanced13",
+        "FrontLegRightHandClawsAdvanced14",
+        "FrontLegRightHandClawsAdvanced5",
+        "FrontLegRightHandClawsAdvanced7",
+        "FrontLegRightHandClawsAdvanced9"
+      ],
+      "unique_uv_texels": 1952,
+      "nonzero_alpha_uv_texels": 1012,
+      "uv_bounds_right_bottom_exclusive": [
+        0,
+        98,
+        292,
+        512
+      ]
+    },
+    {
+      "label": "FRONT DIGITS + CLAWS / ABOVE",
+      "camera": [
+        -0.25,
+        0.8,
+        -1
+      ],
+      "pose": "bind",
+      "selected_bones": [
+        "FrontLegLeftHand",
+        "FrontLegLeftHandClawsAdvanced",
+        "FrontLegLeftHandClawsAdvanced1",
+        "FrontLegLeftHandClawsAdvanced2",
+        "FrontLegLeftHandClawsAdvanced3",
+        "FrontLegLeftHandClawsAdvanced4",
+        "FrontLegLeftHandClawsOld",
+        "FrontLegRightHand",
+        "FrontLegRightHandClawsAdvanced",
+        "FrontLegRightHandClawsAdvanced1",
+        "FrontLegRightHandClawsAdvanced2",
+        "FrontLegRightHandClawsAdvanced3",
+        "FrontLegRightHandClawsAdvanced4",
+        "FrontLegRightHandClawsAdvanced6",
+        "FrontLegRightHandClawsAdvanced8",
+        "FrontLegRightHandClawsOld"
+      ],
+      "membrane_uv_face": null,
+      "preview_only_rotation_overrides": {},
+      "textured_faces": 32,
+      "bone_names": [
+        "FrontLegLeftHand",
+        "FrontLegLeftHandClawsAdvanced1",
+        "FrontLegLeftHandClawsAdvanced2",
+        "FrontLegLeftHandClawsAdvanced3",
+        "FrontLegLeftHandClawsAdvanced4",
+        "FrontLegRightHand",
+        "FrontLegRightHandClawsAdvanced1",
+        "FrontLegRightHandClawsAdvanced2",
+        "FrontLegRightHandClawsAdvanced3",
+        "FrontLegRightHandClawsAdvanced4",
+        "FrontLegRightHandClawsAdvanced6",
+        "FrontLegRightHandClawsAdvanced8"
+      ],
+      "unique_uv_texels": 1952,
+      "nonzero_alpha_uv_texels": 1012,
+      "uv_bounds_right_bottom_exclusive": [
+        0,
+        128,
+        288,
+        492
+      ]
+    },
+    {
+      "label": "BACK DIGITS + CLAWS / ABOVE",
+      "camera": [
+        -0.25,
+        0.8,
+        -1
+      ],
+      "pose": "bind",
+      "selected_bones": [
+        "BackLegLeftFoot",
+        "BackLegLeftFootClawsAdvanced",
+        "BackLegLeftFootClawsOld",
+        "BackLegRightFoot",
+        "BackLegRightFootClawsAdvanced",
+        "BackLegRightFootClawsOld",
+        "FrontLegLeftHandClawsAdvanced13",
+        "FrontLegLeftHandClawsAdvanced14",
+        "FrontLegLeftHandClawsAdvanced5",
+        "FrontLegLeftHandClawsAdvanced7",
+        "FrontLegLeftHandClawsAdvanced9",
+        "FrontLegRightHandClawsAdvanced13",
+        "FrontLegRightHandClawsAdvanced14",
+        "FrontLegRightHandClawsAdvanced5",
+        "FrontLegRightHandClawsAdvanced7",
+        "FrontLegRightHandClawsAdvanced9"
+      ],
+      "membrane_uv_face": null,
+      "preview_only_rotation_overrides": {},
+      "textured_faces": 32,
+      "bone_names": [
+        "BackLegLeftFoot",
+        "BackLegRightFoot",
+        "FrontLegLeftHandClawsAdvanced13",
+        "FrontLegLeftHandClawsAdvanced14",
+        "FrontLegLeftHandClawsAdvanced5",
+        "FrontLegLeftHandClawsAdvanced7",
+        "FrontLegLeftHandClawsAdvanced9",
+        "FrontLegRightHandClawsAdvanced13",
+        "FrontLegRightHandClawsAdvanced14",
+        "FrontLegRightHandClawsAdvanced5",
+        "FrontLegRightHandClawsAdvanced7",
+        "FrontLegRightHandClawsAdvanced9"
+      ],
+      "unique_uv_texels": 1952,
+      "nonzero_alpha_uv_texels": 1012,
+      "uv_bounds_right_bottom_exclusive": [
+        0,
+        98,
+        292,
+        512
+      ]
+    },
+    {
+      "label": "NORTHERN / BIND VISIBILITY / SIDE",
+      "camera": [
+        -1,
+        0.15,
+        -0.03
+      ],
+      "pose": "bind",
+      "selected_bones": [
+        "BackFlipperEdgeLeft",
+        "BackFlipperEdgeRight",
+        "BackFlipperLeft",
+        "BackFlipperRight",
+        "BackHorn",
+        "BackpackBone",
+        "BlendHandlerEyeLeft",
+        "BlendHandlerEyeRight",
+        "BlendHandlerHead",
+        "BlendHandlerJaw",
+        "BlendHandlerNeck1",
+        "BlendHandlerNeck2",
+        "BlendHandlerNeck3",
+        "BlendHandlerNeck4",
+        "Body",
+        "BreathSource",
+        "CenterOfMass",
+        "CenterOfMassItems",
+        "Dragon",
+        "EyeLeft",
+        "EyeRight",
+        "FeatherHead",
+        "FeatherHeadEnd",
+        "FrontFlipperEdgeLeft",
+        "FrontFlipperEdgeRight",
+        "FrontFlipperLeft",
+        "FrontFlipperRight",
+        "Head",
+        "HeadFrill",
+        "HeadTurnHandlerHeadPitch",
+        "HeadTurnHandlerHeadYaw",
+        "HeadTurnHandlerNeck1Pitch",
+        "HeadTurnHandlerNeck1Yaw",
+        "HeadTurnHandlerNeck2Pitch",
+        "HeadTurnHandlerNeck2Yaw",
+        "HeadTurnHandlerNeck3Pitch",
+        "HeadTurnHandlerNeck3Yaw",
+        "HeadTurnHandlerNeck4Pitch",
+        "HeadTurnHandlerNeck4Yaw",
+        "HornFront1",
+        "HornFront2",
+        "HornLeft1",
+        "HornLeft2",
+        "HornLeft3",
+        "HornLeft4",
+        "HornLeft5",
+        "HornLeft6",
+        "HornLeft7",
+        "HornLeft8",
+        "HornMedial",
+        "HornMedial2",
+        "HornMedial3",
+        "HornMedial4",
+        "HornRight1",
+        "HornRight2",
+        "HornRight3",
+        "HornRight4",
+        "HornRight5",
+        "HornRight6",
+        "HornRight7",
+        "HornRight8",
+        "Items",
+        "Jaw",
+        "LeftEyeBrow",
+        "LeftHorn",
+        "LeftItem",
+        "LeftItemHandler",
+        "LeftItem_jaw",
+        "LeftItem_jaw_Handler",
+        "LowerFangs",
+        "LowerFangsLong",
+        "LowerFangsLong2",
+        "LowerFangsLong3",
+        "LowerTeeth",
+        "LowerTeeth2",
+        "LowerTeeth3",
+        "Magic",
+        "MagicCircle",
+        "MagicCircleCenterOfMass",
+        "MagicCirclePart1",
+        "MagicCirclePart1M",
+        "MagicCirclePart2",
+        "MagicCirclePart2M",
+        "MagicCirclePart3",
+        "MagicCirclePart3M",
+        "MagicCirclePart4",
+        "MagicCirclePart4M",
+        "MagicCirclePart5",
+        "MagicCirclePart5M",
+        "MagicCirclePart6",
+        "MagicCirclePart6M",
+        "MagicCirclePart7",
+        "MagicCirclePart7M",
+        "MagicCirclePart8",
+        "MagicCirclePart8M",
+        "MagicCube",
+        "MagicCubeHandler",
+        "MagicCubeRotation",
+        "MagicRing",
+        "MagicRingHandler",
+        "MagicSource",
+        "MolangHandlerBackLegLeft",
+        "MolangHandlerBackLegRight",
+        "MolangHandlerBody",
+        "MolangHandlerCenterOfMass",
+        "MolangHandlerCenterOfMassItems",
+        "MolangHandlerDragon",
+        "MolangHandlerFrontLegLeft",
+        "MolangHandlerFrontLegRight",
+        "MolangHandlerHead",
+        "MolangHandlerItems",
+        "MolangHandlerJaw",
+        "MolangHandlerLefttItem",
+        "MolangHandlerNeck1",
+        "MolangHandlerNeck2",
+        "MolangHandlerNeck3",
+        "MolangHandlerNeck4",
+        "MolangHandlerPOVCenteredRotation",
+        "MolangHandlerPOVCenteredRotationItems",
+        "MolangHandlerPelvis",
+        "MolangHandlerRightItem",
+        "MolangHandlerTail",
+        "MolangHandlerTail1",
+        "MolangHandlerTail2",
+        "MolangHandlerTail3",
+        "MolangHandlerTail4",
+        "MolangHandlerTail5",
+        "MolangHandlerTorso",
+        "MolangHandlerWingLeft",
+        "MolangHandlerWingLeftArm",
+        "MolangHandlerWingLeftEdge",
+        "MolangHandlerWingLeftHand",
+        "MolangHandlerWingRight",
+        "MolangHandlerWingRightArm",
+        "MolangHandlerWingRightEdge",
+        "MolangHandlerWingRightHand",
+        "MountingBone",
+        "Muscles",
+        "Neck",
+        "Neck1",
+        "Neck1_s",
+        "Neck2",
+        "Neck2_s",
+        "Neck3",
+        "Neck3_s",
+        "Neck4",
+        "Neck4Handler",
+        "Neck4_s",
+        "NoseHorn",
+        "NoseHorn2",
+        "NoseHorn3",
+        "NoseHorn4",
+        "Pelvis",
+        "Pelvis_s",
+        "RightEyeBrow",
+        "RightHorn",
+        "RightItem",
+        "RightItemHandler",
+        "RightItem_jaw",
+        "RightItem_jaw_Handler",
+        "Snout",
+        "Tail",
+        "Tail1",
+        "Tail2",
+        "Tail2_s",
+        "Tail3",
+        "Tail3_s",
+        "Tail4",
+        "Tail4_s",
+        "Tail5",
+        "Tail5_s",
+        "Tongue",
+        "Torso",
+        "UpperFangs",
+        "UpperFangsLong",
+        "UpperLips",
+        "UpperTeeth",
+        "UpperTeeth2",
+        "UpperTeeth3",
+        "WingLeft",
+        "WingLeftArm",
+        "WingLeftArm2",
+        "WingLeftClaw",
+        "WingLeftEdge",
+        "WingLeftHand",
+        "WingLeftToe",
+        "WingRight",
+        "WingRightArm",
+        "WingRightArm2",
+        "WingRightClaw",
+        "WingRightEdge",
+        "WingRightHand",
+        "WingRightToe"
+      ],
+      "membrane_uv_face": null,
+      "preview_only_rotation_overrides": {},
+      "textured_faces": 296,
+      "bone_names": [
+        "BackFlipperEdgeLeft",
+        "BackFlipperEdgeRight",
+        "BackFlipperLeft",
+        "BackFlipperRight",
+        "BlendHandlerEyeLeft",
+        "BlendHandlerEyeRight",
+        "BlendHandlerHead",
+        "BlendHandlerJaw",
+        "FrontFlipperEdgeLeft",
+        "FrontFlipperEdgeRight",
+        "FrontFlipperLeft",
+        "FrontFlipperRight",
+        "HornLeft6",
+        "HornRight6",
+        "LowerFangs",
+        "LowerTeeth",
+        "MolangHandlerTail1",
+        "Muscles",
+        "Neck1_s",
+        "Neck2_s",
+        "Neck3_s",
+        "Neck4_s",
+        "Pelvis_s",
+        "Snout",
+        "Tail2_s",
+        "Tail3_s",
+        "Tail4_s",
+        "Tail5_s",
+        "Tongue",
+        "Torso",
+        "UpperFangs",
+        "UpperTeeth",
+        "WingLeftArm",
+        "WingLeftArm2",
+        "WingLeftClaw",
+        "WingLeftEdge",
+        "WingLeftHand",
+        "WingLeftToe",
+        "WingRightArm",
+        "WingRightArm2",
+        "WingRightClaw",
+        "WingRightEdge",
+        "WingRightHand",
+        "WingRightToe"
+      ],
+      "unique_uv_texels": 63424,
+      "nonzero_alpha_uv_texels": 40719,
+      "uv_bounds_right_bottom_exclusive": [
+        0,
+        0,
+        420,
+        512
+      ]
+    },
+    {
+      "label": "NORTHERN / BIND VISIBILITY / OBLIQUE",
+      "camera": [
+        -1,
+        0.5,
+        -0.9
+      ],
+      "pose": "bind",
+      "selected_bones": [
+        "BackFlipperEdgeLeft",
+        "BackFlipperEdgeRight",
+        "BackFlipperLeft",
+        "BackFlipperRight",
+        "BackHorn",
+        "BackpackBone",
+        "BlendHandlerEyeLeft",
+        "BlendHandlerEyeRight",
+        "BlendHandlerHead",
+        "BlendHandlerJaw",
+        "BlendHandlerNeck1",
+        "BlendHandlerNeck2",
+        "BlendHandlerNeck3",
+        "BlendHandlerNeck4",
+        "Body",
+        "BreathSource",
+        "CenterOfMass",
+        "CenterOfMassItems",
+        "Dragon",
+        "EyeLeft",
+        "EyeRight",
+        "FeatherHead",
+        "FeatherHeadEnd",
+        "FrontFlipperEdgeLeft",
+        "FrontFlipperEdgeRight",
+        "FrontFlipperLeft",
+        "FrontFlipperRight",
+        "Head",
+        "HeadFrill",
+        "HeadTurnHandlerHeadPitch",
+        "HeadTurnHandlerHeadYaw",
+        "HeadTurnHandlerNeck1Pitch",
+        "HeadTurnHandlerNeck1Yaw",
+        "HeadTurnHandlerNeck2Pitch",
+        "HeadTurnHandlerNeck2Yaw",
+        "HeadTurnHandlerNeck3Pitch",
+        "HeadTurnHandlerNeck3Yaw",
+        "HeadTurnHandlerNeck4Pitch",
+        "HeadTurnHandlerNeck4Yaw",
+        "HornFront1",
+        "HornFront2",
+        "HornLeft1",
+        "HornLeft2",
+        "HornLeft3",
+        "HornLeft4",
+        "HornLeft5",
+        "HornLeft6",
+        "HornLeft7",
+        "HornLeft8",
+        "HornMedial",
+        "HornMedial2",
+        "HornMedial3",
+        "HornMedial4",
+        "HornRight1",
+        "HornRight2",
+        "HornRight3",
+        "HornRight4",
+        "HornRight5",
+        "HornRight6",
+        "HornRight7",
+        "HornRight8",
+        "Items",
+        "Jaw",
+        "LeftEyeBrow",
+        "LeftHorn",
+        "LeftItem",
+        "LeftItemHandler",
+        "LeftItem_jaw",
+        "LeftItem_jaw_Handler",
+        "LowerFangs",
+        "LowerFangsLong",
+        "LowerFangsLong2",
+        "LowerFangsLong3",
+        "LowerTeeth",
+        "LowerTeeth2",
+        "LowerTeeth3",
+        "Magic",
+        "MagicCircle",
+        "MagicCircleCenterOfMass",
+        "MagicCirclePart1",
+        "MagicCirclePart1M",
+        "MagicCirclePart2",
+        "MagicCirclePart2M",
+        "MagicCirclePart3",
+        "MagicCirclePart3M",
+        "MagicCirclePart4",
+        "MagicCirclePart4M",
+        "MagicCirclePart5",
+        "MagicCirclePart5M",
+        "MagicCirclePart6",
+        "MagicCirclePart6M",
+        "MagicCirclePart7",
+        "MagicCirclePart7M",
+        "MagicCirclePart8",
+        "MagicCirclePart8M",
+        "MagicCube",
+        "MagicCubeHandler",
+        "MagicCubeRotation",
+        "MagicRing",
+        "MagicRingHandler",
+        "MagicSource",
+        "MolangHandlerBackLegLeft",
+        "MolangHandlerBackLegRight",
+        "MolangHandlerBody",
+        "MolangHandlerCenterOfMass",
+        "MolangHandlerCenterOfMassItems",
+        "MolangHandlerDragon",
+        "MolangHandlerFrontLegLeft",
+        "MolangHandlerFrontLegRight",
+        "MolangHandlerHead",
+        "MolangHandlerItems",
+        "MolangHandlerJaw",
+        "MolangHandlerLefttItem",
+        "MolangHandlerNeck1",
+        "MolangHandlerNeck2",
+        "MolangHandlerNeck3",
+        "MolangHandlerNeck4",
+        "MolangHandlerPOVCenteredRotation",
+        "MolangHandlerPOVCenteredRotationItems",
+        "MolangHandlerPelvis",
+        "MolangHandlerRightItem",
+        "MolangHandlerTail",
+        "MolangHandlerTail1",
+        "MolangHandlerTail2",
+        "MolangHandlerTail3",
+        "MolangHandlerTail4",
+        "MolangHandlerTail5",
+        "MolangHandlerTorso",
+        "MolangHandlerWingLeft",
+        "MolangHandlerWingLeftArm",
+        "MolangHandlerWingLeftEdge",
+        "MolangHandlerWingLeftHand",
+        "MolangHandlerWingRight",
+        "MolangHandlerWingRightArm",
+        "MolangHandlerWingRightEdge",
+        "MolangHandlerWingRightHand",
+        "MountingBone",
+        "Muscles",
+        "Neck",
+        "Neck1",
+        "Neck1_s",
+        "Neck2",
+        "Neck2_s",
+        "Neck3",
+        "Neck3_s",
+        "Neck4",
+        "Neck4Handler",
+        "Neck4_s",
+        "NoseHorn",
+        "NoseHorn2",
+        "NoseHorn3",
+        "NoseHorn4",
+        "Pelvis",
+        "Pelvis_s",
+        "RightEyeBrow",
+        "RightHorn",
+        "RightItem",
+        "RightItemHandler",
+        "RightItem_jaw",
+        "RightItem_jaw_Handler",
+        "Snout",
+        "Tail",
+        "Tail1",
+        "Tail2",
+        "Tail2_s",
+        "Tail3",
+        "Tail3_s",
+        "Tail4",
+        "Tail4_s",
+        "Tail5",
+        "Tail5_s",
+        "Tongue",
+        "Torso",
+        "UpperFangs",
+        "UpperFangsLong",
+        "UpperLips",
+        "UpperTeeth",
+        "UpperTeeth2",
+        "UpperTeeth3",
+        "WingLeft",
+        "WingLeftArm",
+        "WingLeftArm2",
+        "WingLeftClaw",
+        "WingLeftEdge",
+        "WingLeftHand",
+        "WingLeftToe",
+        "WingRight",
+        "WingRightArm",
+        "WingRightArm2",
+        "WingRightClaw",
+        "WingRightEdge",
+        "WingRightHand",
+        "WingRightToe"
+      ],
+      "membrane_uv_face": null,
+      "preview_only_rotation_overrides": {},
+      "textured_faces": 296,
+      "bone_names": [
+        "BackFlipperEdgeLeft",
+        "BackFlipperEdgeRight",
+        "BackFlipperLeft",
+        "BackFlipperRight",
+        "BlendHandlerEyeLeft",
+        "BlendHandlerEyeRight",
+        "BlendHandlerHead",
+        "BlendHandlerJaw",
+        "FrontFlipperEdgeLeft",
+        "FrontFlipperEdgeRight",
+        "FrontFlipperLeft",
+        "FrontFlipperRight",
+        "HornLeft6",
+        "HornRight6",
+        "LowerFangs",
+        "LowerTeeth",
+        "MolangHandlerTail1",
+        "Muscles",
+        "Neck1_s",
+        "Neck2_s",
+        "Neck3_s",
+        "Neck4_s",
+        "Pelvis_s",
+        "Snout",
+        "Tail2_s",
+        "Tail3_s",
+        "Tail4_s",
+        "Tail5_s",
+        "Tongue",
+        "Torso",
+        "UpperFangs",
+        "UpperTeeth",
+        "WingLeftArm",
+        "WingLeftArm2",
+        "WingLeftClaw",
+        "WingLeftEdge",
+        "WingLeftHand",
+        "WingLeftToe",
+        "WingRightArm",
+        "WingRightArm2",
+        "WingRightClaw",
+        "WingRightEdge",
+        "WingRightHand",
+        "WingRightToe"
+      ],
+      "unique_uv_texels": 63424,
+      "nonzero_alpha_uv_texels": 40719,
+      "uv_bounds_right_bottom_exclusive": [
+        0,
+        0,
+        420,
+        512
+      ]
+    },
+    {
+      "label": "NORTHERN FRONT FLIPPERS / PAIR",
+      "camera": [
+        -0.05,
+        1,
+        -0.25
+      ],
+      "pose": "bind",
+      "selected_bones": [
+        "FrontFlipperEdgeLeft",
+        "FrontFlipperEdgeRight",
+        "FrontFlipperLeft",
+        "FrontFlipperRight"
+      ],
+      "membrane_uv_face": null,
+      "preview_only_rotation_overrides": {},
+      "textured_faces": 8,
+      "bone_names": [
+        "FrontFlipperEdgeLeft",
+        "FrontFlipperEdgeRight",
+        "FrontFlipperLeft",
+        "FrontFlipperRight"
+      ],
+      "unique_uv_texels": 2288,
+      "nonzero_alpha_uv_texels": 1268,
+      "uv_bounds_right_bottom_exclusive": [
+        365,
+        468,
+        417,
+        512
+      ]
+    },
+    {
+      "label": "NORTHERN BACK FLIPPERS / PAIR",
+      "camera": [
+        -0.05,
+        1,
+        -0.25
+      ],
+      "pose": "bind",
+      "selected_bones": [
+        "BackFlipperEdgeLeft",
+        "BackFlipperEdgeRight",
+        "BackFlipperLeft",
+        "BackFlipperRight"
+      ],
+      "membrane_uv_face": null,
+      "preview_only_rotation_overrides": {},
+      "textured_faces": 8,
+      "bone_names": [
+        "BackFlipperEdgeLeft",
+        "BackFlipperEdgeRight",
+        "BackFlipperLeft",
+        "BackFlipperRight"
+      ],
+      "unique_uv_texels": 2392,
+      "nonzero_alpha_uv_texels": 1263,
+      "uv_bounds_right_bottom_exclusive": [
+        313,
+        466,
+        365,
+        512
+      ]
+    }
+  ],
+  "limitations": [
+    "Offline orthographic visibility review only; not a game or animation acceptance check.",
+    "Northern panels apply subtree hiding only, with unchanged shared bind transforms.",
+    "No Molang, body posture, pose transitions, age scaling, glow, runtime skin cache, or game lighting.",
+    "The two wing panels isolate up/down membrane UV faces; bones and other surfaces are omitted.",
+    "Left/right eye cameras use actual geometry without a horizontal image flip.",
+    "Paws and flippers retain shared bind positions; closeups auto-frame independently.",
+    "UV counts cover selected textured face rectangles, including transparent texels within those rectangles.",
+    "Alpha blending and directional lighting use the existing approximate offline renderer."
+  ]
+}

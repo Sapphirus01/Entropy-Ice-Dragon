@@ -1,0 +1,29 @@
+{
+  "kind": "offline skin comparison, not age-size simulation",
+  "images": [
+    {
+      "stage": "newborn",
+      "preview": "newborn-bind-preview.png",
+      "preview_sha256": "2a35f0a92869db3fd556fc38ec17e035ac9d8c5274e91f8ae3b033f758f8fa04",
+      "texture_sha256": "b0d580c74f23563d68a92721a020ec6d5b3bc7ecdb2edb28178e684e2783aa91"
+    },
+    {
+      "stage": "young",
+      "preview": "young-bind-preview.png",
+      "preview_sha256": "8f9bdd7b7d96a6d2d2447285767bcee833b9a6adf944f0e2d1e83643989d676a",
+      "texture_sha256": "dd01f06e1e9cb273125c4cf49456b50c554a55b9e5e6f30564304392246ce6ff"
+    },
+    {
+      "stage": "adult",
+      "preview": "adult-bind-preview.png",
+      "preview_sha256": "978358734fbea91ea449c9be80bca45f99a4a799ddeb1a7cd4de0934ba793448",
+      "texture_sha256": "60866e5d6f980b8265c8995531ad42fee57e917d6c5d50b8ab1b867dab29f3bf"
+    },
+    {
+      "stage": "ancient",
+      "preview": "ancient-bind-preview.png",
+      "preview_sha256": "873a268189acb3187c85bf10db5044049d2719d2e495484ce2b1b4e3775beb8e",
+      "texture_sha256": "e25660b556e4ee01583e24377841ac34a94f15249b271e5a6ebe804c34324597"
+    }
+  ]
+}

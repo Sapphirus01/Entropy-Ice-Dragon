@@ -42,12 +42,12 @@
         "src/main/java/by/sapphirus/entropy_ice_dragon/entity/client/EntropyIcicleModel.java"
       ],
       "palette": {
-        "shadow": "#244785",
-        "body": "#b3dceb",
-        "transition": "#54a4c5",
-        "light": "#edf9f6",
-        "edge": "#79cfe2",
-        "core": "#ccb3ee"
+        "shadow": "#28477d",
+        "body": "#b7dbe8",
+        "transition": "#5ca2bf",
+        "light": "#eef9f6",
+        "edge": "#81cdde",
+        "core": "#cab4e8"
       },
       "variant": "frostwhite",
       "label": "熵冰锥 · 浅霜白冰蓝",
@@ -91,8 +91,8 @@
         "glass_quads": 6
       },
       "source_sha256": "90118d5690537f45229cecaaaf7de049515adcaf9a8e4d5e5c0aab0d83dee548",
-      "atlas_sha256": "b15fc4e013640fff6968f2c1bbc65cfe2f7c218dc03749e1848d00aee48b12a2",
-      "particle_sha256": "506dfe6c9b651e8eae5b19f3c4d541a02be040deb36d51a17729cecb07b405b3",
+      "atlas_sha256": "7a4a845bfc08d5c375b3a08f779b27bccaa239b70ec6305bcbe5235b5119e724",
+      "particle_sha256": "5eca3ff13cb7f52d7faf2d5372d94523ba2e45175afdbaed43415d7e530b5197",
       "material_tiles": {
         "32109c4b-206f-431d-a91e-cc7b134de535": {
           "x": 2,
@@ -578,7 +578,9 @@
           "material": "edge.png",
           "pass": "solid"
         }
-      ]
+      ],
+      "editable_sha256": "850fa3e93d699cc8c8ce39ab01616a5f4a12a38fd61f72a98df72b6cccdc516a",
+      "material_revision": "softened-materials-2026-10-22"
     },
     {
       "asset": "entropy_chaos_icicle",
@@ -618,12 +620,12 @@
         "src/main/java/by/sapphirus/entropy_ice_dragon/entity/client/EntropyIcicleModel.java"
       ],
       "palette": {
-        "shadow": "#191c45",
-        "body": "#363064",
-        "blue": "#235d98",
-        "facet": "#8256b2",
-        "edge": "#75cfda",
-        "core": "#e178c5"
+        "shadow": "#1a1c40",
+        "body": "#36315e",
+        "blue": "#295c90",
+        "facet": "#7f58a9",
+        "edge": "#7ecdd6",
+        "core": "#d87bbf"
       },
       "variant": "amethyst",
       "label": "熵乱冰锥 · 深靛蓝紫晶",
@@ -667,8 +669,8 @@
         "glass_quads": 6
       },
       "source_sha256": "0cfe78f6225337d8bd3e7a63e7f27b29151e39863d8780d143701d876c7d595f",
-      "atlas_sha256": "784b632009224d57ff2eaf610638b99799be614927e17013f20c1816bfe7e0c1",
-      "particle_sha256": "539b03901619d33e4d937ec9e0736fba6781e4e492d2d4010b9c5c7ba1413e88",
+      "atlas_sha256": "4e9d2a9d4a4be1aa208947dba5ad86542b6ccc47bc63ab1e93ccd680acd6e331",
+      "particle_sha256": "c263c7ea374e34f1b5a1dd94f2bd2c56896ce9889ac2a5bc0927091d34e0f4b7",
       "material_tiles": {
         "2e6d6b77-b3c1-4ede-ac10-59f785aa5617": {
           "x": 2,
@@ -1184,7 +1186,9 @@
           "material": "edge.png",
           "pass": "solid"
         }
-      ]
+      ],
+      "editable_sha256": "28f535803163edbb202b5b3dee3131282b63570bfe432071b19c0f484cec09a1",
+      "material_revision": "softened-materials-2026-10-22"
     },
     {
       "asset": "entropy_order_missile",
@@ -1216,16 +1220,16 @@
         "src/main/resources/assets/entropy_ice_dragon/textures/entity/entropy_order_missile/entropy_order_missile.png"
       ],
       "palette": {
-        "dark": "#132a6b",
-        "body": "#225fba",
-        "mid": "#418bd5",
-        "light": "#d9f4fb",
-        "edge": "#89e8f4",
-        "violet": "#6637b4",
-        "rose": "#da78d8",
-        "core": "#eda9ed",
-        "white": "#effbff",
-        "accent": "#6e9ff2"
+        "dark": "#162a63",
+        "body": "#295eae",
+        "mid": "#498acb",
+        "light": "#dcf3fa",
+        "edge": "#92e6f0",
+        "violet": "#6339a7",
+        "rose": "#d27bd0",
+        "core": "#e7abe7",
+        "white": "#f0fbfe",
+        "accent": "#739ee8"
       },
       "variant": "royal",
       "label": "熵序冰弹 · 蓝晶金纹",
@@ -1256,7 +1260,7 @@
           18.178613
         ]
       },
-      "design": "深宝蓝前瓣、冰青后瓣与玫紫晶核，亮边沿晶棱收束。",
+      "design": "保留冰蓝晶面与独立紫晶内芯，移除壳面重复紫粉徽纹，轻度降饱和。",
       "structure": "前长壳深宝蓝，后短壳明亮冰青；白色嵌线围绕宝石切面。",
       "custom_model_data": null,
       "runtime": {
@@ -1273,8 +1277,8 @@
         "glass_quads": 6
       },
       "source_sha256": "fcd41e6ad42905926a03f4898367dd8d56e55964e4a65a15bb6b267694bc98da",
-      "atlas_sha256": "6f10a152d75894954cb7e5e54b3aec01f22736e7025afd1e32a6a4a8f62d8cb3",
-      "particle_sha256": "506fb2cb6f18902f41a3e1a61bac754bbaf6c459e4bfe4b561ce77394a95943c",
+      "atlas_sha256": "017679004328ee84e0a896959b419b404a375774ac78e34576912efba32f65c5",
+      "particle_sha256": "15a45192caf8c726ada52278cc80c3140ba863af9c2ad4c207ed47a2dc22d245",
       "material_tiles": {
         "e434dc33-a6bc-4886-a5ea-74fb41dfc558": {
           "x": 2,
@@ -1776,7 +1780,9 @@
           "material": "edge.png",
           "pass": "solid"
         }
-      ]
+      ],
+      "editable_sha256": "157f4e7a9315d6fb46100078a8891743616c954ffb00fd429bf8fe9b762e09b3",
+      "material_revision": "softened-materials-2026-10-22"
     },
     {
       "asset": "entropy_order_fragment",
@@ -1814,16 +1820,16 @@
         "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_order_fragment.png"
       ],
       "palette": {
-        "dark": "#132a6b",
-        "body": "#225fba",
-        "mid": "#418bd5",
-        "light": "#d9f4fb",
-        "edge": "#89e8f4",
-        "violet": "#6637b4",
-        "rose": "#da78d8",
-        "core": "#eda9ed",
-        "white": "#effbff",
-        "accent": "#6e9ff2"
+        "dark": "#162a63",
+        "body": "#295eae",
+        "mid": "#498acb",
+        "light": "#dcf3fa",
+        "edge": "#92e6f0",
+        "violet": "#6339a7",
+        "rose": "#d27bd0",
+        "core": "#e7abe7",
+        "white": "#f0fbfe",
+        "accent": "#739ee8"
       },
       "variant": "royal",
       "label": "熵序碎片 · 蓝晶金纹",
@@ -1852,7 +1858,7 @@
           1.364961
         ]
       },
-      "design": "宝蓝薄晶片保留冰青断口与紫粉残芯，与选定的蓝晶冰弹使用相同材质。",
+      "design": "保留冰蓝晶面与独立紫晶内芯，移除壳面重复紫粉徽纹，轻度降饱和。",
       "structure": "主薄片深宝蓝，短断端冰青；晶棱和断口呈冰白亮面，紫芯集中在断裂处。",
       "material_mapping": "long_shell/short_shell/edge/core; all opaque; no gold",
       "source_materials": "ornate-candidates-2026-10-11/royal/entropy_order_missile/materials",
@@ -1871,8 +1877,8 @@
         "glass_quads": 0
       },
       "source_sha256": "8618965f30f81282d31eb1ca6010ebf34ce49c6471a0215ec591ac316874f539",
-      "atlas_sha256": "df38990b02c95b2f66249b10aa180d4e79ec6469481f5434ed06bf45356ab057",
-      "particle_sha256": "506fb2cb6f18902f41a3e1a61bac754bbaf6c459e4bfe4b561ce77394a95943c",
+      "atlas_sha256": "7737cf4412518fe96492c6f9bbae7b7de67300ddc1a64109c00c87442c7bf984",
+      "particle_sha256": "15a45192caf8c726ada52278cc80c3140ba863af9c2ad4c207ed47a2dc22d245",
       "material_tiles": {
         "a0e44be9-7c0c-455b-a5c5-ca00f5350ea6": {
           "x": 2,
@@ -2208,7 +2214,9 @@
           "material": "edge.png",
           "pass": "solid"
         }
-      ]
+      ],
+      "editable_sha256": "59116f598ea80fc7aa09d60a9f40800b8cc48324ad2a54febaf134f23a7877ac",
+      "material_revision": "softened-materials-2026-10-22"
     },
     {
       "asset": "entropy_ice_scale",
@@ -2246,13 +2254,13 @@
         "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_ice_scale.png"
       ],
       "palette": {
-        "shadow": "#10275f",
-        "body": "#204795",
-        "mid": "#326bb4",
-        "edge": "#90e6eb",
-        "white": "#e9faf7",
-        "core": "#ad69ce",
-        "gold": "#e4bd68"
+        "shadow": "#132758",
+        "body": "#24478b",
+        "mid": "#386aaa",
+        "edge": "#98e4e8",
+        "white": "#ebfaf7",
+        "core": "#a76cc4",
+        "gold": "#e0bd72"
       },
       "variant": "royal",
       "label": "熵冰鳞 · 蓝晶金纹",
@@ -2283,8 +2291,8 @@
           1.775
         ]
       },
-      "design": "深宝蓝鳞底承托三重冰白—冰青阶梯菱纹，紫晶徽形嵌纹与细金脉向中轴收束。",
-      "structure": "深色宝蓝主体，亮度集中在中上菱形晶环与细密冰棱。",
+      "design": "保留原款主色分区与几何晶脊，移除多重菱框、星点和绘制金脉，轻度降饱和。",
+      "structure": "原有轮廓和色块布局，单一低对比中央生长纹。",
       "material_mapping": "south/front; north/back; side/rim. Four variants have identical geometry, face UV and opaque alpha.",
       "custom_model_data": 1,
       "runtime": {
@@ -2301,8 +2309,8 @@
         "glass_quads": 0
       },
       "source_sha256": "ee190276872ff92a2ab51fe74a1a7a22d213dea074bccfe9fd22141dfeea59fe",
-      "atlas_sha256": "b676ac9d306d48d7ef327252c68061607958b61822fc4fd831bd9a7904fac2f7",
-      "particle_sha256": "5466486b12fcf70a4c09ce94319fe69a294ef5dc423c90d9c4a1ac9d0deee534",
+      "atlas_sha256": "9d38eebdaafc5d350a662aec52b1a9426e5777e13d76b44a89792b8fa0444d08",
+      "particle_sha256": "d1b16e94439ef4660c05f57a5295ef3c6ca0fe788277365f8b235b401b5b22c9",
       "material_tiles": {
         "181ffa01-5652-44c1-a19b-a991b136f5a1": {
           "x": 2,
@@ -2894,7 +2902,9 @@
           "material": "gold.png",
           "pass": "solid"
         }
-      ]
+      ],
+      "editable_sha256": "31ddd87f2c756d0480256144e660edc556f1ee014845f4cd874a7ac21dacfc0e",
+      "material_revision": "softened-materials-2026-10-22"
     },
     {
       "asset": "entropy_ice_scale_opal",
@@ -2932,13 +2942,13 @@
         "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_ice_scale.png"
       ],
       "palette": {
-        "shadow": "#343b78",
-        "body": "#ddf0f1",
-        "mid": "#6796bd",
-        "edge": "#b5eff2",
+        "shadow": "#353b71",
+        "body": "#dff0f0",
+        "mid": "#6c95b7",
+        "edge": "#bbeef0",
         "white": "#ffffff",
-        "core": "#a869c1",
-        "gold": "#d8b55e"
+        "core": "#a36bb9",
+        "gold": "#d4b569"
       },
       "variant": "opal",
       "label": "熵冰鳞 · 霜银虹彩",
@@ -2969,8 +2979,8 @@
           1.775
         ]
       },
-      "design": "银白上冠、湖蓝下片和丁香虹彩肩饰相接，深紫中菱嵌入粉紫切面，短金脉只作接点。",
-      "structure": "上部与两肩为大片银白亮面，下部湖蓝，中部深紫内嵌。",
+      "design": "保留原款主色分区与几何晶脊，移除多重菱框、星点和绘制金脉，轻度降饱和。",
+      "structure": "原有轮廓和色块布局，单一低对比中央生长纹。",
       "material_mapping": "south/front; north/back; side/rim. Four variants have identical geometry, face UV and opaque alpha.",
       "custom_model_data": 3,
       "runtime": {
@@ -2987,8 +2997,8 @@
         "glass_quads": 0
       },
       "source_sha256": "60378c430d0580033eb2ed8dbb0d5c367ca6b4356cd0b6e3d776caa03e5fc5b7",
-      "atlas_sha256": "2218de5f2f4497bf0de349055fbf9f795a2ab232dd67533e044f1c0ab6e0b179",
-      "particle_sha256": "0a596681c9a5a09b7bc9060b1a93297e555de91f520abeb61d77a9c63c4f5710",
+      "atlas_sha256": "0ca1d74b33a91829028b7cb13a83c34946575bca93599d2a89477d4b2fe1b8f4",
+      "particle_sha256": "13d6d3662af3dd5087d60dd6b5f7606f31177f713576104f08f31ec14b2153b9",
       "material_tiles": {
         "1fc25886-5497-4338-a955-0b44ffe7f704": {
           "x": 2,
@@ -3580,7 +3590,9 @@
           "material": "gold.png",
           "pass": "solid"
         }
-      ]
+      ],
+      "editable_sha256": "b257d4afcda46b4456d3dd9cc44bed0fd91f0193024e3936a3129ab7ba568daa",
+      "material_revision": "softened-materials-2026-10-22"
     },
     {
       "asset": "entropy_ice_scale_astral",
@@ -3618,13 +3630,13 @@
         "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_ice_scale.png"
       ],
       "palette": {
-        "shadow": "#1e1c49",
-        "body": "#49326d",
-        "mid": "#b5a0df",
-        "edge": "#98dfe7",
-        "white": "#f2f5ff",
-        "core": "#e697d7",
-        "gold": "#d7b36b"
+        "shadow": "#1e1c44",
+        "body": "#473367",
+        "mid": "#b4a1d9",
+        "edge": "#9fdde4",
+        "white": "#f2f5fe",
+        "core": "#df9ad2",
+        "gold": "#d3b374"
       },
       "variant": "astral",
       "label": "熵冰鳞 · 紫晶星辉",
@@ -3655,8 +3667,8 @@
           1.775
         ]
       },
-      "design": "暗靛紫上冠接宽大的薰衣草下翼，紫粉中央结晶配青白短星纹，细金脉呼应内层菱纹。",
-      "structure": "上半为深暗靛紫，下半大面积薰衣草亮翼，明暗重心下移。",
+      "design": "保留原款主色分区与几何晶脊，移除多重菱框、星点和绘制金脉，轻度降饱和。",
+      "structure": "原有轮廓和色块布局，单一低对比中央生长纹。",
       "material_mapping": "south/front; north/back; side/rim. Four variants have identical geometry, face UV and opaque alpha.",
       "custom_model_data": 4,
       "runtime": {
@@ -3673,8 +3685,8 @@
         "glass_quads": 0
       },
       "source_sha256": "682efbd7128de25cd5c370bc0f65287a8fbbba405fd1e7eb66a43dcce9ac7e7b",
-      "atlas_sha256": "60af0b88007117d80ed0f7eaa0d6846b416e883dd2f41f1f747d32771743f1dd",
-      "particle_sha256": "1be58e748a59c5c93dbb42f8933c7f0d10573ce8cf79f2d9a052c1bfb8daabe1",
+      "atlas_sha256": "d3423cc99bbbe2d674caf1d6ddbe2e1f8da63f212e2b8279b15119581cb54660",
+      "particle_sha256": "fb9bcc6d5c5763fc434d971c20e4e727a9d68c039fda3b44dded15fd11c40f74",
       "material_tiles": {
         "4a8523e2-a704-4338-a46d-314e1e5400ff": {
           "x": 2,
@@ -4266,7 +4278,9 @@
           "material": "gold.png",
           "pass": "solid"
         }
-      ]
+      ],
+      "editable_sha256": "e59c52a601397fe0467ecb0d368f43967a21e6dccddc2d8dfeac671393b2462a",
+      "material_revision": "softened-materials-2026-10-22"
     },
     {
       "asset": "entropy_ice_scale_aurora",
@@ -4304,13 +4318,13 @@
         "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_ice_scale.png"
       ],
       "palette": {
-        "shadow": "#143554",
-        "body": "#279eaa",
-        "mid": "#79d7d2",
-        "edge": "#c0f0e4",
-        "white": "#effdf4",
-        "core": "#cc81d0",
-        "gold": "#dfbf73"
+        "shadow": "#173450",
+        "body": "#329ba6",
+        "mid": "#82d5d0",
+        "edge": "#c4efe4",
+        "white": "#f0fdf5",
+        "core": "#c684c9",
+        "gold": "#dbbf7c"
       },
       "variant": "aurora",
       "label": "熵冰鳞 · 青碧极光",
@@ -4341,8 +4355,8 @@
           1.775
         ]
       },
-      "design": "深海蓝中脊两侧展开孔雀青晶翼，白端与淡青切面形成展开的极光形，紫粉镶纹和薄金脉点亮内翼。",
-      "structure": "明亮孔雀青集中在两侧，深蓝贯穿中轴，顶端和边翼呈白色。",
+      "design": "保留原款主色分区与几何晶脊，移除多重菱框、星点和绘制金脉，轻度降饱和。",
+      "structure": "原有轮廓和色块布局，单一低对比中央生长纹。",
       "material_mapping": "south/front; north/back; side/rim. Four variants have identical geometry, face UV and opaque alpha.",
       "custom_model_data": 5,
       "runtime": {
@@ -4359,8 +4373,8 @@
         "glass_quads": 0
       },
       "source_sha256": "ec0b84743ca857d702a87a6bc6d81a649808d12ad0ae3a870c668f88cc2b691f",
-      "atlas_sha256": "5891e2fbdad74dc6738fd64845b70c6d5b439790a3769b9076d1e064d87b0e82",
-      "particle_sha256": "587814281017d9b37a11f09c9da3903a73369f3253f783e53f2c656000bcdd9a",
+      "atlas_sha256": "a8bf51211e35d54c255b6a22c4b05be402c0143b6f70ab1c1b682479cb9b1614",
+      "particle_sha256": "e9b05dab013fceff916f8326442ce6a5ab6f10200968106be3b35543971bdfc4",
       "material_tiles": {
         "c113de37-8b04-44fe-ab63-21b07483b2d1": {
           "x": 2,
@@ -4952,7 +4966,17 @@
           "material": "gold.png",
           "pass": "solid"
         }
-      ]
+      ],
+      "editable_sha256": "f67d532b17ae9a4b34dec7f3dc5e8fab599a8f555c3b64e5811b4c0c7d305a3e",
+      "material_revision": "softened-materials-2026-10-22"
     }
-  ]
+  ],
+  "material_revision": {
+    "date": "2026-10-22",
+    "id": "softened-materials-2026-10-22",
+    "source_snapshot": "source/selected remains the historical 0.20.16 input",
+    "active_editables": "selected/*/model.bbmodel",
+    "rgb_chroma_retention": 0.88,
+    "scope": "texture-only; geometry, UV, alpha, runtime JSON and Java unchanged"
+  }
 }

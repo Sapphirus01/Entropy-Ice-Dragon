@@ -1,0 +1,394 @@
+{
+  "source": "Previous runtime from this revision before/ snapshot; current runtime from manifest.json.",
+  "previous_manifest": "art/model-review/voxel-match-2026-10-23/manifest.json",
+  "current_manifest": "art/model-review/reference-refinement-2026-10-23/manifest.json",
+  "panel_size": [
+    664,
+    340
+  ],
+  "background": [
+    28,
+    39,
+    54
+  ],
+  "lighting": "Shared rasterRuntime directional shading; Chaos secondary pair disables it.",
+  "models": [
+    {
+      "asset": "entropy_icicle",
+      "label": "熵冰锥 · 霜蓝阶晶",
+      "view": {
+        "yaw": -28,
+        "pitch": 20,
+        "roll": 135
+      },
+      "frame": {
+        "center": [
+          8,
+          8,
+          8
+        ],
+        "scale": 16.278981595941897,
+        "cx": 322.14912603927166,
+        "cy": 181.1329628079217,
+        "min": [
+          5.8,
+          -4,
+          5.8
+        ],
+        "max": [
+          10.2,
+          20,
+          10.2
+        ],
+        "size": [
+          4.3999999999999995,
+          24,
+          4.3999999999999995
+        ]
+      },
+      "hashes": {
+        "previous": {
+          "solid_obj": "7d4294ab6e0ac08a3353b7daa62776a30fd154a6f7e151a6491d4ecfc69b69b7",
+          "atlas": "0d943b81fda0a5b3162edaef5d95c7acb95f4bea3bef5a04276a85595d226fc1"
+        },
+        "current": {
+          "solid_obj": "a996cb88177842de73d42282892263c4bb412f1c4d43bf50536c6db294ae7c67",
+          "atlas": "0d943b81fda0a5b3162edaef5d95c7acb95f4bea3bef5a04276a85595d226fc1"
+        }
+      }
+    },
+    {
+      "asset": "entropy_chaos_icicle",
+      "label": "熵乱冰锥 · 靛紫裂锋",
+      "view": {
+        "yaw": -28,
+        "pitch": 20,
+        "roll": 135
+      },
+      "frame": {
+        "center": [
+          8,
+          8,
+          8
+        ],
+        "scale": 15.007574253362288,
+        "cx": 327.58869965425794,
+        "cy": 171.8765854940415,
+        "min": [
+          6.196,
+          -6,
+          6.453714288
+        ],
+        "max": [
+          9.804,
+          22,
+          9.546285712
+        ],
+        "size": [
+          3.6080000000000005,
+          28,
+          3.092571424
+        ]
+      },
+      "hashes": {
+        "previous": {
+          "solid_obj": "ce2c326171f43807fe2b50f3f9bc1e4b66f4031aef3b62fe5753546361d6c9b2",
+          "atlas": "393abbc83d33dec3a06adc4531b9b9456797558ed1315974827b753d2c176535"
+        },
+        "current": {
+          "solid_obj": "c156cc773c94cf740dd6dd5260bfb00c959faf17b26ba23f46dff54f88e99864",
+          "atlas": "a9fda5abcc5d5c52f6b3ccd38c141348497838c558b840b68bdc7f73477a295f"
+        }
+      },
+      "unlit_frame": {
+        "center": [
+          8,
+          8,
+          8
+        ],
+        "scale": 9.269384097664942,
+        "cx": 329.2753733158652,
+        "cy": 106.15906751102564,
+        "min": [
+          6.196,
+          -6,
+          6.453714288
+        ],
+        "max": [
+          9.804,
+          22,
+          9.546285712
+        ],
+        "size": [
+          3.6080000000000005,
+          28,
+          3.092571424
+        ]
+      }
+    },
+    {
+      "asset": "entropy_order_missile",
+      "label": "熵序冰弹 · 蓝晶穿甲",
+      "view": {
+        "yaw": -46,
+        "pitch": 30,
+        "roll": 0
+      },
+      "frame": {
+        "center": [
+          8,
+          8.235294112,
+          8
+        ],
+        "scale": 35.4049485171325,
+        "cx": 324.05747367636224,
+        "cy": 195.05403482598587,
+        "min": [
+          4,
+          5.647058816,
+          -1.25
+        ],
+        "max": [
+          12,
+          10.823529408,
+          17.25
+        ],
+        "size": [
+          8,
+          5.176470592,
+          18.5
+        ]
+      },
+      "hashes": {
+        "previous": {
+          "solid_obj": "02b83a63226987dc3ecc917936b9fc2b865f026b531c06e39ac1a9d868725e35",
+          "atlas": "faad03a342e2238d182972072aeaba5ef7d892a6272517a9c016ad7a61d36103"
+        },
+        "current": {
+          "solid_obj": "6bec1552b996733ee14c8f2b12fd61b09e466dece6a9140503123fdeb02afcb1",
+          "atlas": "faad03a342e2238d182972072aeaba5ef7d892a6272517a9c016ad7a61d36103"
+        }
+      }
+    },
+    {
+      "asset": "entropy_order_fragment",
+      "label": "熵冰碎片 · 阶晶断刃",
+      "view": {
+        "yaw": -28,
+        "pitch": 20,
+        "roll": 135
+      },
+      "frame": {
+        "center": [
+          8,
+          8,
+          8.225
+        ],
+        "scale": 29.016735925518752,
+        "cx": 299.84930229703434,
+        "cy": 203.81462260636815,
+        "min": [
+          5,
+          2.5,
+          6.875
+        ],
+        "max": [
+          11,
+          13.5,
+          9.575
+        ],
+        "size": [
+          6,
+          11,
+          2.6999999999999993
+        ]
+      },
+      "hashes": {
+        "previous": {
+          "solid_obj": "e9f26773346516e68517c5022aec49a9c43469057b3f3b1fb86923cd02252c55",
+          "atlas": "b7e35982c88b4905b34ce051988471af5eb635ecb40f3882a067507e4a92555c"
+        },
+        "current": {
+          "solid_obj": "b587b467a7b5099ba56d85588209c7bb1e687530e206c7502fa9fb71594dbb07",
+          "atlas": "b7e35982c88b4905b34ce051988471af5eb635ecb40f3882a067507e4a92555c"
+        }
+      }
+    },
+    {
+      "asset": "entropy_ice_scale",
+      "label": "熵冰鳞 · 蓝晶金纹",
+      "view": {
+        "yaw": -30,
+        "pitch": 18,
+        "roll": -18
+      },
+      "frame": {
+        "center": [
+          8,
+          8,
+          8
+        ],
+        "scale": 14.082886873015124,
+        "cx": 308.8964458120048,
+        "cy": 174.01831231442424,
+        "min": [
+          -0.25,
+          -2.75,
+          6.65
+        ],
+        "max": [
+          16.25,
+          18.75,
+          9.35
+        ],
+        "size": [
+          16.5,
+          21.5,
+          2.6999999999999993
+        ]
+      },
+      "hashes": {
+        "previous": {
+          "solid_obj": "34ec3a1754f8dc4958f10958608bb0ce85cfe9994b8820fe442b12b6a91c998d",
+          "atlas": "e0fea33f3ede8e7e9cc3e890774e4cc1308e278e2732b9a2f52efa3c2f267534"
+        },
+        "current": {
+          "solid_obj": "d051fd03c6ca5536154b68a31b20c7dee8951bc1d6dfded20f5bb87ce753d4dc",
+          "atlas": "e0fea33f3ede8e7e9cc3e890774e4cc1308e278e2732b9a2f52efa3c2f267534"
+        }
+      }
+    },
+    {
+      "asset": "entropy_ice_scale_opal",
+      "label": "熵冰鳞 · 霜银虹彩",
+      "view": {
+        "yaw": -30,
+        "pitch": 18,
+        "roll": -18
+      },
+      "frame": {
+        "center": [
+          8,
+          8,
+          8
+        ],
+        "scale": 14.082886873015124,
+        "cx": 308.8964458120048,
+        "cy": 174.01831231442424,
+        "min": [
+          -0.25,
+          -2.75,
+          6.65
+        ],
+        "max": [
+          16.25,
+          18.75,
+          9.35
+        ],
+        "size": [
+          16.5,
+          21.5,
+          2.6999999999999993
+        ]
+      },
+      "hashes": {
+        "previous": {
+          "solid_obj": "889c5229b6e7559798744eba0b4eb5014d7c0ed3d04254d056cb8883686de8af",
+          "atlas": "b445d93a319f5fc8ccc9c0e73eda73f330733b0df378a4058bf39ac95548fe1f"
+        },
+        "current": {
+          "solid_obj": "f435db99b228cab38af697e74eb45a096290d5e06b65fe9e7c2325714a4b8837",
+          "atlas": "b445d93a319f5fc8ccc9c0e73eda73f330733b0df378a4058bf39ac95548fe1f"
+        }
+      }
+    },
+    {
+      "asset": "entropy_ice_scale_astral",
+      "label": "熵冰鳞 · 紫晶星辉",
+      "view": {
+        "yaw": -30,
+        "pitch": 18,
+        "roll": -18
+      },
+      "frame": {
+        "center": [
+          8,
+          8,
+          8
+        ],
+        "scale": 14.082886873015124,
+        "cx": 308.8964458120048,
+        "cy": 174.01831231442424,
+        "min": [
+          -0.25,
+          -2.75,
+          6.65
+        ],
+        "max": [
+          16.25,
+          18.75,
+          9.35
+        ],
+        "size": [
+          16.5,
+          21.5,
+          2.6999999999999993
+        ]
+      },
+      "hashes": {
+        "previous": {
+          "solid_obj": "d1e6a8d0ddc45e0ac1582dd0ff6a56c505820057946356e78db38e977e075bba",
+          "atlas": "48546339fcdd08ee52d8e98d4144454c1e9ae064c3ee953ce61bda70c0a8b458"
+        },
+        "current": {
+          "solid_obj": "085478c268b2cbc2c71c7b9d111f773102281f9ca39bc259c5e811e12cb991d0",
+          "atlas": "48546339fcdd08ee52d8e98d4144454c1e9ae064c3ee953ce61bda70c0a8b458"
+        }
+      }
+    },
+    {
+      "asset": "entropy_ice_scale_aurora",
+      "label": "熵冰鳞 · 青碧极光",
+      "view": {
+        "yaw": -30,
+        "pitch": 18,
+        "roll": -18
+      },
+      "frame": {
+        "center": [
+          8,
+          8,
+          8
+        ],
+        "scale": 14.082886873015124,
+        "cx": 308.8964458120048,
+        "cy": 174.01831231442424,
+        "min": [
+          -0.25,
+          -2.75,
+          6.65
+        ],
+        "max": [
+          16.25,
+          18.75,
+          9.35
+        ],
+        "size": [
+          16.5,
+          21.5,
+          2.6999999999999993
+        ]
+      },
+      "hashes": {
+        "previous": {
+          "solid_obj": "1b0b723d14742b96dacd3a843e930eb16f04be97f7cfb8e39b7ce83f915758cd",
+          "atlas": "41be7fc6863d5e10c91a27b04c011edebaad163f4883636dd11c3886b66d420c"
+        },
+        "current": {
+          "solid_obj": "df7ac8b886efae17781b3225ec85bb86c77c81e5d83b99c4c8f054691e24793e",
+          "atlas": "41be7fc6863d5e10c91a27b04c011edebaad163f4883636dd11c3886b66d420c"
+        }
+      }
+    }
+  ]
+}

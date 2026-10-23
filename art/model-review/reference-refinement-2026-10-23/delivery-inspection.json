@@ -1,0 +1,20 @@
+﻿{
+    "model_reports_current":  true,
+    "production_matches_reviewed_stage":  true,
+    "source_models":  8,
+    "recorded_runtime_destinations":  45,
+    "actual_changed_runtime_files":  11,
+    "actual_changed_paths":  [
+                                 "src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_icicle_solid.obj",
+                                 "src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_chaos_icicle_solid.obj",
+                                 "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_chaos_icicle.png",
+                                 "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_chaos_icicle_particle.png",
+                                 "src/main/resources/assets/entropy_ice_dragon/textures/entity/entropy_icicle/entropy_chaos_icicle.png",
+                                 "src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_order_missile_solid.obj",
+                                 "src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_order_fragment_solid.obj",
+                                 "src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_ice_scale_solid.obj",
+                                 "src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_ice_scale_opal_solid.obj",
+                                 "src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_ice_scale_astral_solid.obj",
+                                 "src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_ice_scale_aurora_solid.obj"
+                             ]
+}

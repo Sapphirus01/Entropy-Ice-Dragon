@@ -1,0 +1,15 @@
+{
+  "key": "entropy_flank_rime",
+  "localization": {
+    "translate": "skin_part.entropy_ice_dragon.entropy_flank_rime"
+  },
+  "texture": "entropy_ice_dragon:textures/dragon/components/entropy_flank_rime.png",
+  "average_hue": 0.10067524,
+  "applicable_species": [
+    "dragonsurvival:entropy_ice_dragon"
+  ],
+  "is_colorable": true,
+  "is_hue_randomizable": false,
+  "include_in_randomizer": true,
+  "is_glowing": false
+}

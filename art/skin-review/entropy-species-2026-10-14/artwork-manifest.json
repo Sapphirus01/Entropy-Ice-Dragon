@@ -1,0 +1,195 @@
+{
+  "source": "Dragon Survival 2.0.51 / CurseMaven 7296733",
+  "source_sha256": {
+    "assets/dragonsurvival/textures/dragon/custom/sea_base_4.png": "74f1c60515558c801b9223c3af511f13df86e180b781884f6c183d3c389b6f88",
+    "assets/dragonsurvival/textures/dragon/custom/sea_base_2.png": "bcb6d6aea6e40aa9dbec1bdad4bb2ab2af5a3804111c5bb479a2828df003e8e3",
+    "assets/dragonsurvival/textures/dragon/custom/sea_bottom_2.png": "2b389f60321c9b317185503793d345a2ee3cdeff21d9f14777ac0c4a388da7ba",
+    "assets/dragonsurvival/textures/dragon/custom/horns_45.png": "bff9dea535c5cb3d3404fbc39caba17fdf37d576fae69eb99934c3c63e9f1de0",
+    "assets/dragonsurvival/textures/dragon/custom/horns_4.png": "93a8e38ceec9488b8709031e37697ecf08d587ece9b8df95f35d735d49311298",
+    "assets/dragonsurvival/textures/dragon/custom/horns_5.png": "5f7ca3dd1e175845828c7e06df936bf2935fb08544debee27f225f7b6edec24c",
+    "assets/dragonsurvival/textures/dragon/custom/sea_spikes_1.png": "0149325436d21de00448ab572e49f25ef6b9a39d19d2d1fbbb5036b34ef24c5f",
+    "assets/dragonsurvival/textures/dragon/custom/claw_3_sea_3.png": "8782d6352440033694c1668084bf3a8fc974d66bb2f1ac058c44ba07cbb2fadb",
+    "assets/dragonsurvival/textures/dragon/custom/teeth_3.png": "f8d748377ed7c391b12dfb871f1216799c5049f121ad10f0689ac953b3877d4b",
+    "assets/dragonsurvival/textures/dragon/custom/sea_eyes_12.png": "f6d403665e27fc387ada9779d30e2d0d2ea3a6f7d789a087bfa86ef2148c2ff4",
+    "assets/dragonsurvival/textures/dragon/custom/sea_magic_3.png": "82eab7c3908c29dde0581acf55f70f12f715d2c1803ea493002203890df0d32c",
+    "assets/dragonsurvival/textures/dragon/custom/forest_eyes_1.png": "c4144a73afdb3b1d86ff602af46b12d0415a29155b8ee308a55f54ee0de5a7f9"
+  },
+  "private_oc_textures_used": false,
+  "size": [
+    512,
+    512
+  ],
+  "outer_wing_material": {
+    "path": "art/skin-review/entropy-species-2026-10-14/outer-wing-material-source.png",
+    "sha256": "02b0c555a32cf9a1571ea167e1293160be810b9463998944bcfef9f49f173f72",
+    "use": "20 percent local luminance; original UV, alpha and inner wing preserved"
+  },
+  "surface_fixes": {
+    "outer_wing": "up faces: age-matched blue; down faces retain existing gradient",
+    "eyes": "symmetric forward pupils; original alpha retained",
+    "paws": "blue palms, soles and digit roots; gold nail tips without purple",
+    "north": "retain four FrontFlipper/BackFlipper limbs; hide SmallWing only"
+  },
+  "default_eyes": {
+    "key": "eyes_1",
+    "texture": "dragonsurvival:textures/dragon/custom/forest_eyes_1.png",
+    "use": "existing Dragon Eye component, unchanged; custom eyes remain optional"
+  },
+  "horn_sheath": {
+    "gold_to_cyan_length_ratio": [
+      3,
+      4
+    ],
+    "gold_length": 5.142857142857143,
+    "total_segment_length": 12,
+    "units": "model units; pixel-quantized boundary"
+  },
+  "components": {
+    "entropy_base_rime": {
+      "path": "src/main/resources/assets/entropy_ice_dragon/textures/dragon/components/entropy_base_rime.png",
+      "sha256": "0a1a6369dfe97fb8eb16e1c119d227f09184378e744fa68b3f3a5a7104a39e06",
+      "visible_pixels": 46596
+    },
+    "entropy_base_cobalt": {
+      "path": "src/main/resources/assets/entropy_ice_dragon/textures/dragon/components/entropy_base_cobalt.png",
+      "sha256": "2a1cb0cf0d32c84fe1391c42e0992c27fff6e4f917f6ad37af6400c77ffff47f",
+      "visible_pixels": 46596
+    },
+    "entropy_base_indigo": {
+      "path": "src/main/resources/assets/entropy_ice_dragon/textures/dragon/components/entropy_base_indigo.png",
+      "sha256": "d577c798f5e692131c5b7417bb3354265c7085dd177d30d75849ca5e83380873",
+      "visible_pixels": 46596
+    },
+    "entropy_bottom_frost": {
+      "path": "src/main/resources/assets/entropy_ice_dragon/textures/dragon/components/entropy_bottom_frost.png",
+      "sha256": "5268d75b7c9bafeb64dd552e84f224af976a6c6ced3c7aa977448c1479b8012d",
+      "visible_pixels": 6244
+    },
+    "entropy_bottom_slate": {
+      "path": "src/main/resources/assets/entropy_ice_dragon/textures/dragon/components/entropy_bottom_slate.png",
+      "sha256": "37d9d864d968b81b35f0063adce0ce5bad4b063c614db95197c68a4a1fcddc89",
+      "visible_pixels": 6244
+    },
+    "entropy_horns_short": {
+      "path": "src/main/resources/assets/entropy_ice_dragon/textures/dragon/components/entropy_horns_short.png",
+      "sha256": "6abcd0a35e38777cf278a6a52e7a937fca705fa3ed01d36ec082e143aea376a1",
+      "visible_pixels": 576
+    },
+    "entropy_horns_swept": {
+      "path": "src/main/resources/assets/entropy_ice_dragon/textures/dragon/components/entropy_horns_swept.png",
+      "sha256": "059e71ed3b2a4dba1cd39ba04adcb05db377c3776bc700de32090712a873e80f",
+      "visible_pixels": 692
+    },
+    "entropy_horns_long_straight": {
+      "path": "src/main/resources/assets/entropy_ice_dragon/textures/dragon/components/entropy_horns_long_straight.png",
+      "sha256": "b0c687f437709b85fa6a5d36c02a6ad7a33b197e9507360174b152ecab9e5695",
+      "visible_pixels": 752
+    },
+    "entropy_spikes_frost": {
+      "path": "src/main/resources/assets/entropy_ice_dragon/textures/dragon/components/entropy_spikes_frost.png",
+      "sha256": "afd9ecf302eabd92a9d5e5c142c0d00a6c793db691da7073e86c5f835d9745be",
+      "visible_pixels": 308
+    },
+    "entropy_spikes_slate": {
+      "path": "src/main/resources/assets/entropy_ice_dragon/textures/dragon/components/entropy_spikes_slate.png",
+      "sha256": "793bc574659fc3b51331481460ccb7f2882035516b77d222ed1988d2da62e1b8",
+      "visible_pixels": 308
+    },
+    "entropy_claws_frost": {
+      "path": "src/main/resources/assets/entropy_ice_dragon/textures/dragon/components/entropy_claws_frost.png",
+      "sha256": "537af303cd336536a8ce12e78e9178b2aea923aea5afb759442af1b389361b04",
+      "visible_pixels": 764
+    },
+    "entropy_teeth_ivory": {
+      "path": "src/main/resources/assets/entropy_ice_dragon/textures/dragon/components/entropy_teeth_ivory.png",
+      "sha256": "463a0643ff7b88976b2a8d8524b30c215179838a7eec4692a1e683c3e12633f3",
+      "visible_pixels": 188
+    },
+    "entropy_eyes_cyan": {
+      "path": "src/main/resources/assets/entropy_ice_dragon/textures/dragon/components/entropy_eyes_cyan.png",
+      "sha256": "beab437a299a0229e85b90813a60e217cb018bcf9da3cf6d2b82e7567663d8ca",
+      "visible_pixels": 640
+    },
+    "entropy_eyes_amethyst": {
+      "path": "src/main/resources/assets/entropy_ice_dragon/textures/dragon/components/entropy_eyes_amethyst.png",
+      "sha256": "1b666f3f90705a2b45ad5239304d80761de1d316165a16baf0f91d4a88653893",
+      "visible_pixels": 640
+    },
+    "entropy_magic_quiet": {
+      "path": "src/main/resources/assets/entropy_ice_dragon/textures/dragon/components/entropy_magic_quiet.png",
+      "sha256": "587a19826bd516117189df241ff75d0f6951bad99f53d7efd4e08f0e7fe6e1a1",
+      "visible_pixels": 351
+    },
+    "entropy_wings_rime": {
+      "path": "src/main/resources/assets/entropy_ice_dragon/textures/dragon/components/entropy_wings_rime.png",
+      "sha256": "c0946dbe39c366eb4a61b2f5167dda3ae5e00066e47892d257e0b572e90ce933",
+      "visible_pixels": 1262
+    },
+    "entropy_wings_dusk": {
+      "path": "src/main/resources/assets/entropy_ice_dragon/textures/dragon/components/entropy_wings_dusk.png",
+      "sha256": "93e91b95c6ec9afe2e60af7925b179f04a85fc31b0b54cd891a73a4f1a7179e6",
+      "visible_pixels": 1262
+    },
+    "entropy_flank_rime": {
+      "path": "src/main/resources/assets/entropy_ice_dragon/textures/dragon/components/entropy_flank_rime.png",
+      "sha256": "c31ed3316bb18e5d5822ff2e44ae7043bbd035638a52558b45570dda6a34bf8a",
+      "visible_pixels": 72
+    }
+  },
+  "stages": {
+    "newborn": {
+      "parts": {
+        "base": "entropy_base_rime",
+        "bottom": "entropy_bottom_frost",
+        "eyes": "eyes_1",
+        "horns": "entropy_horns_swept",
+        "spikes": "entropy_spikes_frost",
+        "claws": "entropy_claws_frost",
+        "teeth": "entropy_teeth_ivory",
+        "magic": "entropy_magic_quiet"
+      },
+      "glow": "transparent; all new component definitions are non-emissive"
+    },
+    "young": {
+      "parts": {
+        "base": "entropy_base_cobalt",
+        "bottom": "entropy_bottom_frost",
+        "eyes": "eyes_1",
+        "horns": "entropy_horns_swept",
+        "spikes": "entropy_spikes_frost",
+        "claws": "entropy_claws_frost",
+        "teeth": "entropy_teeth_ivory",
+        "magic": "entropy_magic_quiet"
+      },
+      "glow": "transparent; all new component definitions are non-emissive"
+    },
+    "adult": {
+      "parts": {
+        "base": "entropy_base_cobalt",
+        "bottom": "entropy_bottom_frost",
+        "eyes": "eyes_1",
+        "horns": "entropy_horns_swept",
+        "spikes": "entropy_spikes_frost",
+        "claws": "entropy_claws_frost",
+        "teeth": "entropy_teeth_ivory",
+        "magic": "entropy_magic_quiet",
+        "extra": "entropy_flank_rime"
+      },
+      "glow": "transparent; all new component definitions are non-emissive"
+    },
+    "ancient": {
+      "parts": {
+        "base": "entropy_base_indigo",
+        "bottom": "entropy_bottom_slate",
+        "eyes": "eyes_1",
+        "horns": "entropy_horns_swept",
+        "spikes": "entropy_spikes_slate",
+        "claws": "entropy_claws_frost",
+        "teeth": "entropy_teeth_ivory",
+        "magic": "entropy_magic_quiet",
+        "extra": "entropy_flank_rime"
+      },
+      "glow": "transparent; all new component definitions are non-emissive"
+    }
+  }
+}

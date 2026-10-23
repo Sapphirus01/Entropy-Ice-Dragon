@@ -1,0 +1,67 @@
+{
+  "changed_pngs": [
+    "components/entropy_base_cobalt.png",
+    "components/entropy_base_indigo.png",
+    "components/entropy_base_rime.png",
+    "components/entropy_bottom_frost.png",
+    "components/entropy_bottom_slate.png",
+    "components/entropy_claws_frost.png",
+    "components/entropy_eyes_amethyst.png",
+    "components/entropy_eyes_cyan.png",
+    "defaults/adult.png",
+    "defaults/ancient.png",
+    "defaults/newborn.png",
+    "defaults/young.png"
+  ],
+  "base": {
+    "rime": {
+      "inner_changed_pixels": 0,
+      "outer_changed_pixels": 9408,
+      "fin_visible_pixels": 2404
+    },
+    "cobalt": {
+      "inner_changed_pixels": 0,
+      "outer_changed_pixels": 9408,
+      "fin_visible_pixels": 2404
+    },
+    "indigo": {
+      "inner_changed_pixels": 0,
+      "outer_changed_pixels": 9408,
+      "fin_visible_pixels": 2404
+    }
+  },
+  "bottom": {
+    "frost": {
+      "paw_opaque_pixels": 0
+    },
+    "slate": {
+      "paw_opaque_pixels": 0
+    }
+  },
+  "eyes": {
+    "amethyst": {
+      "mirrored_eye_face_rgb_equal": true
+    },
+    "cyan": {
+      "mirrored_eye_face_rgb_equal": true
+    }
+  },
+  "stages": {
+    "newborn": {
+      "inner_changed_pixels": 0,
+      "fin_visible_pixels": 2531
+    },
+    "young": {
+      "inner_changed_pixels": 0,
+      "fin_visible_pixels": 2531
+    },
+    "adult": {
+      "inner_changed_pixels": 0,
+      "fin_visible_pixels": 2531
+    },
+    "ancient": {
+      "inner_changed_pixels": 0,
+      "fin_visible_pixels": 2531
+    }
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "date": "2026-10-23",
+  "models": [
+    {
+      "asset": "entropy_icicle",
+      "dimensions": [
+        4.3999999999999995,
+        24,
+        4.3999999999999995
+      ],
+      "faces": 292,
+      "meshes": [],
+      "critical_view_coverage": [
+        529,
+        722,
+        1843
+      ],
+      "native_pixels_preserved": true
+    },
+    {
+      "asset": "entropy_chaos_icicle",
+      "dimensions": [
+        3.6080000000000005,
+        28,
+        3.0925714285714285
+      ],
+      "faces": 300,
+      "meshes": [],
+      "critical_view_coverage": [
+        271,
+        466,
+        1654
+      ],
+      "native_pixels_preserved": true
+    },
+    {
+      "asset": "entropy_order_missile",
+      "dimensions": [
+        8,
+        5.1764705882352935,
+        18.5
+      ],
+      "faces": 471,
+      "meshes": [],
+      "critical_view_coverage": [
+        1522,
+        1578,
+        2586
+      ],
+      "native_pixels_preserved": true
+    },
+    {
+      "asset": "entropy_order_fragment",
+      "dimensions": [
+        6,
+        11,
+        2.700000000000001
+      ],
+      "faces": 258,
+      "meshes": [],
+      "critical_view_coverage": [
+        1603,
+        1952,
+        3142
+      ],
+      "native_pixels_preserved": true
+    },
+    {
+      "asset": "entropy_ice_scale",
+      "dimensions": [
+        16.5,
+        21.5,
+        2.6999999999999993
+      ],
+      "faces": 1808,
+      "meshes": [],
+      "critical_view_coverage": [
+        5267,
+        1182,
+        5267
+      ],
+      "native_pixels_preserved": true
+    },
+    {
+      "asset": "entropy_ice_scale_opal",
+      "dimensions": [
+        16.5,
+        21.5,
+        2.6999999999999993
+      ],
+      "faces": 1868,
+      "meshes": [],
+      "critical_view_coverage": [
+        5267,
+        1182,
+        5267
+      ],
+      "native_pixels_preserved": true
+    },
+    {
+      "asset": "entropy_ice_scale_astral",
+      "dimensions": [
+        16.5,
+        21.5,
+        2.6999999999999993
+      ],
+      "faces": 1870,
+      "meshes": [],
+      "critical_view_coverage": [
+        5267,
+        1182,
+        5267
+      ],
+      "native_pixels_preserved": true
+    },
+    {
+      "asset": "entropy_ice_scale_aurora",
+      "dimensions": [
+        16.5,
+        21.5,
+        2.6999999999999993
+      ],
+      "faces": 1812,
+      "meshes": [],
+      "critical_view_coverage": [
+        5267,
+        1182,
+        5267
+      ],
+      "native_pixels_preserved": true
+    }
+  ],
+  "runtime_file_hashes": true,
+  "unrelated_files_unchanged": true,
+  "limitations": [
+    "No Blockbench GUI available through the connected tools.",
+    "No Gradle/build/test/game operation executed.",
+    "Offline raster views do not simulate Minecraft lighting or dragon age scaling."
+  ],
+  "scale_palette": {
+    "metric": "Visible same-position surface pixels crossing L*35/65 bands with |delta L*|>=15; six views, no lighting. A project-specific tonal-layout proxy, not a universal aesthetic score.",
+    "threshold": 20,
+    "pairs": [
+      {
+        "a": "entropy_ice_scale",
+        "b": "entropy_ice_scale_opal",
+        "percent": 93.23,
+        "brighter_percent": 93.23,
+        "darker_percent": 0
+      },
+      {
+        "a": "entropy_ice_scale",
+        "b": "entropy_ice_scale_astral",
+        "percent": 48.59,
+        "brighter_percent": 0.25,
+        "darker_percent": 48.34
+      },
+      {
+        "a": "entropy_ice_scale",
+        "b": "entropy_ice_scale_aurora",
+        "percent": 22.39,
+        "brighter_percent": 22.39,
+        "darker_percent": 0
+      },
+      {
+        "a": "entropy_ice_scale_opal",
+        "b": "entropy_ice_scale_astral",
+        "percent": 93.02,
+        "brighter_percent": 0,
+        "darker_percent": 93.02
+      },
+      {
+        "a": "entropy_ice_scale_opal",
+        "b": "entropy_ice_scale_aurora",
+        "percent": 51.96,
+        "brighter_percent": 1.64,
+        "darker_percent": 50.33
+      },
+      {
+        "a": "entropy_ice_scale_astral",
+        "b": "entropy_ice_scale_aurora",
+        "percent": 71.19,
+        "brighter_percent": 71.19,
+        "darker_percent": 0
+      }
+    ],
+    "minimum": 22.39,
+    "meets_threshold": true
+  }
+}

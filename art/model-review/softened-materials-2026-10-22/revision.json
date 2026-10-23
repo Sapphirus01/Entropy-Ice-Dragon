@@ -1,0 +1,584 @@
+{
+  "date": "2026-10-22",
+  "source": "existing editable pixel materials",
+  "models": 8,
+  "native_materials": 42,
+  "runtime_textures": 19,
+  "rgb_chroma_retention": 0.88,
+  "geometry_uv_bindings_alpha_preserved": true,
+  "geometry_hashes": {
+    "src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_icicle_solid.obj": "203807f48c709c79eee3a459f68c3c22178fb2e79d14a26068e02fa965d2a3b2",
+    "src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_icicle_glass.obj": "b89d8aa9143101f385ea81fddcf70affa0d3195cf449326591392153479897b1",
+    "src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_icicle.mtl": "a278e66b08222109e208112fd4ceb3d1e07f5d9a10802f2f5ea3d5eccaee7cec",
+    "src/main/resources/assets/entropy_ice_dragon/models/item/entropy_icicle.json": "7521db9e8a7f57e36f4addda88c7c5a7387f3019c2eb6f0c86d137dd28a3d680",
+    "src/main/resources/assets/entropy_ice_dragon/models/entity/entropy_icicle.json": "9be5910533febf75e40a94b89fd2d2e13f014e5c449a908c29accc02d4e8b715",
+    "src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_chaos_icicle_solid.obj": "cc16291e6231f98372fdf37a2bc901e575ecbabb7189b04becc267e9daf0a06c",
+    "src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_chaos_icicle_glass.obj": "ebfc4e5795c6837a35b9e8d7d961b6b5eac5029e6344d5611459cafd6d0123c0",
+    "src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_chaos_icicle.mtl": "58b57e9705e1f1302bc2fa7869eaabde598ef7734bd53f0f8f47d7b0dc975cff",
+    "src/main/resources/assets/entropy_ice_dragon/models/item/entropy_chaos_icicle.json": "e038e5b3113c440fc58f817af34a9abc718f923b77a608604fc6b0290055f0f6",
+    "src/main/resources/assets/entropy_ice_dragon/models/entity/entropy_chaos_icicle.json": "73986d7a347e84d1b762b3c8f521f51aa20719944ffeb92629750a131499b2d3",
+    "src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_order_missile_solid.obj": "f0156cd84c58baea5423bd25328a90530f25be7193e3c5075b5d92b938aa569a",
+    "src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_order_missile_glass.obj": "d0244f134d7b29e0d68da22df1867adae9fc1a6ead49b4c2dab53784c2aa725c",
+    "src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_order_missile.mtl": "f5889b2cb4b358d0bf15f67dd13198594123e48bcdb9e629946c2d6559ece547",
+    "src/main/resources/assets/entropy_ice_dragon/models/entity/entropy_order_missile.json": "b3b3bc5ebe2ea987753aed4ada28903c9cd12635b673a16fcaf0605935a23576",
+    "src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_order_fragment_solid.obj": "af1654fa2e528a6da6bdb9b99c3266cea7b25a2b65c16f20d428e100034a4e6e",
+    "src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_order_fragment.mtl": "9eb2ef38fbcecd98804dbc12b44c2410fd4f516adac6786b3c23d3edb64b2a0a",
+    "src/main/resources/assets/entropy_ice_dragon/models/item/entropy_order_fragment.json": "5b1df1974e08c87fa87e9bd512c97bcec02aedaf59a4cdf54e6bfae66e9815e5",
+    "src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_ice_scale_solid.obj": "48ccdd9491513423f62e44e9f6bf4d8cab5972ecfaae6d37ca3acfe118932cc4",
+    "src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_ice_scale.mtl": "91a8678c1424fc054e0b00eac4a4d1bfa72bb4904818466cc2af34beb1d57195",
+    "src/main/resources/assets/entropy_ice_dragon/models/item/entropy_ice_scale.json": "e08768cb65b4e0eab11c541b26411864c8db8df745eb310a38337e3880f540d9",
+    "src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_ice_scale_opal_solid.obj": "19aa040038d85e86e9024b686be040b01a9d404f1fc55a8daa3df9c9d63afcda",
+    "src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_ice_scale_opal.mtl": "3f905dcc104be9e293851c393787f83437a3cfd5e88f4b2c981928f46ee781ee",
+    "src/main/resources/assets/entropy_ice_dragon/models/item/entropy_ice_scale_opal.json": "874f3b0111b3b2495ec2892d23cfd1ad7bbc683f316f3a6a9f2010a29b8e4b47",
+    "src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_ice_scale_astral_solid.obj": "81ea7a8e1d02f15536a009dd3c373e986a42991c438d95170d9ed19fbe592382",
+    "src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_ice_scale_astral.mtl": "1e4b88c28769e3a81872428a45a38464cecab0a846dbe8ec8e8e1f2d6afd7bdc",
+    "src/main/resources/assets/entropy_ice_dragon/models/item/entropy_ice_scale_astral.json": "09d5cab3750fe008d7d54e86764843734b1fdba1c3dcb7af4e5890a1944c0cf2",
+    "src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_ice_scale_aurora_solid.obj": "32d8863723c684a3f2cd70b0fb33e24d2344935bdaf09fb64077f6866099f683",
+    "src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_ice_scale_aurora.mtl": "06304b123f5829a3bf53b0fbfb2213f34e507f3b2355753b205a7bbed7056f19",
+    "src/main/resources/assets/entropy_ice_dragon/models/item/entropy_ice_scale_aurora.json": "8c168815b2c1f54542d3c234c1ba6f2a5c969005e845ed3803314ccaa98374e6"
+  },
+  "materials": [
+    {
+      "asset": "entropy_icicle",
+      "material": "ice.png",
+      "alpha_preserved": true,
+      "sha256": "5eca3ff13cb7f52d7faf2d5372d94523ba2e45175afdbaed43415d7e530b5197"
+    },
+    {
+      "asset": "entropy_icicle",
+      "material": "edge.png",
+      "alpha_preserved": true,
+      "sha256": "a2956746118d82e96d79890c0b4b08d0900ff779e12e13a929f1c1471134dca6"
+    },
+    {
+      "asset": "entropy_icicle",
+      "material": "core.png",
+      "alpha_preserved": true,
+      "sha256": "abd0c296044308d878cadf7eefdca88149f7a9c54f612dc474313f7d54a7455f"
+    },
+    {
+      "asset": "entropy_icicle",
+      "material": "glass.png",
+      "alpha_preserved": true,
+      "sha256": "2189ef0f2a357660cc0ede7ff0600a022a863c089a21badbc0d9c74b5090fa1f"
+    },
+    {
+      "asset": "entropy_chaos_icicle",
+      "material": "ice.png",
+      "alpha_preserved": true,
+      "sha256": "c263c7ea374e34f1b5a1dd94f2bd2c56896ce9889ac2a5bc0927091d34e0f4b7"
+    },
+    {
+      "asset": "entropy_chaos_icicle",
+      "material": "edge.png",
+      "alpha_preserved": true,
+      "sha256": "e611f98855a69654b8fb9c7d30ee016d4830a273aed28552dfa285e7234b98e5"
+    },
+    {
+      "asset": "entropy_chaos_icicle",
+      "material": "core.png",
+      "alpha_preserved": true,
+      "sha256": "d22c4520762c6cfb902f80ba573da8fabacac8eed4f29351646492cdf93bb546"
+    },
+    {
+      "asset": "entropy_chaos_icicle",
+      "material": "glass.png",
+      "alpha_preserved": true,
+      "sha256": "79fa036480bbbca709b17ca8afa8813101b4f36de6f7f21589e0087c70a4d136"
+    },
+    {
+      "asset": "entropy_order_missile",
+      "material": "long_shell.png",
+      "alpha_preserved": true,
+      "sha256": "15a45192caf8c726ada52278cc80c3140ba863af9c2ad4c207ed47a2dc22d245"
+    },
+    {
+      "asset": "entropy_order_missile",
+      "material": "short_shell.png",
+      "alpha_preserved": true,
+      "sha256": "68075c7e9972ecab8ea47ef2c918a2e751d007b5f604666a93e92ffa7f5d3b76"
+    },
+    {
+      "asset": "entropy_order_missile",
+      "material": "nucleus.png",
+      "alpha_preserved": true,
+      "sha256": "188ae19ed7083f8ac06cba3e5cbbeeedc874e3a0f0ab82d18e349a3394ec6df7"
+    },
+    {
+      "asset": "entropy_order_missile",
+      "material": "core.png",
+      "alpha_preserved": true,
+      "sha256": "34fec1af7bd1ec3da234861d92fee2570ad0491c7db89a47d7b2dde230eeec3f"
+    },
+    {
+      "asset": "entropy_order_missile",
+      "material": "edge.png",
+      "alpha_preserved": true,
+      "sha256": "ea7531bfd37d6fe277e5fa1f82b9409ecd429e0db5715408d172976e6895e37b"
+    },
+    {
+      "asset": "entropy_order_missile",
+      "material": "glass.png",
+      "alpha_preserved": true,
+      "sha256": "4b9ce33be8c624280d3bfafd64f4c782957de11391978e307f57d1107c237790"
+    },
+    {
+      "asset": "entropy_order_fragment",
+      "material": "long_shell.png",
+      "alpha_preserved": true,
+      "sha256": "15a45192caf8c726ada52278cc80c3140ba863af9c2ad4c207ed47a2dc22d245"
+    },
+    {
+      "asset": "entropy_order_fragment",
+      "material": "short_shell.png",
+      "alpha_preserved": true,
+      "sha256": "68075c7e9972ecab8ea47ef2c918a2e751d007b5f604666a93e92ffa7f5d3b76"
+    },
+    {
+      "asset": "entropy_order_fragment",
+      "material": "edge.png",
+      "alpha_preserved": true,
+      "sha256": "ea7531bfd37d6fe277e5fa1f82b9409ecd429e0db5715408d172976e6895e37b"
+    },
+    {
+      "asset": "entropy_order_fragment",
+      "material": "core.png",
+      "alpha_preserved": true,
+      "sha256": "34fec1af7bd1ec3da234861d92fee2570ad0491c7db89a47d7b2dde230eeec3f"
+    },
+    {
+      "asset": "entropy_ice_scale",
+      "material": "front.png",
+      "alpha_preserved": true,
+      "sha256": "d1b16e94439ef4660c05f57a5295ef3c6ca0fe788277365f8b235b401b5b22c9"
+    },
+    {
+      "asset": "entropy_ice_scale",
+      "material": "back.png",
+      "alpha_preserved": true,
+      "sha256": "39302c59a146b4adcdca334c897282f8a2c95c886233030b829ef9a24d905ec8"
+    },
+    {
+      "asset": "entropy_ice_scale",
+      "material": "rim.png",
+      "alpha_preserved": true,
+      "sha256": "39bdfe74ad94f19b9375ad0682f54e0e67eb51f7e0532149ac6bf6ac8ff890b9"
+    },
+    {
+      "asset": "entropy_ice_scale",
+      "material": "edge.png",
+      "alpha_preserved": true,
+      "sha256": "27a5c88a539f1b16df57a158c9bdbc8eab23cc0412a495144e5e286fc121ed1a"
+    },
+    {
+      "asset": "entropy_ice_scale",
+      "material": "core.png",
+      "alpha_preserved": true,
+      "sha256": "3044a24c2ff688bfb25d4b6aba9696fa7a75e79932900aa43089d17501cbf20a"
+    },
+    {
+      "asset": "entropy_ice_scale",
+      "material": "gold.png",
+      "alpha_preserved": true,
+      "sha256": "36eee184ea930eb0bb6274258200f031101e50bba5fb7ce7a70ea34505e88690"
+    },
+    {
+      "asset": "entropy_ice_scale_opal",
+      "material": "front.png",
+      "alpha_preserved": true,
+      "sha256": "13d6d3662af3dd5087d60dd6b5f7606f31177f713576104f08f31ec14b2153b9"
+    },
+    {
+      "asset": "entropy_ice_scale_opal",
+      "material": "back.png",
+      "alpha_preserved": true,
+      "sha256": "84e43d1da8f2f90e9a429af0ade99fc04f6d29697e479cfa091d2d0f4e6359c4"
+    },
+    {
+      "asset": "entropy_ice_scale_opal",
+      "material": "rim.png",
+      "alpha_preserved": true,
+      "sha256": "61a992806646f1c22ab40a5ee6c044f1c0e168a31cf139e6b9b3d65dbd0d5c58"
+    },
+    {
+      "asset": "entropy_ice_scale_opal",
+      "material": "edge.png",
+      "alpha_preserved": true,
+      "sha256": "f44618690eebc2d4c0e3cb9a7645ef8fcacd52147b69512274a86ec3d9bf1a97"
+    },
+    {
+      "asset": "entropy_ice_scale_opal",
+      "material": "core.png",
+      "alpha_preserved": true,
+      "sha256": "9678f288b368fadfe4ffdf6fa29be22909f123c61124b94bfa0221c53c947c24"
+    },
+    {
+      "asset": "entropy_ice_scale_opal",
+      "material": "gold.png",
+      "alpha_preserved": true,
+      "sha256": "49df976d59ae05209ecde83965a8ea5c8fe8c47fac750363b81cf6c7a7994491"
+    },
+    {
+      "asset": "entropy_ice_scale_astral",
+      "material": "front.png",
+      "alpha_preserved": true,
+      "sha256": "fb9bcc6d5c5763fc434d971c20e4e727a9d68c039fda3b44dded15fd11c40f74"
+    },
+    {
+      "asset": "entropy_ice_scale_astral",
+      "material": "back.png",
+      "alpha_preserved": true,
+      "sha256": "dc217d4ccf184debeb05a689550a9ac62d43c4c594ffd103eafbf10435043efc"
+    },
+    {
+      "asset": "entropy_ice_scale_astral",
+      "material": "rim.png",
+      "alpha_preserved": true,
+      "sha256": "534beb612e6e8b9f7fdaeec887cf928059aaea8d1e8b9773bd72c5041bcf8e6c"
+    },
+    {
+      "asset": "entropy_ice_scale_astral",
+      "material": "edge.png",
+      "alpha_preserved": true,
+      "sha256": "73dc25f99b885d3a572faf6fe8eadad3ed59fc0920c1442b0ece22e3d16c94ec"
+    },
+    {
+      "asset": "entropy_ice_scale_astral",
+      "material": "core.png",
+      "alpha_preserved": true,
+      "sha256": "7f750db5fde00f5905c4b936e3046d9767697c5e4141b9436dbff646dc813e16"
+    },
+    {
+      "asset": "entropy_ice_scale_astral",
+      "material": "gold.png",
+      "alpha_preserved": true,
+      "sha256": "503650223e1b852064da8f1ddffd51a22f37b0b4237d62272a502fb0bb0fd716"
+    },
+    {
+      "asset": "entropy_ice_scale_aurora",
+      "material": "front.png",
+      "alpha_preserved": true,
+      "sha256": "e9b05dab013fceff916f8326442ce6a5ab6f10200968106be3b35543971bdfc4"
+    },
+    {
+      "asset": "entropy_ice_scale_aurora",
+      "material": "back.png",
+      "alpha_preserved": true,
+      "sha256": "c1b56c983814b2a7c967a4f9b119010c5d02ea5c4873b6cfef86aef993695d77"
+    },
+    {
+      "asset": "entropy_ice_scale_aurora",
+      "material": "rim.png",
+      "alpha_preserved": true,
+      "sha256": "e0432b3202a635f608567eac67b9faa3d9cc0be403f13639f1aa0f14bdc686a6"
+    },
+    {
+      "asset": "entropy_ice_scale_aurora",
+      "material": "edge.png",
+      "alpha_preserved": true,
+      "sha256": "04aae3e6cc5a9d1937df87606e8a13b8fadcf71099cf12097d38b8165722a12f"
+    },
+    {
+      "asset": "entropy_ice_scale_aurora",
+      "material": "core.png",
+      "alpha_preserved": true,
+      "sha256": "68e9e42a463ba2734498930e564a45220f8cdbff664abd474046bf321edbf2c4"
+    },
+    {
+      "asset": "entropy_ice_scale_aurora",
+      "material": "gold.png",
+      "alpha_preserved": true,
+      "sha256": "0696b133014ed2254843b311aa8b392a2088028604383bfcdba38023de98dadd"
+    }
+  ],
+  "written_files": {
+    "art/model-review/release-0.20.16/selected/entropy_icicle/materials/ice.png": {
+      "before_sha256": "506dfe6c9b651e8eae5b19f3c4d541a02be040deb36d51a17729cecb07b405b3",
+      "after_sha256": "5eca3ff13cb7f52d7faf2d5372d94523ba2e45175afdbaed43415d7e530b5197"
+    },
+    "art/model-review/release-0.20.16/selected/entropy_icicle/materials/edge.png": {
+      "before_sha256": "c77a6e0b08e2eeb17a2b10e7c52b13c54e9094a5c7582e6020d13e4363b6f955",
+      "after_sha256": "a2956746118d82e96d79890c0b4b08d0900ff779e12e13a929f1c1471134dca6"
+    },
+    "art/model-review/release-0.20.16/selected/entropy_icicle/materials/core.png": {
+      "before_sha256": "5d9c76108c884860b006db637ebe8fd2731f21f36577b6e8a4c517ccef0aa4ed",
+      "after_sha256": "abd0c296044308d878cadf7eefdca88149f7a9c54f612dc474313f7d54a7455f"
+    },
+    "art/model-review/release-0.20.16/selected/entropy_icicle/materials/glass.png": {
+      "before_sha256": "a24ad899d612b3567163743337e470b175d40fad9ea39c893e873063774a338f",
+      "after_sha256": "2189ef0f2a357660cc0ede7ff0600a022a863c089a21badbc0d9c74b5090fa1f"
+    },
+    "art/model-review/release-0.20.16/selected/entropy_icicle/model.bbmodel": {
+      "before_sha256": "90118d5690537f45229cecaaaf7de049515adcaf9a8e4d5e5c0aab0d83dee548",
+      "after_sha256": "850fa3e93d699cc8c8ce39ab01616a5f4a12a38fd61f72a98df72b6cccdc516a"
+    },
+    "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_icicle.png": {
+      "before_sha256": "b15fc4e013640fff6968f2c1bbc65cfe2f7c218dc03749e1848d00aee48b12a2",
+      "after_sha256": "7a4a845bfc08d5c375b3a08f779b27bccaa239b70ec6305bcbe5235b5119e724"
+    },
+    "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_icicle_particle.png": {
+      "before_sha256": "506dfe6c9b651e8eae5b19f3c4d541a02be040deb36d51a17729cecb07b405b3",
+      "after_sha256": "5eca3ff13cb7f52d7faf2d5372d94523ba2e45175afdbaed43415d7e530b5197"
+    },
+    "src/main/resources/assets/entropy_ice_dragon/textures/entity/entropy_icicle/entropy_icicle.png": {
+      "before_sha256": "b15fc4e013640fff6968f2c1bbc65cfe2f7c218dc03749e1848d00aee48b12a2",
+      "after_sha256": "7a4a845bfc08d5c375b3a08f779b27bccaa239b70ec6305bcbe5235b5119e724"
+    },
+    "art/model-review/release-0.20.16/selected/entropy_chaos_icicle/materials/ice.png": {
+      "before_sha256": "539b03901619d33e4d937ec9e0736fba6781e4e492d2d4010b9c5c7ba1413e88",
+      "after_sha256": "c263c7ea374e34f1b5a1dd94f2bd2c56896ce9889ac2a5bc0927091d34e0f4b7"
+    },
+    "art/model-review/release-0.20.16/selected/entropy_chaos_icicle/materials/edge.png": {
+      "before_sha256": "851ee8b22a133f50a5e3359856b3033f4ed30a3387e3befd1c0d17294935c205",
+      "after_sha256": "e611f98855a69654b8fb9c7d30ee016d4830a273aed28552dfa285e7234b98e5"
+    },
+    "art/model-review/release-0.20.16/selected/entropy_chaos_icicle/materials/core.png": {
+      "before_sha256": "70d85eb5f4986e4de5fb542ffbd1a54c89a63aeacfb8158fb55f678533f34383",
+      "after_sha256": "d22c4520762c6cfb902f80ba573da8fabacac8eed4f29351646492cdf93bb546"
+    },
+    "art/model-review/release-0.20.16/selected/entropy_chaos_icicle/materials/glass.png": {
+      "before_sha256": "8b7f5539c6936072ff376f6b60335d819889ab58987b7f301c0f1894eae4e38c",
+      "after_sha256": "79fa036480bbbca709b17ca8afa8813101b4f36de6f7f21589e0087c70a4d136"
+    },
+    "art/model-review/release-0.20.16/selected/entropy_chaos_icicle/model.bbmodel": {
+      "before_sha256": "0cfe78f6225337d8bd3e7a63e7f27b29151e39863d8780d143701d876c7d595f",
+      "after_sha256": "28f535803163edbb202b5b3dee3131282b63570bfe432071b19c0f484cec09a1"
+    },
+    "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_chaos_icicle.png": {
+      "before_sha256": "784b632009224d57ff2eaf610638b99799be614927e17013f20c1816bfe7e0c1",
+      "after_sha256": "4e9d2a9d4a4be1aa208947dba5ad86542b6ccc47bc63ab1e93ccd680acd6e331"
+    },
+    "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_chaos_icicle_particle.png": {
+      "before_sha256": "539b03901619d33e4d937ec9e0736fba6781e4e492d2d4010b9c5c7ba1413e88",
+      "after_sha256": "c263c7ea374e34f1b5a1dd94f2bd2c56896ce9889ac2a5bc0927091d34e0f4b7"
+    },
+    "src/main/resources/assets/entropy_ice_dragon/textures/entity/entropy_icicle/entropy_chaos_icicle.png": {
+      "before_sha256": "784b632009224d57ff2eaf610638b99799be614927e17013f20c1816bfe7e0c1",
+      "after_sha256": "4e9d2a9d4a4be1aa208947dba5ad86542b6ccc47bc63ab1e93ccd680acd6e331"
+    },
+    "art/model-review/release-0.20.16/selected/entropy_order_missile/materials/long_shell.png": {
+      "before_sha256": "506fb2cb6f18902f41a3e1a61bac754bbaf6c459e4bfe4b561ce77394a95943c",
+      "after_sha256": "15a45192caf8c726ada52278cc80c3140ba863af9c2ad4c207ed47a2dc22d245"
+    },
+    "art/model-review/release-0.20.16/selected/entropy_order_missile/materials/short_shell.png": {
+      "before_sha256": "f3c9a31d73b7a25d49b1e38bd98f53f187e9cc22a220f86ee6c40d3419ec338c",
+      "after_sha256": "68075c7e9972ecab8ea47ef2c918a2e751d007b5f604666a93e92ffa7f5d3b76"
+    },
+    "art/model-review/release-0.20.16/selected/entropy_order_missile/materials/nucleus.png": {
+      "before_sha256": "eebd071aaa47e21c78f0758e96cb98b5dc1cc8cbbc7307ea1dbf5ad735f5ec55",
+      "after_sha256": "188ae19ed7083f8ac06cba3e5cbbeeedc874e3a0f0ab82d18e349a3394ec6df7"
+    },
+    "art/model-review/release-0.20.16/selected/entropy_order_missile/materials/core.png": {
+      "before_sha256": "8b876bd239de7f1b72d0c0c6a9cf529f83011743a9722ffef0cd7fb13ef7c9b4",
+      "after_sha256": "34fec1af7bd1ec3da234861d92fee2570ad0491c7db89a47d7b2dde230eeec3f"
+    },
+    "art/model-review/release-0.20.16/selected/entropy_order_missile/materials/edge.png": {
+      "before_sha256": "4a80e1801ac6308ee22775d400d6c65fbcd99f6deb6b57db6fef15499643faca",
+      "after_sha256": "ea7531bfd37d6fe277e5fa1f82b9409ecd429e0db5715408d172976e6895e37b"
+    },
+    "art/model-review/release-0.20.16/selected/entropy_order_missile/materials/glass.png": {
+      "before_sha256": "ba6e7f7550b688c63a2e465bacb0954a53af2da23816b34cf6db94cdcf177df1",
+      "after_sha256": "4b9ce33be8c624280d3bfafd64f4c782957de11391978e307f57d1107c237790"
+    },
+    "art/model-review/release-0.20.16/selected/entropy_order_missile/model.bbmodel": {
+      "before_sha256": "fcd41e6ad42905926a03f4898367dd8d56e55964e4a65a15bb6b267694bc98da",
+      "after_sha256": "157f4e7a9315d6fb46100078a8891743616c954ffb00fd429bf8fe9b762e09b3"
+    },
+    "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_order_missile.png": {
+      "before_sha256": "6f10a152d75894954cb7e5e54b3aec01f22736e7025afd1e32a6a4a8f62d8cb3",
+      "after_sha256": "017679004328ee84e0a896959b419b404a375774ac78e34576912efba32f65c5"
+    },
+    "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_order_missile_particle.png": {
+      "before_sha256": "506fb2cb6f18902f41a3e1a61bac754bbaf6c459e4bfe4b561ce77394a95943c",
+      "after_sha256": "15a45192caf8c726ada52278cc80c3140ba863af9c2ad4c207ed47a2dc22d245"
+    },
+    "src/main/resources/assets/entropy_ice_dragon/textures/entity/entropy_order_missile/entropy_order_missile.png": {
+      "before_sha256": "6f10a152d75894954cb7e5e54b3aec01f22736e7025afd1e32a6a4a8f62d8cb3",
+      "after_sha256": "017679004328ee84e0a896959b419b404a375774ac78e34576912efba32f65c5"
+    },
+    "art/model-review/release-0.20.16/selected/entropy_order_fragment/materials/long_shell.png": {
+      "before_sha256": "506fb2cb6f18902f41a3e1a61bac754bbaf6c459e4bfe4b561ce77394a95943c",
+      "after_sha256": "15a45192caf8c726ada52278cc80c3140ba863af9c2ad4c207ed47a2dc22d245"
+    },
+    "art/model-review/release-0.20.16/selected/entropy_order_fragment/materials/short_shell.png": {
+      "before_sha256": "f3c9a31d73b7a25d49b1e38bd98f53f187e9cc22a220f86ee6c40d3419ec338c",
+      "after_sha256": "68075c7e9972ecab8ea47ef2c918a2e751d007b5f604666a93e92ffa7f5d3b76"
+    },
+    "art/model-review/release-0.20.16/selected/entropy_order_fragment/materials/edge.png": {
+      "before_sha256": "4a80e1801ac6308ee22775d400d6c65fbcd99f6deb6b57db6fef15499643faca",
+      "after_sha256": "ea7531bfd37d6fe277e5fa1f82b9409ecd429e0db5715408d172976e6895e37b"
+    },
+    "art/model-review/release-0.20.16/selected/entropy_order_fragment/materials/core.png": {
+      "before_sha256": "8b876bd239de7f1b72d0c0c6a9cf529f83011743a9722ffef0cd7fb13ef7c9b4",
+      "after_sha256": "34fec1af7bd1ec3da234861d92fee2570ad0491c7db89a47d7b2dde230eeec3f"
+    },
+    "art/model-review/release-0.20.16/selected/entropy_order_fragment/model.bbmodel": {
+      "before_sha256": "8618965f30f81282d31eb1ca6010ebf34ce49c6471a0215ec591ac316874f539",
+      "after_sha256": "59116f598ea80fc7aa09d60a9f40800b8cc48324ad2a54febaf134f23a7877ac"
+    },
+    "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_order_fragment.png": {
+      "before_sha256": "df38990b02c95b2f66249b10aa180d4e79ec6469481f5434ed06bf45356ab057",
+      "after_sha256": "7737cf4412518fe96492c6f9bbae7b7de67300ddc1a64109c00c87442c7bf984"
+    },
+    "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_order_fragment_particle.png": {
+      "before_sha256": "506fb2cb6f18902f41a3e1a61bac754bbaf6c459e4bfe4b561ce77394a95943c",
+      "after_sha256": "15a45192caf8c726ada52278cc80c3140ba863af9c2ad4c207ed47a2dc22d245"
+    },
+    "art/model-review/release-0.20.16/selected/entropy_ice_scale/materials/front.png": {
+      "before_sha256": "5466486b12fcf70a4c09ce94319fe69a294ef5dc423c90d9c4a1ac9d0deee534",
+      "after_sha256": "d1b16e94439ef4660c05f57a5295ef3c6ca0fe788277365f8b235b401b5b22c9"
+    },
+    "art/model-review/release-0.20.16/selected/entropy_ice_scale/materials/back.png": {
+      "before_sha256": "3dd6d7f529b422f15bc6343e7fd7fe2a2a2cfa93ef0a674091f556e4c366eb94",
+      "after_sha256": "39302c59a146b4adcdca334c897282f8a2c95c886233030b829ef9a24d905ec8"
+    },
+    "art/model-review/release-0.20.16/selected/entropy_ice_scale/materials/rim.png": {
+      "before_sha256": "b1958f721f225f7e9907bb9e66a304dea3b5db1deed12efd2eccd7d6d4a670e2",
+      "after_sha256": "39bdfe74ad94f19b9375ad0682f54e0e67eb51f7e0532149ac6bf6ac8ff890b9"
+    },
+    "art/model-review/release-0.20.16/selected/entropy_ice_scale/materials/edge.png": {
+      "before_sha256": "cce501365281e0699cdf8392d56d031743048608f824fb57d43d73bc34817d55",
+      "after_sha256": "27a5c88a539f1b16df57a158c9bdbc8eab23cc0412a495144e5e286fc121ed1a"
+    },
+    "art/model-review/release-0.20.16/selected/entropy_ice_scale/materials/core.png": {
+      "before_sha256": "7c43b2bfe3031cf06bbd057d3bb929bdbe041e2e7c595b917bc4f7aba686d640",
+      "after_sha256": "3044a24c2ff688bfb25d4b6aba9696fa7a75e79932900aa43089d17501cbf20a"
+    },
+    "art/model-review/release-0.20.16/selected/entropy_ice_scale/materials/gold.png": {
+      "before_sha256": "f833aab71d667d439ff1a8d1040b97350b523c222d230be665ff074f9e04a764",
+      "after_sha256": "36eee184ea930eb0bb6274258200f031101e50bba5fb7ce7a70ea34505e88690"
+    },
+    "art/model-review/release-0.20.16/selected/entropy_ice_scale/model.bbmodel": {
+      "before_sha256": "ee190276872ff92a2ab51fe74a1a7a22d213dea074bccfe9fd22141dfeea59fe",
+      "after_sha256": "31ddd87f2c756d0480256144e660edc556f1ee014845f4cd874a7ac21dacfc0e"
+    },
+    "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_ice_scale.png": {
+      "before_sha256": "b676ac9d306d48d7ef327252c68061607958b61822fc4fd831bd9a7904fac2f7",
+      "after_sha256": "9d38eebdaafc5d350a662aec52b1a9426e5777e13d76b44a89792b8fa0444d08"
+    },
+    "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_ice_scale_particle.png": {
+      "before_sha256": "5466486b12fcf70a4c09ce94319fe69a294ef5dc423c90d9c4a1ac9d0deee534",
+      "after_sha256": "d1b16e94439ef4660c05f57a5295ef3c6ca0fe788277365f8b235b401b5b22c9"
+    },
+    "art/model-review/release-0.20.16/selected/entropy_ice_scale_opal/materials/front.png": {
+      "before_sha256": "0a596681c9a5a09b7bc9060b1a93297e555de91f520abeb61d77a9c63c4f5710",
+      "after_sha256": "13d6d3662af3dd5087d60dd6b5f7606f31177f713576104f08f31ec14b2153b9"
+    },
+    "art/model-review/release-0.20.16/selected/entropy_ice_scale_opal/materials/back.png": {
+      "before_sha256": "9dd65660fc57c4d476b6db92a2e0024491a3ee8edd6c808e0ad07152e2c3f15e",
+      "after_sha256": "84e43d1da8f2f90e9a429af0ade99fc04f6d29697e479cfa091d2d0f4e6359c4"
+    },
+    "art/model-review/release-0.20.16/selected/entropy_ice_scale_opal/materials/rim.png": {
+      "before_sha256": "c4ef832285697348c0e16f8526a7970c99bc0f0dd4481f1d815378beef6d5b41",
+      "after_sha256": "61a992806646f1c22ab40a5ee6c044f1c0e168a31cf139e6b9b3d65dbd0d5c58"
+    },
+    "art/model-review/release-0.20.16/selected/entropy_ice_scale_opal/materials/edge.png": {
+      "before_sha256": "b513923f0b5c5c7b89a733f085ad1983a66c9be5747db1e99f1987e91f25a41b",
+      "after_sha256": "f44618690eebc2d4c0e3cb9a7645ef8fcacd52147b69512274a86ec3d9bf1a97"
+    },
+    "art/model-review/release-0.20.16/selected/entropy_ice_scale_opal/materials/core.png": {
+      "before_sha256": "04a70ee7c38d02ca98e292e38d802dc784c1ac24ab395ce940ebc45123ceb2c1",
+      "after_sha256": "9678f288b368fadfe4ffdf6fa29be22909f123c61124b94bfa0221c53c947c24"
+    },
+    "art/model-review/release-0.20.16/selected/entropy_ice_scale_opal/materials/gold.png": {
+      "before_sha256": "82081b97b19157c39eaa9a33bcc1cbb247e6ac9733bd782ec1f4ab183c510099",
+      "after_sha256": "49df976d59ae05209ecde83965a8ea5c8fe8c47fac750363b81cf6c7a7994491"
+    },
+    "art/model-review/release-0.20.16/selected/entropy_ice_scale_opal/model.bbmodel": {
+      "before_sha256": "60378c430d0580033eb2ed8dbb0d5c367ca6b4356cd0b6e3d776caa03e5fc5b7",
+      "after_sha256": "b257d4afcda46b4456d3dd9cc44bed0fd91f0193024e3936a3129ab7ba568daa"
+    },
+    "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_ice_scale_opal.png": {
+      "before_sha256": "2218de5f2f4497bf0de349055fbf9f795a2ab232dd67533e044f1c0ab6e0b179",
+      "after_sha256": "0ca1d74b33a91829028b7cb13a83c34946575bca93599d2a89477d4b2fe1b8f4"
+    },
+    "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_ice_scale_opal_particle.png": {
+      "before_sha256": "0a596681c9a5a09b7bc9060b1a93297e555de91f520abeb61d77a9c63c4f5710",
+      "after_sha256": "13d6d3662af3dd5087d60dd6b5f7606f31177f713576104f08f31ec14b2153b9"
+    },
+    "art/model-review/release-0.20.16/selected/entropy_ice_scale_astral/materials/front.png": {
+      "before_sha256": "1be58e748a59c5c93dbb42f8933c7f0d10573ce8cf79f2d9a052c1bfb8daabe1",
+      "after_sha256": "fb9bcc6d5c5763fc434d971c20e4e727a9d68c039fda3b44dded15fd11c40f74"
+    },
+    "art/model-review/release-0.20.16/selected/entropy_ice_scale_astral/materials/back.png": {
+      "before_sha256": "bd5a8a0c661c433cdab0ed607455e97b513d959188913f35bf079544408aff95",
+      "after_sha256": "dc217d4ccf184debeb05a689550a9ac62d43c4c594ffd103eafbf10435043efc"
+    },
+    "art/model-review/release-0.20.16/selected/entropy_ice_scale_astral/materials/rim.png": {
+      "before_sha256": "f72953e0ba8562db1a896ba4079891f637223524f8b1eec7d984dd3d1abfa522",
+      "after_sha256": "534beb612e6e8b9f7fdaeec887cf928059aaea8d1e8b9773bd72c5041bcf8e6c"
+    },
+    "art/model-review/release-0.20.16/selected/entropy_ice_scale_astral/materials/edge.png": {
+      "before_sha256": "543c2d56b2e0a0ac5321edf49e78da87feb3eeae58ec28e08fa80034b4018814",
+      "after_sha256": "73dc25f99b885d3a572faf6fe8eadad3ed59fc0920c1442b0ece22e3d16c94ec"
+    },
+    "art/model-review/release-0.20.16/selected/entropy_ice_scale_astral/materials/core.png": {
+      "before_sha256": "4f6fb468a33866875792d1261e40d2151bebe9eccc96eb85405fb6487561f4b0",
+      "after_sha256": "7f750db5fde00f5905c4b936e3046d9767697c5e4141b9436dbff646dc813e16"
+    },
+    "art/model-review/release-0.20.16/selected/entropy_ice_scale_astral/materials/gold.png": {
+      "before_sha256": "f972359f5acd352d73257f4c005375a3affa21a8801a23d9228d972d5d5012de",
+      "after_sha256": "503650223e1b852064da8f1ddffd51a22f37b0b4237d62272a502fb0bb0fd716"
+    },
+    "art/model-review/release-0.20.16/selected/entropy_ice_scale_astral/model.bbmodel": {
+      "before_sha256": "682efbd7128de25cd5c370bc0f65287a8fbbba405fd1e7eb66a43dcce9ac7e7b",
+      "after_sha256": "e59c52a601397fe0467ecb0d368f43967a21e6dccddc2d8dfeac671393b2462a"
+    },
+    "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_ice_scale_astral.png": {
+      "before_sha256": "60af0b88007117d80ed0f7eaa0d6846b416e883dd2f41f1f747d32771743f1dd",
+      "after_sha256": "d3423cc99bbbe2d674caf1d6ddbe2e1f8da63f212e2b8279b15119581cb54660"
+    },
+    "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_ice_scale_astral_particle.png": {
+      "before_sha256": "1be58e748a59c5c93dbb42f8933c7f0d10573ce8cf79f2d9a052c1bfb8daabe1",
+      "after_sha256": "fb9bcc6d5c5763fc434d971c20e4e727a9d68c039fda3b44dded15fd11c40f74"
+    },
+    "art/model-review/release-0.20.16/selected/entropy_ice_scale_aurora/materials/front.png": {
+      "before_sha256": "587814281017d9b37a11f09c9da3903a73369f3253f783e53f2c656000bcdd9a",
+      "after_sha256": "e9b05dab013fceff916f8326442ce6a5ab6f10200968106be3b35543971bdfc4"
+    },
+    "art/model-review/release-0.20.16/selected/entropy_ice_scale_aurora/materials/back.png": {
+      "before_sha256": "f1732b28780232a773955a334ec13c198f0aab841066481eff240c8f00d4b97d",
+      "after_sha256": "c1b56c983814b2a7c967a4f9b119010c5d02ea5c4873b6cfef86aef993695d77"
+    },
+    "art/model-review/release-0.20.16/selected/entropy_ice_scale_aurora/materials/rim.png": {
+      "before_sha256": "c4e8c89cfe4ea91a737ec6dc78fb5c9a432fc94dda5e77c64c05b5018eaffd98",
+      "after_sha256": "e0432b3202a635f608567eac67b9faa3d9cc0be403f13639f1aa0f14bdc686a6"
+    },
+    "art/model-review/release-0.20.16/selected/entropy_ice_scale_aurora/materials/edge.png": {
+      "before_sha256": "466a46e3c645b08c5df86c85b2b82f096804ce5eff0a605af1e10720b6bf23b8",
+      "after_sha256": "04aae3e6cc5a9d1937df87606e8a13b8fadcf71099cf12097d38b8165722a12f"
+    },
+    "art/model-review/release-0.20.16/selected/entropy_ice_scale_aurora/materials/core.png": {
+      "before_sha256": "52581fe66de4cb23b0edf70b5fd3c48ebf94e9da9eeef08a2d83b24b513c6bf1",
+      "after_sha256": "68e9e42a463ba2734498930e564a45220f8cdbff664abd474046bf321edbf2c4"
+    },
+    "art/model-review/release-0.20.16/selected/entropy_ice_scale_aurora/materials/gold.png": {
+      "before_sha256": "d9ec3f7e37248f98cacd84401f3fae71580af5deb41e7349af258407fae5e95b",
+      "after_sha256": "0696b133014ed2254843b311aa8b392a2088028604383bfcdba38023de98dadd"
+    },
+    "art/model-review/release-0.20.16/selected/entropy_ice_scale_aurora/model.bbmodel": {
+      "before_sha256": "ec0b84743ca857d702a87a6bc6d81a649808d12ad0ae3a870c668f88cc2b691f",
+      "after_sha256": "f67d532b17ae9a4b34dec7f3dc5e8fab599a8f555c3b64e5811b4c0c7d305a3e"
+    },
+    "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_ice_scale_aurora.png": {
+      "before_sha256": "5891e2fbdad74dc6738fd64845b70c6d5b439790a3769b9076d1e064d87b0e82",
+      "after_sha256": "a8bf51211e35d54c255b6a22c4b05be402c0143b6f70ab1c1b682479cb9b1614"
+    },
+    "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_ice_scale_aurora_particle.png": {
+      "before_sha256": "587814281017d9b37a11f09c9da3903a73369f3253f783e53f2c656000bcdd9a",
+      "after_sha256": "e9b05dab013fceff916f8326442ce6a5ab6f10200968106be3b35543971bdfc4"
+    },
+    "art/model-review/release-0.20.16/manifest.json": {
+      "before_sha256": "ca016212e4c12c7388fa3c5cd5d083de4102df42761040429bd7615b8a016a64",
+      "after_sha256": "daa070b8c1774003c13d9cc5cbb5aab73837b3cb629e24537ea69d1c898baa5c"
+    }
+  },
+  "not_run": [
+    "Gradle",
+    "Java",
+    "Minecraft",
+    "tests",
+    "build",
+    "Blockbench GUI"
+  ]
+}

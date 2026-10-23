@@ -2,6 +2,8 @@
 
 [正式导出资源总览](preview.png) · [可旋转预览](preview.html) · [资源清单](manifest.json) · [旧版备份](backup-0.20.15.zip)
 
+**2026-10-22 材质修订：** 当前 `selected/`、正式贴图和预览已应用轻度降色度与花纹简化，重点减少四款鳞片的多重亮框和星点。几何和四款随机规则保持原样。修改前后对照、备份及纹理制作入口见 [本次修订说明](../softened-materials-2026-10-22/README.md)。本目录沿用历史名称，本次没有调整项目版本。
+
 预览直接读取正式 OBJ 顶点、UV 和 PNG 材质。它是离线美术预览；没有运行 Gradle、Java、Minecraft、测试或构建，也未在 Blockbench GUI 中验收。HTML 交互未在浏览器实测。
 
 ## 已选资源
@@ -49,7 +51,7 @@
 
 Java 路径前缀为 `src/main/java/by/sapphirus/entropy_ice_dragon/`；资源路径前缀为 `src/main/resources/`。原有附件兼容改动保留；旧 Java 模型与图层注册没有进行无关清理。
 
-正式 JSON 使用 NeoForge 现有 `obj` 与 `composite` 加载器，保留候选的任意晶面角度和局部透明晶窗。`source/selected/` 保存本次选中的原始输入，`export-runtime.mjs` 导出正式资源，`render-release.mjs` 从正式资源制作预览。
+正式 JSON 使用 NeoForge 现有 `obj` 与 `composite` 加载器，保留候选的任意晶面角度和局部透明晶窗。`source/selected/` 保存 0.20.16 选中的原始输入，当前材质在 `selected/`。历史全量导出器 `export-runtime.mjs` 会在发现后续材质修订时停止写入，避免回退旧资源；当前纹理制作入口见上方修订说明。`render-release.mjs` 从正式资源制作预览。
 
 ## 备份与发布状态
 

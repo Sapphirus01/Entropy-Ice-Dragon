@@ -1,0 +1,12 @@
+{
+  "mode": "built-in image_gen",
+  "use_case": "precise-object-edit",
+  "generated_file": "outer-wing-material-source.png",
+  "input_roles": [
+    "entropy_base_rime.png: UV atlas edit target",
+    "OC setting illustration: color and material reference only"
+  ],
+  "transparent_background": true,
+  "prompt": "Use case: precise-object-edit. Edit the supplied 512 x 512 RGBA Minecraft Dragon Survival skin UV atlas, NOT a dragon illustration or a presentation. Preserve the exact atlas arrangement, pixel-art resolution, transparency silhouette, and original pixels outside the three specified UV rectangles. Input 1 is the exact edit target. Input 2 is a COLOR/MATERIAL reference only; do not copy its personal ornaments or tail crystal. Target: repaint ONLY the OUTER wing membrane UV islands in rectangles (pixel coordinates at 512): x97..149 y296..389; x94..159 y408..501; x296..357 y296..389. These three contain the left/right-shared outer-facing wing panels; their transparent notched boundaries must be preserved precisely. Make those outer wing membrane faces rich blue matching the body's sapphire/cobalt palette, with subtle tonal blue pixel shading, flowing membrane folds, and fine restrained surface texture; no gold, no purple pattern, no gold-purple-cyan gradient on those three panels. Preserve all the OTHER wing panels exactly as they are with the existing pale champagne/lavender/cyan gradient (the inner side). Do not add symbols, veins, bold new patterns, contours, extra geometry, lettering, borders, lighting effects, layout changes, or new opaque islands. Keep the main body, mouth, eye-hole UVs, and all other textures exactly unchanged. Output a single square transparent UV atlas at the same layout and proportions; this will be used as a pixel artwork source in the existing geometry-aligned resource pipeline.",
+  "integration": "The generated atlas is a material reference, not a UV-exact replacement. Read only its luminance at 20 percent weight inside geometry-derived up membrane faces. Keep source alpha, original fold detail, inner wing pixels, and all unrelated atlas regions."
+}

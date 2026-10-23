@@ -1,0 +1,15 @@
+{
+  "key": "entropy_spikes_frost",
+  "localization": {
+    "translate": "skin_part.entropy_ice_dragon.entropy_spikes_frost"
+  },
+  "texture": "entropy_ice_dragon:textures/dragon/components/entropy_spikes_frost.png",
+  "average_hue": 0.63061786,
+  "applicable_species": [
+    "dragonsurvival:entropy_ice_dragon"
+  ],
+  "is_colorable": true,
+  "is_hue_randomizable": false,
+  "include_in_randomizer": true,
+  "is_glowing": false
+}

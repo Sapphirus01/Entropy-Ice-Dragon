@@ -1,0 +1,15 @@
+{
+  "key": "entropy_claws_frost",
+  "localization": {
+    "translate": "skin_part.entropy_ice_dragon.entropy_claws_frost"
+  },
+  "texture": "entropy_ice_dragon:textures/dragon/components/entropy_claws_frost.png",
+  "average_hue": 0.09523594,
+  "applicable_species": [
+    "dragonsurvival:entropy_ice_dragon"
+  ],
+  "is_colorable": true,
+  "is_hue_randomizable": false,
+  "include_in_randomizer": true,
+  "is_glowing": false
+}

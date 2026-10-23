@@ -1,0 +1,68 @@
+{
+  "source_jar": "D:\\DevCache\\Gradle\\caches\\modules-2\\files-2.1\\curse.maven\\dragons-survival-420799\\7296733\\996ecb9bfaed07eca7d8ac8cc74a98a1fcd5cdef\\dragons-survival-420799-7296733.jar",
+  "source_entry": "assets/dragonsurvival/geo/dragon_model.geo.json",
+  "geometry_sha256": "a97b09d7f21edf18d633a1facb51184eb12b5199d2e1cc90969ac098e6a11d29",
+  "texture": "src/main/resources/assets/entropy_ice_dragon/textures/dragon/defaults/young.png",
+  "texture_sha256": "dd01f06e1e9cb273125c4cf49456b50c554a55b9e5e6f30564304392246ce6ff",
+  "texture_dimensions": [
+    512,
+    512
+  ],
+  "geometry_uv_dimensions": [
+    256,
+    256
+  ],
+  "views": [
+    "side",
+    "threequarter"
+  ],
+  "pose": "bind",
+  "preview_only_bone_rotation_overrides": {},
+  "body_idle_visibility": "center",
+  "visibility_source_entry": "assets/dragonsurvival/animations/dragon_center.json",
+  "hidden_bones": [
+    "BackFlipperEdgeLeft",
+    "BackFlipperEdgeRight",
+    "BackFlipperLeft",
+    "BackFlipperRight",
+    "FrontFlipperEdgeLeft",
+    "FrontFlipperEdgeRight",
+    "FrontFlipperLeft",
+    "FrontFlipperRight",
+    "Magic",
+    "MagicCircle",
+    "MagicCircleCenterOfMass",
+    "MagicCirclePart1",
+    "MagicCirclePart1M",
+    "MagicCirclePart2",
+    "MagicCirclePart2M",
+    "MagicCirclePart3",
+    "MagicCirclePart3M",
+    "MagicCirclePart4",
+    "MagicCirclePart4M",
+    "MagicCirclePart5",
+    "MagicCirclePart5M",
+    "MagicCirclePart6",
+    "MagicCirclePart6M",
+    "MagicCirclePart7",
+    "MagicCirclePart7M",
+    "MagicCirclePart8",
+    "MagicCirclePart8M",
+    "MagicCube",
+    "MagicCubeHandler",
+    "MagicCubeRotation",
+    "MagicRing",
+    "MagicRingHandler",
+    "SmallWingEdgeLeft",
+    "SmallWingEdgeRight",
+    "SmallWingLeft",
+    "SmallWingRight"
+  ],
+  "visible_faces": 420,
+  "limitations": [
+    "Offline orthographic image; not a game runtime check.",
+    "Only static body idle visibility; no Molang, age-dependent scale, animation transforms, glow pass, or game lighting.",
+    "Transparent atlas pixels hide cubes; semitransparent fragments use approximate sorted blending.",
+    "Spread-wings pose, if selected, only zeros original wing joint rotations for atlas inspection."
+  ]
+}
