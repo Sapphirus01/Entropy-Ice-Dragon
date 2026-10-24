@@ -1,0 +1,12 @@
+{
+  "version": "0.20.23",
+  "date": "2026-10-24",
+  "passed": true,
+  "models": 8,
+  "native_textures": 80,
+  "runtime_files": 45,
+  "local_links": 19,
+  "source_hashes_match": true,
+  "atlas_pixels_match": true,
+  "validation": "Static artwork and file inspection only; IDEA build/game acceptance pending."
+}
