@@ -1,0 +1,63 @@
+{
+  "kind": "static resource inspection only; not compilation or game acceptance",
+  "models": [
+    {
+      "name": "entropy_timeline_core",
+      "cuboids": 23,
+      "duplicate_bounds": 0,
+      "outside_16_unit_envelope": [],
+      "embedded_texture_matches_runtime": true,
+      "source_runtime_geometry_and_uv_match": true,
+      "texture_references": [
+        {
+          "resource": "entropy_ice_dragon:item/entropy_order_fragment",
+          "exists": true
+        },
+        {
+          "resource": "entropy_ice_dragon:item/entropy_order_fragment_particle",
+          "exists": true
+        }
+      ]
+    },
+    {
+      "name": "entropy_timeline_prong",
+      "cuboids": 39,
+      "duplicate_bounds": 0,
+      "outside_16_unit_envelope": [],
+      "embedded_texture_matches_runtime": true,
+      "source_runtime_geometry_and_uv_match": true,
+      "texture_references": [
+        {
+          "resource": "entropy_ice_dragon:item/entropy_order_fragment",
+          "exists": true
+        },
+        {
+          "resource": "entropy_ice_dragon:item/entropy_order_fragment_particle",
+          "exists": true
+        }
+      ]
+    },
+    {
+      "name": "entropy_avatar_crack",
+      "cuboids": 31,
+      "duplicate_bounds": 0,
+      "outside_16_unit_envelope": [],
+      "embedded_texture_matches_runtime": true,
+      "source_runtime_geometry_and_uv_match": true,
+      "texture_references": [
+        {
+          "resource": "entropy_ice_dragon:item/entropy_order_fragment",
+          "exists": true
+        },
+        {
+          "resource": "entropy_ice_dragon:item/entropy_order_fragment_particle",
+          "exists": true
+        }
+      ]
+    }
+  ],
+  "issues": [],
+  "original_avatar_blur_sha256": "02b10bec0df8bc6d3f7e5492f846f1298c878d7f069b1390c80a0ea175fc89e0",
+  "original_avatar_blur_unchanged": true,
+  "shared_texture_sha256": "ba6aca79b522388ad7d44e16a69ce04716c5d3d9a406c69ef340f8a24f9ce8b0"
+}

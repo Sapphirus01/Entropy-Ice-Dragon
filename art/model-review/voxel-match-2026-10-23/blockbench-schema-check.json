@@ -1,0 +1,45 @@
+{
+  "models": [
+    {
+      "path": "models\\entropy_chaos_icicle\\model.bbmodel",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "models\\entropy_ice_scale\\model.bbmodel",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "models\\entropy_ice_scale_astral\\model.bbmodel",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "models\\entropy_ice_scale_aurora\\model.bbmodel",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "models\\entropy_ice_scale_opal\\model.bbmodel",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "models\\entropy_icicle\\model.bbmodel",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "models\\entropy_order_fragment\\model.bbmodel",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "models\\entropy_order_missile\\model.bbmodel",
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "scope": "Read-only JSON structure inspection; no Blockbench GUI or game validation"
+}

@@ -2,6 +2,7 @@ package by.sapphirus.entropy_ice_dragon.service;
 
 import by.sapphirus.entropy_ice_dragon.attachment.EntropyAttachmentHandler;
 import by.sapphirus.entropy_ice_dragon.item.EIDItems;
+import by.sapphirus.entropy_ice_dragon.network.EntropySkillVisualPayload;
 import by.sapphirus.entropy_ice_dragon.sound.EIDSoundscapes;
 import by.sapphirus.entropy_ice_dragon.utils.PlayerUtil;
 import com.mojang.logging.LogUtils;
@@ -9,6 +10,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.Vec3;
 import org.slf4j.Logger;
 
 /** Server-authoritative resource transaction for entropy ice condensation. */
@@ -50,8 +52,15 @@ public final class EntropyIceCondensationService {
         return false;
       }
 
-      giveOrDrop(player, new ItemStack(outputItem, outputCount));
+      boolean dropped = giveOrDrop(player, new ItemStack(outputItem, outputCount));
       EIDSoundscapes.playCrystalForm(player.serverLevel(), player.position(), chaos);
+      EntropySkillVisualPayload.send(
+          player,
+          EntropySkillVisualPayload.Kind.CONDENSATION_COMPLETE,
+          chaos,
+          outputCount,
+          dropped,
+          Vec3.ZERO);
       return true;
     } catch (RuntimeException exception) {
       LOGGER.error("Entropy ice condensation failed for player {}", player.getUUID(), exception);
@@ -59,20 +68,21 @@ public final class EntropyIceCondensationService {
     }
   }
 
-  private static void giveOrDrop(ServerPlayer player, ItemStack output) {
+  private static boolean giveOrDrop(ServerPlayer player, ItemStack output) {
     Inventory inventory = player.getInventory();
     while (!output.isEmpty()) {
       ItemStack oneItem = output.copyWithCount(1);
       if (inventory.getSlotWithRemainingSpace(oneItem) < 0 && inventory.getFreeSlot() < 0) {
         player.drop(output, false);
-        return;
+        return true;
       }
       if (!inventory.add(oneItem)) {
         player.drop(output, false);
-        return;
+        return true;
       }
       output.shrink(1);
     }
+    return false;
   }
 
   private static boolean isValidCaster(ServerPlayer player) {

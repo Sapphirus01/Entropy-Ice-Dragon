@@ -456,11 +456,19 @@ public class EntropyIcicleEntity extends AbstractArrow {
     float damage = calculateDamage(target);
     try {
       if (Float.isFinite(damage) && damage > 0.0F) {
+        GameplaySource source = getGameplaySource();
+        // Chaos storm shots share a damage type with condensation, but only storm damage scales.
+        if (source == GameplaySource.STORM || source == GameplaySource.STORM_CHAOS) {
+          damage =
+              (float)
+                  Math.min(
+                      damage * EntropyIceStormService.DAMAGE_MULTIPLIER, (double) Float.MAX_VALUE);
+        }
         Holder<DamageType> damageType =
             serverLevel
                 .registryAccess()
                 .registryOrThrow(Registries.DAMAGE_TYPE)
-                .getHolderOrThrow(getGameplaySource().damageType());
+                .getHolderOrThrow(source.damageType());
         target.hurt(new DamageSource(damageType, this, owner), damage);
       }
     } finally {

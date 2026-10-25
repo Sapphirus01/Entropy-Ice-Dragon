@@ -1,0 +1,281 @@
+{
+  "date": "2026-10-23",
+  "models": [
+    {
+      "asset": "entropy_icicle",
+      "editable_sha256": "014d21b09f605fa10f0ffb44a8c0c8b8e69c34dfbe9b526608f9ae4cf9f338ed",
+      "staged_obj_sha256": "7d4294ab6e0ac08a3353b7daa62776a30fd154a6f7e151a6491d4ecfc69b69b7",
+      "staged_mtl_sha256": "2c4507447f1e23773fea5f55be5eeb7a97cebd60d8c62af66c4f48d66a1ffe80",
+      "native_material_count": 10,
+      "faces": 289,
+      "dimensions": [
+        4.3999999999999995,
+        24,
+        4.3999999999999995
+      ],
+      "target_dimensions": [
+        4.4,
+        24,
+        4.4
+      ],
+      "within_dimension_budget": true,
+      "maximum_obj_position_error_blocks": 4.722222612940641e-10,
+      "maximum_obj_uv_error_normalized": 3.0769231607052916e-10,
+      "maximum_obj_normal_error": 0,
+      "outward_winding": true,
+      "mtl_reference_unchanged": true,
+      "mtl_bytes_unchanged": true,
+      "json_resources": [
+        {
+          "path": "art/model-review/voxel-match-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/item/entropy_icicle.json",
+          "sha256": "370b04e9d29941057a90883814238de45f0bf211eabda72015a82f65cafdb6e1",
+          "references_unchanged": true,
+          "entire_json_unchanged": true
+        },
+        {
+          "path": "art/model-review/voxel-match-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/entity/entropy_icicle.json",
+          "sha256": "febd4cc7045325d50e5b5a8dc9b85a2b9dcd1c398eb7edeb9059a913bca72329",
+          "references_unchanged": true,
+          "entire_json_unchanged": true
+        }
+      ]
+    },
+    {
+      "asset": "entropy_chaos_icicle",
+      "editable_sha256": "d887bdc06bfea3cf01593f556b7b746bdca974543888d58f7e4d752bca86ad93",
+      "staged_obj_sha256": "ce2c326171f43807fe2b50f3f9bc1e4b66f4031aef3b62fe5753546361d6c9b2",
+      "staged_mtl_sha256": "0275bf045c42a4d1abb50d1849a2d50696b4022a9cd41ae82f2aacbc939b19a7",
+      "native_material_count": 10,
+      "faces": 294,
+      "dimensions": [
+        3.6080000000000005,
+        28,
+        3.0925714285714285
+      ],
+      "target_dimensions": [
+        3.608,
+        28,
+        3.608
+      ],
+      "within_dimension_budget": true,
+      "maximum_obj_position_error_blocks": 4.6153847410579374e-10,
+      "maximum_obj_uv_error_normalized": 4.5833333656153386e-10,
+      "maximum_obj_normal_error": 0,
+      "outward_winding": true,
+      "mtl_reference_unchanged": true,
+      "mtl_bytes_unchanged": true,
+      "json_resources": [
+        {
+          "path": "art/model-review/voxel-match-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/item/entropy_chaos_icicle.json",
+          "sha256": "4a5dde8d21a85cba6c30eb11c7d39b0fe6059db4ab98f17b030976a88b4566bf",
+          "references_unchanged": true,
+          "entire_json_unchanged": true
+        },
+        {
+          "path": "art/model-review/voxel-match-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/entity/entropy_chaos_icicle.json",
+          "sha256": "39793bb3894ea8e087fa34f89cd4d2a92db0ecbdadbc4eee4a2387bead77e9f6",
+          "references_unchanged": true,
+          "entire_json_unchanged": true
+        }
+      ]
+    },
+    {
+      "asset": "entropy_order_missile",
+      "editable_sha256": "2e32c0c7af75a4fe60b32c10ccb6661911bf11ed4580716107ebbe7ab667ee02",
+      "staged_obj_sha256": "02b83a63226987dc3ecc917936b9fc2b865f026b531c06e39ac1a9d868725e35",
+      "staged_mtl_sha256": "c5f0d5c31cf943c56a5cfe7c46d8874b4843c2274f4ce5392b74183acd3542e5",
+      "native_material_count": 10,
+      "faces": 369,
+      "dimensions": [
+        8,
+        4.705882352941176,
+        18.5
+      ],
+      "target_dimensions": [
+        8,
+        8,
+        18.5
+      ],
+      "within_dimension_budget": true,
+      "maximum_obj_position_error_blocks": 4.705882350464208e-10,
+      "maximum_obj_uv_error_normalized": 5.000000136146099e-10,
+      "maximum_obj_normal_error": 0,
+      "outward_winding": true,
+      "mtl_reference_unchanged": true,
+      "mtl_bytes_unchanged": true,
+      "json_resources": [
+        {
+          "path": "art/model-review/voxel-match-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/entity/entropy_order_missile.json",
+          "sha256": "89af069b81a6f2c17d8867c1cf24fc51107e2be15219264b60925d1a1ca1a727",
+          "references_unchanged": true,
+          "entire_json_unchanged": true
+        }
+      ]
+    },
+    {
+      "asset": "entropy_order_fragment",
+      "editable_sha256": "01255f53bb67606075ca26b95e96d2289cd8db6811f7876e6be584c46595b1dc",
+      "staged_obj_sha256": "e9f26773346516e68517c5022aec49a9c43469057b3f3b1fb86923cd02252c55",
+      "staged_mtl_sha256": "b189df1ddb2ec3e6895fcc092d268a13820f4ede9c47b5674411b123d167a00b",
+      "native_material_count": 10,
+      "faces": 147,
+      "dimensions": [
+        6,
+        11,
+        2.700000000000001
+      ],
+      "target_dimensions": [
+        7.778175,
+        11,
+        7.778175
+      ],
+      "within_dimension_budget": true,
+      "maximum_obj_position_error_blocks": 3.33333360913457e-10,
+      "maximum_obj_uv_error_normalized": 4.4444445346236705e-10,
+      "maximum_obj_normal_error": 0,
+      "outward_winding": true,
+      "mtl_reference_unchanged": true,
+      "mtl_bytes_unchanged": true,
+      "json_resources": [
+        {
+          "path": "art/model-review/voxel-match-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/item/entropy_order_fragment.json",
+          "sha256": "5b1df1974e08c87fa87e9bd512c97bcec02aedaf59a4cdf54e6bfae66e9815e5",
+          "references_unchanged": true,
+          "entire_json_unchanged": true
+        }
+      ]
+    },
+    {
+      "asset": "entropy_ice_scale",
+      "editable_sha256": "70ffad5b2582f8ef23d94a2bd988f03bd7f7c5eda050622c8a1ebcf94d35a69a",
+      "staged_obj_sha256": "34ec3a1754f8dc4958f10958608bb0ce85cfe9994b8820fe442b12b6a91c998d",
+      "staged_mtl_sha256": "7def1c3e87fecf1e912a87af04142da45fa80af299834914b7471b90c047d6f0",
+      "native_material_count": 10,
+      "faces": 544,
+      "dimensions": [
+        16.5,
+        21.5,
+        2.7
+      ],
+      "target_dimensions": [
+        16.5,
+        21.5,
+        2.7
+      ],
+      "within_dimension_budget": true,
+      "maximum_obj_position_error_blocks": 4.782608753473028e-10,
+      "maximum_obj_uv_error_normalized": 4.4444445346236705e-10,
+      "maximum_obj_normal_error": 0,
+      "outward_winding": true,
+      "mtl_reference_unchanged": true,
+      "mtl_bytes_unchanged": true,
+      "json_resources": [
+        {
+          "path": "art/model-review/voxel-match-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/item/entropy_ice_scale.json",
+          "sha256": "e08768cb65b4e0eab11c541b26411864c8db8df745eb310a38337e3880f540d9",
+          "references_unchanged": true,
+          "entire_json_unchanged": true
+        }
+      ]
+    },
+    {
+      "asset": "entropy_ice_scale_opal",
+      "editable_sha256": "24446b63954a588505c51180e8a3ccfe85f09a0929e3e38aa44681c9015f6393",
+      "staged_obj_sha256": "889c5229b6e7559798744eba0b4eb5014d7c0ed3d04254d056cb8883686de8af",
+      "staged_mtl_sha256": "4a65ef59e937182abda13fb66e7630fe5e15e33006043204b2b2879f2e68496e",
+      "native_material_count": 10,
+      "faces": 541,
+      "dimensions": [
+        16.5,
+        21.5,
+        2.7
+      ],
+      "target_dimensions": [
+        16.5,
+        21.5,
+        2.7
+      ],
+      "within_dimension_budget": true,
+      "maximum_obj_position_error_blocks": 4.782608753473028e-10,
+      "maximum_obj_uv_error_normalized": 4.4444445346236705e-10,
+      "maximum_obj_normal_error": 0,
+      "outward_winding": true,
+      "mtl_reference_unchanged": true,
+      "mtl_bytes_unchanged": true,
+      "json_resources": [
+        {
+          "path": "art/model-review/voxel-match-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/item/entropy_ice_scale_opal.json",
+          "sha256": "874f3b0111b3b2495ec2892d23cfd1ad7bbc683f316f3a6a9f2010a29b8e4b47",
+          "references_unchanged": true,
+          "entire_json_unchanged": true
+        }
+      ]
+    },
+    {
+      "asset": "entropy_ice_scale_astral",
+      "editable_sha256": "9700224d31112eeddd61f9ffcce6504c2413c15d22e1792029b474f024499150",
+      "staged_obj_sha256": "d1e6a8d0ddc45e0ac1582dd0ff6a56c505820057946356e78db38e977e075bba",
+      "staged_mtl_sha256": "dfa938b22578feb79eca9d0d6c0f4790aa253a3f09755522ca3bc58217a81082",
+      "native_material_count": 10,
+      "faces": 541,
+      "dimensions": [
+        16.5,
+        21.5,
+        2.7
+      ],
+      "target_dimensions": [
+        16.5,
+        21.5,
+        2.7
+      ],
+      "within_dimension_budget": true,
+      "maximum_obj_position_error_blocks": 4.782608753473028e-10,
+      "maximum_obj_uv_error_normalized": 4.4444445346236705e-10,
+      "maximum_obj_normal_error": 0,
+      "outward_winding": true,
+      "mtl_reference_unchanged": true,
+      "mtl_bytes_unchanged": true,
+      "json_resources": [
+        {
+          "path": "art/model-review/voxel-match-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/item/entropy_ice_scale_astral.json",
+          "sha256": "09d5cab3750fe008d7d54e86764843734b1fdba1c3dcb7af4e5890a1944c0cf2",
+          "references_unchanged": true,
+          "entire_json_unchanged": true
+        }
+      ]
+    },
+    {
+      "asset": "entropy_ice_scale_aurora",
+      "editable_sha256": "43b9fa2c8d01b8055346df94b05d341632d0690ccad42856aa93e0efaafd121e",
+      "staged_obj_sha256": "1b0b723d14742b96dacd3a843e930eb16f04be97f7cfb8e39b7ce83f915758cd",
+      "staged_mtl_sha256": "dab137b8f57e683382a8eb5e2ebc6b313eb2f50e799c6335a407dbfe2797c453",
+      "native_material_count": 10,
+      "faces": 544,
+      "dimensions": [
+        16.5,
+        21.5,
+        2.7
+      ],
+      "target_dimensions": [
+        16.5,
+        21.5,
+        2.7
+      ],
+      "within_dimension_budget": true,
+      "maximum_obj_position_error_blocks": 4.782608753473028e-10,
+      "maximum_obj_uv_error_normalized": 4.4444445346236705e-10,
+      "maximum_obj_normal_error": 0,
+      "outward_winding": true,
+      "mtl_reference_unchanged": true,
+      "mtl_bytes_unchanged": true,
+      "json_resources": [
+        {
+          "path": "art/model-review/voxel-match-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/item/entropy_ice_scale_aurora.json",
+          "sha256": "8c168815b2c1f54542d3c234c1ba6f2a5c969005e845ed3803314ccaa98374e6",
+          "references_unchanged": true,
+          "entire_json_unchanged": true
+        }
+      ]
+    }
+  ]
+}

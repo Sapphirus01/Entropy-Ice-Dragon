@@ -2,6 +2,8 @@ package by.sapphirus.entropy_ice_dragon.service;
 
 import by.sapphirus.entropy_ice_dragon.attachment.EntropyAttachmentHandler;
 import by.sapphirus.entropy_ice_dragon.damagetype.EIDDamageTypes;
+import by.sapphirus.entropy_ice_dragon.network.EntropySkillVisualPayload;
+import by.sapphirus.entropy_ice_dragon.network.EntropySkillVisualPayload.Kind;
 import by.sapphirus.entropy_ice_dragon.sound.EIDSoundscapes;
 import by.sapphirus.entropy_ice_dragon.utils.PlayerUtil;
 import java.util.HashMap;
@@ -69,6 +71,7 @@ public final class EntropyChaosBreathService {
       damageTargets(player, cone, parameters.damage());
       EntropyFoodProductionService.processPulse(player, cone, parameters.band());
       EntropyAttachmentHandler.subtractEntropy(player, ENTROPY_COST_PER_PULSE);
+      EntropySkillVisualPayload.send(player, Kind.CHAOS_BREATH_PULSE, false, 0, Vec3.ZERO);
     }
   }
 

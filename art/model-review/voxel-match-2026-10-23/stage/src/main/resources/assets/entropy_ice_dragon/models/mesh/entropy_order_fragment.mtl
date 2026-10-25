@@ -1,0 +1,5 @@
+# Flat opaque ice; colors and pixel texture come from the atlas.
+newmtl artwork
+Kd 1 1 1
+Ka 0 0 0
+map_Kd entropy_ice_dragon:item/entropy_order_fragment

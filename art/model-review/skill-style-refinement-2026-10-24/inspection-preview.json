@@ -1,0 +1,316 @@
+{
+  "generatedAt": "2026-10-24T06:17:45.984Z",
+  "renderer": "../release-0.20.16/source/runtime/preview-core.mjs",
+  "evidence": [
+    {
+      "name": "entropy_chaos_vane",
+      "versions": {
+        "before": {
+          "sourceSHA256": "54c3a492a2409c4693de6fc84ca4af182456eeff2f989be9f85d84d7d2482933",
+          "runtimeSHA256": "9cde07a0306be4331e64755c37ed3c9c588e7cb00c81f56ed8ec920972d1c600",
+          "textureSHA256": "ba6aca79b522388ad7d44e16a69ce04716c5d3d9a406c69ef340f8a24f9ce8b0",
+          "runtimeMaterial": "entropy_ice_dragon:item/entropy_order_fragment",
+          "embeddedEqualsRuntime": false,
+          "previewTexture": "runtime reference, in-memory override",
+          "cubes": 41,
+          "renderedFaces": 246,
+          "bounds": {
+            "min": [
+              5.5,
+              2.5,
+              6.65
+            ],
+            "max": [
+              10.5,
+              13.5,
+              9.35
+            ]
+          },
+          "geometryMatches": true,
+          "uvMatches": true,
+          "faces": 246
+        },
+        "after": {
+          "sourceSHA256": "9be47cd0642c384d0dbf75a406ad7305a7897cbb5bdb1c788bb48a6f3090c8b2",
+          "runtimeSHA256": "16f52601327e9e23fe1bd6ae9357904f8803a8cea7cadfee72c9eff034bffe55",
+          "textureSHA256": "a9fda5abcc5d5c52f6b3ccd38c141348497838c558b840b68bdc7f73477a295f",
+          "runtimeMaterial": "entropy_ice_dragon:item/entropy_chaos_icicle",
+          "embeddedEqualsRuntime": true,
+          "previewTexture": "exact embedded texture",
+          "cubes": 112,
+          "renderedFaces": 353,
+          "bounds": {
+            "min": [
+              5.5,
+              2.5,
+              6.65
+            ],
+            "max": [
+              10.5,
+              13.5,
+              9.35
+            ]
+          },
+          "geometryMatches": true,
+          "uvMatches": true,
+          "faces": 353
+        }
+      }
+    },
+    {
+      "name": "entropy_exile_corner",
+      "versions": {
+        "before": {
+          "sourceSHA256": "fd1a205ae04acd0f2e9c668bc814f82fa1308392b959634085459014a26fd092",
+          "runtimeSHA256": "4b3f012f505aaba7f77cd352a1167ef8b184c820294b200bda16a1ebf95f699d",
+          "textureSHA256": "e0fea33f3ede8e7e9cc3e890774e4cc1308e278e2732b9a2f52efa3c2f267534",
+          "runtimeMaterial": "entropy_ice_dragon:item/entropy_ice_scale",
+          "embeddedEqualsRuntime": true,
+          "previewTexture": "runtime reference, in-memory override",
+          "cubes": 34,
+          "renderedFaces": 204,
+          "bounds": {
+            "min": [
+              2.1499999999999995,
+              2,
+              6.8
+            ],
+            "max": [
+              13.850000000000001,
+              8,
+              9.2
+            ]
+          },
+          "geometryMatches": true,
+          "uvMatches": true,
+          "faces": 204
+        },
+        "after": {
+          "sourceSHA256": "99731be770aaacee29ef2e84123c215a6e6749c9f27dea950892112f592adca3",
+          "runtimeSHA256": "ece340f5702b8b128374e9dc2c855a252b2b22b7dc538fb05f039d859e4cd5ae",
+          "textureSHA256": "e0fea33f3ede8e7e9cc3e890774e4cc1308e278e2732b9a2f52efa3c2f267534",
+          "runtimeMaterial": "entropy_ice_dragon:item/entropy_ice_scale",
+          "embeddedEqualsRuntime": true,
+          "previewTexture": "exact embedded texture",
+          "cubes": 191,
+          "renderedFaces": 586,
+          "bounds": {
+            "min": [
+              2.1500000000000004,
+              2,
+              6.8
+            ],
+            "max": [
+              13.85,
+              8,
+              9.2
+            ]
+          },
+          "geometryMatches": true,
+          "uvMatches": true,
+          "faces": 586
+        }
+      }
+    },
+    {
+      "name": "entropy_timeline_core",
+      "versions": {
+        "before": {
+          "sourceSHA256": "a788561ba73e00bb5b54ad3c94f2ca5344f441d34f6990e0d3f55e9e83a8c9b0",
+          "runtimeSHA256": "d76f183702ea32b0813084276d83c38885a4f9c3757014dd0bfb8c1277e77b4f",
+          "textureSHA256": "ba6aca79b522388ad7d44e16a69ce04716c5d3d9a406c69ef340f8a24f9ce8b0",
+          "runtimeMaterial": "entropy_ice_dragon:item/entropy_order_fragment",
+          "embeddedEqualsRuntime": true,
+          "previewTexture": "runtime reference, in-memory override",
+          "cubes": 23,
+          "renderedFaces": 138,
+          "bounds": {
+            "min": [
+              6,
+              4.3,
+              6.75
+            ],
+            "max": [
+              10,
+              12.5,
+              9.78
+            ]
+          },
+          "geometryMatches": true,
+          "uvMatches": true,
+          "faces": 138
+        },
+        "after": {
+          "sourceSHA256": "3fe41d7c53091d8aa5655916d034d0e506c89ad7fbaca94b053902a13dcf5d46",
+          "runtimeSHA256": "e15e7ee710e47859001f63e22768ed74e0dfd332e1c5f56cd7df11701e79093f",
+          "textureSHA256": "9c98ad847dc39c0ad6412dd408a325d4dd4c0f30f8f729c1ce6eb59142e5e3ba",
+          "runtimeMaterial": "entropy_ice_dragon:item/entropy_order_missile",
+          "embeddedEqualsRuntime": true,
+          "previewTexture": "exact embedded texture",
+          "cubes": 106,
+          "renderedFaces": 358,
+          "bounds": {
+            "min": [
+              6,
+              4.3,
+              6.75
+            ],
+            "max": [
+              10,
+              12.5,
+              9.780000000000001
+            ]
+          },
+          "geometryMatches": true,
+          "uvMatches": true,
+          "faces": 358
+        }
+      }
+    },
+    {
+      "name": "entropy_timeline_prong",
+      "versions": {
+        "before": {
+          "sourceSHA256": "b0cab0b6cd88b8228eda1d6ad8dd7abd93a6ef60ac3f1ac4eb1010385abadfe8",
+          "runtimeSHA256": "ac146973b1440481ee8e4d33d3451fdb38ebc2d4540c8883ff06410104751729",
+          "textureSHA256": "ba6aca79b522388ad7d44e16a69ce04716c5d3d9a406c69ef340f8a24f9ce8b0",
+          "runtimeMaterial": "entropy_ice_dragon:item/entropy_order_fragment",
+          "embeddedEqualsRuntime": true,
+          "previewTexture": "runtime reference, in-memory override",
+          "cubes": 39,
+          "renderedFaces": 234,
+          "bounds": {
+            "min": [
+              8,
+              4.5,
+              6.63
+            ],
+            "max": [
+              10.7,
+              11.5,
+              9.370000000000001
+            ]
+          },
+          "geometryMatches": true,
+          "uvMatches": true,
+          "faces": 234
+        },
+        "after": {
+          "sourceSHA256": "b0a4413d2c0dd608d062e5dae7949a4f52afc696f5c0aaf6669f709ea703c48a",
+          "runtimeSHA256": "0ae430be47e4154f322a06b4b8e86d4cbbf5450d30ba43ef8e4deb2c7aebd490",
+          "textureSHA256": "ba6aca79b522388ad7d44e16a69ce04716c5d3d9a406c69ef340f8a24f9ce8b0",
+          "runtimeMaterial": "entropy_ice_dragon:item/entropy_order_fragment",
+          "embeddedEqualsRuntime": true,
+          "previewTexture": "exact embedded texture",
+          "cubes": 70,
+          "renderedFaces": 193,
+          "bounds": {
+            "min": [
+              8,
+              4.5,
+              6.63
+            ],
+            "max": [
+              10.7,
+              11.22,
+              9.370000000000001
+            ]
+          },
+          "geometryMatches": true,
+          "uvMatches": true,
+          "faces": 193
+        }
+      }
+    },
+    {
+      "name": "entropy_avatar_crack",
+      "versions": {
+        "before": {
+          "sourceSHA256": "387a1ebd036aa60c570d02a075bb5f3c8eba7c7b7d4109f1872f3b5ef7d1b272",
+          "runtimeSHA256": "79d1fe31209e1f2a55f865aa84b9fc58b2bd5cdf67013ab9dd3fcc41c97946e2",
+          "textureSHA256": "ba6aca79b522388ad7d44e16a69ce04716c5d3d9a406c69ef340f8a24f9ce8b0",
+          "runtimeMaterial": "entropy_ice_dragon:item/entropy_order_fragment",
+          "embeddedEqualsRuntime": true,
+          "previewTexture": "runtime reference, in-memory override",
+          "cubes": 31,
+          "renderedFaces": 186,
+          "bounds": {
+            "min": [
+              5.175,
+              4.5,
+              7.6
+            ],
+            "max": [
+              11.5,
+              12.5,
+              8.68
+            ]
+          },
+          "geometryMatches": true,
+          "uvMatches": true,
+          "faces": 186
+        },
+        "after": {
+          "sourceSHA256": "7d5ca2087d13a184ced03c0bfdc3d6bddc40a05e98772d331a5321d1b11ea465",
+          "runtimeSHA256": "e00b54737aaf1a5c4b4d112c4ae507f2c0b5785cc5ba7733d9d952ed99b7d47c",
+          "textureSHA256": "ba6aca79b522388ad7d44e16a69ce04716c5d3d9a406c69ef340f8a24f9ce8b0",
+          "runtimeMaterial": "entropy_ice_dragon:item/entropy_order_fragment",
+          "embeddedEqualsRuntime": true,
+          "previewTexture": "exact embedded texture",
+          "cubes": 187,
+          "renderedFaces": 677,
+          "bounds": {
+            "min": [
+              5.379032258064516,
+              4.705128205128205,
+              7.6
+            ],
+            "max": [
+              11.5,
+              12.294871794871796,
+              8.68
+            ]
+          },
+          "geometryMatches": true,
+          "uvMatches": true,
+          "faces": 677
+        }
+      }
+    }
+  ],
+  "comparison": {
+    "width": 2434,
+    "height": 1890,
+    "views": [
+      {
+        "label": "Three-quarter",
+        "yaw": 31,
+        "pitch": 18
+      },
+      {
+        "label": "Front +Z",
+        "yaw": 0,
+        "pitch": 0
+      },
+      {
+        "label": "Back -Z",
+        "yaw": 180,
+        "pitch": 0
+      },
+      {
+        "label": "Side +X",
+        "yaw": -90,
+        "pitch": 0
+      }
+    ],
+    "sharedScale": "All views and versions within each model row",
+    "oldTexturePolicy": "Use PNG currently referenced by saved before/runtime.json; source bbmodel is never modified"
+  },
+  "assemblies": {
+    "timeline": "Subtract BB pivot 8; left Y180; rotate Z -side*angle; translate x side*gap*16",
+    "exile": "Subtract BB pivot 8; scale radius*1.04; translate y radius*16; rotate Z -corner*90; translate z (.28+frame*.40)*16",
+    "assumption": "Exile middle frame, stable open state, zero pressure wave; no owner/world transform"
+  },
+  "embeddedJavaScriptSyntax": "parsed via vm.Script without execution; no browser runtime claim",
+  "scope": "Offline model/UV raster review only; no Java, Gradle, tests, game, Git mutation, model-authoring scripts or texture modification"
+}

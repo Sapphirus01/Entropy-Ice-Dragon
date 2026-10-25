@@ -1,0 +1,24 @@
+{
+  "loader": "neoforge:composite",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "entropy_ice_dragon:item/entropy_chaos_icicle_particle"
+  },
+  "children": {
+    "solid": {
+      "loader": "neoforge:obj",
+      "model": "entropy_ice_dragon:models/mesh/entropy_chaos_icicle_solid.obj",
+      "automatic_culling": false,
+      "shade_quads": true,
+      "flip_v": false,
+      "emissive_ambient": false,
+      "render_type": "minecraft:cutout",
+      "textures": {
+        "particle": "entropy_ice_dragon:item/entropy_chaos_icicle_particle"
+      }
+    }
+  },
+  "item_render_order": [
+    "solid"
+  ]
+}

@@ -1,0 +1,455 @@
+{
+  "name": "entropy_avatar_crack",
+  "target_size": {
+    "blockbench_units": [
+      16,
+      16,
+      16
+    ]
+  },
+  "pivot": [
+    8,
+    8,
+    8
+  ],
+  "long_axis": "+Y",
+  "front": "+Z",
+  "texture": "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_order_fragment.png",
+  "texture_sha256": "ba6aca79b522388ad7d44e16a69ce04716c5d3d9a406c69ef340f8a24f9ce8b0",
+  "cubes": [
+    {
+      "name": "fracture_0_0",
+      "from_": [
+        7.2,
+        7.5,
+        7.6
+      ],
+      "to": [
+        8.8,
+        8.5,
+        8.4
+      ],
+      "material": "body"
+    },
+    {
+      "name": "cut_0_0",
+      "from_": [
+        7.88,
+        7.6,
+        8.4
+      ],
+      "to": [
+        8.12,
+        8.4,
+        8.55
+      ],
+      "material": "edge"
+    },
+    {
+      "name": "fracture_0_1",
+      "from_": [
+        8.125,
+        8.5,
+        7.6
+      ],
+      "to": [
+        9.475,
+        9.5,
+        8.4
+      ],
+      "material": "body"
+    },
+    {
+      "name": "cut_0_1",
+      "from_": [
+        8.68,
+        8.6,
+        8.4
+      ],
+      "to": [
+        8.92,
+        9.4,
+        8.55
+      ],
+      "material": "edge"
+    },
+    {
+      "name": "fracture_0_2",
+      "from_": [
+        9.05,
+        9.5,
+        7.6
+      ],
+      "to": [
+        10.15,
+        10.5,
+        8.4
+      ],
+      "material": "body"
+    },
+    {
+      "name": "cut_0_2",
+      "from_": [
+        9.48,
+        9.6,
+        8.4
+      ],
+      "to": [
+        9.72,
+        10.4,
+        8.55
+      ],
+      "material": "edge"
+    },
+    {
+      "name": "fracture_0_3",
+      "from_": [
+        9.975,
+        10.5,
+        7.6
+      ],
+      "to": [
+        10.825,
+        11.5,
+        8.4
+      ],
+      "material": "body"
+    },
+    {
+      "name": "cut_0_3",
+      "from_": [
+        10.280000000000001,
+        10.6,
+        8.4
+      ],
+      "to": [
+        10.52,
+        11.4,
+        8.55
+      ],
+      "material": "edge"
+    },
+    {
+      "name": "fracture_0_4",
+      "from_": [
+        10.9,
+        11.5,
+        7.6
+      ],
+      "to": [
+        11.5,
+        12.5,
+        8.4
+      ],
+      "material": "body"
+    },
+    {
+      "name": "cut_0_4",
+      "from_": [
+        11.08,
+        11.6,
+        8.4
+      ],
+      "to": [
+        11.32,
+        12.4,
+        8.55
+      ],
+      "material": "edge"
+    },
+    {
+      "name": "fracture_1_1",
+      "from_": [
+        6.525,
+        8.5,
+        7.6
+      ],
+      "to": [
+        7.875,
+        9.5,
+        8.4
+      ],
+      "material": "body"
+    },
+    {
+      "name": "cut_1_1",
+      "from_": [
+        7.08,
+        8.6,
+        8.4
+      ],
+      "to": [
+        7.32,
+        9.4,
+        8.55
+      ],
+      "material": "edge"
+    },
+    {
+      "name": "fracture_1_2",
+      "from_": [
+        5.85,
+        9.5,
+        7.6
+      ],
+      "to": [
+        6.949999999999999,
+        10.5,
+        8.4
+      ],
+      "material": "body"
+    },
+    {
+      "name": "cut_1_2",
+      "from_": [
+        6.279999999999999,
+        9.6,
+        8.4
+      ],
+      "to": [
+        6.52,
+        10.4,
+        8.55
+      ],
+      "material": "edge"
+    },
+    {
+      "name": "fracture_1_3",
+      "from_": [
+        5.175,
+        10.5,
+        7.6
+      ],
+      "to": [
+        6.025,
+        11.5,
+        8.4
+      ],
+      "material": "body"
+    },
+    {
+      "name": "cut_1_3",
+      "from_": [
+        5.4799999999999995,
+        10.6,
+        8.4
+      ],
+      "to": [
+        5.72,
+        11.4,
+        8.55
+      ],
+      "material": "edge"
+    },
+    {
+      "name": "fracture_2_1",
+      "from_": [
+        8.125,
+        6.5,
+        7.6
+      ],
+      "to": [
+        9.475,
+        7.5,
+        8.4
+      ],
+      "material": "body"
+    },
+    {
+      "name": "cut_2_1",
+      "from_": [
+        8.68,
+        6.6,
+        8.4
+      ],
+      "to": [
+        8.92,
+        7.4,
+        8.55
+      ],
+      "material": "edge"
+    },
+    {
+      "name": "fracture_2_2",
+      "from_": [
+        9.05,
+        5.5,
+        7.6
+      ],
+      "to": [
+        10.15,
+        6.5,
+        8.4
+      ],
+      "material": "body"
+    },
+    {
+      "name": "cut_2_2",
+      "from_": [
+        9.48,
+        5.6,
+        8.4
+      ],
+      "to": [
+        9.72,
+        6.4,
+        8.55
+      ],
+      "material": "edge"
+    },
+    {
+      "name": "fracture_2_3",
+      "from_": [
+        9.975,
+        4.5,
+        7.6
+      ],
+      "to": [
+        10.825,
+        5.5,
+        8.4
+      ],
+      "material": "body"
+    },
+    {
+      "name": "cut_2_3",
+      "from_": [
+        10.280000000000001,
+        4.6,
+        8.4
+      ],
+      "to": [
+        10.52,
+        5.4,
+        8.55
+      ],
+      "material": "edge"
+    },
+    {
+      "name": "fracture_3_1",
+      "from_": [
+        6.525,
+        6.5,
+        7.6
+      ],
+      "to": [
+        7.875,
+        7.5,
+        8.4
+      ],
+      "material": "body"
+    },
+    {
+      "name": "cut_3_1",
+      "from_": [
+        7.08,
+        6.6,
+        8.4
+      ],
+      "to": [
+        7.32,
+        7.4,
+        8.55
+      ],
+      "material": "edge"
+    },
+    {
+      "name": "fracture_3_2",
+      "from_": [
+        5.85,
+        5.5,
+        7.6
+      ],
+      "to": [
+        6.949999999999999,
+        6.5,
+        8.4
+      ],
+      "material": "body"
+    },
+    {
+      "name": "cut_3_2",
+      "from_": [
+        6.279999999999999,
+        5.6,
+        8.4
+      ],
+      "to": [
+        6.52,
+        6.4,
+        8.55
+      ],
+      "material": "edge"
+    },
+    {
+      "name": "fracture_4_1",
+      "from_": [
+        7.325,
+        8.5,
+        7.6
+      ],
+      "to": [
+        8.675,
+        9.5,
+        8.4
+      ],
+      "material": "body"
+    },
+    {
+      "name": "cut_4_1",
+      "from_": [
+        7.88,
+        8.6,
+        8.4
+      ],
+      "to": [
+        8.12,
+        9.4,
+        8.55
+      ],
+      "material": "edge"
+    },
+    {
+      "name": "fracture_4_2",
+      "from_": [
+        7.45,
+        9.5,
+        7.6
+      ],
+      "to": [
+        8.55,
+        10.5,
+        8.4
+      ],
+      "material": "body"
+    },
+    {
+      "name": "cut_4_2",
+      "from_": [
+        7.88,
+        9.6,
+        8.4
+      ],
+      "to": [
+        8.12,
+        10.4,
+        8.55
+      ],
+      "material": "edge"
+    },
+    {
+      "name": "sealed_violet_center",
+      "from_": [
+        7.64,
+        7.6,
+        8.56
+      ],
+      "to": [
+        8.36,
+        8.4,
+        8.68
+      ],
+      "material": "core"
+    }
+  ]
+}

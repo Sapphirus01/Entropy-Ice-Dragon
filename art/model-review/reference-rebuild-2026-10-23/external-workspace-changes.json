@@ -1,0 +1,62 @@
+﻿{
+    "scope":  "Changes observed during artwork authoring outside task-owned paths; not written or restored by this task",
+    "observed_at":  "2026-10-23T22:25:45.6089039+08:00",
+    "files":  [
+                  {
+                      "path":  "src/main/java/by/sapphirus/entropy_ice_dragon/client/event/EntropyIceAvatarVisualEvent.java",
+                      "baseline_sha256":  "02b10bec0df8bc6d3f7e5492f846f1298c878d7f069b1390c80a0ea175fc89e0",
+                      "observed_sha256":  "816ad2975d186238243b408549a42eeff3b90d74ecedcdb9653b049c5d7fbf41"
+                  },
+                  {
+                      "path":  "src/main/java/by/sapphirus/entropy_ice_dragon/entity/custom/OrbitingEntropyIcicleItemDisplayEntity.java",
+                      "baseline_sha256":  "597df2ea39d0e185cf968ecf50e2489f5658dad48b0e676d7422d2842cc38ae0",
+                      "previous_observed_sha256":  "d039c6b3a6163b8144d326d57c0e8d6d71193b08dca8df558b53acf9a481865a",
+                      "observed_sha256":  "9ed480c158f7f3a77c1ccc10540a09f1916f44c3de1b782c9e59febce183ccb1"
+                  },
+                  {
+                      "path":  "src/main/java/by/sapphirus/entropy_ice_dragon/Entropy_ice_dragon.java",
+                      "baseline_sha256":  "ba221c5ee3c0050f6aff6010351ad5951b21be39bef72f5907928ea32fa45918",
+                      "observed_sha256":  "168ee89212bbbd5ce4aad93ab99c9917e6cd1f53b0a02c710d0d0b75b391b61e"
+                  },
+                  {
+                      "path":  "src/main/java/by/sapphirus/entropy_ice_dragon/event/AttachmentLifecycleEvent.java",
+                      "baseline_sha256":  "aef867c2c30282937aa66287bd7c0d6b40d4699d5ca6e3b47ac6f22c2eefcecb",
+                      "observed_sha256":  "3e0ee717706f24edab2172906b40d992ad9c66aba92edbd731b1a85b18bf48a1"
+                  },
+                  {
+                      "path":  "src/main/java/by/sapphirus/entropy_ice_dragon/event/EIDEntityRenderersEvent.java",
+                      "baseline_sha256":  "d188e96560c838684d0eb8dfff022a1f7d6ba32083d09e829ac71ce41e475ecd",
+                      "observed_sha256":  "434c1fdd08fbff95d449253c75f1f6748a9503bb240fa49c24a5762a5fe89151"
+                  },
+                  {
+                      "path":  "src/main/java/by/sapphirus/entropy_ice_dragon/event/EntropyIceAvatarEvent.java",
+                      "baseline_sha256":  "85053f6f5bcb2ca57dfabdae7d5f8dc871f145bcb0fb520c2a41beb3038ac360",
+                      "observed_sha256":  "c479ed194cef7de8228eb92eecb1d3fb60f3e5f4fa7eefe7f92606d11f92e3b8"
+                  },
+                  {
+                      "path":  "src/main/java/by/sapphirus/entropy_ice_dragon/service/EntropyChaosBreathService.java",
+                      "baseline_sha256":  "152bee2151fe31a0298ed1fc2aa6727e12817c7b585f120d9901e11c550fe597",
+                      "observed_sha256":  "3a1e83358bb216d0f8e97bc1870a5941ed9e618cd8537ae4fb4adda4dac16211"
+                  },
+                  {
+                      "path":  "src/main/java/by/sapphirus/entropy_ice_dragon/service/EntropyIceAvatarService.java",
+                      "baseline_sha256":  "0919a0155cc403984b7262e8b6bf7d6ecce755087fa2ac58cbfec3692f301dd1",
+                      "observed_sha256":  "ea32901fcd92f0f548dcad79db5e69d867d68ca6d5d81b2e3401473f79bcb1be"
+                  },
+                  {
+                      "path":  "src/main/java/by/sapphirus/entropy_ice_dragon/service/EntropyIceCondensationService.java",
+                      "baseline_sha256":  "1acc9fd5ff95d8d2cdfa97ac6302c13ec940faa0e201cf510176a53cd9297bb0",
+                      "observed_sha256":  "0148dc882ee92b8cff71542a7b64c84221aac91e4a8598b5315599578e5edec0"
+                  },
+                  {
+                      "path":  "src/main/java/by/sapphirus/entropy_ice_dragon/service/EntropyIceStormService.java",
+                      "baseline_sha256":  "1954d68fc5995642ebbd68e154592669ff41f4ad46dca1d96683663bfd5503be",
+                      "observed_sha256":  "8bfc7fa91f14c60a7105805ad1fbbe190a1a511b43814ebbf0c14a1d5a782718"
+                  },
+                  {
+                      "path":  "README.md",
+                      "baseline_sha256":  "acd7965806d434515b613ecbe501b509b14707649f870612a6bae7530d2c7434",
+                      "observed_sha256":  "7fb5a8a23ccf92780744f6d2d94072da958eeff1efdb49f80311cb83397aa757"
+                  }
+              ]
+}

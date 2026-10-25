@@ -1,0 +1,5 @@
+# Alpha is supplied by the PNG, rendered in separate composite passes.
+newmtl artwork
+Kd 1 1 1
+Ka 0 0 0
+map_Kd entropy_ice_dragon:item/entropy_ice_scale_aurora

@@ -9,6 +9,8 @@ import by.sapphirus.entropy_ice_dragon.attachment.EntropyIceAvatarState;
 import by.sapphirus.entropy_ice_dragon.attachment.EntropyIceAvatarState.Phase;
 import by.sapphirus.entropy_ice_dragon.damagetype.EIDDamageTypes;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
+import by.sapphirus.entropy_ice_dragon.network.EntropyDefenseVisualPayload;
+import by.sapphirus.entropy_ice_dragon.network.EntropyDefenseVisualPayload.Kind;
 import by.sapphirus.entropy_ice_dragon.sound.EIDSounds;
 import by.sapphirus.entropy_ice_dragon.sound.EIDSoundscapes;
 import by.sapphirus.entropy_ice_dragon.utils.PlayerUtil;
@@ -22,6 +24,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /** Server-authoritative lifecycle and settlement state machine for entropy ice avatar. */
@@ -73,6 +76,7 @@ public final class EntropyIceAvatarService {
       clearState(player);
     } else {
       EIDSoundscapes.playAvatarShell(player.serverLevel(), player.position(), highEntropy);
+      EntropyDefenseVisualPayload.avatar(player, Kind.AVATAR_START, highEntropy, Vec3.ZERO, 0);
     }
   }
 
@@ -95,7 +99,12 @@ public final class EntropyIceAvatarService {
 
     int progress = state.generationProgressTicks() + 1;
     if (progress >= state.generationIntervalTicks()) {
+      int previousStacks = EntropyIceStackService.getStacks(player);
       EntropyIceStackService.addStacks(player, state.highEntropy() ? 2 : 1);
+      if (EntropyIceStackService.getStacks(player) > previousStacks) {
+        EntropyDefenseVisualPayload.avatar(
+            player, Kind.AVATAR_STACK, state.highEntropy(), Vec3.ZERO, 0);
+      }
       progress -= state.generationIntervalTicks();
     }
     EntropyIceAvatarState advanced = state.withGenerationProgressTicks(progress);
@@ -106,7 +115,8 @@ public final class EntropyIceAvatarService {
   }
 
   /** Returns true when this damage occurrence belongs to an active avatar and must be zeroed. */
-  public static boolean absorbDamage(ServerPlayer player, float pendingDamage) {
+  public static boolean absorbDamage(
+      ServerPlayer player, float pendingDamage, DamageSource source) {
     if (SETTLING.contains(player.getUUID())
         || !player.hasEffect(EIDEffects.ENTROPY_ICE_AVATAR_EFFECT)) {
       return false;
@@ -126,6 +136,17 @@ public final class EntropyIceAvatarService {
         EntropyIceAvatarState updated = state.withAccumulatedDamage(boundedDamage);
         if (EntropyIceAvatarState.isValid(updated)) {
           storeState(player, updated);
+          Vec3 sourcePosition = source.getSourcePosition();
+          Vec3 direction =
+              sourcePosition == null
+                  ? player.getLookAngle().scale(-1)
+                  : sourcePosition.subtract(player.position());
+          EntropyDefenseVisualPayload.avatar(
+              player,
+              Kind.AVATAR_HIT,
+              state.highEntropy(),
+              direction,
+              pendingDamage / Math.max(1.0F, player.getMaxHealth()));
         }
       }
     }
@@ -328,6 +349,13 @@ public final class EntropyIceAvatarService {
     if (!player.isAlive() || player.isRemoved()) {
       return;
     }
+
+    EntropyDefenseVisualPayload.avatar(
+        player,
+        Kind.AVATAR_END,
+        state.highEntropy(),
+        Vec3.ZERO,
+        state.accumulatedDamage() / Math.max(1.0F, player.getMaxHealth()));
 
     player
         .serverLevel()

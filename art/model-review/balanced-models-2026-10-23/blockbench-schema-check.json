@@ -1,0 +1,99 @@
+{
+  "validator": "C:\\Users\\Administrator\\.codex\\skills\\blockbench-model-bridge\\scripts\\validate_bbmodel.py",
+  "note": "This skill validator only checks cubes deeply. Mesh topology, UVs and native pixels are checked separately in inspection.json. No GUI opening was performed.",
+  "models": [
+    {
+      "model": "models/entropy_chaos_icicle/model.bbmodel",
+      "errors": [],
+      "warnings": [
+        "elements[0].type is not cube; validator only checks cubes deeply",
+        "elements[1].type is not cube; validator only checks cubes deeply",
+        "elements[2].type is not cube; validator only checks cubes deeply"
+      ]
+    },
+    {
+      "model": "models/entropy_ice_scale/model.bbmodel",
+      "errors": [],
+      "warnings": [
+        "elements[0].type is not cube; validator only checks cubes deeply",
+        "elements[1].type is not cube; validator only checks cubes deeply",
+        "elements[2].type is not cube; validator only checks cubes deeply",
+        "elements[3].type is not cube; validator only checks cubes deeply",
+        "elements[4].type is not cube; validator only checks cubes deeply",
+        "elements[5].type is not cube; validator only checks cubes deeply",
+        "elements[6].type is not cube; validator only checks cubes deeply"
+      ]
+    },
+    {
+      "model": "models/entropy_ice_scale_astral/model.bbmodel",
+      "errors": [],
+      "warnings": [
+        "elements[0].type is not cube; validator only checks cubes deeply",
+        "elements[1].type is not cube; validator only checks cubes deeply",
+        "elements[2].type is not cube; validator only checks cubes deeply",
+        "elements[3].type is not cube; validator only checks cubes deeply",
+        "elements[4].type is not cube; validator only checks cubes deeply",
+        "elements[5].type is not cube; validator only checks cubes deeply",
+        "elements[6].type is not cube; validator only checks cubes deeply"
+      ]
+    },
+    {
+      "model": "models/entropy_ice_scale_aurora/model.bbmodel",
+      "errors": [],
+      "warnings": [
+        "elements[0].type is not cube; validator only checks cubes deeply",
+        "elements[1].type is not cube; validator only checks cubes deeply",
+        "elements[2].type is not cube; validator only checks cubes deeply",
+        "elements[3].type is not cube; validator only checks cubes deeply",
+        "elements[4].type is not cube; validator only checks cubes deeply",
+        "elements[5].type is not cube; validator only checks cubes deeply",
+        "elements[6].type is not cube; validator only checks cubes deeply"
+      ]
+    },
+    {
+      "model": "models/entropy_ice_scale_opal/model.bbmodel",
+      "errors": [],
+      "warnings": [
+        "elements[0].type is not cube; validator only checks cubes deeply",
+        "elements[1].type is not cube; validator only checks cubes deeply",
+        "elements[2].type is not cube; validator only checks cubes deeply",
+        "elements[3].type is not cube; validator only checks cubes deeply",
+        "elements[4].type is not cube; validator only checks cubes deeply",
+        "elements[5].type is not cube; validator only checks cubes deeply",
+        "elements[6].type is not cube; validator only checks cubes deeply"
+      ]
+    },
+    {
+      "model": "models/entropy_icicle/model.bbmodel",
+      "errors": [],
+      "warnings": [
+        "elements[0].type is not cube; validator only checks cubes deeply",
+        "elements[1].type is not cube; validator only checks cubes deeply",
+        "elements[2].type is not cube; validator only checks cubes deeply",
+        "elements[3].type is not cube; validator only checks cubes deeply",
+        "elements[4].type is not cube; validator only checks cubes deeply"
+      ]
+    },
+    {
+      "model": "models/entropy_order_fragment/model.bbmodel",
+      "errors": [],
+      "warnings": [
+        "elements[0].type is not cube; validator only checks cubes deeply",
+        "elements[1].type is not cube; validator only checks cubes deeply"
+      ]
+    },
+    {
+      "model": "models/entropy_order_missile/model.bbmodel",
+      "errors": [],
+      "warnings": [
+        "elements[0].type is not cube; validator only checks cubes deeply",
+        "elements[1].type is not cube; validator only checks cubes deeply",
+        "elements[2].type is not cube; validator only checks cubes deeply",
+        "elements[3].type is not cube; validator only checks cubes deeply",
+        "elements[4].type is not cube; validator only checks cubes deeply",
+        "elements[5].type is not cube; validator only checks cubes deeply",
+        "elements[6].type is not cube; validator only checks cubes deeply"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,547 @@
+{
+  "date": "2026-10-23",
+  "revision": "reference-rebuild-final-selected-cuboids",
+  "status": "passed",
+  "scope": "Independent staged OBJ/MTL/JSON/atlas parse and source hash match, cross-linked to matching cuboid union evidence.",
+  "serialization_tolerance": 5.1e-10,
+  "summary": {
+    "models": 8,
+    "construction": "editable axis-aligned native cuboids; fewer Z layers; exported exterior union surface",
+    "native_mesh_parts": 0,
+    "editable_cubes": 1011,
+    "raw_cube_faces": 6066,
+    "external_quads": 3026,
+    "triangles": 0,
+    "previous_external_quads": 8679,
+    "maximum_native_uv_error": 1.4210854715202004e-14,
+    "maximum_obj_position_error_blocks": 4.838709433130362e-10,
+    "maximum_obj_uv_error_normalized": 5.000000413701855e-10,
+    "maximum_obj_normal_error": 0,
+    "all_single_connected_solids": true,
+    "all_complete_exterior_boundaries": true,
+    "all_within_dimension_budgets": true,
+    "all_json_unchanged": true,
+    "all_mtl_bytes_unchanged": true,
+    "previous_obj_bytes": 2987539,
+    "current_obj_bytes": 1112098
+  },
+  "models": [
+    {
+      "asset": "entropy_icicle",
+      "editable_sha256": "153cb81c8db1fedec888dcde1290bc77b20f1d0c68e6c74e95c499cad0f66fd9",
+      "staged_obj_sha256": "548667bc20c5b57b2126b1e89cb71ed4da47d5411b1ba1fdeddcac5fb441e6fb",
+      "staged_mtl_sha256": "2c4507447f1e23773fea5f55be5eeb7a97cebd60d8c62af66c4f48d66a1ffe80",
+      "native_material_count": 10,
+      "construction": "native cubes",
+      "native_mesh_parts": 0,
+      "native_cube_count": 83,
+      "mesh_solids": [],
+      "combined_union_boundary_inspected": true,
+      "inter_part_connectivity_inspected": true,
+      "self_intersections_inspected": false,
+      "faces": 313,
+      "triangles": 0,
+      "quads": 313,
+      "triangle_equivalent": 626,
+      "obj_corners": 1252,
+      "dimensions": [
+        4.3999999999999995,
+        24,
+        4.3999999999999995
+      ],
+      "target_dimensions": [
+        4.4,
+        24,
+        4.4
+      ],
+      "within_dimension_budget": true,
+      "maximum_obj_position_error_blocks": 4.285714561014231e-10,
+      "maximum_obj_uv_error_normalized": 5.000000136146099e-10,
+      "maximum_obj_normal_error": 0,
+      "outward_winding": true,
+      "winding_scope": "exported cube faces",
+      "mtl_reference_unchanged": true,
+      "mtl_bytes_unchanged": true,
+      "json_resources": [
+        {
+          "path": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/item/entropy_icicle.json",
+          "sha256": "370b04e9d29941057a90883814238de45f0bf211eabda72015a82f65cafdb6e1",
+          "references_unchanged": true,
+          "entire_json_unchanged": true
+        },
+        {
+          "path": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/entity/entropy_icicle.json",
+          "sha256": "febd4cc7045325d50e5b5a8dc9b85a2b9dcd1c398eb7edeb9059a913bca72329",
+          "references_unchanged": true,
+          "entire_json_unchanged": true
+        }
+      ],
+      "cuboid_union_evidence": "cuboid-surface-inspection.json",
+      "connected_solid_components": 1,
+      "missing_boundary_tiles": 0,
+      "duplicate_boundary_tiles": 0
+    },
+    {
+      "asset": "entropy_chaos_icicle",
+      "editable_sha256": "551eb5c1b39e9a136ba9e4744062571d5c098bace4311d93b4c973eb4f4fcc82",
+      "staged_obj_sha256": "50a7adcd8cddefdd2ee7ae3cc5276bfac3eaa6300f457ca4c9dcd409344d75a1",
+      "staged_mtl_sha256": "0275bf045c42a4d1abb50d1849a2d50696b4022a9cd41ae82f2aacbc939b19a7",
+      "native_material_count": 10,
+      "construction": "native cubes",
+      "native_mesh_parts": 0,
+      "native_cube_count": 95,
+      "mesh_solids": [],
+      "combined_union_boundary_inspected": true,
+      "inter_part_connectivity_inspected": true,
+      "self_intersections_inspected": false,
+      "faces": 315,
+      "triangles": 0,
+      "quads": 315,
+      "triangle_equivalent": 630,
+      "obj_corners": 1260,
+      "dimensions": [
+        3.6080000000000005,
+        28,
+        3.6080000000000005
+      ],
+      "target_dimensions": [
+        3.608,
+        28,
+        3.608
+      ],
+      "within_dimension_budget": true,
+      "maximum_obj_position_error_blocks": 4.2857151161257434e-10,
+      "maximum_obj_uv_error_normalized": 5.000000413701855e-10,
+      "maximum_obj_normal_error": 0,
+      "outward_winding": true,
+      "winding_scope": "exported cube faces",
+      "mtl_reference_unchanged": true,
+      "mtl_bytes_unchanged": true,
+      "json_resources": [
+        {
+          "path": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/item/entropy_chaos_icicle.json",
+          "sha256": "4a5dde8d21a85cba6c30eb11c7d39b0fe6059db4ab98f17b030976a88b4566bf",
+          "references_unchanged": true,
+          "entire_json_unchanged": true
+        },
+        {
+          "path": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/entity/entropy_chaos_icicle.json",
+          "sha256": "39793bb3894ea8e087fa34f89cd4d2a92db0ecbdadbc4eee4a2387bead77e9f6",
+          "references_unchanged": true,
+          "entire_json_unchanged": true
+        }
+      ],
+      "cuboid_union_evidence": "cuboid-surface-inspection.json",
+      "connected_solid_components": 1,
+      "missing_boundary_tiles": 0,
+      "duplicate_boundary_tiles": 0
+    },
+    {
+      "asset": "entropy_order_missile",
+      "editable_sha256": "b9c3a6aa1dcb89e1c642d63523f44795792f044612be7812bc5fde67a9e790db",
+      "staged_obj_sha256": "e99fdcdce3d55ba42f82ea18848131b86a3263180802235be68d1d883403603b",
+      "staged_mtl_sha256": "c5f0d5c31cf943c56a5cfe7c46d8874b4843c2274f4ce5392b74183acd3542e5",
+      "native_material_count": 10,
+      "construction": "native cubes",
+      "native_mesh_parts": 0,
+      "native_cube_count": 124,
+      "mesh_solids": [],
+      "combined_union_boundary_inspected": true,
+      "inter_part_connectivity_inspected": true,
+      "self_intersections_inspected": false,
+      "faces": 429,
+      "triangles": 0,
+      "quads": 429,
+      "triangle_equivalent": 858,
+      "obj_corners": 1716,
+      "dimensions": [
+        8,
+        5.818181818181818,
+        18.5
+      ],
+      "target_dimensions": [
+        8,
+        8,
+        18.5
+      ],
+      "within_dimension_budget": true,
+      "maximum_obj_position_error_blocks": 4.705882350464208e-10,
+      "maximum_obj_uv_error_normalized": 4.999999997368221e-10,
+      "maximum_obj_normal_error": 0,
+      "outward_winding": true,
+      "winding_scope": "exported cube faces",
+      "mtl_reference_unchanged": true,
+      "mtl_bytes_unchanged": true,
+      "json_resources": [
+        {
+          "path": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/entity/entropy_order_missile.json",
+          "sha256": "89af069b81a6f2c17d8867c1cf24fc51107e2be15219264b60925d1a1ca1a727",
+          "references_unchanged": true,
+          "entire_json_unchanged": true
+        }
+      ],
+      "cuboid_union_evidence": "cuboid-surface-inspection.json",
+      "connected_solid_components": 1,
+      "missing_boundary_tiles": 0,
+      "duplicate_boundary_tiles": 0
+    },
+    {
+      "asset": "entropy_order_fragment",
+      "editable_sha256": "4b005b8cd1501d433646278d3362c0c13bd33a40aefe72dcf56598858f394370",
+      "staged_obj_sha256": "2876a5e1f3fe914834f818c72042124573632b8d637c41dbbba340095995a1f5",
+      "staged_mtl_sha256": "b189df1ddb2ec3e6895fcc092d268a13820f4ede9c47b5674411b123d167a00b",
+      "native_material_count": 10,
+      "construction": "native cubes",
+      "native_mesh_parts": 0,
+      "native_cube_count": 89,
+      "mesh_solids": [],
+      "combined_union_boundary_inspected": true,
+      "inter_part_connectivity_inspected": true,
+      "self_intersections_inspected": false,
+      "faces": 253,
+      "triangles": 0,
+      "quads": 253,
+      "triangle_equivalent": 506,
+      "obj_corners": 1012,
+      "dimensions": [
+        3.1112,
+        10.666666666666668,
+        1.4299999999999997
+      ],
+      "target_dimensions": [
+        7.778175,
+        11,
+        7.778175
+      ],
+      "within_dimension_budget": true,
+      "maximum_obj_position_error_blocks": 4.6153847410579374e-10,
+      "maximum_obj_uv_error_normalized": 4.999999997368221e-10,
+      "maximum_obj_normal_error": 0,
+      "outward_winding": true,
+      "winding_scope": "exported cube faces",
+      "mtl_reference_unchanged": true,
+      "mtl_bytes_unchanged": true,
+      "json_resources": [
+        {
+          "path": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/item/entropy_order_fragment.json",
+          "sha256": "5b1df1974e08c87fa87e9bd512c97bcec02aedaf59a4cdf54e6bfae66e9815e5",
+          "references_unchanged": true,
+          "entire_json_unchanged": true
+        }
+      ],
+      "cuboid_union_evidence": "cuboid-surface-inspection.json",
+      "connected_solid_components": 1,
+      "missing_boundary_tiles": 0,
+      "duplicate_boundary_tiles": 0
+    },
+    {
+      "asset": "entropy_ice_scale",
+      "editable_sha256": "eeeb1932cb7823b5daf15843567cbc1fd2591799748ce58dddd391608c9cda7e",
+      "staged_obj_sha256": "52c9d50c64a16e8086a528e827ace75e5afaf7e3e7d6fc1eb9e06f90a7493081",
+      "staged_mtl_sha256": "7def1c3e87fecf1e912a87af04142da45fa80af299834914b7471b90c047d6f0",
+      "native_material_count": 10,
+      "construction": "native cubes",
+      "native_mesh_parts": 0,
+      "native_cube_count": 155,
+      "mesh_solids": [],
+      "combined_union_boundary_inspected": true,
+      "inter_part_connectivity_inspected": true,
+      "self_intersections_inspected": false,
+      "faces": 429,
+      "triangles": 0,
+      "quads": 429,
+      "triangle_equivalent": 858,
+      "obj_corners": 1716,
+      "dimensions": [
+        16.5,
+        21.5,
+        2.6999999999999993
+      ],
+      "target_dimensions": [
+        16.5,
+        21.5,
+        2.7
+      ],
+      "within_dimension_budget": true,
+      "maximum_obj_position_error_blocks": 4.838709433130362e-10,
+      "maximum_obj_uv_error_normalized": 4.891304583587441e-10,
+      "maximum_obj_normal_error": 0,
+      "outward_winding": true,
+      "winding_scope": "exported cube faces",
+      "mtl_reference_unchanged": true,
+      "mtl_bytes_unchanged": true,
+      "json_resources": [
+        {
+          "path": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/item/entropy_ice_scale.json",
+          "sha256": "e08768cb65b4e0eab11c541b26411864c8db8df745eb310a38337e3880f540d9",
+          "references_unchanged": true,
+          "entire_json_unchanged": true
+        }
+      ],
+      "cuboid_union_evidence": "cuboid-surface-inspection.json",
+      "connected_solid_components": 1,
+      "missing_boundary_tiles": 0,
+      "duplicate_boundary_tiles": 0
+    },
+    {
+      "asset": "entropy_ice_scale_opal",
+      "editable_sha256": "d7972be6a558c1e8dd1b3acb1bd73b9af15e323b2bfa4a44cf0ca37ba2b3c766",
+      "staged_obj_sha256": "6de45aa019a6364a4a2110c0598f9bab05f044599f70183c27565a6569b25196",
+      "staged_mtl_sha256": "4a65ef59e937182abda13fb66e7630fe5e15e33006043204b2b2879f2e68496e",
+      "native_material_count": 10,
+      "construction": "native cubes",
+      "native_mesh_parts": 0,
+      "native_cube_count": 155,
+      "mesh_solids": [],
+      "combined_union_boundary_inspected": true,
+      "inter_part_connectivity_inspected": true,
+      "self_intersections_inspected": false,
+      "faces": 429,
+      "triangles": 0,
+      "quads": 429,
+      "triangle_equivalent": 858,
+      "obj_corners": 1716,
+      "dimensions": [
+        16.5,
+        21.5,
+        2.6999999999999993
+      ],
+      "target_dimensions": [
+        16.5,
+        21.5,
+        2.7
+      ],
+      "within_dimension_budget": true,
+      "maximum_obj_position_error_blocks": 4.838709433130362e-10,
+      "maximum_obj_uv_error_normalized": 4.891304583587441e-10,
+      "maximum_obj_normal_error": 0,
+      "outward_winding": true,
+      "winding_scope": "exported cube faces",
+      "mtl_reference_unchanged": true,
+      "mtl_bytes_unchanged": true,
+      "json_resources": [
+        {
+          "path": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/item/entropy_ice_scale_opal.json",
+          "sha256": "874f3b0111b3b2495ec2892d23cfd1ad7bbc683f316f3a6a9f2010a29b8e4b47",
+          "references_unchanged": true,
+          "entire_json_unchanged": true
+        }
+      ],
+      "cuboid_union_evidence": "cuboid-surface-inspection.json",
+      "connected_solid_components": 1,
+      "missing_boundary_tiles": 0,
+      "duplicate_boundary_tiles": 0
+    },
+    {
+      "asset": "entropy_ice_scale_astral",
+      "editable_sha256": "8bfabacbb51f6116c477b33fd1fb72b6d67d1ed726adf4ce3e1c888fc450e516",
+      "staged_obj_sha256": "22cc67c716a5ba833b26d2c89419b9d3244b2b13734913ab1a6be442edf8603c",
+      "staged_mtl_sha256": "dfa938b22578feb79eca9d0d6c0f4790aa253a3f09755522ca3bc58217a81082",
+      "native_material_count": 10,
+      "construction": "native cubes",
+      "native_mesh_parts": 0,
+      "native_cube_count": 155,
+      "mesh_solids": [],
+      "combined_union_boundary_inspected": true,
+      "inter_part_connectivity_inspected": true,
+      "self_intersections_inspected": false,
+      "faces": 429,
+      "triangles": 0,
+      "quads": 429,
+      "triangle_equivalent": 858,
+      "obj_corners": 1716,
+      "dimensions": [
+        16.5,
+        21.5,
+        2.6999999999999993
+      ],
+      "target_dimensions": [
+        16.5,
+        21.5,
+        2.7
+      ],
+      "within_dimension_budget": true,
+      "maximum_obj_position_error_blocks": 4.838709433130362e-10,
+      "maximum_obj_uv_error_normalized": 4.891304583587441e-10,
+      "maximum_obj_normal_error": 0,
+      "outward_winding": true,
+      "winding_scope": "exported cube faces",
+      "mtl_reference_unchanged": true,
+      "mtl_bytes_unchanged": true,
+      "json_resources": [
+        {
+          "path": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/item/entropy_ice_scale_astral.json",
+          "sha256": "09d5cab3750fe008d7d54e86764843734b1fdba1c3dcb7af4e5890a1944c0cf2",
+          "references_unchanged": true,
+          "entire_json_unchanged": true
+        }
+      ],
+      "cuboid_union_evidence": "cuboid-surface-inspection.json",
+      "connected_solid_components": 1,
+      "missing_boundary_tiles": 0,
+      "duplicate_boundary_tiles": 0
+    },
+    {
+      "asset": "entropy_ice_scale_aurora",
+      "editable_sha256": "1b7fe698ccd493694fb120087a9c0384b0496c3c894e5f929d50b4eb471ec9e0",
+      "staged_obj_sha256": "2e7fb47de1eaffc4199ea2bc3ff854a0b31dc776eb8f2ddb269d15d791a79023",
+      "staged_mtl_sha256": "dab137b8f57e683382a8eb5e2ebc6b313eb2f50e799c6335a407dbfe2797c453",
+      "native_material_count": 10,
+      "construction": "native cubes",
+      "native_mesh_parts": 0,
+      "native_cube_count": 155,
+      "mesh_solids": [],
+      "combined_union_boundary_inspected": true,
+      "inter_part_connectivity_inspected": true,
+      "self_intersections_inspected": false,
+      "faces": 429,
+      "triangles": 0,
+      "quads": 429,
+      "triangle_equivalent": 858,
+      "obj_corners": 1716,
+      "dimensions": [
+        16.5,
+        21.5,
+        2.6999999999999993
+      ],
+      "target_dimensions": [
+        16.5,
+        21.5,
+        2.7
+      ],
+      "within_dimension_budget": true,
+      "maximum_obj_position_error_blocks": 4.838709433130362e-10,
+      "maximum_obj_uv_error_normalized": 4.891304583587441e-10,
+      "maximum_obj_normal_error": 0,
+      "outward_winding": true,
+      "winding_scope": "exported cube faces",
+      "mtl_reference_unchanged": true,
+      "mtl_bytes_unchanged": true,
+      "json_resources": [
+        {
+          "path": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/item/entropy_ice_scale_aurora.json",
+          "sha256": "8c168815b2c1f54542d3c234c1ba6f2a5c969005e845ed3803314ccaa98374e6",
+          "references_unchanged": true,
+          "entire_json_unchanged": true
+        }
+      ],
+      "cuboid_union_evidence": "cuboid-surface-inspection.json",
+      "connected_solid_components": 1,
+      "missing_boundary_tiles": 0,
+      "duplicate_boundary_tiles": 0
+    }
+  ],
+  "comparison_to_reference_refinement": [
+    {
+      "asset": "entropy_icicle",
+      "previous_cuboids": 78,
+      "current_cuboids": 83,
+      "previous_quads": 292,
+      "current_quads": 313,
+      "quad_ratio": 1.071917808219178,
+      "quad_change_percent": 7.191780821917804,
+      "previous_obj_bytes": 94973,
+      "current_obj_bytes": 107327,
+      "previous_atlas_size": 256,
+      "current_atlas_size": 256
+    },
+    {
+      "asset": "entropy_chaos_icicle",
+      "previous_cuboids": 77,
+      "current_cuboids": 95,
+      "previous_quads": 300,
+      "current_quads": 315,
+      "quad_ratio": 1.05,
+      "quad_change_percent": 5.000000000000004,
+      "previous_obj_bytes": 96998,
+      "current_obj_bytes": 109283,
+      "previous_atlas_size": 256,
+      "current_atlas_size": 256
+    },
+    {
+      "asset": "entropy_order_missile",
+      "previous_cuboids": 140,
+      "current_cuboids": 124,
+      "previous_quads": 471,
+      "current_quads": 429,
+      "quad_ratio": 0.910828025477707,
+      "quad_change_percent": -8.917197452229297,
+      "previous_obj_bytes": 158663,
+      "current_obj_bytes": 161228,
+      "previous_atlas_size": 256,
+      "current_atlas_size": 256
+    },
+    {
+      "asset": "entropy_order_fragment",
+      "previous_cuboids": 68,
+      "current_cuboids": 89,
+      "previous_quads": 258,
+      "current_quads": 253,
+      "quad_ratio": 0.9806201550387597,
+      "quad_change_percent": -1.9379844961240345,
+      "previous_obj_bytes": 84027,
+      "current_obj_bytes": 93945,
+      "previous_atlas_size": 256,
+      "current_atlas_size": 256
+    },
+    {
+      "asset": "entropy_ice_scale",
+      "previous_cuboids": 684,
+      "current_cuboids": 155,
+      "previous_quads": 1808,
+      "current_quads": 429,
+      "quad_ratio": 0.2372787610619469,
+      "quad_change_percent": -76.27212389380531,
+      "previous_obj_bytes": 625814,
+      "current_obj_bytes": 160074,
+      "previous_atlas_size": 256,
+      "current_atlas_size": 256
+    },
+    {
+      "asset": "entropy_ice_scale_opal",
+      "previous_cuboids": 667,
+      "current_cuboids": 155,
+      "previous_quads": 1868,
+      "current_quads": 429,
+      "quad_ratio": 0.2296573875802998,
+      "quad_change_percent": -77.03426124197001,
+      "previous_obj_bytes": 649558,
+      "current_obj_bytes": 160079,
+      "previous_atlas_size": 256,
+      "current_atlas_size": 256
+    },
+    {
+      "asset": "entropy_ice_scale_astral",
+      "previous_cuboids": 681,
+      "current_cuboids": 155,
+      "previous_quads": 1870,
+      "current_quads": 429,
+      "quad_ratio": 0.22941176470588234,
+      "quad_change_percent": -77.05882352941177,
+      "previous_obj_bytes": 650353,
+      "current_obj_bytes": 160081,
+      "previous_atlas_size": 256,
+      "current_atlas_size": 256
+    },
+    {
+      "asset": "entropy_ice_scale_aurora",
+      "previous_cuboids": 687,
+      "current_cuboids": 155,
+      "previous_quads": 1812,
+      "current_quads": 429,
+      "quad_ratio": 0.2367549668874172,
+      "quad_change_percent": -76.32450331125828,
+      "previous_obj_bytes": 627153,
+      "current_obj_bytes": 160081,
+      "previous_atlas_size": 256,
+      "current_atlas_size": 256
+    }
+  ],
+  "limitations": [
+    "Current selection is native cuboids. The planar mesh experiment is archived in drafts/planar-planes and is not represented by these results.",
+    "Evidence is bound to the listed native-source and staged-OBJ hashes; later regeneration requires refresh.",
+    "Static geometry and resource inspection only; no Gradle, Java, build, project test, Minecraft, or native browser operation.",
+    "Face and file-size differences are workload proxies, not measured frame time or FPS changes.",
+    "Unrelated external Java and README changes were not modified."
+  ]
+}

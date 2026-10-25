@@ -67,8 +67,13 @@ public final class EntropyOrderMissileChargeRenderer {
     if (point != null
         && point.lengthSqr() > 1.0E-8
         && point.distanceToSqr(player.position()) < range * range) {
-      // DS ClientProxy uses this world point directly, without re-adding model offset.
-      MOUTHS.put(player.getUUID(), new Mouth(point, player.level().getGameTime()));
+      // GeckoLib builds this point from the animated bone plus DragonEntity.position(), which
+      // DS delegates to the player's current tick position. Keep only the animated offset:
+      // using that raw world point beside an interpolated dragon/camera produces movement jitter.
+      // DS has already removed its model offset; do not add that offset a second time.
+      MOUTHS.put(
+          player.getUUID(),
+          new Mouth(point.subtract(player.position()), player.level().getGameTime()));
     }
   }
 
@@ -280,15 +285,24 @@ public final class EntropyOrderMissileChargeRenderer {
     boolean firstPerson =
         player == minecraft.player && minecraft.options.getCameraType().isFirstPerson();
     Mouth cached = MOUTHS.get(player.getUUID());
-    if (!firstPerson && cached != null && player.level().getGameTime() - cached.tick <= 1) {
-      return cached.position;
+    long age = cached == null ? Long.MAX_VALUE : player.level().getGameTime() - cached.tick;
+    if (!firstPerson && cached != null && age >= 0 && age <= 1) {
+      return playerRenderPosition(player, partialTick).add(cached.offset);
     }
     double scale = Math.clamp(player.getScale(), 0.5F, 3.0F);
     Vec3 eye =
         firstPerson
             ? minecraft.gameRenderer.getMainCamera().getPosition()
-            : player.getEyePosition(partialTick);
+            : playerRenderPosition(player, partialTick).add(0.0, player.getEyeHeight(), 0.0);
     return eye.add(forward.scale(0.8 * scale)).add(0.0, -0.12 * scale, 0.0);
+  }
+
+  private static Vec3 playerRenderPosition(Player player, float partialTick) {
+    // Match LevelRenderer#renderEntity, not getPosition/getEyePosition (which interpolate xo).
+    return new Vec3(
+        Mth.lerp(partialTick, player.xOld, player.getX()),
+        Mth.lerp(partialTick, player.yOld, player.getY()),
+        Mth.lerp(partialTick, player.zOld, player.getZ()));
   }
 
   private static Vec3 right(Vec3 forward) {
@@ -339,7 +353,7 @@ public final class EntropyOrderMissileChargeRenderer {
     }
   }
 
-  private record Mouth(Vec3 position, long tick) {}
+  private record Mouth(Vec3 offset, long tick) {}
 
   private record Launch(Vec3 offset, double started) {}
 }

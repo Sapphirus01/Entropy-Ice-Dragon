@@ -20,7 +20,7 @@ public final class EntropyIceAvatarEvent {
   @SubscribeEvent(priority = EventPriority.LOWEST)
   public static void onDamage(LivingDamageEvent.Pre event) {
     if (event.getEntity() instanceof ServerPlayer player
-        && EntropyIceAvatarService.absorbDamage(player, event.getNewDamage())) {
+        && EntropyIceAvatarService.absorbDamage(player, event.getNewDamage(), event.getSource())) {
       event.setNewDamage(0.0F);
     }
   }

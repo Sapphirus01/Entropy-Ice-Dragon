@@ -1,0 +1,595 @@
+{
+  "name": "entropy_chaos_vane",
+  "target_size": {
+    "blockbench_units": [
+      5,
+      11,
+      2.7
+    ]
+  },
+  "pivot": [
+    8,
+    8,
+    8
+  ],
+  "axis": "+Y",
+  "source_texture": "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_order_fragment.png",
+  "source_sha256": "b7e35982c88b4905b34ce051988471af5eb635ecb40f3882a067507e4a92555c",
+  "notes": "Six independently placed vanes; tip +Y, front +Z. Palette sampled from the current formal shard atlas.",
+  "cubes": [
+    {
+      "name": "blue_blade_0",
+      "from": [
+        5.9,
+        2.5,
+        6.65
+      ],
+      "to": [
+        10.1,
+        3.5,
+        8.25
+      ],
+      "material": "body"
+    },
+    {
+      "name": "raised_facet_0",
+      "from": [
+        6.656,
+        2.5,
+        8.25
+      ],
+      "to": [
+        9.344,
+        3.5,
+        8.75
+      ],
+      "material": "plate"
+    },
+    {
+      "name": "cyan_keel_0",
+      "from": [
+        7.72,
+        2.5,
+        8.75
+      ],
+      "to": [
+        8.28,
+        3.5,
+        9.35
+      ],
+      "material": "edge"
+    },
+    {
+      "name": "blue_blade_1",
+      "from": [
+        5.6,
+        3.5,
+        6.65
+      ],
+      "to": [
+        10.4,
+        4.5,
+        8.25
+      ],
+      "material": "body"
+    },
+    {
+      "name": "raised_facet_1",
+      "from": [
+        6.464,
+        3.5,
+        8.25
+      ],
+      "to": [
+        9.536,
+        4.5,
+        8.75
+      ],
+      "material": "plate"
+    },
+    {
+      "name": "cyan_keel_1",
+      "from": [
+        7.72,
+        3.5,
+        8.75
+      ],
+      "to": [
+        8.28,
+        4.5,
+        9.35
+      ],
+      "material": "edge"
+    },
+    {
+      "name": "blue_blade_2",
+      "from": [
+        5.5,
+        4.5,
+        6.65
+      ],
+      "to": [
+        10.5,
+        5.5,
+        8.25
+      ],
+      "material": "body"
+    },
+    {
+      "name": "left_lip_2",
+      "from": [
+        6.4,
+        4.5,
+        8.25
+      ],
+      "to": [
+        6.624,
+        5.5,
+        8.75
+      ],
+      "material": "plate"
+    },
+    {
+      "name": "right_facet_2",
+      "from": [
+        7.72,
+        4.5,
+        8.25
+      ],
+      "to": [
+        9.6,
+        5.5,
+        8.75
+      ],
+      "material": "plate"
+    },
+    {
+      "name": "recessed_violet_2",
+      "from": [
+        6.624,
+        4.5,
+        8.25
+      ],
+      "to": [
+        7.72,
+        5.5,
+        8.68
+      ],
+      "material": "core"
+    },
+    {
+      "name": "cyan_keel_2",
+      "from": [
+        7.72,
+        4.5,
+        8.75
+      ],
+      "to": [
+        8.28,
+        5.5,
+        9.35
+      ],
+      "material": "edge"
+    },
+    {
+      "name": "blue_blade_3",
+      "from": [
+        5.6,
+        5.5,
+        6.65
+      ],
+      "to": [
+        10.4,
+        6.5,
+        8.25
+      ],
+      "material": "body"
+    },
+    {
+      "name": "left_lip_3",
+      "from": [
+        6.464,
+        5.5,
+        8.25
+      ],
+      "to": [
+        6.6790400000000005,
+        6.5,
+        8.75
+      ],
+      "material": "plate"
+    },
+    {
+      "name": "right_facet_3",
+      "from": [
+        7.72,
+        5.5,
+        8.25
+      ],
+      "to": [
+        9.536,
+        6.5,
+        8.75
+      ],
+      "material": "plate"
+    },
+    {
+      "name": "recessed_violet_3",
+      "from": [
+        6.6790400000000005,
+        5.5,
+        8.25
+      ],
+      "to": [
+        7.72,
+        6.5,
+        8.68
+      ],
+      "material": "core"
+    },
+    {
+      "name": "cyan_keel_3",
+      "from": [
+        7.72,
+        5.5,
+        8.75
+      ],
+      "to": [
+        8.28,
+        6.5,
+        9.35
+      ],
+      "material": "edge"
+    },
+    {
+      "name": "blue_blade_4",
+      "from": [
+        5.9,
+        6.5,
+        6.65
+      ],
+      "to": [
+        10.1,
+        7.5,
+        8.25
+      ],
+      "material": "plate"
+    },
+    {
+      "name": "left_lip_4",
+      "from": [
+        6.656,
+        6.5,
+        8.25
+      ],
+      "to": [
+        6.8441600000000005,
+        7.5,
+        8.75
+      ],
+      "material": "plate"
+    },
+    {
+      "name": "right_facet_4",
+      "from": [
+        7.72,
+        6.5,
+        8.25
+      ],
+      "to": [
+        9.344,
+        7.5,
+        8.75
+      ],
+      "material": "plate"
+    },
+    {
+      "name": "recessed_violet_4",
+      "from": [
+        6.8441600000000005,
+        6.5,
+        8.25
+      ],
+      "to": [
+        7.72,
+        7.5,
+        8.68
+      ],
+      "material": "core"
+    },
+    {
+      "name": "cyan_keel_4",
+      "from": [
+        7.72,
+        6.5,
+        8.75
+      ],
+      "to": [
+        8.28,
+        7.5,
+        9.35
+      ],
+      "material": "edge"
+    },
+    {
+      "name": "blue_blade_5",
+      "from": [
+        6.2,
+        7.5,
+        6.65
+      ],
+      "to": [
+        9.8,
+        8.5,
+        8.25
+      ],
+      "material": "plate"
+    },
+    {
+      "name": "raised_facet_5",
+      "from": [
+        6.848,
+        7.5,
+        8.25
+      ],
+      "to": [
+        9.152000000000001,
+        8.5,
+        8.75
+      ],
+      "material": "plate"
+    },
+    {
+      "name": "cyan_keel_5",
+      "from": [
+        7.72,
+        7.5,
+        8.75
+      ],
+      "to": [
+        8.28,
+        8.5,
+        9.35
+      ],
+      "material": "edge"
+    },
+    {
+      "name": "blue_blade_6",
+      "from": [
+        6.5,
+        8.5,
+        6.65
+      ],
+      "to": [
+        9.5,
+        9.5,
+        8.25
+      ],
+      "material": "plate"
+    },
+    {
+      "name": "raised_facet_6",
+      "from": [
+        7.04,
+        8.5,
+        8.25
+      ],
+      "to": [
+        8.96,
+        9.5,
+        8.75
+      ],
+      "material": "plate"
+    },
+    {
+      "name": "cyan_keel_6",
+      "from": [
+        7.72,
+        8.5,
+        8.75
+      ],
+      "to": [
+        8.28,
+        9.5,
+        9.35
+      ],
+      "material": "edge"
+    },
+    {
+      "name": "blue_blade_7",
+      "from": [
+        6.85,
+        9.5,
+        6.65
+      ],
+      "to": [
+        9.15,
+        10.5,
+        8.25
+      ],
+      "material": "plate"
+    },
+    {
+      "name": "raised_facet_7",
+      "from": [
+        7.264,
+        9.5,
+        8.25
+      ],
+      "to": [
+        8.736,
+        10.5,
+        8.75
+      ],
+      "material": "plate"
+    },
+    {
+      "name": "cyan_keel_7",
+      "from": [
+        7.72,
+        9.5,
+        8.75
+      ],
+      "to": [
+        8.28,
+        10.5,
+        9.35
+      ],
+      "material": "edge"
+    },
+    {
+      "name": "blue_blade_8",
+      "from": [
+        7.15,
+        10.5,
+        6.65
+      ],
+      "to": [
+        8.85,
+        11.5,
+        8.25
+      ],
+      "material": "plate"
+    },
+    {
+      "name": "raised_facet_8",
+      "from": [
+        7.4559999999999995,
+        10.5,
+        8.25
+      ],
+      "to": [
+        8.544,
+        11.5,
+        8.75
+      ],
+      "material": "plate"
+    },
+    {
+      "name": "cyan_keel_8",
+      "from": [
+        7.728,
+        10.5,
+        8.75
+      ],
+      "to": [
+        8.272,
+        11.5,
+        9.35
+      ],
+      "material": "edge"
+    },
+    {
+      "name": "blue_blade_9",
+      "from": [
+        7.45,
+        11.5,
+        6.65
+      ],
+      "to": [
+        8.55,
+        12.5,
+        8.25
+      ],
+      "material": "plate"
+    },
+    {
+      "name": "raised_facet_9",
+      "from": [
+        7.648,
+        11.5,
+        8.25
+      ],
+      "to": [
+        8.352,
+        12.5,
+        8.75
+      ],
+      "material": "plate"
+    },
+    {
+      "name": "cyan_keel_9",
+      "from": [
+        7.824,
+        11.5,
+        8.75
+      ],
+      "to": [
+        8.176,
+        12.5,
+        9.35
+      ],
+      "material": "edge"
+    },
+    {
+      "name": "blue_blade_10",
+      "from": [
+        7.74,
+        12.5,
+        6.65
+      ],
+      "to": [
+        8.26,
+        13.5,
+        8.25
+      ],
+      "material": "plate"
+    },
+    {
+      "name": "raised_facet_10",
+      "from": [
+        7.8336,
+        12.5,
+        8.25
+      ],
+      "to": [
+        8.1664,
+        13.5,
+        8.75
+      ],
+      "material": "plate"
+    },
+    {
+      "name": "cyan_keel_10",
+      "from": [
+        7.9168,
+        12.5,
+        8.75
+      ],
+      "to": [
+        8.0832,
+        13.5,
+        9.35
+      ],
+      "material": "edge"
+    },
+    {
+      "name": "gold_root_left",
+      "from": [
+        6.3,
+        2.5,
+        8.25
+      ],
+      "to": [
+        7.2,
+        3.3499999999999996,
+        8.38
+      ],
+      "material": "gold"
+    },
+    {
+      "name": "gold_root_right",
+      "from": [
+        8.8,
+        2.5,
+        8.25
+      ],
+      "to": [
+        9.7,
+        3.3499999999999996,
+        8.38
+      ],
+      "material": "gold"
+    }
+  ]
+}

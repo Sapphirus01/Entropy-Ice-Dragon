@@ -9,6 +9,9 @@ import by.sapphirus.entropy_ice_dragon.attachment.TimelineProjectionState;
 import by.sapphirus.entropy_ice_dragon.damagetype.EIDDamageTypes;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
 import by.sapphirus.entropy_ice_dragon.entity.custom.OrbitingMirrorImageItemDisplayManager;
+import by.sapphirus.entropy_ice_dragon.network.EntropyDefenseVisualPayload;
+import by.sapphirus.entropy_ice_dragon.network.EntropyDefenseVisualPayload.Branch;
+import by.sapphirus.entropy_ice_dragon.network.EntropyDefenseVisualPayload.Kind;
 import by.sapphirus.entropy_ice_dragon.sound.EIDSoundscapes;
 import by.sapphirus.entropy_ice_dragon.utils.DragonVisualScale;
 import by.sapphirus.entropy_ice_dragon.utils.PlayerUtil;
@@ -85,6 +88,7 @@ public final class EntropyIceTimelineService {
 
     MobEffectInstance previousControl = copyEffect(player.getEffect(EIDEffects.TIMELINE_EFFECT));
     EntropyIceTimelineState previousState = currentState;
+    List<Branch> replacedVisuals = visualBranches(player, currentState);
     MobEffectInstance control =
         new MobEffectInstance(
             EIDEffects.TIMELINE_EFFECT,
@@ -122,6 +126,11 @@ public final class EntropyIceTimelineService {
       spawnCastParticles(player, candidate);
       EIDSoundscapes.playTimelineFreeze(player.serverLevel(), player.position(), highEntropy);
       clearLegacyAttachment(player);
+      if (!replacedVisuals.isEmpty()) {
+        EntropyDefenseVisualPayload.timeline(
+            player, Kind.TIMELINE_REPLACE, previousState.highEntropy(), -1, replacedVisuals);
+      }
+      EntropyDefenseVisualPayload.timeline(player, Kind.TIMELINE_START, highEntropy, -1, List.of());
       return true;
     } catch (RuntimeException exception) {
       rollbackCast(player, consumedStacks, entropy, previousControl, previousState);
@@ -203,10 +212,12 @@ public final class EntropyIceTimelineService {
       return false;
     }
 
-    Vec3 destination = chooseSafeLiveProjection(player, state);
-    if (destination == null) {
+    EscapeDestination selected = chooseSafeLiveProjection(player, state);
+    if (selected == null) {
       return false;
     }
+    Vec3 destination = selected.position();
+    List<Branch> escapedVisuals = visualBranches(player, state);
 
     EntropyIceTimelineState pending = state.withPhase(Phase.ESCAPE_PENDING);
     EntropyIceTimelineState escaping =
@@ -237,6 +248,9 @@ public final class EntropyIceTimelineService {
       rollbackEscape(player, origin, previousFallDistance, previousControl, state);
       return false;
     }
+
+    EntropyDefenseVisualPayload.timeline(
+        player, Kind.TIMELINE_ESCAPE, state.highEntropy(), selected.index(), escapedVisuals);
 
     OrbitingMirrorImageItemDisplayManager displayManager =
         OrbitingMirrorImageItemDisplayManager.getInstance();
@@ -330,6 +344,10 @@ public final class EntropyIceTimelineService {
       }
       reconcileDisplays(player);
     } else {
+      if (state.phase() == Phase.CLEANUP_PENDING && player.isAlive()) {
+        EntropyDefenseVisualPayload.timeline(
+            player, Kind.TIMELINE_END, state.highEntropy(), -1, visualBranches(player, state));
+      }
       clearState(player);
       OrbitingMirrorImageItemDisplayManager.getInstance().destroyAllForPlayer(player.getUUID());
     }
@@ -513,6 +531,7 @@ public final class EntropyIceTimelineService {
       return false;
     }
     TimelineProjectionState selected = projections.get(projectionOrdinal);
+    List<Branch> consumedVisual = List.of(visualBranch(player, selected));
 
     if (projections.size() == 1) {
       OrbitingMirrorImageItemDisplayManager displayManager =
@@ -522,6 +541,12 @@ public final class EntropyIceTimelineService {
         return false;
       }
       clearState(player);
+      EntropyDefenseVisualPayload.timeline(
+          player,
+          Kind.TIMELINE_CONSUME,
+          state.highEntropy(),
+          selected.projectionIndex(),
+          consumedVisual);
       try {
         displayManager.destroyAllForPlayer(player.getUUID());
         spawnProjectionBreak(
@@ -545,6 +570,12 @@ public final class EntropyIceTimelineService {
         OrbitingMirrorImageItemDisplayManager.getInstance();
     Vec3 position = displayManager.getProjectionPosition(player, selected.projectionIndex());
     storeState(player, updated);
+    EntropyDefenseVisualPayload.timeline(
+        player,
+        Kind.TIMELINE_CONSUME,
+        state.highEntropy(),
+        selected.projectionIndex(),
+        consumedVisual);
     try {
       displayManager.destroyProjection(player, selected.projectionIndex());
       displayManager.reconcile(player, updated);
@@ -561,7 +592,8 @@ public final class EntropyIceTimelineService {
     return true;
   }
 
-  private static Vec3 chooseSafeLiveProjection(ServerPlayer player, EntropyIceTimelineState state) {
+  private static EscapeDestination chooseSafeLiveProjection(
+      ServerPlayer player, EntropyIceTimelineState state) {
     List<TimelineProjectionState> projections = state.projections();
     if (projections.isEmpty()) {
       return null;
@@ -573,10 +605,31 @@ public final class EntropyIceTimelineService {
       TimelineProjectionState projection = projections.get((start + offset) % projections.size());
       Vec3 entityPosition = manager.getProjectionPosition(player, projection.projectionIndex());
       if (entityPosition != null && isSafeEscapePosition(player, entityPosition)) {
-        return entityPosition;
+        return new EscapeDestination(projection.projectionIndex(), entityPosition);
       }
     }
     return null;
+  }
+
+  private record EscapeDestination(int index, Vec3 position) {}
+
+  private static List<Branch> visualBranches(ServerPlayer player, EntropyIceTimelineState state) {
+    if (!EntropyIceTimelineState.isValid(state) || state.phase() == Phase.ESCAPING) {
+      return List.of();
+    }
+    return state.projections().stream()
+        .map(projection -> visualBranch(player, projection))
+        .toList();
+  }
+
+  private static Branch visualBranch(ServerPlayer player, TimelineProjectionState projection) {
+    Vec3 point =
+        OrbitingMirrorImageItemDisplayManager.getInstance()
+            .getProjectionPosition(player, projection.projectionIndex());
+    return new Branch(
+        projection.projectionIndex(),
+        point == null ? player.position().add(projection.relativePosition()) : point,
+        player.getYRot());
   }
 
   private static List<TimelineProjectionState> createInitialProjections(

@@ -1,0 +1,1782 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "free",
+    "box_uv": false
+  },
+  "name": "entropy_order_fragment",
+  "model_identifier": "entropy_ice_dragon:entropy_order_fragment",
+  "resolution": {
+    "width": 32,
+    "height": 64
+  },
+  "elements": [
+    {
+      "name": "broken_solid_ice_blade",
+      "type": "mesh",
+      "uuid": "80acffe7-35ad-47e7-a06d-f503a1d52965",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "vertices": {
+        "v0": [
+          5.7,
+          2.5,
+          8
+        ],
+        "v1": [
+          7.7,
+          2.5,
+          8.55
+        ],
+        "v2": [
+          9.7,
+          2.5,
+          8
+        ],
+        "v3": [
+          7.7,
+          2.5,
+          7.6
+        ],
+        "v4": [
+          6.1,
+          3.2,
+          8
+        ],
+        "v5": [
+          8,
+          3.2,
+          8.75
+        ],
+        "v6": [
+          9.9,
+          3.2,
+          8
+        ],
+        "v7": [
+          8,
+          3.2,
+          7.55
+        ],
+        "v8": [
+          6.3,
+          5,
+          8
+        ],
+        "v9": [
+          8,
+          5,
+          8.78
+        ],
+        "v10": [
+          9.7,
+          5,
+          8
+        ],
+        "v11": [
+          8,
+          5,
+          7.52
+        ],
+        "v12": [
+          6.65,
+          7.5,
+          8
+        ],
+        "v13": [
+          8,
+          7.5,
+          8.62
+        ],
+        "v14": [
+          9.35,
+          7.5,
+          8
+        ],
+        "v15": [
+          8,
+          7.5,
+          7.6
+        ],
+        "v16": [
+          7.2,
+          10,
+          8
+        ],
+        "v17": [
+          8,
+          10,
+          8.4
+        ],
+        "v18": [
+          8.8,
+          10,
+          8
+        ],
+        "v19": [
+          8,
+          10,
+          7.73
+        ],
+        "v20": [
+          7.75,
+          12,
+          8
+        ],
+        "v21": [
+          8,
+          12,
+          8.19
+        ],
+        "v22": [
+          8.25,
+          12,
+          8
+        ],
+        "v23": [
+          8,
+          12,
+          7.88
+        ],
+        "v24": [
+          8,
+          13.5,
+          8
+        ],
+        "v25": [
+          7.7,
+          2.5,
+          8
+        ]
+      },
+      "faces": {
+        "f0": {
+          "vertices": [
+            "v0",
+            "v1",
+            "v5"
+          ],
+          "uv": {
+            "v0": [
+              10.25,
+              28.5
+            ],
+            "v1": [
+              15.25,
+              28.5
+            ],
+            "v5": [
+              16,
+              26.75
+            ]
+          },
+          "texture": "8d1e815f-646d-58d2-b503-f99d3aaa097e"
+        },
+        "f1": {
+          "vertices": [
+            "v0",
+            "v5",
+            "v4"
+          ],
+          "uv": {
+            "v0": [
+              10.25,
+              28.5
+            ],
+            "v5": [
+              16,
+              26.75
+            ],
+            "v4": [
+              11.25,
+              26.75
+            ]
+          },
+          "texture": "8d1e815f-646d-58d2-b503-f99d3aaa097e"
+        },
+        "f2": {
+          "vertices": [
+            "v1",
+            "v2",
+            "v6"
+          ],
+          "uv": {
+            "v1": [
+              15.25,
+              28.5
+            ],
+            "v2": [
+              20.25,
+              28.5
+            ],
+            "v6": [
+              20.75,
+              26.75
+            ]
+          },
+          "texture": "8d1e815f-646d-58d2-b503-f99d3aaa097e"
+        },
+        "f3": {
+          "vertices": [
+            "v1",
+            "v6",
+            "v5"
+          ],
+          "uv": {
+            "v1": [
+              15.25,
+              28.5
+            ],
+            "v6": [
+              20.75,
+              26.75
+            ],
+            "v5": [
+              16,
+              26.75
+            ]
+          },
+          "texture": "8d1e815f-646d-58d2-b503-f99d3aaa097e"
+        },
+        "f4": {
+          "vertices": [
+            "v2",
+            "v3",
+            "v7"
+          ],
+          "uv": {
+            "v2": [
+              20.25,
+              28.5
+            ],
+            "v3": [
+              15.25,
+              28.5
+            ],
+            "v7": [
+              16,
+              26.75
+            ]
+          },
+          "texture": "17089346-ca80-e592-afcf-edbd4b610816"
+        },
+        "f5": {
+          "vertices": [
+            "v2",
+            "v7",
+            "v6"
+          ],
+          "uv": {
+            "v2": [
+              20.25,
+              28.5
+            ],
+            "v7": [
+              16,
+              26.75
+            ],
+            "v6": [
+              20.75,
+              26.75
+            ]
+          },
+          "texture": "17089346-ca80-e592-afcf-edbd4b610816"
+        },
+        "f6": {
+          "vertices": [
+            "v3",
+            "v0",
+            "v4"
+          ],
+          "uv": {
+            "v3": [
+              15.25,
+              28.5
+            ],
+            "v0": [
+              10.25,
+              28.5
+            ],
+            "v4": [
+              11.25,
+              26.75
+            ]
+          },
+          "texture": "17089346-ca80-e592-afcf-edbd4b610816"
+        },
+        "f7": {
+          "vertices": [
+            "v3",
+            "v4",
+            "v7"
+          ],
+          "uv": {
+            "v3": [
+              15.25,
+              28.5
+            ],
+            "v4": [
+              11.25,
+              26.75
+            ],
+            "v7": [
+              16,
+              26.75
+            ]
+          },
+          "texture": "17089346-ca80-e592-afcf-edbd4b610816"
+        },
+        "f8": {
+          "vertices": [
+            "v4",
+            "v5",
+            "v9"
+          ],
+          "uv": {
+            "v4": [
+              11.25,
+              26.75
+            ],
+            "v5": [
+              16,
+              26.75
+            ],
+            "v9": [
+              16,
+              22.25
+            ]
+          },
+          "texture": "8d1e815f-646d-58d2-b503-f99d3aaa097e"
+        },
+        "f9": {
+          "vertices": [
+            "v4",
+            "v9",
+            "v8"
+          ],
+          "uv": {
+            "v4": [
+              11.25,
+              26.75
+            ],
+            "v9": [
+              16,
+              22.25
+            ],
+            "v8": [
+              11.75,
+              22.25
+            ]
+          },
+          "texture": "8d1e815f-646d-58d2-b503-f99d3aaa097e"
+        },
+        "f10": {
+          "vertices": [
+            "v5",
+            "v6",
+            "v10"
+          ],
+          "uv": {
+            "v5": [
+              16,
+              26.75
+            ],
+            "v6": [
+              20.75,
+              26.75
+            ],
+            "v10": [
+              20.25,
+              22.25
+            ]
+          },
+          "texture": "8d1e815f-646d-58d2-b503-f99d3aaa097e"
+        },
+        "f11": {
+          "vertices": [
+            "v5",
+            "v10",
+            "v9"
+          ],
+          "uv": {
+            "v5": [
+              16,
+              26.75
+            ],
+            "v10": [
+              20.25,
+              22.25
+            ],
+            "v9": [
+              16,
+              22.25
+            ]
+          },
+          "texture": "8d1e815f-646d-58d2-b503-f99d3aaa097e"
+        },
+        "f12": {
+          "vertices": [
+            "v6",
+            "v7",
+            "v11"
+          ],
+          "uv": {
+            "v6": [
+              20.75,
+              26.75
+            ],
+            "v7": [
+              16,
+              26.75
+            ],
+            "v11": [
+              16,
+              22.25
+            ]
+          },
+          "texture": "17089346-ca80-e592-afcf-edbd4b610816"
+        },
+        "f13": {
+          "vertices": [
+            "v6",
+            "v11",
+            "v10"
+          ],
+          "uv": {
+            "v6": [
+              20.75,
+              26.75
+            ],
+            "v11": [
+              16,
+              22.25
+            ],
+            "v10": [
+              20.25,
+              22.25
+            ]
+          },
+          "texture": "17089346-ca80-e592-afcf-edbd4b610816"
+        },
+        "f14": {
+          "vertices": [
+            "v7",
+            "v4",
+            "v8"
+          ],
+          "uv": {
+            "v7": [
+              16,
+              26.75
+            ],
+            "v4": [
+              11.25,
+              26.75
+            ],
+            "v8": [
+              11.75,
+              22.25
+            ]
+          },
+          "texture": "17089346-ca80-e592-afcf-edbd4b610816"
+        },
+        "f15": {
+          "vertices": [
+            "v7",
+            "v8",
+            "v11"
+          ],
+          "uv": {
+            "v7": [
+              16,
+              26.75
+            ],
+            "v8": [
+              11.75,
+              22.25
+            ],
+            "v11": [
+              16,
+              22.25
+            ]
+          },
+          "texture": "17089346-ca80-e592-afcf-edbd4b610816"
+        },
+        "f16": {
+          "vertices": [
+            "v8",
+            "v9",
+            "v13"
+          ],
+          "uv": {
+            "v8": [
+              11.75,
+              22.25
+            ],
+            "v9": [
+              16,
+              22.25
+            ],
+            "v13": [
+              16,
+              16
+            ]
+          },
+          "texture": "8d1e815f-646d-58d2-b503-f99d3aaa097e"
+        },
+        "f17": {
+          "vertices": [
+            "v8",
+            "v13",
+            "v12"
+          ],
+          "uv": {
+            "v8": [
+              11.75,
+              22.25
+            ],
+            "v13": [
+              16,
+              16
+            ],
+            "v12": [
+              12.625,
+              16
+            ]
+          },
+          "texture": "8d1e815f-646d-58d2-b503-f99d3aaa097e"
+        },
+        "f18": {
+          "vertices": [
+            "v9",
+            "v10",
+            "v14"
+          ],
+          "uv": {
+            "v9": [
+              16,
+              22.25
+            ],
+            "v10": [
+              20.25,
+              22.25
+            ],
+            "v14": [
+              19.375,
+              16
+            ]
+          },
+          "texture": "8d1e815f-646d-58d2-b503-f99d3aaa097e"
+        },
+        "f19": {
+          "vertices": [
+            "v9",
+            "v14",
+            "v13"
+          ],
+          "uv": {
+            "v9": [
+              16,
+              22.25
+            ],
+            "v14": [
+              19.375,
+              16
+            ],
+            "v13": [
+              16,
+              16
+            ]
+          },
+          "texture": "8d1e815f-646d-58d2-b503-f99d3aaa097e"
+        },
+        "f20": {
+          "vertices": [
+            "v10",
+            "v11",
+            "v15"
+          ],
+          "uv": {
+            "v10": [
+              20.25,
+              22.25
+            ],
+            "v11": [
+              16,
+              22.25
+            ],
+            "v15": [
+              16,
+              16
+            ]
+          },
+          "texture": "17089346-ca80-e592-afcf-edbd4b610816"
+        },
+        "f21": {
+          "vertices": [
+            "v10",
+            "v15",
+            "v14"
+          ],
+          "uv": {
+            "v10": [
+              20.25,
+              22.25
+            ],
+            "v15": [
+              16,
+              16
+            ],
+            "v14": [
+              19.375,
+              16
+            ]
+          },
+          "texture": "17089346-ca80-e592-afcf-edbd4b610816"
+        },
+        "f22": {
+          "vertices": [
+            "v11",
+            "v8",
+            "v12"
+          ],
+          "uv": {
+            "v11": [
+              16,
+              22.25
+            ],
+            "v8": [
+              11.75,
+              22.25
+            ],
+            "v12": [
+              12.625,
+              16
+            ]
+          },
+          "texture": "17089346-ca80-e592-afcf-edbd4b610816"
+        },
+        "f23": {
+          "vertices": [
+            "v11",
+            "v12",
+            "v15"
+          ],
+          "uv": {
+            "v11": [
+              16,
+              22.25
+            ],
+            "v12": [
+              12.625,
+              16
+            ],
+            "v15": [
+              16,
+              16
+            ]
+          },
+          "texture": "17089346-ca80-e592-afcf-edbd4b610816"
+        },
+        "f24": {
+          "vertices": [
+            "v12",
+            "v13",
+            "v17"
+          ],
+          "uv": {
+            "v12": [
+              12.625,
+              16
+            ],
+            "v13": [
+              16,
+              16
+            ],
+            "v17": [
+              16,
+              9.75
+            ]
+          },
+          "texture": "8d1e815f-646d-58d2-b503-f99d3aaa097e"
+        },
+        "f25": {
+          "vertices": [
+            "v12",
+            "v17",
+            "v16"
+          ],
+          "uv": {
+            "v12": [
+              12.625,
+              16
+            ],
+            "v17": [
+              16,
+              9.75
+            ],
+            "v16": [
+              14,
+              9.75
+            ]
+          },
+          "texture": "8d1e815f-646d-58d2-b503-f99d3aaa097e"
+        },
+        "f26": {
+          "vertices": [
+            "v13",
+            "v14",
+            "v18"
+          ],
+          "uv": {
+            "v13": [
+              16,
+              16
+            ],
+            "v14": [
+              19.375,
+              16
+            ],
+            "v18": [
+              18,
+              9.75
+            ]
+          },
+          "texture": "8d1e815f-646d-58d2-b503-f99d3aaa097e"
+        },
+        "f27": {
+          "vertices": [
+            "v13",
+            "v18",
+            "v17"
+          ],
+          "uv": {
+            "v13": [
+              16,
+              16
+            ],
+            "v18": [
+              18,
+              9.75
+            ],
+            "v17": [
+              16,
+              9.75
+            ]
+          },
+          "texture": "8d1e815f-646d-58d2-b503-f99d3aaa097e"
+        },
+        "f28": {
+          "vertices": [
+            "v14",
+            "v15",
+            "v19"
+          ],
+          "uv": {
+            "v14": [
+              19.375,
+              16
+            ],
+            "v15": [
+              16,
+              16
+            ],
+            "v19": [
+              16,
+              9.75
+            ]
+          },
+          "texture": "17089346-ca80-e592-afcf-edbd4b610816"
+        },
+        "f29": {
+          "vertices": [
+            "v14",
+            "v19",
+            "v18"
+          ],
+          "uv": {
+            "v14": [
+              19.375,
+              16
+            ],
+            "v19": [
+              16,
+              9.75
+            ],
+            "v18": [
+              18,
+              9.75
+            ]
+          },
+          "texture": "17089346-ca80-e592-afcf-edbd4b610816"
+        },
+        "f30": {
+          "vertices": [
+            "v15",
+            "v12",
+            "v16"
+          ],
+          "uv": {
+            "v15": [
+              16,
+              16
+            ],
+            "v12": [
+              12.625,
+              16
+            ],
+            "v16": [
+              14,
+              9.75
+            ]
+          },
+          "texture": "17089346-ca80-e592-afcf-edbd4b610816"
+        },
+        "f31": {
+          "vertices": [
+            "v15",
+            "v16",
+            "v19"
+          ],
+          "uv": {
+            "v15": [
+              16,
+              16
+            ],
+            "v16": [
+              14,
+              9.75
+            ],
+            "v19": [
+              16,
+              9.75
+            ]
+          },
+          "texture": "17089346-ca80-e592-afcf-edbd4b610816"
+        },
+        "f32": {
+          "vertices": [
+            "v16",
+            "v17",
+            "v21"
+          ],
+          "uv": {
+            "v16": [
+              14,
+              9.75
+            ],
+            "v17": [
+              16,
+              9.75
+            ],
+            "v21": [
+              16,
+              4.75
+            ]
+          },
+          "texture": "8d1e815f-646d-58d2-b503-f99d3aaa097e"
+        },
+        "f33": {
+          "vertices": [
+            "v16",
+            "v21",
+            "v20"
+          ],
+          "uv": {
+            "v16": [
+              14,
+              9.75
+            ],
+            "v21": [
+              16,
+              4.75
+            ],
+            "v20": [
+              15.375,
+              4.75
+            ]
+          },
+          "texture": "8d1e815f-646d-58d2-b503-f99d3aaa097e"
+        },
+        "f34": {
+          "vertices": [
+            "v17",
+            "v18",
+            "v22"
+          ],
+          "uv": {
+            "v17": [
+              16,
+              9.75
+            ],
+            "v18": [
+              18,
+              9.75
+            ],
+            "v22": [
+              16.625,
+              4.75
+            ]
+          },
+          "texture": "8d1e815f-646d-58d2-b503-f99d3aaa097e"
+        },
+        "f35": {
+          "vertices": [
+            "v17",
+            "v22",
+            "v21"
+          ],
+          "uv": {
+            "v17": [
+              16,
+              9.75
+            ],
+            "v22": [
+              16.625,
+              4.75
+            ],
+            "v21": [
+              16,
+              4.75
+            ]
+          },
+          "texture": "8d1e815f-646d-58d2-b503-f99d3aaa097e"
+        },
+        "f36": {
+          "vertices": [
+            "v18",
+            "v19",
+            "v23"
+          ],
+          "uv": {
+            "v18": [
+              18,
+              9.75
+            ],
+            "v19": [
+              16,
+              9.75
+            ],
+            "v23": [
+              16,
+              4.75
+            ]
+          },
+          "texture": "17089346-ca80-e592-afcf-edbd4b610816"
+        },
+        "f37": {
+          "vertices": [
+            "v18",
+            "v23",
+            "v22"
+          ],
+          "uv": {
+            "v18": [
+              18,
+              9.75
+            ],
+            "v23": [
+              16,
+              4.75
+            ],
+            "v22": [
+              16.625,
+              4.75
+            ]
+          },
+          "texture": "17089346-ca80-e592-afcf-edbd4b610816"
+        },
+        "f38": {
+          "vertices": [
+            "v19",
+            "v16",
+            "v20"
+          ],
+          "uv": {
+            "v19": [
+              16,
+              9.75
+            ],
+            "v16": [
+              14,
+              9.75
+            ],
+            "v20": [
+              15.375,
+              4.75
+            ]
+          },
+          "texture": "17089346-ca80-e592-afcf-edbd4b610816"
+        },
+        "f39": {
+          "vertices": [
+            "v19",
+            "v20",
+            "v23"
+          ],
+          "uv": {
+            "v19": [
+              16,
+              9.75
+            ],
+            "v20": [
+              15.375,
+              4.75
+            ],
+            "v23": [
+              16,
+              4.75
+            ]
+          },
+          "texture": "17089346-ca80-e592-afcf-edbd4b610816"
+        },
+        "f40": {
+          "vertices": [
+            "v20",
+            "v21",
+            "v24"
+          ],
+          "uv": {
+            "v20": [
+              15.375,
+              4.75
+            ],
+            "v21": [
+              16,
+              4.75
+            ],
+            "v24": [
+              16,
+              1
+            ]
+          },
+          "texture": "8d1e815f-646d-58d2-b503-f99d3aaa097e"
+        },
+        "f41": {
+          "vertices": [
+            "v21",
+            "v22",
+            "v24"
+          ],
+          "uv": {
+            "v21": [
+              16,
+              4.75
+            ],
+            "v22": [
+              16.625,
+              4.75
+            ],
+            "v24": [
+              16,
+              1
+            ]
+          },
+          "texture": "8d1e815f-646d-58d2-b503-f99d3aaa097e"
+        },
+        "f42": {
+          "vertices": [
+            "v22",
+            "v23",
+            "v24"
+          ],
+          "uv": {
+            "v22": [
+              16.625,
+              4.75
+            ],
+            "v23": [
+              16,
+              4.75
+            ],
+            "v24": [
+              16,
+              1
+            ]
+          },
+          "texture": "17089346-ca80-e592-afcf-edbd4b610816"
+        },
+        "f43": {
+          "vertices": [
+            "v23",
+            "v20",
+            "v24"
+          ],
+          "uv": {
+            "v23": [
+              16,
+              4.75
+            ],
+            "v20": [
+              15.375,
+              4.75
+            ],
+            "v24": [
+              16,
+              1
+            ]
+          },
+          "texture": "17089346-ca80-e592-afcf-edbd4b610816"
+        },
+        "f44": {
+          "vertices": [
+            "v25",
+            "v1",
+            "v0"
+          ],
+          "uv": {
+            "v25": [
+              15.25,
+              28.5
+            ],
+            "v1": [
+              15.25,
+              28.5
+            ],
+            "v0": [
+              10.25,
+              28.5
+            ]
+          },
+          "texture": "8d1e815f-646d-58d2-b503-f99d3aaa097e"
+        },
+        "f45": {
+          "vertices": [
+            "v25",
+            "v2",
+            "v1"
+          ],
+          "uv": {
+            "v25": [
+              15.25,
+              28.5
+            ],
+            "v2": [
+              20.25,
+              28.5
+            ],
+            "v1": [
+              15.25,
+              28.5
+            ]
+          },
+          "texture": "8d1e815f-646d-58d2-b503-f99d3aaa097e"
+        },
+        "f46": {
+          "vertices": [
+            "v25",
+            "v3",
+            "v2"
+          ],
+          "uv": {
+            "v25": [
+              15.25,
+              28.5
+            ],
+            "v3": [
+              15.25,
+              28.5
+            ],
+            "v2": [
+              20.25,
+              28.5
+            ]
+          },
+          "texture": "8d1e815f-646d-58d2-b503-f99d3aaa097e"
+        },
+        "f47": {
+          "vertices": [
+            "v25",
+            "v0",
+            "v3"
+          ],
+          "uv": {
+            "v25": [
+              15.25,
+              28.5
+            ],
+            "v0": [
+              10.25,
+              28.5
+            ],
+            "v3": [
+              15.25,
+              28.5
+            ]
+          },
+          "texture": "8d1e815f-646d-58d2-b503-f99d3aaa097e"
+        }
+      },
+      "visibility": true,
+      "export": true
+    },
+    {
+      "name": "cyan_fractured_edge",
+      "type": "mesh",
+      "uuid": "80e0853b-9b8a-08c5-a3ec-bd8d7fd1dac6",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "vertices": {
+        "v0": [
+          6.4,
+          3.8,
+          8.396727272727272
+        ],
+        "v1": [
+          7.05,
+          4.1,
+          8.66125
+        ],
+        "v2": [
+          7.55,
+          9.5,
+          8.52443956043956
+        ],
+        "v3": [
+          8,
+          13.3,
+          8.325333333333333
+        ],
+        "v4": [
+          7.15,
+          10,
+          8.3
+        ],
+        "v5": [
+          6.4,
+          3.8,
+          7.956727272727273
+        ],
+        "v6": [
+          7.05,
+          4.1,
+          8.22125
+        ],
+        "v7": [
+          7.55,
+          9.5,
+          8.084439560439561
+        ],
+        "v8": [
+          8,
+          13.3,
+          7.8853333333333335
+        ],
+        "v9": [
+          7.15,
+          10,
+          7.86
+        ],
+        "v10": [
+          7.23,
+          8.14,
+          8.504737227919286
+        ],
+        "v11": [
+          7.23,
+          8.14,
+          8.064737227919286
+        ]
+      },
+      "faces": {
+        "f0": {
+          "vertices": [
+            "v10",
+            "v0",
+            "v1"
+          ],
+          "uv": {
+            "v10": [
+              14.075,
+              14.399999999999999
+            ],
+            "v0": [
+              12,
+              25.25
+            ],
+            "v1": [
+              13.625,
+              24.5
+            ]
+          },
+          "texture": "4d4cef47-8930-f47c-082d-32f3ff078c16"
+        },
+        "f1": {
+          "vertices": [
+            "v11",
+            "v6",
+            "v5"
+          ],
+          "uv": {
+            "v11": [
+              14.075,
+              14.399999999999999
+            ],
+            "v6": [
+              13.625,
+              24.5
+            ],
+            "v5": [
+              12,
+              25.25
+            ]
+          },
+          "texture": "17089346-ca80-e592-afcf-edbd4b610816"
+        },
+        "f2": {
+          "vertices": [
+            "v0",
+            "v5",
+            "v6",
+            "v1"
+          ],
+          "uv": {
+            "v0": [
+              12,
+              25.25
+            ],
+            "v5": [
+              12,
+              25.25
+            ],
+            "v6": [
+              13.625,
+              24.5
+            ],
+            "v1": [
+              13.625,
+              24.5
+            ]
+          },
+          "texture": "17089346-ca80-e592-afcf-edbd4b610816"
+        },
+        "f3": {
+          "vertices": [
+            "v10",
+            "v1",
+            "v2"
+          ],
+          "uv": {
+            "v10": [
+              14.075,
+              14.399999999999999
+            ],
+            "v1": [
+              13.625,
+              24.5
+            ],
+            "v2": [
+              14.875,
+              11
+            ]
+          },
+          "texture": "4d4cef47-8930-f47c-082d-32f3ff078c16"
+        },
+        "f4": {
+          "vertices": [
+            "v11",
+            "v7",
+            "v6"
+          ],
+          "uv": {
+            "v11": [
+              14.075,
+              14.399999999999999
+            ],
+            "v7": [
+              14.875,
+              11
+            ],
+            "v6": [
+              13.625,
+              24.5
+            ]
+          },
+          "texture": "17089346-ca80-e592-afcf-edbd4b610816"
+        },
+        "f5": {
+          "vertices": [
+            "v1",
+            "v6",
+            "v7",
+            "v2"
+          ],
+          "uv": {
+            "v1": [
+              17.653125,
+              24.5
+            ],
+            "v6": [
+              16.553125,
+              24.5
+            ],
+            "v7": [
+              16.2110989010989,
+              11
+            ],
+            "v2": [
+              17.3110989010989,
+              11
+            ]
+          },
+          "texture": "17089346-ca80-e592-afcf-edbd4b610816"
+        },
+        "f6": {
+          "vertices": [
+            "v10",
+            "v2",
+            "v3"
+          ],
+          "uv": {
+            "v10": [
+              14.075,
+              14.399999999999999
+            ],
+            "v2": [
+              14.875,
+              11
+            ],
+            "v3": [
+              16,
+              1.4999999999999982
+            ]
+          },
+          "texture": "4d4cef47-8930-f47c-082d-32f3ff078c16"
+        },
+        "f7": {
+          "vertices": [
+            "v11",
+            "v8",
+            "v7"
+          ],
+          "uv": {
+            "v11": [
+              14.075,
+              14.399999999999999
+            ],
+            "v8": [
+              16,
+              1.4999999999999982
+            ],
+            "v7": [
+              14.875,
+              11
+            ]
+          },
+          "texture": "17089346-ca80-e592-afcf-edbd4b610816"
+        },
+        "f8": {
+          "vertices": [
+            "v2",
+            "v7",
+            "v8",
+            "v3"
+          ],
+          "uv": {
+            "v2": [
+              17.3110989010989,
+              11
+            ],
+            "v7": [
+              16.2110989010989,
+              11
+            ],
+            "v8": [
+              15.713333333333333,
+              1.4999999999999982
+            ],
+            "v3": [
+              16.813333333333333,
+              1.4999999999999982
+            ]
+          },
+          "texture": "17089346-ca80-e592-afcf-edbd4b610816"
+        },
+        "f9": {
+          "vertices": [
+            "v10",
+            "v3",
+            "v4"
+          ],
+          "uv": {
+            "v10": [
+              14.075,
+              14.399999999999999
+            ],
+            "v3": [
+              16,
+              1.4999999999999982
+            ],
+            "v4": [
+              13.875,
+              9.75
+            ]
+          },
+          "texture": "4d4cef47-8930-f47c-082d-32f3ff078c16"
+        },
+        "f10": {
+          "vertices": [
+            "v11",
+            "v9",
+            "v8"
+          ],
+          "uv": {
+            "v11": [
+              14.075,
+              14.399999999999999
+            ],
+            "v9": [
+              13.875,
+              9.75
+            ],
+            "v8": [
+              16,
+              1.4999999999999982
+            ]
+          },
+          "texture": "17089346-ca80-e592-afcf-edbd4b610816"
+        },
+        "f11": {
+          "vertices": [
+            "v3",
+            "v8",
+            "v9",
+            "v4"
+          ],
+          "uv": {
+            "v3": [
+              16.813333333333333,
+              1.4999999999999982
+            ],
+            "v8": [
+              15.713333333333333,
+              1.4999999999999982
+            ],
+            "v9": [
+              15.65,
+              9.75
+            ],
+            "v4": [
+              16.75,
+              9.75
+            ]
+          },
+          "texture": "17089346-ca80-e592-afcf-edbd4b610816"
+        },
+        "f12": {
+          "vertices": [
+            "v10",
+            "v4",
+            "v0"
+          ],
+          "uv": {
+            "v10": [
+              14.075,
+              14.399999999999999
+            ],
+            "v4": [
+              13.875,
+              9.75
+            ],
+            "v0": [
+              12,
+              25.25
+            ]
+          },
+          "texture": "4d4cef47-8930-f47c-082d-32f3ff078c16"
+        },
+        "f13": {
+          "vertices": [
+            "v11",
+            "v5",
+            "v9"
+          ],
+          "uv": {
+            "v11": [
+              14.075,
+              14.399999999999999
+            ],
+            "v5": [
+              12,
+              25.25
+            ],
+            "v9": [
+              13.875,
+              9.75
+            ]
+          },
+          "texture": "17089346-ca80-e592-afcf-edbd4b610816"
+        },
+        "f14": {
+          "vertices": [
+            "v4",
+            "v9",
+            "v5",
+            "v0"
+          ],
+          "uv": {
+            "v4": [
+              16.75,
+              9.75
+            ],
+            "v9": [
+              15.65,
+              9.75
+            ],
+            "v5": [
+              15.891818181818183,
+              25.25
+            ],
+            "v0": [
+              16.991818181818182,
+              25.25
+            ]
+          },
+          "texture": "17089346-ca80-e592-afcf-edbd4b610816"
+        }
+      },
+      "visibility": true,
+      "export": true
+    }
+  ],
+  "textures": [
+    {
+      "uuid": "8d1e815f-646d-58d2-b503-f99d3aaa097e",
+      "id": "0",
+      "name": "body.png",
+      "path": "materials/body.png",
+      "relative_path": "materials/body.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAABACAYAAAB7jnWuAAABMElEQVR4nM2WwQ0CIRBFtxyP1uFJe9DYgi1YgIftwQLswaMFWIoGEpIVgWXIwJvDT3ZJ+P8twyxMl+f747SbX0Vtzw+v8B7m5cbX/IImHEDbWOrHA5TM1iZrQNoCGBEY+/EA0rbRhuUBev1gav14gJFhqXEeQNo22qB2ADaH2SsOCe855ebV+vEArYG3493rtL96tX4AD1BarpKpCw0QTq1l4QHWlihnsFx+99y6gZsBWna8CKBn6HKeHYBaA21QGwDayyyBtAEwMjAetwEgaRttWDsA1MWEByCuYT8lwAFqDHqWxQaARNqw9gF6l4cHGH34xDk8gLRttEF5API65q9kOABxAC3FA4w+fGI/HmB0YHIPoADSttGG5QGIA+hvD6AAI8NSZeEBRh48qXEc4Aut/5QrEBaBnwAAAABJRU5ErkJggg==",
+      "width": 32,
+      "height": 64,
+      "uv_width": 32,
+      "uv_height": 64,
+      "mode": "bitmap",
+      "saved": true,
+      "visible": true,
+      "particle": true
+    },
+    {
+      "uuid": "17089346-ca80-e592-afcf-edbd4b610816",
+      "id": "1",
+      "name": "back.png",
+      "path": "materials/back.png",
+      "relative_path": "materials/back.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAABACAYAAAB7jnWuAAABDklEQVR4nM3WsQ3CMBCF4axCR0nFEHRMQcFE2YQ9GAiEJUvB2LFPnO9/xRWx5Hef4jj2clmfr0+dbo/dOl7XVPk5z2uN9/JyLTjAO9iaxwP2wnqTPZBagIiGZR4PsG4bbywPmPWDGc3jAZHNauM8wLptvKE6gMP5nqpskp9b1Zo3mscDohvqAfYmRywLD+iFjYD+geoCZjbdztMBjAZ4QzUA3q/ZgtQARDYsxzUAlm3jjdUBUBcTHkBcw76WAAeMBMxcFg2Apbyx+oDZy8MDog+fsg8PsG4bbygPIK9j6UqGA4gDaFs8IPrwKfN4QHTD6jeAAqzbxhvLA4gD6OcbQAGRzWrLwgMiD57aOA54A9C4GLCaTPjkAAAAAElFTkSuQmCC",
+      "width": 32,
+      "height": 64,
+      "uv_width": 32,
+      "uv_height": 64,
+      "mode": "bitmap",
+      "saved": true,
+      "visible": true,
+      "particle": false
+    },
+    {
+      "uuid": "4d4cef47-8930-f47c-082d-32f3ff078c16",
+      "id": "2",
+      "name": "edge.png",
+      "path": "materials/edge.png",
+      "relative_path": "materials/edge.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAABACAYAAAB7jnWuAAABAElEQVR4nM3WwQ3CMAyF4Y7WbViGNSoxBStw58QmrUACpZYj2iR+vw+5uOrzp5LETMvztb7XfL191uX+2K1a/fterX40b8IBUcFH83IAqM//+wlwgLKhzeMBrSGjsDwg+nP/g/IAZTOvzgMiNtYZKA9QD5/qPYAB1A1tHg9QDx9b5wFnj81oKA8gmpaLB/QG9EJ5gHr42DweoG5o+/AA/BjigKjg5nsAAyiaeXk5AKoNV70HUIB6+NjnPEDd0NbzAHo2Vw8yB0B1DL16DoC6aZnHA4gBtDuGOCDy8zffA1IA8TesfMYD1JvOvscDiAE05B4YBlA28/J4gHLweHUcsAEH/1VUtDOuJwAAAABJRU5ErkJggg==",
+      "width": 32,
+      "height": 64,
+      "uv_width": 32,
+      "uv_height": 64,
+      "mode": "bitmap",
+      "saved": true,
+      "visible": true,
+      "particle": false
+    },
+    {
+      "uuid": "5c2a1ed7-cbbe-3596-0084-95582e7a86ff",
+      "id": "3",
+      "name": "gold.png",
+      "path": "materials/gold.png",
+      "relative_path": "materials/gold.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAABACAYAAAB7jnWuAAAAjElEQVR4nO3OoQ2AQAAEwS+SNnAUQUIROHpA0ARUQCWQd7wm+Vux4uRlp8zT8Hy3r2Oz81ia3dfW7O+/CEABesfrRwAHkIgL4ABScQEMQDIugAfoHa8fARxAIi6AA0jFBTAAybgAHqB3vH4EcACJuAAOIBUXwAAk4wJ4gN7x+hHAASTiAjiAVFwAAvACvuwLWknRXJ0AAAAASUVORK5CYII=",
+      "width": 32,
+      "height": 64,
+      "uv_width": 32,
+      "uv_height": 64,
+      "mode": "bitmap",
+      "saved": true,
+      "visible": true,
+      "particle": false
+    },
+    {
+      "uuid": "c77b78b1-bb37-6f15-75bd-c91919281c1a",
+      "id": "4",
+      "name": "plate.png",
+      "path": "materials/plate.png",
+      "relative_path": "materials/plate.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAABACAYAAAB7jnWuAAAA/0lEQVR4nM3WwQ3CMAyF4Y7EHCzSFViFTdiBYwdgFJAiIaUhBVvY/t/BByLF/lQnOMvl/nha4nzdWljXrbHggOjE3nw8gPj8/T5NQGVbNAGZh24MHpD1B2PNxwMqi83WNQDRB8sD1QGc1luLscj791Ec7bPm4wHVBfUA3zZXtIUH/EpmAf0D1QVkFu336QCsCaKhGoDoz+xBagAqC47rGgDPtYnG6gCohwkPIJ5huxbgAEuCzLZoADwRjdUHZLeHB1QPn7EOD/Bem2goDyCfY+1JhgOIAdQHD6gePmM+HlBdcHoGUID32kRjeQAxgD7OAAqoLDZrCw+oHDyzdRzwAn88fTXm72h7AAAAAElFTkSuQmCC",
+      "width": 32,
+      "height": 64,
+      "uv_width": 32,
+      "uv_height": 64,
+      "mode": "bitmap",
+      "saved": true,
+      "visible": true,
+      "particle": false
+    }
+  ],
+  "groups": [
+    {
+      "uuid": "5016f915-e1b5-b2b1-8799-05266d376df4",
+      "name": "solid_ice_and_root_details",
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "outliner": [
+    {
+      "uuid": "5016f915-e1b5-b2b1-8799-05266d376df4",
+      "name": "solid_ice_and_root_details",
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "isOpen": true,
+      "children": [
+        "80acffe7-35ad-47e7-a06d-f503a1d52965",
+        "80e0853b-9b8a-08c5-a3ec-bd8d7fd1dac6"
+      ]
+    }
+  ],
+  "visible_box": [
+    2,
+    3,
+    0
+  ]
+}

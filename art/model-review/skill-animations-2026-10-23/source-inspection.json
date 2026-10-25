@@ -1,0 +1,43 @@
+{
+  "kind": "read-only source and resource inspection; not compile/test/game",
+  "models": [
+    {
+      "name": "entropy_chaos_vane",
+      "runtime_elements": 41,
+      "editable_elements": 41,
+      "texture_paths_exist": true,
+      "invalid_cuboids": [],
+      "pivot": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "name": "entropy_exile_corner",
+      "runtime_elements": 34,
+      "editable_elements": 34,
+      "texture_paths_exist": true,
+      "invalid_cuboids": [],
+      "pivot": [
+        8,
+        8,
+        8
+      ]
+    }
+  ],
+  "ability_cast_ticks": {
+    "entropy_ice_condensation": 20,
+    "entropy_ice_avatar": 60,
+    "entropy_chaos_breath": 2,
+    "entropy_exile_breath": 30
+  },
+  "new_files": [
+    "D:/Programming/Minecraft/Dragonsurvival-Addon/Entropy Ice Dragon/src/main/java/by/sapphirus/entropy_ice_dragon/entity/client/EntropyAvatarScaleRenderer.java",
+    "D:/Programming/Minecraft/Dragonsurvival-Addon/Entropy Ice Dragon/src/main/java/by/sapphirus/entropy_ice_dragon/entity/client/EntropyBreathModelRenderer.java",
+    "D:/Programming/Minecraft/Dragonsurvival-Addon/Entropy Ice Dragon/src/main/java/by/sapphirus/entropy_ice_dragon/entity/client/EntropyCondensationRenderer.java"
+  ],
+  "runtime_validation": "NOT_RUN: project instructions reserve build/test/game for IntelliJ IDEA",
+  "baseline_commit": "ee05836df40066de7a4ddd641b5a5cf5a31d4301",
+  "push": "FAILED: GitHub connection reset on two attempts; later retry could not pass approval service due quota"
+}

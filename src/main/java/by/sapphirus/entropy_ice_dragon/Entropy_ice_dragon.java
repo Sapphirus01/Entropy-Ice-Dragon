@@ -84,6 +84,14 @@ public class Entropy_ice_dragon {
           by.sapphirus.entropy_ice_dragon.network.EntropyMealVisualPayload.TYPE,
           by.sapphirus.entropy_ice_dragon.network.EntropyMealVisualPayload.STREAM_CODEC,
           by.sapphirus.entropy_ice_dragon.network.EntropyMealVisualPayload::handle);
+      registrar.playToClient(
+          by.sapphirus.entropy_ice_dragon.network.EntropyDefenseVisualPayload.TYPE,
+          by.sapphirus.entropy_ice_dragon.network.EntropyDefenseVisualPayload.STREAM_CODEC,
+          by.sapphirus.entropy_ice_dragon.network.EntropyDefenseVisualPayload::handle);
+      registrar.playToClient(
+          by.sapphirus.entropy_ice_dragon.network.EntropySkillVisualPayload.TYPE,
+          by.sapphirus.entropy_ice_dragon.network.EntropySkillVisualPayload.STREAM_CODEC,
+          by.sapphirus.entropy_ice_dragon.network.EntropySkillVisualPayload::handle);
     }
   }
 

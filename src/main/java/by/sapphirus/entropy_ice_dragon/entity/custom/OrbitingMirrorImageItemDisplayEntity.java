@@ -47,6 +47,7 @@ public class OrbitingMirrorImageItemDisplayEntity extends Display.ItemDisplay {
 
   private int clientParticleTimer;
   private int clientFormationTicks;
+  private int clientCrystalFormationTicks;
   private boolean clientPositionInitialized;
   private Vec3 clientRelativePosition = Vec3.ZERO;
 
@@ -132,6 +133,22 @@ public class OrbitingMirrorImageItemDisplayEntity extends Display.ItemDisplay {
     return progress * progress * (3.0F - 2.0F * progress);
   }
 
+  /** Visual-only restart after a confirmed recast; never changes the tracked branch or position. */
+  public void restartCrystalFormation() {
+    if (this.level().isClientSide) {
+      this.clientCrystalFormationTicks = 0;
+    }
+  }
+
+  public float crystalMaterialization(float partialTick) {
+    if (this.clientCrystalFormationTicks >= 12) {
+      return 1.0F;
+    }
+    float progress =
+        Math.clamp((this.clientCrystalFormationTicks - 1.0F + partialTick) / 12.0F, 0, 1);
+    return progress * progress * (3 - 2 * progress);
+  }
+
   public @Nullable Player resolveOwner() {
     Optional<UUID> ownerUuid = this.ownerUuid();
     if (ownerUuid.isEmpty()) {
@@ -155,6 +172,7 @@ public class OrbitingMirrorImageItemDisplayEntity extends Display.ItemDisplay {
       return;
     }
     this.clientFormationTicks = Math.min(12, this.clientFormationTicks + 1);
+    this.clientCrystalFormationTicks = Math.min(12, this.clientCrystalFormationTicks + 1);
 
     Vector3f relativeData = this.entityData.get(DATA_RELATIVE_POSITION);
     Vec3 targetRelative = new Vec3(relativeData.x, relativeData.y, relativeData.z);

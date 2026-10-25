@@ -1,0 +1,567 @@
+{
+  "name": "entropy_timeline_prong",
+  "target_size": {
+    "blockbench_units": [
+      16,
+      16,
+      16
+    ]
+  },
+  "pivot": [
+    8,
+    8,
+    8
+  ],
+  "long_axis": "+Y",
+  "front": "+Z",
+  "texture": "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_order_fragment.png",
+  "texture_sha256": "ba6aca79b522388ad7d44e16a69ce04716c5d3d9a406c69ef340f8a24f9ce8b0",
+  "cubes": [
+    {
+      "name": "fork_body_0",
+      "from_": [
+        8,
+        4.5,
+        7.05
+      ],
+      "to": [
+        9.7,
+        5.5,
+        8.95
+      ],
+      "material": "body"
+    },
+    {
+      "name": "fork_face_0",
+      "from_": [
+        8.12,
+        4.5,
+        8.95
+      ],
+      "to": [
+        9.58,
+        5.5,
+        9.23
+      ],
+      "material": "plate"
+    },
+    {
+      "name": "icy_cut_0",
+      "from_": [
+        8,
+        4.5,
+        9.23
+      ],
+      "to": [
+        8.28,
+        5.5,
+        9.370000000000001
+      ],
+      "material": "edge"
+    },
+    {
+      "name": "fork_back_0",
+      "from_": [
+        8.12,
+        4.5,
+        6.77
+      ],
+      "to": [
+        9.58,
+        5.5,
+        7.05
+      ],
+      "material": "plate"
+    },
+    {
+      "name": "icy_back_cut_0",
+      "from_": [
+        8,
+        4.5,
+        6.63
+      ],
+      "to": [
+        8.28,
+        5.5,
+        6.77
+      ],
+      "material": "edge"
+    },
+    {
+      "name": "fork_body_1",
+      "from_": [
+        8.2,
+        5.5,
+        7.05
+      ],
+      "to": [
+        10.2,
+        6.5,
+        8.95
+      ],
+      "material": "body"
+    },
+    {
+      "name": "fork_face_1",
+      "from_": [
+        8.32,
+        5.5,
+        8.95
+      ],
+      "to": [
+        10.08,
+        6.5,
+        9.23
+      ],
+      "material": "plate"
+    },
+    {
+      "name": "icy_cut_1",
+      "from_": [
+        8.2,
+        5.5,
+        9.23
+      ],
+      "to": [
+        8.48,
+        6.5,
+        9.370000000000001
+      ],
+      "material": "edge"
+    },
+    {
+      "name": "fork_back_1",
+      "from_": [
+        8.32,
+        5.5,
+        6.77
+      ],
+      "to": [
+        10.08,
+        6.5,
+        7.05
+      ],
+      "material": "plate"
+    },
+    {
+      "name": "icy_back_cut_1",
+      "from_": [
+        8.2,
+        5.5,
+        6.63
+      ],
+      "to": [
+        8.48,
+        6.5,
+        6.77
+      ],
+      "material": "edge"
+    },
+    {
+      "name": "recess_1",
+      "from_": [
+        8.52,
+        5.5,
+        9.24
+      ],
+      "to": [
+        8.84,
+        6.35,
+        9.3
+      ],
+      "material": "core"
+    },
+    {
+      "name": "back_recess_1",
+      "from_": [
+        8.52,
+        5.5,
+        6.7
+      ],
+      "to": [
+        8.84,
+        6.35,
+        6.76
+      ],
+      "material": "core"
+    },
+    {
+      "name": "fork_body_2",
+      "from_": [
+        8.5,
+        6.5,
+        7.05
+      ],
+      "to": [
+        10.6,
+        7.5,
+        8.95
+      ],
+      "material": "body"
+    },
+    {
+      "name": "fork_face_2",
+      "from_": [
+        8.62,
+        6.5,
+        8.95
+      ],
+      "to": [
+        10.48,
+        7.5,
+        9.23
+      ],
+      "material": "plate"
+    },
+    {
+      "name": "icy_cut_2",
+      "from_": [
+        8.5,
+        6.5,
+        9.23
+      ],
+      "to": [
+        8.78,
+        7.5,
+        9.370000000000001
+      ],
+      "material": "edge"
+    },
+    {
+      "name": "fork_back_2",
+      "from_": [
+        8.62,
+        6.5,
+        6.77
+      ],
+      "to": [
+        10.48,
+        7.5,
+        7.05
+      ],
+      "material": "plate"
+    },
+    {
+      "name": "icy_back_cut_2",
+      "from_": [
+        8.5,
+        6.5,
+        6.63
+      ],
+      "to": [
+        8.78,
+        7.5,
+        6.77
+      ],
+      "material": "edge"
+    },
+    {
+      "name": "recess_2",
+      "from_": [
+        8.82,
+        6.5,
+        9.24
+      ],
+      "to": [
+        9.14,
+        7.35,
+        9.3
+      ],
+      "material": "core"
+    },
+    {
+      "name": "back_recess_2",
+      "from_": [
+        8.82,
+        6.5,
+        6.7
+      ],
+      "to": [
+        9.14,
+        7.35,
+        6.76
+      ],
+      "material": "core"
+    },
+    {
+      "name": "fork_body_3",
+      "from_": [
+        8.9,
+        7.5,
+        7.05
+      ],
+      "to": [
+        10.7,
+        8.5,
+        8.95
+      ],
+      "material": "body"
+    },
+    {
+      "name": "fork_face_3",
+      "from_": [
+        9.02,
+        7.5,
+        8.95
+      ],
+      "to": [
+        10.58,
+        8.5,
+        9.23
+      ],
+      "material": "plate"
+    },
+    {
+      "name": "icy_cut_3",
+      "from_": [
+        8.9,
+        7.5,
+        9.23
+      ],
+      "to": [
+        9.18,
+        8.5,
+        9.370000000000001
+      ],
+      "material": "edge"
+    },
+    {
+      "name": "fork_back_3",
+      "from_": [
+        9.02,
+        7.5,
+        6.77
+      ],
+      "to": [
+        10.58,
+        8.5,
+        7.05
+      ],
+      "material": "plate"
+    },
+    {
+      "name": "icy_back_cut_3",
+      "from_": [
+        8.9,
+        7.5,
+        6.63
+      ],
+      "to": [
+        9.18,
+        8.5,
+        6.77
+      ],
+      "material": "edge"
+    },
+    {
+      "name": "fork_body_4",
+      "from_": [
+        9.3,
+        8.5,
+        7.05
+      ],
+      "to": [
+        10.6,
+        9.5,
+        8.95
+      ],
+      "material": "body"
+    },
+    {
+      "name": "fork_face_4",
+      "from_": [
+        9.42,
+        8.5,
+        8.95
+      ],
+      "to": [
+        10.48,
+        9.5,
+        9.23
+      ],
+      "material": "plate"
+    },
+    {
+      "name": "icy_cut_4",
+      "from_": [
+        9.3,
+        8.5,
+        9.23
+      ],
+      "to": [
+        9.58,
+        9.5,
+        9.370000000000001
+      ],
+      "material": "edge"
+    },
+    {
+      "name": "fork_back_4",
+      "from_": [
+        9.42,
+        8.5,
+        6.77
+      ],
+      "to": [
+        10.48,
+        9.5,
+        7.05
+      ],
+      "material": "plate"
+    },
+    {
+      "name": "icy_back_cut_4",
+      "from_": [
+        9.3,
+        8.5,
+        6.63
+      ],
+      "to": [
+        9.58,
+        9.5,
+        6.77
+      ],
+      "material": "edge"
+    },
+    {
+      "name": "fork_body_5",
+      "from_": [
+        9.7,
+        9.5,
+        7.05
+      ],
+      "to": [
+        10.5,
+        10.5,
+        8.95
+      ],
+      "material": "body"
+    },
+    {
+      "name": "fork_face_5",
+      "from_": [
+        9.82,
+        9.5,
+        8.95
+      ],
+      "to": [
+        10.379999999999999,
+        10.5,
+        9.23
+      ],
+      "material": "plate"
+    },
+    {
+      "name": "icy_cut_5",
+      "from_": [
+        9.7,
+        9.5,
+        9.23
+      ],
+      "to": [
+        9.98,
+        10.5,
+        9.370000000000001
+      ],
+      "material": "edge"
+    },
+    {
+      "name": "fork_back_5",
+      "from_": [
+        9.82,
+        9.5,
+        6.77
+      ],
+      "to": [
+        10.379999999999999,
+        10.5,
+        7.05
+      ],
+      "material": "plate"
+    },
+    {
+      "name": "icy_back_cut_5",
+      "from_": [
+        9.7,
+        9.5,
+        6.63
+      ],
+      "to": [
+        9.98,
+        10.5,
+        6.77
+      ],
+      "material": "edge"
+    },
+    {
+      "name": "fork_body_6",
+      "from_": [
+        9.95,
+        10.5,
+        7.05
+      ],
+      "to": [
+        10.3,
+        11.5,
+        8.95
+      ],
+      "material": "body"
+    },
+    {
+      "name": "fork_face_6",
+      "from_": [
+        10.07,
+        10.5,
+        8.95
+      ],
+      "to": [
+        10.18,
+        11.5,
+        9.23
+      ],
+      "material": "plate"
+    },
+    {
+      "name": "icy_cut_6",
+      "from_": [
+        9.95,
+        10.5,
+        9.23
+      ],
+      "to": [
+        10.23,
+        11.5,
+        9.370000000000001
+      ],
+      "material": "edge"
+    },
+    {
+      "name": "fork_back_6",
+      "from_": [
+        10.07,
+        10.5,
+        6.77
+      ],
+      "to": [
+        10.18,
+        11.5,
+        7.05
+      ],
+      "material": "plate"
+    },
+    {
+      "name": "icy_back_cut_6",
+      "from_": [
+        9.95,
+        10.5,
+        6.63
+      ],
+      "to": [
+        10.23,
+        11.5,
+        6.77
+      ],
+      "material": "edge"
+    }
+  ]
+}

@@ -1,0 +1,1175 @@
+{
+  "source": "runtime OBJ/atlas",
+  "lighting": "offline diffuse face shading",
+  "scaling": "fixed within each turntable",
+  "models": [
+    {
+      "asset": "entropy_icicle",
+      "spin_axis": "+Y",
+      "views": [
+        {
+          "spin": 0,
+          "view": {
+            "yaw": -24,
+            "pitch": 14,
+            "roll": 135
+          }
+        },
+        {
+          "spin": 30,
+          "view": {
+            "yaw": -24,
+            "pitch": 14,
+            "roll": 135
+          }
+        },
+        {
+          "spin": 60,
+          "view": {
+            "yaw": -24,
+            "pitch": 14,
+            "roll": 135
+          }
+        },
+        {
+          "spin": 90,
+          "view": {
+            "yaw": -24,
+            "pitch": 14,
+            "roll": 135
+          }
+        },
+        {
+          "spin": 120,
+          "view": {
+            "yaw": -24,
+            "pitch": 14,
+            "roll": 135
+          }
+        },
+        {
+          "spin": 150,
+          "view": {
+            "yaw": -24,
+            "pitch": 14,
+            "roll": 135
+          }
+        },
+        {
+          "spin": 180,
+          "view": {
+            "yaw": -24,
+            "pitch": 14,
+            "roll": 135
+          }
+        },
+        {
+          "spin": 210,
+          "view": {
+            "yaw": -24,
+            "pitch": 14,
+            "roll": 135
+          }
+        },
+        {
+          "spin": 240,
+          "view": {
+            "yaw": -24,
+            "pitch": 14,
+            "roll": 135
+          }
+        },
+        {
+          "spin": 270,
+          "view": {
+            "yaw": -24,
+            "pitch": 14,
+            "roll": 135
+          }
+        },
+        {
+          "spin": 300,
+          "view": {
+            "yaw": -24,
+            "pitch": 14,
+            "roll": 135
+          }
+        },
+        {
+          "spin": 330,
+          "view": {
+            "yaw": -24,
+            "pitch": 14,
+            "roll": 135
+          }
+        },
+        {
+          "spin": 0,
+          "view": {
+            "yaw": 0,
+            "pitch": 90
+          }
+        },
+        {
+          "spin": 0,
+          "view": {
+            "yaw": 10,
+            "pitch": 80
+          }
+        }
+      ],
+      "frame": {
+        "center": [
+          8,
+          8,
+          8
+        ],
+        "scale": 6.32,
+        "cx": 96,
+        "cy": 96,
+        "min": [
+          5.85,
+          -4,
+          7.1
+        ],
+        "max": [
+          10.15,
+          20,
+          9.228931792
+        ],
+        "size": [
+          4.300000000000001,
+          24,
+          2.1289317919999995
+        ]
+      },
+      "turntable": "views/entropy_icicle-turntable.png",
+      "small": [
+        "views/entropy_icicle-64px.png",
+        "views/entropy_icicle-128px.png"
+      ]
+    },
+    {
+      "asset": "entropy_chaos_icicle",
+      "spin_axis": "+Y",
+      "views": [
+        {
+          "spin": 0,
+          "view": {
+            "yaw": -24,
+            "pitch": 14,
+            "roll": 135
+          }
+        },
+        {
+          "spin": 30,
+          "view": {
+            "yaw": -24,
+            "pitch": 14,
+            "roll": 135
+          }
+        },
+        {
+          "spin": 60,
+          "view": {
+            "yaw": -24,
+            "pitch": 14,
+            "roll": 135
+          }
+        },
+        {
+          "spin": 90,
+          "view": {
+            "yaw": -24,
+            "pitch": 14,
+            "roll": 135
+          }
+        },
+        {
+          "spin": 120,
+          "view": {
+            "yaw": -24,
+            "pitch": 14,
+            "roll": 135
+          }
+        },
+        {
+          "spin": 150,
+          "view": {
+            "yaw": -24,
+            "pitch": 14,
+            "roll": 135
+          }
+        },
+        {
+          "spin": 180,
+          "view": {
+            "yaw": -24,
+            "pitch": 14,
+            "roll": 135
+          }
+        },
+        {
+          "spin": 210,
+          "view": {
+            "yaw": -24,
+            "pitch": 14,
+            "roll": 135
+          }
+        },
+        {
+          "spin": 240,
+          "view": {
+            "yaw": -24,
+            "pitch": 14,
+            "roll": 135
+          }
+        },
+        {
+          "spin": 270,
+          "view": {
+            "yaw": -24,
+            "pitch": 14,
+            "roll": 135
+          }
+        },
+        {
+          "spin": 300,
+          "view": {
+            "yaw": -24,
+            "pitch": 14,
+            "roll": 135
+          }
+        },
+        {
+          "spin": 330,
+          "view": {
+            "yaw": -24,
+            "pitch": 14,
+            "roll": 135
+          }
+        },
+        {
+          "spin": 0,
+          "view": {
+            "yaw": 0,
+            "pitch": 90
+          }
+        },
+        {
+          "spin": 0,
+          "view": {
+            "yaw": 10,
+            "pitch": 80
+          }
+        }
+      ],
+      "frame": {
+        "center": [
+          8,
+          8,
+          8
+        ],
+        "scale": 5.417142857142857,
+        "cx": 96,
+        "cy": 96,
+        "min": [
+          6.23,
+          -6,
+          7.3
+        ],
+        "max": [
+          9.55,
+          22,
+          8.9
+        ],
+        "size": [
+          3.3200000000000003,
+          28,
+          1.6000000000000005
+        ]
+      },
+      "turntable": "views/entropy_chaos_icicle-turntable.png",
+      "small": [
+        "views/entropy_chaos_icicle-64px.png",
+        "views/entropy_chaos_icicle-128px.png"
+      ]
+    },
+    {
+      "asset": "entropy_order_missile",
+      "spin_axis": "+Z",
+      "views": [
+        {
+          "spin": 0,
+          "view": {
+            "yaw": -42,
+            "pitch": 23,
+            "roll": 0
+          }
+        },
+        {
+          "spin": 30,
+          "view": {
+            "yaw": -42,
+            "pitch": 23,
+            "roll": 0
+          }
+        },
+        {
+          "spin": 60,
+          "view": {
+            "yaw": -42,
+            "pitch": 23,
+            "roll": 0
+          }
+        },
+        {
+          "spin": 90,
+          "view": {
+            "yaw": -42,
+            "pitch": 23,
+            "roll": 0
+          }
+        },
+        {
+          "spin": 120,
+          "view": {
+            "yaw": -42,
+            "pitch": 23,
+            "roll": 0
+          }
+        },
+        {
+          "spin": 150,
+          "view": {
+            "yaw": -42,
+            "pitch": 23,
+            "roll": 0
+          }
+        },
+        {
+          "spin": 180,
+          "view": {
+            "yaw": -42,
+            "pitch": 23,
+            "roll": 0
+          }
+        },
+        {
+          "spin": 210,
+          "view": {
+            "yaw": -42,
+            "pitch": 23,
+            "roll": 0
+          }
+        },
+        {
+          "spin": 240,
+          "view": {
+            "yaw": -42,
+            "pitch": 23,
+            "roll": 0
+          }
+        },
+        {
+          "spin": 270,
+          "view": {
+            "yaw": -42,
+            "pitch": 23,
+            "roll": 0
+          }
+        },
+        {
+          "spin": 300,
+          "view": {
+            "yaw": -42,
+            "pitch": 23,
+            "roll": 0
+          }
+        },
+        {
+          "spin": 330,
+          "view": {
+            "yaw": -42,
+            "pitch": 23,
+            "roll": 0
+          }
+        },
+        {
+          "spin": 0,
+          "view": {
+            "yaw": 0,
+            "pitch": 0
+          }
+        },
+        {
+          "spin": 0,
+          "view": {
+            "yaw": 10,
+            "pitch": 0
+          }
+        }
+      ],
+      "frame": {
+        "center": [
+          8,
+          8,
+          8
+        ],
+        "scale": 8.198918918918919,
+        "cx": 96,
+        "cy": 96,
+        "min": [
+          4.1,
+          6.9,
+          0.5
+        ],
+        "max": [
+          11.9,
+          9.5,
+          19
+        ],
+        "size": [
+          7.800000000000001,
+          2.5999999999999996,
+          18.5
+        ]
+      },
+      "turntable": "views/entropy_order_missile-turntable.png",
+      "small": [
+        "views/entropy_order_missile-64px.png",
+        "views/entropy_order_missile-128px.png"
+      ]
+    },
+    {
+      "asset": "entropy_order_fragment",
+      "spin_axis": "+Y",
+      "views": [
+        {
+          "spin": 0,
+          "view": {
+            "yaw": -24,
+            "pitch": 14,
+            "roll": 135
+          }
+        },
+        {
+          "spin": 30,
+          "view": {
+            "yaw": -24,
+            "pitch": 14,
+            "roll": 135
+          }
+        },
+        {
+          "spin": 60,
+          "view": {
+            "yaw": -24,
+            "pitch": 14,
+            "roll": 135
+          }
+        },
+        {
+          "spin": 90,
+          "view": {
+            "yaw": -24,
+            "pitch": 14,
+            "roll": 135
+          }
+        },
+        {
+          "spin": 120,
+          "view": {
+            "yaw": -24,
+            "pitch": 14,
+            "roll": 135
+          }
+        },
+        {
+          "spin": 150,
+          "view": {
+            "yaw": -24,
+            "pitch": 14,
+            "roll": 135
+          }
+        },
+        {
+          "spin": 180,
+          "view": {
+            "yaw": -24,
+            "pitch": 14,
+            "roll": 135
+          }
+        },
+        {
+          "spin": 210,
+          "view": {
+            "yaw": -24,
+            "pitch": 14,
+            "roll": 135
+          }
+        },
+        {
+          "spin": 240,
+          "view": {
+            "yaw": -24,
+            "pitch": 14,
+            "roll": 135
+          }
+        },
+        {
+          "spin": 270,
+          "view": {
+            "yaw": -24,
+            "pitch": 14,
+            "roll": 135
+          }
+        },
+        {
+          "spin": 300,
+          "view": {
+            "yaw": -24,
+            "pitch": 14,
+            "roll": 135
+          }
+        },
+        {
+          "spin": 330,
+          "view": {
+            "yaw": -24,
+            "pitch": 14,
+            "roll": 135
+          }
+        },
+        {
+          "spin": 0,
+          "view": {
+            "yaw": 0,
+            "pitch": 90
+          }
+        },
+        {
+          "spin": 0,
+          "view": {
+            "yaw": 10,
+            "pitch": 80
+          }
+        }
+      ],
+      "frame": {
+        "center": [
+          8,
+          8,
+          8
+        ],
+        "scale": 13.789090909090909,
+        "cx": 96,
+        "cy": 96,
+        "min": [
+          5.7,
+          2.5,
+          7.52
+        ],
+        "max": [
+          9.9,
+          13.5,
+          8.78
+        ],
+        "size": [
+          4.2,
+          11,
+          1.2599999999999998
+        ]
+      },
+      "turntable": "views/entropy_order_fragment-turntable.png",
+      "small": [
+        "views/entropy_order_fragment-64px.png",
+        "views/entropy_order_fragment-128px.png"
+      ]
+    },
+    {
+      "asset": "entropy_ice_scale",
+      "spin_axis": "+Y",
+      "views": [
+        {
+          "spin": 0,
+          "view": {
+            "yaw": -25,
+            "pitch": 10,
+            "roll": -10
+          }
+        },
+        {
+          "spin": 30,
+          "view": {
+            "yaw": -25,
+            "pitch": 10,
+            "roll": -10
+          }
+        },
+        {
+          "spin": 60,
+          "view": {
+            "yaw": -25,
+            "pitch": 10,
+            "roll": -10
+          }
+        },
+        {
+          "spin": 90,
+          "view": {
+            "yaw": -25,
+            "pitch": 10,
+            "roll": -10
+          }
+        },
+        {
+          "spin": 120,
+          "view": {
+            "yaw": -25,
+            "pitch": 10,
+            "roll": -10
+          }
+        },
+        {
+          "spin": 150,
+          "view": {
+            "yaw": -25,
+            "pitch": 10,
+            "roll": -10
+          }
+        },
+        {
+          "spin": 180,
+          "view": {
+            "yaw": -25,
+            "pitch": 10,
+            "roll": -10
+          }
+        },
+        {
+          "spin": 210,
+          "view": {
+            "yaw": -25,
+            "pitch": 10,
+            "roll": -10
+          }
+        },
+        {
+          "spin": 240,
+          "view": {
+            "yaw": -25,
+            "pitch": 10,
+            "roll": -10
+          }
+        },
+        {
+          "spin": 270,
+          "view": {
+            "yaw": -25,
+            "pitch": 10,
+            "roll": -10
+          }
+        },
+        {
+          "spin": 300,
+          "view": {
+            "yaw": -25,
+            "pitch": 10,
+            "roll": -10
+          }
+        },
+        {
+          "spin": 330,
+          "view": {
+            "yaw": -25,
+            "pitch": 10,
+            "roll": -10
+          }
+        },
+        {
+          "spin": 0,
+          "view": {
+            "yaw": 90,
+            "pitch": 0
+          }
+        },
+        {
+          "spin": 0,
+          "view": {
+            "yaw": 0,
+            "pitch": 0
+          }
+        }
+      ],
+      "frame": {
+        "center": [
+          8,
+          8,
+          8
+        ],
+        "scale": 7.054883720930233,
+        "cx": 96,
+        "cy": 96,
+        "min": [
+          -0.25,
+          -2.75,
+          7.4
+        ],
+        "max": [
+          16.25,
+          18.75,
+          9.554421056
+        ],
+        "size": [
+          16.5,
+          21.5,
+          2.1544210560000003
+        ]
+      },
+      "turntable": "views/entropy_ice_scale-turntable.png",
+      "small": [
+        "views/entropy_ice_scale-64px.png",
+        "views/entropy_ice_scale-128px.png"
+      ]
+    },
+    {
+      "asset": "entropy_ice_scale_opal",
+      "spin_axis": "+Y",
+      "views": [
+        {
+          "spin": 0,
+          "view": {
+            "yaw": -25,
+            "pitch": 10,
+            "roll": -10
+          }
+        },
+        {
+          "spin": 30,
+          "view": {
+            "yaw": -25,
+            "pitch": 10,
+            "roll": -10
+          }
+        },
+        {
+          "spin": 60,
+          "view": {
+            "yaw": -25,
+            "pitch": 10,
+            "roll": -10
+          }
+        },
+        {
+          "spin": 90,
+          "view": {
+            "yaw": -25,
+            "pitch": 10,
+            "roll": -10
+          }
+        },
+        {
+          "spin": 120,
+          "view": {
+            "yaw": -25,
+            "pitch": 10,
+            "roll": -10
+          }
+        },
+        {
+          "spin": 150,
+          "view": {
+            "yaw": -25,
+            "pitch": 10,
+            "roll": -10
+          }
+        },
+        {
+          "spin": 180,
+          "view": {
+            "yaw": -25,
+            "pitch": 10,
+            "roll": -10
+          }
+        },
+        {
+          "spin": 210,
+          "view": {
+            "yaw": -25,
+            "pitch": 10,
+            "roll": -10
+          }
+        },
+        {
+          "spin": 240,
+          "view": {
+            "yaw": -25,
+            "pitch": 10,
+            "roll": -10
+          }
+        },
+        {
+          "spin": 270,
+          "view": {
+            "yaw": -25,
+            "pitch": 10,
+            "roll": -10
+          }
+        },
+        {
+          "spin": 300,
+          "view": {
+            "yaw": -25,
+            "pitch": 10,
+            "roll": -10
+          }
+        },
+        {
+          "spin": 330,
+          "view": {
+            "yaw": -25,
+            "pitch": 10,
+            "roll": -10
+          }
+        },
+        {
+          "spin": 0,
+          "view": {
+            "yaw": 90,
+            "pitch": 0
+          }
+        },
+        {
+          "spin": 0,
+          "view": {
+            "yaw": 0,
+            "pitch": 0
+          }
+        }
+      ],
+      "frame": {
+        "center": [
+          8,
+          8,
+          8
+        ],
+        "scale": 7.054883720930233,
+        "cx": 96,
+        "cy": 96,
+        "min": [
+          -0.25,
+          -2.75,
+          7.4
+        ],
+        "max": [
+          16.25,
+          18.75,
+          9.554421056
+        ],
+        "size": [
+          16.5,
+          21.5,
+          2.1544210560000003
+        ]
+      },
+      "turntable": "views/entropy_ice_scale_opal-turntable.png",
+      "small": [
+        "views/entropy_ice_scale_opal-64px.png",
+        "views/entropy_ice_scale_opal-128px.png"
+      ]
+    },
+    {
+      "asset": "entropy_ice_scale_astral",
+      "spin_axis": "+Y",
+      "views": [
+        {
+          "spin": 0,
+          "view": {
+            "yaw": -25,
+            "pitch": 10,
+            "roll": -10
+          }
+        },
+        {
+          "spin": 30,
+          "view": {
+            "yaw": -25,
+            "pitch": 10,
+            "roll": -10
+          }
+        },
+        {
+          "spin": 60,
+          "view": {
+            "yaw": -25,
+            "pitch": 10,
+            "roll": -10
+          }
+        },
+        {
+          "spin": 90,
+          "view": {
+            "yaw": -25,
+            "pitch": 10,
+            "roll": -10
+          }
+        },
+        {
+          "spin": 120,
+          "view": {
+            "yaw": -25,
+            "pitch": 10,
+            "roll": -10
+          }
+        },
+        {
+          "spin": 150,
+          "view": {
+            "yaw": -25,
+            "pitch": 10,
+            "roll": -10
+          }
+        },
+        {
+          "spin": 180,
+          "view": {
+            "yaw": -25,
+            "pitch": 10,
+            "roll": -10
+          }
+        },
+        {
+          "spin": 210,
+          "view": {
+            "yaw": -25,
+            "pitch": 10,
+            "roll": -10
+          }
+        },
+        {
+          "spin": 240,
+          "view": {
+            "yaw": -25,
+            "pitch": 10,
+            "roll": -10
+          }
+        },
+        {
+          "spin": 270,
+          "view": {
+            "yaw": -25,
+            "pitch": 10,
+            "roll": -10
+          }
+        },
+        {
+          "spin": 300,
+          "view": {
+            "yaw": -25,
+            "pitch": 10,
+            "roll": -10
+          }
+        },
+        {
+          "spin": 330,
+          "view": {
+            "yaw": -25,
+            "pitch": 10,
+            "roll": -10
+          }
+        },
+        {
+          "spin": 0,
+          "view": {
+            "yaw": 90,
+            "pitch": 0
+          }
+        },
+        {
+          "spin": 0,
+          "view": {
+            "yaw": 0,
+            "pitch": 0
+          }
+        }
+      ],
+      "frame": {
+        "center": [
+          8,
+          8,
+          8
+        ],
+        "scale": 7.054883720930233,
+        "cx": 96,
+        "cy": 96,
+        "min": [
+          -0.25,
+          -2.75,
+          7.4
+        ],
+        "max": [
+          16.25,
+          18.75,
+          9.554421056
+        ],
+        "size": [
+          16.5,
+          21.5,
+          2.1544210560000003
+        ]
+      },
+      "turntable": "views/entropy_ice_scale_astral-turntable.png",
+      "small": [
+        "views/entropy_ice_scale_astral-64px.png",
+        "views/entropy_ice_scale_astral-128px.png"
+      ]
+    },
+    {
+      "asset": "entropy_ice_scale_aurora",
+      "spin_axis": "+Y",
+      "views": [
+        {
+          "spin": 0,
+          "view": {
+            "yaw": -25,
+            "pitch": 10,
+            "roll": -10
+          }
+        },
+        {
+          "spin": 30,
+          "view": {
+            "yaw": -25,
+            "pitch": 10,
+            "roll": -10
+          }
+        },
+        {
+          "spin": 60,
+          "view": {
+            "yaw": -25,
+            "pitch": 10,
+            "roll": -10
+          }
+        },
+        {
+          "spin": 90,
+          "view": {
+            "yaw": -25,
+            "pitch": 10,
+            "roll": -10
+          }
+        },
+        {
+          "spin": 120,
+          "view": {
+            "yaw": -25,
+            "pitch": 10,
+            "roll": -10
+          }
+        },
+        {
+          "spin": 150,
+          "view": {
+            "yaw": -25,
+            "pitch": 10,
+            "roll": -10
+          }
+        },
+        {
+          "spin": 180,
+          "view": {
+            "yaw": -25,
+            "pitch": 10,
+            "roll": -10
+          }
+        },
+        {
+          "spin": 210,
+          "view": {
+            "yaw": -25,
+            "pitch": 10,
+            "roll": -10
+          }
+        },
+        {
+          "spin": 240,
+          "view": {
+            "yaw": -25,
+            "pitch": 10,
+            "roll": -10
+          }
+        },
+        {
+          "spin": 270,
+          "view": {
+            "yaw": -25,
+            "pitch": 10,
+            "roll": -10
+          }
+        },
+        {
+          "spin": 300,
+          "view": {
+            "yaw": -25,
+            "pitch": 10,
+            "roll": -10
+          }
+        },
+        {
+          "spin": 330,
+          "view": {
+            "yaw": -25,
+            "pitch": 10,
+            "roll": -10
+          }
+        },
+        {
+          "spin": 0,
+          "view": {
+            "yaw": 90,
+            "pitch": 0
+          }
+        },
+        {
+          "spin": 0,
+          "view": {
+            "yaw": 0,
+            "pitch": 0
+          }
+        }
+      ],
+      "frame": {
+        "center": [
+          8,
+          8,
+          8
+        ],
+        "scale": 7.054883720930233,
+        "cx": 96,
+        "cy": 96,
+        "min": [
+          -0.25,
+          -2.75,
+          7.4
+        ],
+        "max": [
+          16.25,
+          18.75,
+          9.554421056
+        ],
+        "size": [
+          16.5,
+          21.5,
+          2.1544210560000003
+        ]
+      },
+      "turntable": "views/entropy_ice_scale_aurora-turntable.png",
+      "small": [
+        "views/entropy_ice_scale_aurora-64px.png",
+        "views/entropy_ice_scale_aurora-128px.png"
+      ]
+    }
+  ]
+}

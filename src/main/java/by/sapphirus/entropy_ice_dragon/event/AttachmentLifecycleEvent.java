@@ -110,6 +110,7 @@ public final class AttachmentLifecycleEvent {
       }
       EntropyIceTimelineService.onPlayerPostTick(player);
       EntropyIceAvatarService.onPlayerPostTick(player);
+      EntropyIceStormService.tickFinale(player);
       EntropyVisualStateService.reconcile(player);
       LegacyAttachmentSyncService.syncIfChanged(player);
     }

@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-23",
+  "passed": true,
+  "restored_models": [
+    "entropy_chaos_icicle",
+    "entropy_ice_scale",
+    "entropy_ice_scale_opal",
+    "entropy_ice_scale_astral",
+    "entropy_ice_scale_aurora"
+  ],
+  "kept_latest_models": [
+    "entropy_icicle",
+    "entropy_order_missile",
+    "entropy_order_fragment"
+  ],
+  "changed_files": 16,
+  "verified_runtime_files": 45,
+  "unchanged_baseline_files": 838,
+  "editable_sources_match": true,
+  "backup_hashes_match": true,
+  "java_and_version_unchanged": true,
+  "validation": "Exact byte/hash inspection; IDEA/game validation not performed."
+}

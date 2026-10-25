@@ -1,0 +1,68 @@
+{
+  "source_jar": "D:\\DevCache\\Gradle\\caches\\modules-2\\files-2.1\\curse.maven\\dragons-survival-420799\\7296733\\996ecb9bfaed07eca7d8ac8cc74a98a1fcd5cdef\\dragons-survival-420799-7296733.jar",
+  "source_entry": "assets/dragonsurvival/geo/dragon_model.geo.json",
+  "geometry_sha256": "a97b09d7f21edf18d633a1facb51184eb12b5199d2e1cc90969ac098e6a11d29",
+  "texture": "src\\main\\resources\\assets\\entropy_ice_dragon\\textures\\dragon\\defaults\\adult.png",
+  "texture_sha256": "e189e4aa1e4c71b5f95948bce48b0a3273ad950156b5f3f08fcc6bcdd1c5d60b",
+  "texture_dimensions": [
+    512,
+    512
+  ],
+  "geometry_uv_dimensions": [
+    256,
+    256
+  ],
+  "views": [
+    "top"
+  ],
+  "pose": "spread-wings",
+  "preview_only_bone_rotation_overrides": {
+    "WingLeft": [
+      0,
+      0,
+      0
+    ],
+    "WingLeftArm": [
+      0,
+      0,
+      0
+    ],
+    "WingLeftHand": [
+      0,
+      0,
+      0
+    ],
+    "WingLeftEdge": [
+      0,
+      0,
+      0
+    ],
+    "WingRight": [
+      0,
+      0,
+      0
+    ],
+    "WingRightArm": [
+      0,
+      0,
+      0
+    ],
+    "WingRightHand": [
+      0,
+      0,
+      0
+    ],
+    "WingRightEdge": [
+      0,
+      0,
+      0
+    ]
+  },
+  "visible_faces": 432,
+  "limitations": [
+    "Offline orthographic image; not a game runtime check.",
+    "No Molang, age-dependent scale, animations, species-driven bone visibility, glow pass, or game lighting.",
+    "Transparent atlas pixels hide cubes; semitransparent fragments use approximate sorted blending.",
+    "Spread-wings pose, if selected, only zeros original wing joint rotations for atlas inspection."
+  ]
+}

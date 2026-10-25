@@ -1,0 +1,343 @@
+{
+  "name": "entropy_timeline_core",
+  "target_size": {
+    "blockbench_units": [
+      16,
+      16,
+      16
+    ]
+  },
+  "pivot": [
+    8,
+    8,
+    8
+  ],
+  "long_axis": "+Y",
+  "front": "+Z",
+  "texture": "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_order_fragment.png",
+  "texture_sha256": "ba6aca79b522388ad7d44e16a69ce04716c5d3d9a406c69ef340f8a24f9ce8b0",
+  "cubes": [
+    {
+      "name": "core_body_0",
+      "from_": [
+        7.5,
+        4.5,
+        6.75
+      ],
+      "to": [
+        8.5,
+        5.5,
+        9.25
+      ],
+      "material": "body"
+    },
+    {
+      "name": "raised_blue_0",
+      "from_": [
+        7.68,
+        4.5,
+        9.25
+      ],
+      "to": [
+        8.32,
+        5.5,
+        9.65
+      ],
+      "material": "plate"
+    },
+    {
+      "name": "violet_seam_0",
+      "from_": [
+        7.84,
+        4.5,
+        9.65
+      ],
+      "to": [
+        8.16,
+        5.5,
+        9.78
+      ],
+      "material": "core"
+    },
+    {
+      "name": "core_body_1",
+      "from_": [
+        6.9,
+        5.5,
+        6.75
+      ],
+      "to": [
+        9.1,
+        6.5,
+        9.25
+      ],
+      "material": "body"
+    },
+    {
+      "name": "raised_blue_1",
+      "from_": [
+        7.296,
+        5.5,
+        9.25
+      ],
+      "to": [
+        8.704,
+        6.5,
+        9.65
+      ],
+      "material": "plate"
+    },
+    {
+      "name": "violet_seam_1",
+      "from_": [
+        7.84,
+        5.5,
+        9.65
+      ],
+      "to": [
+        8.16,
+        6.5,
+        9.78
+      ],
+      "material": "core"
+    },
+    {
+      "name": "core_body_2",
+      "from_": [
+        6.3,
+        6.5,
+        6.75
+      ],
+      "to": [
+        9.7,
+        7.5,
+        9.25
+      ],
+      "material": "body"
+    },
+    {
+      "name": "raised_blue_2",
+      "from_": [
+        6.912,
+        6.5,
+        9.25
+      ],
+      "to": [
+        9.088000000000001,
+        7.5,
+        9.65
+      ],
+      "material": "plate"
+    },
+    {
+      "name": "violet_seam_2",
+      "from_": [
+        7.84,
+        6.5,
+        9.65
+      ],
+      "to": [
+        8.16,
+        7.5,
+        9.78
+      ],
+      "material": "core"
+    },
+    {
+      "name": "core_body_3",
+      "from_": [
+        6,
+        7.5,
+        6.75
+      ],
+      "to": [
+        10,
+        8.5,
+        9.25
+      ],
+      "material": "body"
+    },
+    {
+      "name": "raised_blue_3",
+      "from_": [
+        6.72,
+        7.5,
+        9.25
+      ],
+      "to": [
+        9.28,
+        8.5,
+        9.65
+      ],
+      "material": "plate"
+    },
+    {
+      "name": "violet_seam_3",
+      "from_": [
+        7.84,
+        7.5,
+        9.65
+      ],
+      "to": [
+        8.16,
+        8.5,
+        9.78
+      ],
+      "material": "core"
+    },
+    {
+      "name": "core_body_4",
+      "from_": [
+        6.2,
+        8.5,
+        6.75
+      ],
+      "to": [
+        9.8,
+        9.5,
+        9.25
+      ],
+      "material": "body"
+    },
+    {
+      "name": "raised_blue_4",
+      "from_": [
+        6.848,
+        8.5,
+        9.25
+      ],
+      "to": [
+        9.152000000000001,
+        9.5,
+        9.65
+      ],
+      "material": "plate"
+    },
+    {
+      "name": "violet_seam_4",
+      "from_": [
+        7.84,
+        8.5,
+        9.65
+      ],
+      "to": [
+        8.16,
+        9.5,
+        9.78
+      ],
+      "material": "core"
+    },
+    {
+      "name": "core_body_5",
+      "from_": [
+        6.7,
+        9.5,
+        6.75
+      ],
+      "to": [
+        9.3,
+        10.5,
+        9.25
+      ],
+      "material": "body"
+    },
+    {
+      "name": "raised_blue_5",
+      "from_": [
+        7.168,
+        9.5,
+        9.25
+      ],
+      "to": [
+        8.832,
+        10.5,
+        9.65
+      ],
+      "material": "plate"
+    },
+    {
+      "name": "violet_seam_5",
+      "from_": [
+        7.84,
+        9.5,
+        9.65
+      ],
+      "to": [
+        8.16,
+        10.5,
+        9.78
+      ],
+      "material": "core"
+    },
+    {
+      "name": "core_body_6",
+      "from_": [
+        7.3,
+        10.5,
+        6.75
+      ],
+      "to": [
+        8.7,
+        11.5,
+        9.25
+      ],
+      "material": "body"
+    },
+    {
+      "name": "raised_blue_6",
+      "from_": [
+        7.552,
+        10.5,
+        9.25
+      ],
+      "to": [
+        8.448,
+        11.5,
+        9.65
+      ],
+      "material": "plate"
+    },
+    {
+      "name": "violet_seam_6",
+      "from_": [
+        7.84,
+        10.5,
+        9.65
+      ],
+      "to": [
+        8.16,
+        11.5,
+        9.78
+      ],
+      "material": "core"
+    },
+    {
+      "name": "ice_tip",
+      "from_": [
+        7.7,
+        11.5,
+        7.5
+      ],
+      "to": [
+        8.3,
+        12.5,
+        8.5
+      ],
+      "material": "edge"
+    },
+    {
+      "name": "small_root_binding",
+      "from_": [
+        7.35,
+        4.3,
+        7.1
+      ],
+      "to": [
+        8.65,
+        4.8,
+        8.9
+      ],
+      "material": "gold"
+    }
+  ]
+}

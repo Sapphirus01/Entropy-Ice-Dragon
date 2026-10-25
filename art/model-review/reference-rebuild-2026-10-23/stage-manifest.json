@@ -1,0 +1,1079 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-23",
+  "revision": "reference-rebuild-staging",
+  "models": [
+    {
+      "asset": "entropy_icicle",
+      "label": "熵冰锥 · 霜晶长刃",
+      "family": "frost",
+      "model_path": "models/entropy_icicle/model.bbmodel",
+      "plan_path": "models/entropy_icicle/plan.json",
+      "target_size": {
+        "blockbench_units": [
+          4.4,
+          24,
+          4.4
+        ]
+      },
+      "axis": "+Y",
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "custom_model_data": null,
+      "construction": "named solid planes on a coarse crystal lattice",
+      "part_count": 18,
+      "cuboid_count": 83,
+      "closed_mesh_count": 0,
+      "dimensions": [
+        4.3999999999999995,
+        24,
+        4.3999999999999995
+      ],
+      "bounds": {
+        "min": [
+          5.8,
+          -4,
+          5.8
+        ],
+        "max": [
+          10.2,
+          20,
+          10.2
+        ]
+      },
+      "element_count": 83,
+      "mesh_stats": [],
+      "editable_sha256": "153cb81c8db1fedec888dcde1290bc77b20f1d0c68e6c74e95c499cad0f66fd9",
+      "runtime": {
+        "solid_obj": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_icicle_solid.obj",
+        "glass_obj": null,
+        "mtl": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_icicle.mtl",
+        "atlas": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_icicle.png",
+        "particle": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_icicle_particle.png",
+        "item_json": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/item/entropy_icicle.json",
+        "entity_json": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/entity/entropy_icicle.json",
+        "legacy_texture": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/textures/entity/entropy_icicle/entropy_icicle.png",
+        "atlas_size": 256,
+        "coordinate_offset": 0,
+        "faces": 313,
+        "triangles": 0,
+        "quads": 313
+      },
+      "atlas_sha256": "7be0071524e5f6d29d9c6950563462543ca4b7a75e637d8cf6fb679bcf37adb1",
+      "particle_sha256": "5dd82a1966d2878b3d53ad5c5f78f36fc4fceaded15bf6dbb132a7bf7ecc7e4a",
+      "material_tiles": {
+        "3501b0ae-6d97-9021-8650-be925183b442": {
+          "x": 2,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "body.png"
+        },
+        "33877705-2a3f-3166-9811-70efc63737cb": {
+          "x": 38,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "plate.png"
+        },
+        "db0ae73d-881c-2fa1-f73c-d362aa00b1a2": {
+          "x": 74,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "edge.png"
+        },
+        "892e023b-84c2-29db-1dd6-1bf16eff514e": {
+          "x": 110,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "dark.png"
+        },
+        "d8a846c1-a2ca-96be-4425-8461b7494349": {
+          "x": 146,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "lower.png"
+        },
+        "514b9912-c875-8b61-c835-76c2608f08f5": {
+          "x": 182,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "core.png"
+        },
+        "73fbeb81-1108-3017-d234-7f958b2840e4": {
+          "x": 218,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "gold.png"
+        },
+        "982fa414-b6f3-b388-1e06-3357b15c3024": {
+          "x": 2,
+          "y": 70,
+          "width": 32,
+          "height": 64,
+          "name": "pale.png"
+        },
+        "49aa870e-4c92-7efe-705c-a703af12c934": {
+          "x": 38,
+          "y": 70,
+          "width": 32,
+          "height": 64,
+          "name": "tip.png"
+        },
+        "cbd7d6f1-8140-7880-944f-32f37f76e5fc": {
+          "x": 74,
+          "y": 70,
+          "width": 32,
+          "height": 64,
+          "name": "transition.png"
+        }
+      }
+    },
+    {
+      "asset": "entropy_chaos_icicle",
+      "label": "熵乱冰锥 · 靛紫裂刃",
+      "family": "chaos",
+      "model_path": "models/entropy_chaos_icicle/model.bbmodel",
+      "plan_path": "models/entropy_chaos_icicle/plan.json",
+      "target_size": {
+        "blockbench_units": [
+          3.608,
+          28,
+          3.608
+        ]
+      },
+      "axis": "+Y",
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "custom_model_data": null,
+      "construction": "named solid planes on a coarse crystal lattice",
+      "part_count": 14,
+      "cuboid_count": 95,
+      "closed_mesh_count": 0,
+      "dimensions": [
+        3.6080000000000005,
+        28,
+        3.6080000000000005
+      ],
+      "bounds": {
+        "min": [
+          6.196,
+          -6,
+          6.196
+        ],
+        "max": [
+          9.804,
+          22,
+          9.804
+        ]
+      },
+      "element_count": 95,
+      "mesh_stats": [],
+      "editable_sha256": "551eb5c1b39e9a136ba9e4744062571d5c098bace4311d93b4c973eb4f4fcc82",
+      "runtime": {
+        "solid_obj": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_chaos_icicle_solid.obj",
+        "glass_obj": null,
+        "mtl": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_chaos_icicle.mtl",
+        "atlas": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_chaos_icicle.png",
+        "particle": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_chaos_icicle_particle.png",
+        "item_json": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/item/entropy_chaos_icicle.json",
+        "entity_json": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/entity/entropy_chaos_icicle.json",
+        "legacy_texture": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/textures/entity/entropy_icicle/entropy_chaos_icicle.png",
+        "atlas_size": 256,
+        "coordinate_offset": 0,
+        "faces": 315,
+        "triangles": 0,
+        "quads": 315
+      },
+      "atlas_sha256": "2ee01832c8718a0c96b15fa55d5af59e88c417c03e80d5e4cb8ace169f66c1c1",
+      "particle_sha256": "c3b849abef217e57019b68cd6b52bd3ec1ab3b8aff17d3cdcbae164671290a3f",
+      "material_tiles": {
+        "1a6fd893-6cb1-2a1d-849c-9a29e97fae79": {
+          "x": 2,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "body.png"
+        },
+        "c7b40f97-9553-b5b3-70c6-bf86e985c3f6": {
+          "x": 38,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "plate.png"
+        },
+        "aeb8f9cd-bbd1-0bbb-bd61-82bdf3113cb8": {
+          "x": 74,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "edge.png"
+        },
+        "e8dc02e0-476e-88f1-59d9-9a0b7d4020f1": {
+          "x": 110,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "dark.png"
+        },
+        "52557e2c-3abc-e3e9-d3eb-383d25c7f385": {
+          "x": 146,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "lower.png"
+        },
+        "63dac86a-95de-1c70-3d27-7e84557b02d1": {
+          "x": 182,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "core.png"
+        },
+        "7606e239-b53f-1f6f-30f4-849941b4d528": {
+          "x": 218,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "gold.png"
+        },
+        "99595959-7996-6c31-de33-9fab7b139d76": {
+          "x": 2,
+          "y": 70,
+          "width": 32,
+          "height": 64,
+          "name": "pale.png"
+        },
+        "e813d0ed-981c-8aa7-acee-015fa7814571": {
+          "x": 38,
+          "y": 70,
+          "width": 32,
+          "height": 64,
+          "name": "tip.png"
+        },
+        "13238e55-caa0-1c56-2a28-6bcfd1144020": {
+          "x": 74,
+          "y": 70,
+          "width": 32,
+          "height": 64,
+          "name": "transition.png"
+        }
+      }
+    },
+    {
+      "asset": "entropy_order_missile",
+      "label": "熵序冰弹 · 蓝晶枪锋",
+      "family": "order",
+      "model_path": "models/entropy_order_missile/model.bbmodel",
+      "plan_path": "models/entropy_order_missile/plan.json",
+      "target_size": {
+        "blockbench_units": [
+          8,
+          8,
+          18.5
+        ]
+      },
+      "axis": "+Z",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "custom_model_data": null,
+      "construction": "named solid planes on a coarse crystal lattice",
+      "part_count": 18,
+      "cuboid_count": 124,
+      "closed_mesh_count": 0,
+      "dimensions": [
+        8,
+        5.818181818181818,
+        18.5
+      ],
+      "bounds": {
+        "min": [
+          -4,
+          -2.5454545454545454,
+          -9.25
+        ],
+        "max": [
+          4,
+          3.2727272727272734,
+          9.25
+        ]
+      },
+      "element_count": 124,
+      "mesh_stats": [],
+      "editable_sha256": "b9c3a6aa1dcb89e1c642d63523f44795792f044612be7812bc5fde67a9e790db",
+      "runtime": {
+        "solid_obj": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_order_missile_solid.obj",
+        "glass_obj": null,
+        "mtl": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_order_missile.mtl",
+        "atlas": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_order_missile.png",
+        "particle": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_order_missile_particle.png",
+        "item_json": null,
+        "entity_json": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/entity/entropy_order_missile.json",
+        "legacy_texture": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/textures/entity/entropy_order_missile/entropy_order_missile.png",
+        "atlas_size": 256,
+        "coordinate_offset": 8,
+        "faces": 429,
+        "triangles": 0,
+        "quads": 429
+      },
+      "atlas_sha256": "9c98ad847dc39c0ad6412dd408a325d4dd4c0f30f8f729c1ce6eb59142e5e3ba",
+      "particle_sha256": "a12432e25912cf7d772bb2d21f57eb6416cc32491d6c8a2327a93789b36f54a5",
+      "material_tiles": {
+        "9e04af65-ce0c-2b47-addb-7081c3ddedcd": {
+          "x": 2,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "body.png"
+        },
+        "c7f50a7b-d7ec-c25a-c452-46ce8b7aae9d": {
+          "x": 38,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "plate.png"
+        },
+        "cbcd592a-8c44-ae1c-6061-fadce1d10384": {
+          "x": 74,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "edge.png"
+        },
+        "19c486c5-b5e6-3894-e327-18e6a43e5b26": {
+          "x": 110,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "dark.png"
+        },
+        "dedad1a6-65cd-0282-64a2-30445b1bc2ea": {
+          "x": 146,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "lower.png"
+        },
+        "4104942d-3f59-31b7-f32b-befb7cd94382": {
+          "x": 182,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "core.png"
+        },
+        "8de5d6a5-d75f-4acc-a9be-302873728c13": {
+          "x": 218,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "gold.png"
+        },
+        "af05d79d-80fe-1d77-f439-27a5d274cc93": {
+          "x": 2,
+          "y": 70,
+          "width": 32,
+          "height": 64,
+          "name": "pale.png"
+        },
+        "55a72575-871c-30d9-adcd-a2265376d762": {
+          "x": 38,
+          "y": 70,
+          "width": 32,
+          "height": 64,
+          "name": "tip.png"
+        },
+        "34ba21b6-153a-26f2-b29c-ad547dd208b0": {
+          "x": 74,
+          "y": 70,
+          "width": 32,
+          "height": 64,
+          "name": "transition.png"
+        }
+      }
+    },
+    {
+      "asset": "entropy_order_fragment",
+      "label": "熵冰碎片 · 断晶锋片",
+      "family": "shard",
+      "model_path": "models/entropy_order_fragment/model.bbmodel",
+      "plan_path": "models/entropy_order_fragment/plan.json",
+      "target_size": {
+        "blockbench_units": [
+          7.778175,
+          11,
+          7.778175
+        ]
+      },
+      "axis": "+Y",
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "custom_model_data": 2,
+      "construction": "named solid planes on a coarse crystal lattice",
+      "part_count": 11,
+      "cuboid_count": 89,
+      "closed_mesh_count": 0,
+      "dimensions": [
+        3.1112,
+        10.666666666666668,
+        1.4299999999999997
+      ],
+      "bounds": {
+        "min": [
+          6.4444,
+          2.833333333333333,
+          7.285
+        ],
+        "max": [
+          9.5556,
+          13.5,
+          8.715
+        ]
+      },
+      "element_count": 89,
+      "mesh_stats": [],
+      "editable_sha256": "4b005b8cd1501d433646278d3362c0c13bd33a40aefe72dcf56598858f394370",
+      "runtime": {
+        "solid_obj": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_order_fragment_solid.obj",
+        "glass_obj": null,
+        "mtl": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_order_fragment.mtl",
+        "atlas": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_order_fragment.png",
+        "particle": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_order_fragment_particle.png",
+        "item_json": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/item/entropy_order_fragment.json",
+        "entity_json": null,
+        "legacy_texture": null,
+        "atlas_size": 256,
+        "coordinate_offset": 0,
+        "faces": 253,
+        "triangles": 0,
+        "quads": 253
+      },
+      "atlas_sha256": "ba6aca79b522388ad7d44e16a69ce04716c5d3d9a406c69ef340f8a24f9ce8b0",
+      "particle_sha256": "ffa5ffafbe7af5e6791981aeeac1509334fd355a99aa3ba8da981005e5266eef",
+      "material_tiles": {
+        "978325b6-4664-8f21-7e2e-4e29475c2c86": {
+          "x": 2,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "body.png"
+        },
+        "93094cab-61a0-46a7-80b2-1af9fd5cbbfc": {
+          "x": 38,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "plate.png"
+        },
+        "39b06628-f967-170b-a04c-300c23c209a1": {
+          "x": 74,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "edge.png"
+        },
+        "eea8f062-364c-a706-9e00-52b2345e35a5": {
+          "x": 110,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "dark.png"
+        },
+        "867d1cd9-6fd1-fbc0-8e68-17c677658427": {
+          "x": 146,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "lower.png"
+        },
+        "57c9fcb9-c57e-0472-bc5d-daaf41e5a5e6": {
+          "x": 182,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "core.png"
+        },
+        "af828ad1-c1b2-173e-8b4c-9a621478a6c4": {
+          "x": 218,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "gold.png"
+        },
+        "bdb8fd05-fd64-b720-76c0-16d520ff33dd": {
+          "x": 2,
+          "y": 70,
+          "width": 32,
+          "height": 64,
+          "name": "pale.png"
+        },
+        "cb4b2752-43e4-5b00-a848-cdb454b9b153": {
+          "x": 38,
+          "y": 70,
+          "width": 32,
+          "height": 64,
+          "name": "tip.png"
+        },
+        "46dbf81b-b934-a738-44dc-8198392ea268": {
+          "x": 74,
+          "y": 70,
+          "width": 32,
+          "height": 64,
+          "name": "transition.png"
+        }
+      }
+    },
+    {
+      "asset": "entropy_ice_scale",
+      "label": "熵冰鳞 · 蓝晶金纹",
+      "family": "cobalt",
+      "model_path": "models/entropy_ice_scale/model.bbmodel",
+      "plan_path": "models/entropy_ice_scale/plan.json",
+      "target_size": {
+        "blockbench_units": [
+          16.5,
+          21.5,
+          2.7
+        ]
+      },
+      "axis": "-Y",
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "custom_model_data": 1,
+      "construction": "named solid planes on a coarse crystal lattice",
+      "part_count": 18,
+      "cuboid_count": 155,
+      "closed_mesh_count": 0,
+      "dimensions": [
+        16.5,
+        21.5,
+        2.6999999999999993
+      ],
+      "bounds": {
+        "min": [
+          -0.25,
+          -2.75,
+          6.65
+        ],
+        "max": [
+          16.25,
+          18.75,
+          9.35
+        ]
+      },
+      "element_count": 155,
+      "mesh_stats": [],
+      "editable_sha256": "eeeb1932cb7823b5daf15843567cbc1fd2591799748ce58dddd391608c9cda7e",
+      "runtime": {
+        "solid_obj": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_ice_scale_solid.obj",
+        "glass_obj": null,
+        "mtl": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_ice_scale.mtl",
+        "atlas": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_ice_scale.png",
+        "particle": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_ice_scale_particle.png",
+        "item_json": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/item/entropy_ice_scale.json",
+        "entity_json": null,
+        "legacy_texture": null,
+        "atlas_size": 256,
+        "coordinate_offset": 0,
+        "faces": 429,
+        "triangles": 0,
+        "quads": 429
+      },
+      "atlas_sha256": "005ac98bf79d7b514de34c259b19cd3e547fc0b114965a52d2c70f67c47fd03e",
+      "particle_sha256": "9dba8b74651aedd21bbd628e35eb14e10a2939fc2c4033aaaebd37a3b68d94fd",
+      "material_tiles": {
+        "d7011f16-f492-925b-4e93-74082ed4e491": {
+          "x": 2,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "body.png"
+        },
+        "98a2dc3b-1a54-00c0-4f51-3122fa990755": {
+          "x": 38,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "plate.png"
+        },
+        "9ae4418b-3ce9-56bb-94f2-d86ba7f18d66": {
+          "x": 74,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "edge.png"
+        },
+        "19e66fc7-2a00-ea64-35d5-6c15568e898b": {
+          "x": 110,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "dark.png"
+        },
+        "fe78fc23-9e88-3531-da5c-30c62806a278": {
+          "x": 146,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "lower.png"
+        },
+        "db1ee72d-7293-fca6-5776-fca56c4a680e": {
+          "x": 182,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "core.png"
+        },
+        "2c48c06f-7c2c-47bc-fde3-644fe722a06e": {
+          "x": 218,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "gold.png"
+        },
+        "d2c3a67e-3958-78e7-8250-37240876f7dc": {
+          "x": 2,
+          "y": 70,
+          "width": 32,
+          "height": 64,
+          "name": "pale.png"
+        },
+        "735d3e84-a6e7-a6d2-1ed2-ef2a95d0ba59": {
+          "x": 38,
+          "y": 70,
+          "width": 32,
+          "height": 64,
+          "name": "tip.png"
+        },
+        "05778170-2298-bf7f-9a61-7a7eb2de9544": {
+          "x": 74,
+          "y": 70,
+          "width": 32,
+          "height": 64,
+          "name": "transition.png"
+        }
+      }
+    },
+    {
+      "asset": "entropy_ice_scale_opal",
+      "label": "熵冰鳞 · 霜银虹彩",
+      "family": "opal",
+      "model_path": "models/entropy_ice_scale_opal/model.bbmodel",
+      "plan_path": "models/entropy_ice_scale_opal/plan.json",
+      "target_size": {
+        "blockbench_units": [
+          16.5,
+          21.5,
+          2.7
+        ]
+      },
+      "axis": "-Y",
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "custom_model_data": 3,
+      "construction": "named solid planes on a coarse crystal lattice",
+      "part_count": 18,
+      "cuboid_count": 155,
+      "closed_mesh_count": 0,
+      "dimensions": [
+        16.5,
+        21.5,
+        2.6999999999999993
+      ],
+      "bounds": {
+        "min": [
+          -0.25,
+          -2.75,
+          6.65
+        ],
+        "max": [
+          16.25,
+          18.75,
+          9.35
+        ]
+      },
+      "element_count": 155,
+      "mesh_stats": [],
+      "editable_sha256": "d7972be6a558c1e8dd1b3acb1bd73b9af15e323b2bfa4a44cf0ca37ba2b3c766",
+      "runtime": {
+        "solid_obj": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_ice_scale_opal_solid.obj",
+        "glass_obj": null,
+        "mtl": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_ice_scale_opal.mtl",
+        "atlas": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_ice_scale_opal.png",
+        "particle": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_ice_scale_opal_particle.png",
+        "item_json": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/item/entropy_ice_scale_opal.json",
+        "entity_json": null,
+        "legacy_texture": null,
+        "atlas_size": 256,
+        "coordinate_offset": 0,
+        "faces": 429,
+        "triangles": 0,
+        "quads": 429
+      },
+      "atlas_sha256": "0b6fcca4f802f1a3b371d153df98126a16466f098501b7cbaedd8f0a21818b3b",
+      "particle_sha256": "b73d29ce2f701cfd457d29c44d5803d7b56d77aa5c45fd46fd92a83bb6b9a33c",
+      "material_tiles": {
+        "47fba24d-33cf-b60f-44d8-68b231ae4cff": {
+          "x": 2,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "body.png"
+        },
+        "44bf8139-5709-e86b-cf6b-763bc81e6645": {
+          "x": 38,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "plate.png"
+        },
+        "db6b141e-5b8e-6957-852a-88fca9e7f5cc": {
+          "x": 74,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "edge.png"
+        },
+        "6186af1a-c01f-b3f6-52cc-d7f94215f12b": {
+          "x": 110,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "dark.png"
+        },
+        "0be56d20-1c1c-1fbf-b136-deb24d9b02ec": {
+          "x": 146,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "lower.png"
+        },
+        "fadd7875-0788-2fd9-1077-3c7fce453781": {
+          "x": 182,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "core.png"
+        },
+        "e489a46d-fd50-145c-7a39-1f9d7ead49de": {
+          "x": 218,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "gold.png"
+        },
+        "c4ebb658-7cdc-cfe7-e65c-3a9758ab04bf": {
+          "x": 2,
+          "y": 70,
+          "width": 32,
+          "height": 64,
+          "name": "pale.png"
+        },
+        "0701663a-852f-4df0-6ada-62cae13e36e2": {
+          "x": 38,
+          "y": 70,
+          "width": 32,
+          "height": 64,
+          "name": "tip.png"
+        },
+        "a823540a-3ff0-fa5a-625d-53fa2b5ad766": {
+          "x": 74,
+          "y": 70,
+          "width": 32,
+          "height": 64,
+          "name": "transition.png"
+        }
+      }
+    },
+    {
+      "asset": "entropy_ice_scale_astral",
+      "label": "熵冰鳞 · 紫晶星辉",
+      "family": "astral",
+      "model_path": "models/entropy_ice_scale_astral/model.bbmodel",
+      "plan_path": "models/entropy_ice_scale_astral/plan.json",
+      "target_size": {
+        "blockbench_units": [
+          16.5,
+          21.5,
+          2.7
+        ]
+      },
+      "axis": "-Y",
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "custom_model_data": 4,
+      "construction": "named solid planes on a coarse crystal lattice",
+      "part_count": 18,
+      "cuboid_count": 155,
+      "closed_mesh_count": 0,
+      "dimensions": [
+        16.5,
+        21.5,
+        2.6999999999999993
+      ],
+      "bounds": {
+        "min": [
+          -0.25,
+          -2.75,
+          6.65
+        ],
+        "max": [
+          16.25,
+          18.75,
+          9.35
+        ]
+      },
+      "element_count": 155,
+      "mesh_stats": [],
+      "editable_sha256": "8bfabacbb51f6116c477b33fd1fb72b6d67d1ed726adf4ce3e1c888fc450e516",
+      "runtime": {
+        "solid_obj": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_ice_scale_astral_solid.obj",
+        "glass_obj": null,
+        "mtl": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_ice_scale_astral.mtl",
+        "atlas": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_ice_scale_astral.png",
+        "particle": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_ice_scale_astral_particle.png",
+        "item_json": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/item/entropy_ice_scale_astral.json",
+        "entity_json": null,
+        "legacy_texture": null,
+        "atlas_size": 256,
+        "coordinate_offset": 0,
+        "faces": 429,
+        "triangles": 0,
+        "quads": 429
+      },
+      "atlas_sha256": "fe25be02e2162c4b48bb8c6b27d123a3c96606830b238649df195098e43c895b",
+      "particle_sha256": "5fe77cfe19fd78e7dadba18430d639359f60532499fcdd6840deb12f6612f726",
+      "material_tiles": {
+        "d37d53f4-fb6f-9ece-6c70-a756067bfd7c": {
+          "x": 2,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "body.png"
+        },
+        "0121b9bb-3982-b4f0-6de3-4818f3ba029b": {
+          "x": 38,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "plate.png"
+        },
+        "52cca1fc-ef33-a158-d20c-a4c810b5ec16": {
+          "x": 74,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "edge.png"
+        },
+        "129d529f-8af5-2072-4aa0-904f861e9504": {
+          "x": 110,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "dark.png"
+        },
+        "16a578ea-31f6-5c3c-9ec4-1a578079c1a9": {
+          "x": 146,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "lower.png"
+        },
+        "219c5529-70c2-caee-fc5a-c3a600119240": {
+          "x": 182,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "core.png"
+        },
+        "71c9b2c1-af4a-d4ab-9fbc-90866ff0dc0b": {
+          "x": 218,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "gold.png"
+        },
+        "54e5a094-e9c8-c893-df8c-5dd2a3dd4863": {
+          "x": 2,
+          "y": 70,
+          "width": 32,
+          "height": 64,
+          "name": "pale.png"
+        },
+        "c2a655ed-a69a-4763-6009-492296df2f76": {
+          "x": 38,
+          "y": 70,
+          "width": 32,
+          "height": 64,
+          "name": "tip.png"
+        },
+        "c872260b-7b2c-bd18-a9a1-f5e9b00f3d7b": {
+          "x": 74,
+          "y": 70,
+          "width": 32,
+          "height": 64,
+          "name": "transition.png"
+        }
+      }
+    },
+    {
+      "asset": "entropy_ice_scale_aurora",
+      "label": "熵冰鳞 · 青碧极光",
+      "family": "aurora",
+      "model_path": "models/entropy_ice_scale_aurora/model.bbmodel",
+      "plan_path": "models/entropy_ice_scale_aurora/plan.json",
+      "target_size": {
+        "blockbench_units": [
+          16.5,
+          21.5,
+          2.7
+        ]
+      },
+      "axis": "-Y",
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "custom_model_data": 5,
+      "construction": "named solid planes on a coarse crystal lattice",
+      "part_count": 18,
+      "cuboid_count": 155,
+      "closed_mesh_count": 0,
+      "dimensions": [
+        16.5,
+        21.5,
+        2.6999999999999993
+      ],
+      "bounds": {
+        "min": [
+          -0.25,
+          -2.75,
+          6.65
+        ],
+        "max": [
+          16.25,
+          18.75,
+          9.35
+        ]
+      },
+      "element_count": 155,
+      "mesh_stats": [],
+      "editable_sha256": "1b7fe698ccd493694fb120087a9c0384b0496c3c894e5f929d50b4eb471ec9e0",
+      "runtime": {
+        "solid_obj": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_ice_scale_aurora_solid.obj",
+        "glass_obj": null,
+        "mtl": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_ice_scale_aurora.mtl",
+        "atlas": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_ice_scale_aurora.png",
+        "particle": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_ice_scale_aurora_particle.png",
+        "item_json": "art/model-review/reference-rebuild-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/item/entropy_ice_scale_aurora.json",
+        "entity_json": null,
+        "legacy_texture": null,
+        "atlas_size": 256,
+        "coordinate_offset": 0,
+        "faces": 429,
+        "triangles": 0,
+        "quads": 429
+      },
+      "atlas_sha256": "874e81455140b95fd465a618ef644b67a4a9b5cd77351796eec5a91accd14ebf",
+      "particle_sha256": "69d536ded8c9fbb7c346a60d1e271c7c7b659d3065b8ab62b4fba1d282d86faf",
+      "material_tiles": {
+        "0806cf24-61c1-d257-3b35-72e80f3d5ffc": {
+          "x": 2,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "body.png"
+        },
+        "a83c97fd-b0d5-b295-f490-6be727979248": {
+          "x": 38,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "plate.png"
+        },
+        "4d8b653b-59b6-df3f-ac24-10b0846442d0": {
+          "x": 74,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "edge.png"
+        },
+        "16e5e4c7-cc3d-2f57-e25f-1cd3600f9b25": {
+          "x": 110,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "dark.png"
+        },
+        "015707d3-d659-0c99-c5e3-45dc35ca3ce6": {
+          "x": 146,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "lower.png"
+        },
+        "f5b4739a-4aaf-4d33-2f4b-2d1c9711a08e": {
+          "x": 182,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "core.png"
+        },
+        "e833263c-d2db-cd4a-0271-18fc16b23c58": {
+          "x": 218,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "gold.png"
+        },
+        "d6c8f55e-a53d-36f5-2bb8-17ca217805db": {
+          "x": 2,
+          "y": 70,
+          "width": 32,
+          "height": 64,
+          "name": "pale.png"
+        },
+        "69ce1164-b000-f9e9-9eb7-13277f130d08": {
+          "x": 38,
+          "y": 70,
+          "width": 32,
+          "height": 64,
+          "name": "tip.png"
+        },
+        "821f3329-73e5-5e19-b0c0-a140f92a9df8": {
+          "x": 74,
+          "y": 70,
+          "width": 32,
+          "height": 64,
+          "name": "transition.png"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "loader": "neoforge:composite",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "entropy_ice_dragon:item/entropy_order_fragment_particle"
+  },
+  "children": {
+    "solid": {
+      "loader": "neoforge:obj",
+      "model": "entropy_ice_dragon:models/mesh/entropy_order_fragment_solid.obj",
+      "automatic_culling": false,
+      "shade_quads": true,
+      "flip_v": false,
+      "emissive_ambient": false,
+      "render_type": "minecraft:cutout",
+      "textures": {
+        "particle": "entropy_ice_dragon:item/entropy_order_fragment_particle"
+      }
+    }
+  },
+  "item_render_order": [
+    "solid"
+  ],
+  "gui_light": "front",
+  "display": {
+    "gui": {
+      "rotation": [
+        25,
+        225,
+        0
+      ],
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.65,
+        0.65,
+        0.65
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "scale": [
+        1.15,
+        1.15,
+        1.15
+      ]
+    }
+  }
+}

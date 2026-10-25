@@ -47,5 +47,6 @@ public class EIDEntityRenderersEvent {
   @SubscribeEvent
   public static void addLayers(EntityRenderersEvent.AddLayers event) {
     EntropyIceAvatarVisualEvent.initializeRenderer(event.getContext());
+    EntropyTimelineCrystalRenderer.initialize(event.getContext());
   }
 }

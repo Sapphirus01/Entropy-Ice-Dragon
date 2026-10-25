@@ -1,0 +1,56 @@
+{
+  "validator": "C:\\Users\\Administrator\\.codex\\skills\\blockbench-model-bridge\\scripts\\validate_bbmodel.py",
+  "validator_sha256": "769ee45a9f7af894be0cd0429162430a58ab75ea61e930c52f3b99c3c5bd3cc1",
+  "models": [
+    {
+      "path": "models/entropy_chaos_icicle/model.bbmodel",
+      "sha256": "551eb5c1b39e9a136ba9e4744062571d5c098bace4311d93b4c973eb4f4fcc82",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "models/entropy_ice_scale/model.bbmodel",
+      "sha256": "eeeb1932cb7823b5daf15843567cbc1fd2591799748ce58dddd391608c9cda7e",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "models/entropy_ice_scale_astral/model.bbmodel",
+      "sha256": "8bfabacbb51f6116c477b33fd1fb72b6d67d1ed726adf4ce3e1c888fc450e516",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "models/entropy_ice_scale_aurora/model.bbmodel",
+      "sha256": "1b7fe698ccd493694fb120087a9c0384b0496c3c894e5f929d50b4eb471ec9e0",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "models/entropy_ice_scale_opal/model.bbmodel",
+      "sha256": "d7972be6a558c1e8dd1b3acb1bd73b9af15e323b2bfa4a44cf0ca37ba2b3c766",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "models/entropy_icicle/model.bbmodel",
+      "sha256": "153cb81c8db1fedec888dcde1290bc77b20f1d0c68e6c74e95c499cad0f66fd9",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "models/entropy_order_fragment/model.bbmodel",
+      "sha256": "4b005b8cd1501d433646278d3362c0c13bd33a40aefe72dcf56598858f394370",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "models/entropy_order_missile/model.bbmodel",
+      "sha256": "b9c3a6aa1dcb89e1c642d63523f44795792f044612be7812bc5fde67a9e790db",
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "passed": true,
+  "scope": "File structure inspection only; no Blockbench GUI or Minecraft run"
+}

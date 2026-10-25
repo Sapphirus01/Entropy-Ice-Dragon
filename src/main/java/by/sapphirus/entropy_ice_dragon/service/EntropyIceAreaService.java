@@ -44,7 +44,7 @@ public final class EntropyIceAreaService {
   private static final int TARGET_EFFECT_DURATION_TICKS = 15;
   private static final int DAMAGE_INTERVAL_TICKS = 32;
   private static final float DAMAGE_INTERVAL_SECONDS = DAMAGE_INTERVAL_TICKS / 20.0F;
-  private static final float REDUCTION_PROJECTION_DAMAGE_MULTIPLIER = 0.5F;
+  private static final float REDUCTION_PROJECTION_DAMAGE_MULTIPLIER = 0.375F;
   private static final int STACK_INTERVAL_TICKS = 100;
   private static final int PARTICLE_INTERVAL_TICKS = 5;
   private static final int COLORED_PARTICLE_COUNT = 24;

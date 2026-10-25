@@ -1,0 +1,662 @@
+{
+  "reference_source": "approved-reference.png",
+  "reference_source_sha256": "271980c54908e1f66f5cc8c0e89a56fb8ac25c60b04e808b6b7ff203b568b2ec",
+  "reference_size": [
+    1536,
+    1024
+  ],
+  "resource_stage": "applied",
+  "method": "Paired panels with the same inner fit fractions. Reference pixels are cropped and uniformly scaled/translated with nearest-neighbour sampling. Fixed annotation rectangles are omitted only from the analysis panels. No artwork recoloring, deformation, perspective fitting, texture projection, or similarity scoring.",
+  "framing_mask": "Approximate largest 8-connected colored component: maximum RGB > 70 and max(RGB)-min(RGB) > 20 after fixed annotation exclusions. Used only to estimate the 2D framing bounds; not shown as a silhouette and not used for a fidelity score.",
+  "lighting": "Reference illustration lighting differs from the offline OBJ directional lighting. Reference depth and unseen surfaces are not known.",
+  "records": [
+    {
+      "asset": "entropy_icicle",
+      "reference_crop": [
+        28,
+        112,
+        363,
+        387
+      ],
+      "raw_crop": "refs/entropy_icicle.png",
+      "raw_crop_sha256": "912997445c8158a786e70a18960acda0ff25802c9f7a34573ead5343d703facd",
+      "excluded_annotation_rectangles": [
+        [
+          28,
+          112,
+          300,
+          142
+        ],
+        [
+          327,
+          224,
+          371,
+          379
+        ]
+      ],
+      "approximate_reference_bounds": [
+        6,
+        3,
+        333,
+        270
+      ],
+      "reference_transform": {
+        "scale": 1.0258426966292133,
+        "translate": [
+          53.11966292134835,
+          24.972471910112375
+        ],
+        "rotation_degrees": 0,
+        "nonuniform_scale": false,
+        "sampling": "nearest-neighbour"
+      },
+      "panel_size": [
+        454,
+        330
+      ],
+      "inner_fit_fraction": [
+        0.77,
+        0.83
+      ],
+      "actual_camera": {
+        "yaw": -35,
+        "pitch": 40,
+        "roll": 131
+      },
+      "actual_frame": {
+        "center": [
+          8,
+          8,
+          8
+        ],
+        "scale": 20.205238426309457,
+        "cx": 208.5378996886682,
+        "cy": 179.64880374109973,
+        "min": [
+          5.8,
+          -4,
+          5.8
+        ],
+        "max": [
+          10.2,
+          20,
+          10.2
+        ],
+        "size": [
+          4.3999999999999995,
+          24,
+          4.3999999999999995
+        ]
+      },
+      "runtime": {
+        "solid_obj": {
+          "path": "src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_icicle_solid.obj",
+          "sha256": "548667bc20c5b57b2126b1e89cb71ed4da47d5411b1ba1fdeddcac5fb441e6fb"
+        },
+        "atlas": {
+          "path": "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_icicle.png",
+          "sha256": "7be0071524e5f6d29d9c6950563462543ca4b7a75e637d8cf6fb679bcf37adb1"
+        }
+      }
+    },
+    {
+      "asset": "entropy_chaos_icicle",
+      "reference_crop": [
+        410,
+        112,
+        739,
+        386
+      ],
+      "raw_crop": "refs/entropy_chaos_icicle.png",
+      "raw_crop_sha256": "c079237e7166a84c025a057be3aa1c7576abcd4eafc2128e9044d3125cab83e8",
+      "excluded_annotation_rectangles": [
+        [
+          410,
+          112,
+          640,
+          142
+        ],
+        [
+          706,
+          203,
+          753,
+          379
+        ]
+      ],
+      "approximate_reference_bounds": [
+        2,
+        3,
+        328,
+        269
+      ],
+      "reference_transform": {
+        "scale": 1.0296992481203007,
+        "translate": [
+          57.099624060150376,
+          24.9609022556391
+        ],
+        "rotation_degrees": 0,
+        "nonuniform_scale": false,
+        "sampling": "nearest-neighbour"
+      },
+      "panel_size": [
+        454,
+        330
+      ],
+      "inner_fit_fraction": [
+        0.77,
+        0.83
+      ],
+      "actual_camera": {
+        "yaw": -35,
+        "pitch": 40,
+        "roll": 128
+      },
+      "actual_frame": {
+        "center": [
+          8,
+          8,
+          8
+        ],
+        "scale": 19.47348776935033,
+        "cx": 217.26186125671757,
+        "cy": 168.9054325137893,
+        "min": [
+          6.196,
+          -6,
+          6.196
+        ],
+        "max": [
+          9.804,
+          22,
+          9.804
+        ],
+        "size": [
+          3.6080000000000005,
+          28,
+          3.6080000000000005
+        ]
+      },
+      "runtime": {
+        "solid_obj": {
+          "path": "src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_chaos_icicle_solid.obj",
+          "sha256": "50a7adcd8cddefdd2ee7ae3cc5276bfac3eaa6300f457ca4c9dcd409344d75a1"
+        },
+        "atlas": {
+          "path": "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_chaos_icicle.png",
+          "sha256": "2ee01832c8718a0c96b15fa55d5af59e88c417c03e80d5e4cb8ace169f66c1c1"
+        }
+      }
+    },
+    {
+      "asset": "entropy_order_missile",
+      "reference_crop": [
+        785,
+        150,
+        1061,
+        380
+      ],
+      "raw_crop": "refs/entropy_order_missile.png",
+      "raw_crop_sha256": "30171757e8b4a8d228074884bb19231dabd19d9c1bbe4a6251279c1cce4c2af2",
+      "excluded_annotation_rectangles": [],
+      "approximate_reference_bounds": [
+        4,
+        12,
+        273,
+        224
+      ],
+      "reference_transform": {
+        "scale": 1.2919811320754715,
+        "translate": [
+          48.06061320754719,
+          12.546226415094367
+        ],
+        "rotation_degrees": 0,
+        "nonuniform_scale": false,
+        "sampling": "nearest-neighbour"
+      },
+      "panel_size": [
+        454,
+        330
+      ],
+      "inner_fit_fraction": [
+        0.77,
+        0.83
+      ],
+      "actual_camera": {
+        "yaw": -46,
+        "pitch": 30,
+        "roll": 12
+      },
+      "actual_frame": {
+        "center": [
+          8,
+          8.363636368,
+          8
+        ],
+        "scale": 25.42166700857786,
+        "cx": 216.38011568725378,
+        "cy": 178.15335262408962,
+        "min": [
+          4,
+          5.454545456,
+          -1.25
+        ],
+        "max": [
+          12,
+          11.27272728,
+          17.25
+        ],
+        "size": [
+          8,
+          5.818181824,
+          18.5
+        ]
+      },
+      "runtime": {
+        "solid_obj": {
+          "path": "src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_order_missile_solid.obj",
+          "sha256": "e99fdcdce3d55ba42f82ea18848131b86a3263180802235be68d1d883403603b"
+        },
+        "atlas": {
+          "path": "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_order_missile.png",
+          "sha256": "9c98ad847dc39c0ad6412dd408a325d4dd4c0f30f8f729c1ce6eb59142e5e3ba"
+        }
+      }
+    },
+    {
+      "asset": "entropy_order_fragment",
+      "reference_crop": [
+        1171,
+        140,
+        1429,
+        387
+      ],
+      "raw_crop": "refs/entropy_order_fragment.png",
+      "raw_crop_sha256": "69a8420a788a84900d5d72b62ab08343c7303a7d9ba1c19ffa9e44caf208377d",
+      "excluded_annotation_rectangles": [],
+      "approximate_reference_bounds": [
+        4,
+        3,
+        254,
+        244
+      ],
+      "reference_transform": {
+        "scale": 1.1365145228215767,
+        "translate": [
+          80.3896265560166,
+          24.640456431535284
+        ],
+        "rotation_degrees": 0,
+        "nonuniform_scale": false,
+        "sampling": "nearest-neighbour"
+      },
+      "panel_size": [
+        454,
+        330
+      ],
+      "inner_fit_fraction": [
+        0.77,
+        0.83
+      ],
+      "actual_camera": {
+        "yaw": -20,
+        "pitch": 25,
+        "roll": 128
+      },
+      "actual_frame": {
+        "center": [
+          8,
+          8.166666664000001,
+          8
+        ],
+        "scale": 41.790153232371686,
+        "cx": 216.9631440830592,
+        "cy": 164.31822329962944,
+        "min": [
+          6.4444,
+          2.833333328,
+          7.285
+        ],
+        "max": [
+          9.5556,
+          13.5,
+          8.715
+        ],
+        "size": [
+          3.1112,
+          10.666666672,
+          1.4299999999999997
+        ]
+      },
+      "runtime": {
+        "solid_obj": {
+          "path": "src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_order_fragment_solid.obj",
+          "sha256": "2876a5e1f3fe914834f818c72042124573632b8d637c41dbbba340095995a1f5"
+        },
+        "atlas": {
+          "path": "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_order_fragment.png",
+          "sha256": "ba6aca79b522388ad7d44e16a69ce04716c5d3d9a406c69ef340f8a24f9ce8b0"
+        }
+      }
+    },
+    {
+      "asset": "entropy_ice_scale",
+      "reference_crop": [
+        56,
+        545,
+        300,
+        841
+      ],
+      "raw_crop": "refs/entropy_ice_scale.png",
+      "raw_crop_sha256": "368967533bfbfddc3867596619b17d0d8442e036e35c26583cc709ad69c60755",
+      "excluded_annotation_rectangles": [],
+      "approximate_reference_bounds": [
+        10,
+        2,
+        237,
+        294
+      ],
+      "reference_transform": {
+        "scale": 0.938013698630137,
+        "translate": [
+          111.15530821917808,
+          26.173972602739724
+        ],
+        "rotation_degrees": 0,
+        "nonuniform_scale": false,
+        "sampling": "nearest-neighbour"
+      },
+      "panel_size": [
+        454,
+        330
+      ],
+      "inner_fit_fraction": [
+        0.77,
+        0.83
+      ],
+      "actual_camera": {
+        "yaw": -30,
+        "pitch": 18,
+        "roll": -18
+      },
+      "actual_frame": {
+        "center": [
+          8,
+          8,
+          8
+        ],
+        "scale": 13.861997551283357,
+        "cx": 221.72933649598116,
+        "cy": 166.7695285379812,
+        "min": [
+          -0.25,
+          -2.75,
+          6.65
+        ],
+        "max": [
+          16.25,
+          18.75,
+          9.35
+        ],
+        "size": [
+          16.5,
+          21.5,
+          2.6999999999999993
+        ]
+      },
+      "runtime": {
+        "solid_obj": {
+          "path": "src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_ice_scale_solid.obj",
+          "sha256": "52c9d50c64a16e8086a528e827ace75e5afaf7e3e7d6fc1eb9e06f90a7493081"
+        },
+        "atlas": {
+          "path": "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_ice_scale.png",
+          "sha256": "005ac98bf79d7b514de34c259b19cd3e547fc0b114965a52d2c70f67c47fd03e"
+        }
+      }
+    },
+    {
+      "asset": "entropy_ice_scale_opal",
+      "reference_crop": [
+        440,
+        545,
+        688,
+        841
+      ],
+      "raw_crop": "refs/entropy_ice_scale_opal.png",
+      "raw_crop_sha256": "ba720a35f5fbbb32b3127420680402df7bb0a9312c57583437d36db1b35cc084",
+      "excluded_annotation_rectangles": [],
+      "approximate_reference_bounds": [
+        1,
+        2,
+        222,
+        294
+      ],
+      "reference_transform": {
+        "scale": 0.938013698630137,
+        "translate": [
+          122.41147260273974,
+          26.173972602739724
+        ],
+        "rotation_degrees": 0,
+        "nonuniform_scale": false,
+        "sampling": "nearest-neighbour"
+      },
+      "panel_size": [
+        454,
+        330
+      ],
+      "inner_fit_fraction": [
+        0.77,
+        0.83
+      ],
+      "actual_camera": {
+        "yaw": -30,
+        "pitch": 18,
+        "roll": -18
+      },
+      "actual_frame": {
+        "center": [
+          8,
+          8,
+          8
+        ],
+        "scale": 13.861997551283357,
+        "cx": 221.72933649598116,
+        "cy": 166.7695285379812,
+        "min": [
+          -0.25,
+          -2.75,
+          6.65
+        ],
+        "max": [
+          16.25,
+          18.75,
+          9.35
+        ],
+        "size": [
+          16.5,
+          21.5,
+          2.6999999999999993
+        ]
+      },
+      "runtime": {
+        "solid_obj": {
+          "path": "src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_ice_scale_opal_solid.obj",
+          "sha256": "6de45aa019a6364a4a2110c0598f9bab05f044599f70183c27565a6569b25196"
+        },
+        "atlas": {
+          "path": "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_ice_scale_opal.png",
+          "sha256": "0b6fcca4f802f1a3b371d153df98126a16466f098501b7cbaedd8f0a21818b3b"
+        }
+      }
+    },
+    {
+      "asset": "entropy_ice_scale_astral",
+      "reference_crop": [
+        824,
+        545,
+        1072,
+        841
+      ],
+      "raw_crop": "refs/entropy_ice_scale_astral.png",
+      "raw_crop_sha256": "00acf840540dbeee70a0cc796b53131d0fa1e745512e414e6bbdac1881070138",
+      "excluded_annotation_rectangles": [
+        [
+          1069,
+          564,
+          1140,
+          831
+        ]
+      ],
+      "approximate_reference_bounds": [
+        4,
+        2,
+        227,
+        294
+      ],
+      "reference_transform": {
+        "scale": 0.938013698630137,
+        "translate": [
+          118.65941780821919,
+          26.173972602739724
+        ],
+        "rotation_degrees": 0,
+        "nonuniform_scale": false,
+        "sampling": "nearest-neighbour"
+      },
+      "panel_size": [
+        454,
+        330
+      ],
+      "inner_fit_fraction": [
+        0.77,
+        0.83
+      ],
+      "actual_camera": {
+        "yaw": -30,
+        "pitch": 18,
+        "roll": -18
+      },
+      "actual_frame": {
+        "center": [
+          8,
+          8,
+          8
+        ],
+        "scale": 13.861997551283357,
+        "cx": 221.72933649598116,
+        "cy": 166.7695285379812,
+        "min": [
+          -0.25,
+          -2.75,
+          6.65
+        ],
+        "max": [
+          16.25,
+          18.75,
+          9.35
+        ],
+        "size": [
+          16.5,
+          21.5,
+          2.6999999999999993
+        ]
+      },
+      "runtime": {
+        "solid_obj": {
+          "path": "src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_ice_scale_astral_solid.obj",
+          "sha256": "22cc67c716a5ba833b26d2c89419b9d3244b2b13734913ab1a6be442edf8603c"
+        },
+        "atlas": {
+          "path": "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_ice_scale_astral.png",
+          "sha256": "fe25be02e2162c4b48bb8c6b27d123a3c96606830b238649df195098e43c895b"
+        }
+      }
+    },
+    {
+      "asset": "entropy_ice_scale_aurora",
+      "reference_crop": [
+        1198,
+        545,
+        1456,
+        841
+      ],
+      "raw_crop": "refs/entropy_ice_scale_aurora.png",
+      "raw_crop_sha256": "562bbd2d41ece0edd7d7eecb513e1c796e3b64dae2c659efee4bb2bd95ee3d22",
+      "excluded_annotation_rectangles": [
+        [
+          1447,
+          564,
+          1520,
+          831
+        ]
+      ],
+      "approximate_reference_bounds": [
+        6,
+        2,
+        230,
+        294
+      ],
+      "reference_transform": {
+        "scale": 0.938013698630137,
+        "translate": [
+          116.31438356164384,
+          26.173972602739724
+        ],
+        "rotation_degrees": 0,
+        "nonuniform_scale": false,
+        "sampling": "nearest-neighbour"
+      },
+      "panel_size": [
+        454,
+        330
+      ],
+      "inner_fit_fraction": [
+        0.77,
+        0.83
+      ],
+      "actual_camera": {
+        "yaw": -30,
+        "pitch": 18,
+        "roll": -18
+      },
+      "actual_frame": {
+        "center": [
+          8,
+          8,
+          8
+        ],
+        "scale": 13.861997551283357,
+        "cx": 221.72933649598116,
+        "cy": 166.7695285379812,
+        "min": [
+          -0.25,
+          -2.75,
+          6.65
+        ],
+        "max": [
+          16.25,
+          18.75,
+          9.35
+        ],
+        "size": [
+          16.5,
+          21.5,
+          2.6999999999999993
+        ]
+      },
+      "runtime": {
+        "solid_obj": {
+          "path": "src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_ice_scale_aurora_solid.obj",
+          "sha256": "2e7fb47de1eaffc4199ea2bc3ff854a0b31dc776eb8f2ddb269d15d791a79023"
+        },
+        "atlas": {
+          "path": "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_ice_scale_aurora.png",
+          "sha256": "874e81455140b95fd465a618ef644b67a4a9b5cd77351796eec5a91accd14ebf"
+        }
+      }
+    }
+  ]
+}

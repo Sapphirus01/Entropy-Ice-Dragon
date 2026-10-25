@@ -1,0 +1,231 @@
+{
+  "revision": "balanced-models-2026-10-23",
+  "reference": {
+    "path": "approved-reference.png",
+    "sha256": "271980c54908e1f66f5cc8c0e89a56fb8ac25c60b04e808b6b7ff203b568b2ec"
+  },
+  "texture_policy": "Discrete opaque native pixel colors. Models include embedded and identical external PNGs.",
+  "models": [
+    {
+      "asset": "entropy_icicle",
+      "label": "熵冰锥 · 霜蓝金根",
+      "model_path": "models/entropy_icicle/model.bbmodel",
+      "plan_path": "models/entropy_icicle/plan.json",
+      "target_size": {
+        "blockbench_units": [
+          4.4,
+          24,
+          4.4
+        ]
+      },
+      "axis": "+Y",
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "custom_model_data": null,
+      "functional_parts": [
+        "solid_frost_blade",
+        "left_ice_root",
+        "right_ice_root",
+        "upper_cyan_cutting_face",
+        "pale_gold_root"
+      ]
+    },
+    {
+      "asset": "entropy_chaos_icicle",
+      "label": "熵乱冰锥 · 深靛裂锋",
+      "model_path": "models/entropy_chaos_icicle/model.bbmodel",
+      "plan_path": "models/entropy_chaos_icicle/plan.json",
+      "target_size": {
+        "blockbench_units": [
+          3.608,
+          28,
+          3.608
+        ]
+      },
+      "axis": "+Y",
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "custom_model_data": null,
+      "functional_parts": [
+        "solid_chaos_blade",
+        "broken_rear_shoulder",
+        "cold_leading_edge"
+      ]
+    },
+    {
+      "asset": "entropy_order_missile",
+      "label": "熵序冰弹 · 蓝晶金纹",
+      "model_path": "models/entropy_order_missile/model.bbmodel",
+      "plan_path": "models/entropy_order_missile/plan.json",
+      "target_size": {
+        "blockbench_units": [
+          8,
+          8,
+          18.5
+        ]
+      },
+      "axis": "+Z",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "custom_model_data": null,
+      "functional_parts": [
+        "solid_order_foreblade",
+        "left_swept_shoulder",
+        "right_swept_shoulder",
+        "cyan_forward_keel",
+        "left_gold_root",
+        "right_gold_root",
+        "cyan_tail"
+      ]
+    },
+    {
+      "asset": "entropy_order_fragment",
+      "label": "熵冰碎片 · 蓝晶断刃",
+      "model_path": "models/entropy_order_fragment/model.bbmodel",
+      "plan_path": "models/entropy_order_fragment/plan.json",
+      "target_size": {
+        "blockbench_units": [
+          7.778175,
+          11,
+          7.778175
+        ]
+      },
+      "axis": "+Y",
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "custom_model_data": null,
+      "functional_parts": [
+        "broken_solid_ice_blade",
+        "cyan_fractured_edge"
+      ]
+    },
+    {
+      "asset": "entropy_ice_scale",
+      "label": "熵冰鳞 · 蓝晶金纹",
+      "model_path": "models/entropy_ice_scale/model.bbmodel",
+      "plan_path": "models/entropy_ice_scale/plan.json",
+      "target_size": {
+        "blockbench_units": [
+          16.5,
+          21.5,
+          2.7
+        ]
+      },
+      "axis": "-Y",
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "custom_model_data": 1,
+      "functional_parts": [
+        "folded_main_scale",
+        "left_overlap",
+        "right_overlap",
+        "upper_fold_keel",
+        "lower_fold_keel",
+        "left_gold_root",
+        "right_gold_root"
+      ]
+    },
+    {
+      "asset": "entropy_ice_scale_opal",
+      "label": "熵冰鳞 · 霜银虹彩",
+      "model_path": "models/entropy_ice_scale_opal/model.bbmodel",
+      "plan_path": "models/entropy_ice_scale_opal/plan.json",
+      "target_size": {
+        "blockbench_units": [
+          16.5,
+          21.5,
+          2.7
+        ]
+      },
+      "axis": "-Y",
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "custom_model_data": 3,
+      "functional_parts": [
+        "folded_main_scale",
+        "left_overlap",
+        "right_overlap",
+        "upper_fold_keel",
+        "lower_fold_keel",
+        "left_gold_root",
+        "right_gold_root"
+      ]
+    },
+    {
+      "asset": "entropy_ice_scale_astral",
+      "label": "熵冰鳞 · 紫晶星辉",
+      "model_path": "models/entropy_ice_scale_astral/model.bbmodel",
+      "plan_path": "models/entropy_ice_scale_astral/plan.json",
+      "target_size": {
+        "blockbench_units": [
+          16.5,
+          21.5,
+          2.7
+        ]
+      },
+      "axis": "-Y",
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "custom_model_data": 4,
+      "functional_parts": [
+        "folded_main_scale",
+        "left_overlap",
+        "right_overlap",
+        "upper_fold_keel",
+        "lower_fold_keel",
+        "left_gold_root",
+        "right_gold_root"
+      ]
+    },
+    {
+      "asset": "entropy_ice_scale_aurora",
+      "label": "熵冰鳞 · 青碧极光",
+      "model_path": "models/entropy_ice_scale_aurora/model.bbmodel",
+      "plan_path": "models/entropy_ice_scale_aurora/plan.json",
+      "target_size": {
+        "blockbench_units": [
+          16.5,
+          21.5,
+          2.7
+        ]
+      },
+      "axis": "-Y",
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "custom_model_data": 5,
+      "functional_parts": [
+        "folded_main_scale",
+        "left_overlap",
+        "right_overlap",
+        "upper_fold_keel",
+        "lower_fold_keel",
+        "left_gold_root",
+        "right_gold_root"
+      ]
+    }
+  ]
+}

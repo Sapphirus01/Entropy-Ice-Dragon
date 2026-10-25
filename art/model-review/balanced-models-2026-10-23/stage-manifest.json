@@ -1,0 +1,1098 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-23",
+  "revision": "balanced-models-staging",
+  "models": [
+    {
+      "asset": "entropy_icicle",
+      "label": "熵冰锥 · 霜蓝金根",
+      "model_path": "models/entropy_icicle/model.bbmodel",
+      "plan_path": "models/entropy_icicle/plan.json",
+      "target_size": {
+        "blockbench_units": [
+          4.4,
+          24,
+          4.4
+        ]
+      },
+      "axis": "+Y",
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "custom_model_data": null,
+      "functional_parts": [
+        "solid_frost_blade",
+        "left_ice_root",
+        "right_ice_root",
+        "upper_cyan_cutting_face",
+        "pale_gold_root"
+      ],
+      "dimensions": [
+        4.300000000000001,
+        24,
+        2.1569892213642223
+      ],
+      "bounds": {
+        "min": [
+          5.85,
+          -4,
+          7.1
+        ],
+        "max": [
+          10.15,
+          20,
+          9.256989221364222
+        ]
+      },
+      "element_count": 5,
+      "mesh_stats": [
+        {
+          "name": "solid_frost_blade",
+          "faces": 144,
+          "signed_volume": 51.40604583333348,
+          "reversed": false
+        },
+        {
+          "name": "left_ice_root",
+          "faces": 20,
+          "signed_volume": 3.282999999999999,
+          "reversed": false
+        },
+        {
+          "name": "right_ice_root",
+          "faces": 20,
+          "signed_volume": 3.184999999999999,
+          "reversed": false
+        },
+        {
+          "name": "upper_cyan_cutting_face",
+          "faces": 16,
+          "signed_volume": 1.5624000000000047,
+          "reversed": false
+        },
+        {
+          "name": "pale_gold_root",
+          "faces": 16,
+          "signed_volume": 0.4301000000000048,
+          "reversed": false
+        }
+      ],
+      "editable_sha256": "2972766baec1079d10c70834be5e2dedb85673f95a461f97fc5cb0fd312f38fb",
+      "runtime": {
+        "solid_obj": "art/model-review/balanced-models-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_icicle_solid.obj",
+        "glass_obj": null,
+        "mtl": "art/model-review/balanced-models-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_icicle.mtl",
+        "atlas": "art/model-review/balanced-models-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_icicle.png",
+        "particle": "art/model-review/balanced-models-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_icicle_particle.png",
+        "item_json": "art/model-review/balanced-models-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/item/entropy_icicle.json",
+        "entity_json": "art/model-review/balanced-models-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/entity/entropy_icicle.json",
+        "legacy_texture": "art/model-review/balanced-models-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/textures/entity/entropy_icicle/entropy_icicle.png",
+        "atlas_size": 256,
+        "coordinate_offset": 0,
+        "faces": 216,
+        "triangles": 216,
+        "quads": 0
+      },
+      "atlas_sha256": "da3ae5dc6f3be4e02c1f303d7125bc66847dfb222671bdffeb302cc073bc18d1",
+      "particle_sha256": "0846613da8a7b8d43b494d6006ece60c31bfe455c275a6a26a6cbe37cb5261f7",
+      "material_tiles": {
+        "3e38fd83-2c4c-9abe-238c-dbff9ae52fcd": {
+          "x": 2,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "body.png"
+        },
+        "96edf9cd-32bf-b3d9-a6d3-bcb892b0202c": {
+          "x": 38,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "back.png"
+        },
+        "14b58d89-beb6-b670-436b-e1acb417ac7e": {
+          "x": 74,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "edge.png"
+        },
+        "1c7d5163-5ae8-7c41-121f-86825d7f11b5": {
+          "x": 110,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "gold.png"
+        },
+        "938be163-c30e-794e-efdd-aad325339a08": {
+          "x": 146,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "plate.png"
+        }
+      }
+    },
+    {
+      "asset": "entropy_chaos_icicle",
+      "label": "熵乱冰锥 · 深靛裂锋",
+      "model_path": "models/entropy_chaos_icicle/model.bbmodel",
+      "plan_path": "models/entropy_chaos_icicle/plan.json",
+      "target_size": {
+        "blockbench_units": [
+          3.608,
+          28,
+          3.608
+        ]
+      },
+      "axis": "+Y",
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "custom_model_data": null,
+      "functional_parts": [
+        "solid_chaos_blade",
+        "broken_rear_shoulder",
+        "cold_leading_edge"
+      ],
+      "dimensions": [
+        3.3200000000000003,
+        28,
+        1.6277526315789475
+      ],
+      "bounds": {
+        "min": [
+          6.23,
+          -6,
+          7.3
+        ],
+        "max": [
+          9.55,
+          22,
+          8.927752631578947
+        ]
+      },
+      "element_count": 3,
+      "mesh_stats": [
+        {
+          "name": "solid_chaos_blade",
+          "faces": 144,
+          "signed_volume": 40.131860000000074,
+          "reversed": false
+        },
+        {
+          "name": "broken_rear_shoulder",
+          "faces": 20,
+          "signed_volume": 2.7385650000000004,
+          "reversed": false
+        },
+        {
+          "name": "cold_leading_edge",
+          "faces": 16,
+          "signed_volume": 1.0347999999999207,
+          "reversed": false
+        }
+      ],
+      "editable_sha256": "b02611eb2f2bf121d1611ea89bc22eb8a919c63ab97336e947fd2d96be2b721d",
+      "runtime": {
+        "solid_obj": "art/model-review/balanced-models-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_chaos_icicle_solid.obj",
+        "glass_obj": null,
+        "mtl": "art/model-review/balanced-models-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_chaos_icicle.mtl",
+        "atlas": "art/model-review/balanced-models-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_chaos_icicle.png",
+        "particle": "art/model-review/balanced-models-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_chaos_icicle_particle.png",
+        "item_json": "art/model-review/balanced-models-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/item/entropy_chaos_icicle.json",
+        "entity_json": "art/model-review/balanced-models-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/entity/entropy_chaos_icicle.json",
+        "legacy_texture": "art/model-review/balanced-models-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/textures/entity/entropy_icicle/entropy_chaos_icicle.png",
+        "atlas_size": 256,
+        "coordinate_offset": 0,
+        "faces": 180,
+        "triangles": 180,
+        "quads": 0
+      },
+      "atlas_sha256": "fbd755a09939cda2d67b3bd432b4cc26dc17cf77c74ae95ebff562680c5239cc",
+      "particle_sha256": "3510d3fe559d7c3356c1dbd8e87afdde96643847fd133f253ed5923e26cfab25",
+      "material_tiles": {
+        "fe09f5de-c3b5-0876-5712-8acf3fa03030": {
+          "x": 2,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "body.png"
+        },
+        "c85ec3f6-7dcf-5b16-c805-03d8f646a45d": {
+          "x": 38,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "back.png"
+        },
+        "f3cd1eae-5789-53ad-a3d3-a7627664928e": {
+          "x": 74,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "edge.png"
+        },
+        "40b75115-a8ac-5f6a-8513-6db7b7dd6ea4": {
+          "x": 110,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "gold.png"
+        },
+        "ddcf5f14-2752-0b7c-ced6-688f669067ee": {
+          "x": 146,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "plate.png"
+        }
+      }
+    },
+    {
+      "asset": "entropy_order_missile",
+      "label": "熵序冰弹 · 蓝晶金纹",
+      "model_path": "models/entropy_order_missile/model.bbmodel",
+      "plan_path": "models/entropy_order_missile/plan.json",
+      "target_size": {
+        "blockbench_units": [
+          8,
+          8,
+          18.5
+        ]
+      },
+      "axis": "+Z",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "custom_model_data": null,
+      "functional_parts": [
+        "solid_order_foreblade",
+        "left_swept_shoulder",
+        "right_swept_shoulder",
+        "cyan_forward_keel",
+        "left_gold_root",
+        "right_gold_root",
+        "cyan_tail"
+      ],
+      "dimensions": [
+        7.8,
+        2.6,
+        18.5
+      ],
+      "bounds": {
+        "min": [
+          -3.9,
+          -1.1,
+          -7.5
+        ],
+        "max": [
+          3.9,
+          1.5,
+          11
+        ]
+      },
+      "element_count": 7,
+      "mesh_stats": [
+        {
+          "name": "solid_order_foreblade",
+          "faces": 128,
+          "signed_volume": 82.66712583333337,
+          "reversed": false
+        },
+        {
+          "name": "left_swept_shoulder",
+          "faces": 24,
+          "signed_volume": 10.09085,
+          "reversed": false
+        },
+        {
+          "name": "right_swept_shoulder",
+          "faces": 24,
+          "signed_volume": 10.090850000000001,
+          "reversed": false
+        },
+        {
+          "name": "cyan_forward_keel",
+          "faces": 16,
+          "signed_volume": 1.641525,
+          "reversed": false
+        },
+        {
+          "name": "left_gold_root",
+          "faces": 16,
+          "signed_volume": 0.21059999999999995,
+          "reversed": false
+        },
+        {
+          "name": "right_gold_root",
+          "faces": 16,
+          "signed_volume": 0.2105999999999999,
+          "reversed": false
+        },
+        {
+          "name": "cyan_tail",
+          "faces": 16,
+          "signed_volume": 0.4140000000000002,
+          "reversed": false
+        }
+      ],
+      "editable_sha256": "a6c6613344ebab2f37ca68eac67901360fd69188f0db34794ddf9d7dc5b55d61",
+      "runtime": {
+        "solid_obj": "art/model-review/balanced-models-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_order_missile_solid.obj",
+        "glass_obj": null,
+        "mtl": "art/model-review/balanced-models-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_order_missile.mtl",
+        "atlas": "art/model-review/balanced-models-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_order_missile.png",
+        "particle": "art/model-review/balanced-models-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_order_missile_particle.png",
+        "item_json": null,
+        "entity_json": "art/model-review/balanced-models-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/entity/entropy_order_missile.json",
+        "legacy_texture": "art/model-review/balanced-models-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/textures/entity/entropy_order_missile/entropy_order_missile.png",
+        "atlas_size": 256,
+        "coordinate_offset": 8,
+        "faces": 240,
+        "triangles": 240,
+        "quads": 0
+      },
+      "atlas_sha256": "4a9e162a0067c8e0026b0e88554b824b230c24d6d0b2e9276bbbf2a765a6e432",
+      "particle_sha256": "2f6f12058457e31f0a69a1fae5b158f3e15c7a3a966f09305738ce7dc0bd6b53",
+      "material_tiles": {
+        "25184e29-308c-0036-e2eb-f3a914dd993e": {
+          "x": 2,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "body.png"
+        },
+        "43a57163-a110-bb2c-f306-fdf925047d0d": {
+          "x": 38,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "back.png"
+        },
+        "9d58d447-1949-c8d7-6f3b-9838132435c0": {
+          "x": 74,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "edge.png"
+        },
+        "bbc35b8a-7312-0798-361c-3ec3a03520d9": {
+          "x": 110,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "gold.png"
+        },
+        "8ae242fd-4806-d255-4c0f-6f8272fd9f17": {
+          "x": 146,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "plate.png"
+        }
+      }
+    },
+    {
+      "asset": "entropy_order_fragment",
+      "label": "熵冰碎片 · 蓝晶断刃",
+      "model_path": "models/entropy_order_fragment/model.bbmodel",
+      "plan_path": "models/entropy_order_fragment/plan.json",
+      "target_size": {
+        "blockbench_units": [
+          7.778175,
+          11,
+          7.778175
+        ]
+      },
+      "axis": "+Y",
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "custom_model_data": null,
+      "functional_parts": [
+        "broken_solid_ice_blade",
+        "cyan_fractured_edge"
+      ],
+      "dimensions": [
+        4.2,
+        11,
+        1.2599999999999998
+      ],
+      "bounds": {
+        "min": [
+          5.7,
+          2.5,
+          7.52
+        ],
+        "max": [
+          9.9,
+          13.5,
+          8.78
+        ]
+      },
+      "element_count": 2,
+      "mesh_stats": [
+        {
+          "name": "broken_solid_ice_blade",
+          "faces": 96,
+          "signed_volume": 15.846305833333304,
+          "reversed": false
+        },
+        {
+          "name": "cyan_fractured_edge",
+          "faces": 20,
+          "signed_volume": 1.7511999999999994,
+          "reversed": false
+        }
+      ],
+      "editable_sha256": "2fba729e5ea7ced9331b1b0a221dc809694a197079b43be60308d0ef732ae9c5",
+      "runtime": {
+        "solid_obj": "art/model-review/balanced-models-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_order_fragment_solid.obj",
+        "glass_obj": null,
+        "mtl": "art/model-review/balanced-models-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_order_fragment.mtl",
+        "atlas": "art/model-review/balanced-models-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_order_fragment.png",
+        "particle": "art/model-review/balanced-models-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_order_fragment_particle.png",
+        "item_json": "art/model-review/balanced-models-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/item/entropy_order_fragment.json",
+        "entity_json": null,
+        "legacy_texture": null,
+        "atlas_size": 256,
+        "coordinate_offset": 0,
+        "faces": 116,
+        "triangles": 116,
+        "quads": 0
+      },
+      "atlas_sha256": "828d80af87a1a9b7e419c68fc2b271fcb90d909afaa9cf77f775536636543a45",
+      "particle_sha256": "91efaab93e0829fa972a7411d8b9ca3a3c638421be6fca0cece0c39e6085466e",
+      "material_tiles": {
+        "8d1e815f-646d-58d2-b503-f99d3aaa097e": {
+          "x": 2,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "body.png"
+        },
+        "17089346-ca80-e592-afcf-edbd4b610816": {
+          "x": 38,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "back.png"
+        },
+        "4d4cef47-8930-f47c-082d-32f3ff078c16": {
+          "x": 74,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "edge.png"
+        },
+        "5c2a1ed7-cbbe-3596-0084-95582e7a86ff": {
+          "x": 110,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "gold.png"
+        },
+        "c77b78b1-bb37-6f15-75bd-c91919281c1a": {
+          "x": 146,
+          "y": 2,
+          "width": 32,
+          "height": 64,
+          "name": "plate.png"
+        }
+      }
+    },
+    {
+      "asset": "entropy_ice_scale",
+      "label": "熵冰鳞 · 蓝晶金纹",
+      "model_path": "models/entropy_ice_scale/model.bbmodel",
+      "plan_path": "models/entropy_ice_scale/plan.json",
+      "target_size": {
+        "blockbench_units": [
+          16.5,
+          21.5,
+          2.7
+        ]
+      },
+      "axis": "-Y",
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "custom_model_data": 1,
+      "functional_parts": [
+        "folded_main_scale",
+        "left_overlap",
+        "right_overlap",
+        "upper_fold_keel",
+        "lower_fold_keel",
+        "left_gold_root",
+        "right_gold_root"
+      ],
+      "dimensions": [
+        16.5,
+        21.5,
+        2.1544210526315783
+      ],
+      "bounds": {
+        "min": [
+          -0.25,
+          -2.75,
+          7.4
+        ],
+        "max": [
+          16.25,
+          18.75,
+          9.554421052631579
+        ]
+      },
+      "element_count": 7,
+      "mesh_stats": [
+        {
+          "name": "folded_main_scale",
+          "faces": 144,
+          "signed_volume": 186.91846708333358,
+          "reversed": false
+        },
+        {
+          "name": "left_overlap",
+          "faces": 28,
+          "signed_volume": 21.065599999999993,
+          "reversed": false
+        },
+        {
+          "name": "right_overlap",
+          "faces": 28,
+          "signed_volume": 21.06560000000021,
+          "reversed": false
+        },
+        {
+          "name": "upper_fold_keel",
+          "faces": 20,
+          "signed_volume": 7.903499999999981,
+          "reversed": false
+        },
+        {
+          "name": "lower_fold_keel",
+          "faces": 12,
+          "signed_volume": 0.9239999999999626,
+          "reversed": false
+        },
+        {
+          "name": "left_gold_root",
+          "faces": 16,
+          "signed_volume": 0.8665999999999834,
+          "reversed": false
+        },
+        {
+          "name": "right_gold_root",
+          "faces": 16,
+          "signed_volume": 0.8666000000002128,
+          "reversed": false
+        }
+      ],
+      "editable_sha256": "55c2eb5570f5a5ec4d8f5d921de0ced3c4726c96b7561c02f80c421b1920ed82",
+      "runtime": {
+        "solid_obj": "art/model-review/balanced-models-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_ice_scale_solid.obj",
+        "glass_obj": null,
+        "mtl": "art/model-review/balanced-models-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_ice_scale.mtl",
+        "atlas": "art/model-review/balanced-models-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_ice_scale.png",
+        "particle": "art/model-review/balanced-models-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_ice_scale_particle.png",
+        "item_json": "art/model-review/balanced-models-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/item/entropy_ice_scale.json",
+        "entity_json": null,
+        "legacy_texture": null,
+        "atlas_size": 128,
+        "coordinate_offset": 0,
+        "faces": 264,
+        "triangles": 264,
+        "quads": 0
+      },
+      "atlas_sha256": "08db2ecef818996173daf974cef4679bac82a7479bace26167c341414cf94daa",
+      "particle_sha256": "0755a79d64396572dd81b45ebaf05a909ae77925b98a97bb7180772d54105285",
+      "material_tiles": {
+        "40de82c9-860b-347f-b658-13a3654be797": {
+          "x": 2,
+          "y": 2,
+          "width": 32,
+          "height": 32,
+          "name": "body.png"
+        },
+        "42760577-a704-edd4-9c00-3bb0f8f02d23": {
+          "x": 38,
+          "y": 2,
+          "width": 32,
+          "height": 32,
+          "name": "back.png"
+        },
+        "f064eb50-4403-f5cd-e7bc-840341e43421": {
+          "x": 74,
+          "y": 2,
+          "width": 32,
+          "height": 32,
+          "name": "edge.png"
+        },
+        "d1610a74-593d-07d6-2264-6f81fdcf88fb": {
+          "x": 2,
+          "y": 38,
+          "width": 32,
+          "height": 32,
+          "name": "gold.png"
+        },
+        "49ae8e58-eb6c-2869-3444-fbfa31c2ae2a": {
+          "x": 38,
+          "y": 38,
+          "width": 32,
+          "height": 32,
+          "name": "plate.png"
+        }
+      }
+    },
+    {
+      "asset": "entropy_ice_scale_opal",
+      "label": "熵冰鳞 · 霜银虹彩",
+      "model_path": "models/entropy_ice_scale_opal/model.bbmodel",
+      "plan_path": "models/entropy_ice_scale_opal/plan.json",
+      "target_size": {
+        "blockbench_units": [
+          16.5,
+          21.5,
+          2.7
+        ]
+      },
+      "axis": "-Y",
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "custom_model_data": 3,
+      "functional_parts": [
+        "folded_main_scale",
+        "left_overlap",
+        "right_overlap",
+        "upper_fold_keel",
+        "lower_fold_keel",
+        "left_gold_root",
+        "right_gold_root"
+      ],
+      "dimensions": [
+        16.5,
+        21.5,
+        2.1544210526315783
+      ],
+      "bounds": {
+        "min": [
+          -0.25,
+          -2.75,
+          7.4
+        ],
+        "max": [
+          16.25,
+          18.75,
+          9.554421052631579
+        ]
+      },
+      "element_count": 7,
+      "mesh_stats": [
+        {
+          "name": "folded_main_scale",
+          "faces": 144,
+          "signed_volume": 186.91846708333358,
+          "reversed": false
+        },
+        {
+          "name": "left_overlap",
+          "faces": 28,
+          "signed_volume": 21.065599999999993,
+          "reversed": false
+        },
+        {
+          "name": "right_overlap",
+          "faces": 28,
+          "signed_volume": 21.06560000000021,
+          "reversed": false
+        },
+        {
+          "name": "upper_fold_keel",
+          "faces": 20,
+          "signed_volume": 7.903499999999981,
+          "reversed": false
+        },
+        {
+          "name": "lower_fold_keel",
+          "faces": 12,
+          "signed_volume": 0.9239999999999626,
+          "reversed": false
+        },
+        {
+          "name": "left_gold_root",
+          "faces": 16,
+          "signed_volume": 0.8665999999999834,
+          "reversed": false
+        },
+        {
+          "name": "right_gold_root",
+          "faces": 16,
+          "signed_volume": 0.8666000000002128,
+          "reversed": false
+        }
+      ],
+      "editable_sha256": "cbe2a24612be3e45811734cefaaaeebc339eb42ae109c9e3a01a62a3d6ca456d",
+      "runtime": {
+        "solid_obj": "art/model-review/balanced-models-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_ice_scale_opal_solid.obj",
+        "glass_obj": null,
+        "mtl": "art/model-review/balanced-models-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_ice_scale_opal.mtl",
+        "atlas": "art/model-review/balanced-models-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_ice_scale_opal.png",
+        "particle": "art/model-review/balanced-models-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_ice_scale_opal_particle.png",
+        "item_json": "art/model-review/balanced-models-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/item/entropy_ice_scale_opal.json",
+        "entity_json": null,
+        "legacy_texture": null,
+        "atlas_size": 128,
+        "coordinate_offset": 0,
+        "faces": 264,
+        "triangles": 264,
+        "quads": 0
+      },
+      "atlas_sha256": "5e337ffc702b89e115345d7bf3d18a2f47c9594da82ec24d77664e3ac67baf26",
+      "particle_sha256": "7142d1b0d09f10375911088dafb5e9f7e4d589c83538a101690920ae1855fdaf",
+      "material_tiles": {
+        "5bee6aa5-2ade-ac19-b336-e87701010a45": {
+          "x": 2,
+          "y": 2,
+          "width": 32,
+          "height": 32,
+          "name": "body.png"
+        },
+        "3db503fc-8106-fdcb-cae7-a96efaddaa12": {
+          "x": 38,
+          "y": 2,
+          "width": 32,
+          "height": 32,
+          "name": "back.png"
+        },
+        "65c4841e-5ebd-0f16-24a3-9240d48ae9c8": {
+          "x": 74,
+          "y": 2,
+          "width": 32,
+          "height": 32,
+          "name": "edge.png"
+        },
+        "617c0f18-df6e-8a5c-b5e6-d80d5513e542": {
+          "x": 2,
+          "y": 38,
+          "width": 32,
+          "height": 32,
+          "name": "gold.png"
+        },
+        "3d95e137-667e-3f15-866a-68ea27e5fd1d": {
+          "x": 38,
+          "y": 38,
+          "width": 32,
+          "height": 32,
+          "name": "plate.png"
+        }
+      }
+    },
+    {
+      "asset": "entropy_ice_scale_astral",
+      "label": "熵冰鳞 · 紫晶星辉",
+      "model_path": "models/entropy_ice_scale_astral/model.bbmodel",
+      "plan_path": "models/entropy_ice_scale_astral/plan.json",
+      "target_size": {
+        "blockbench_units": [
+          16.5,
+          21.5,
+          2.7
+        ]
+      },
+      "axis": "-Y",
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "custom_model_data": 4,
+      "functional_parts": [
+        "folded_main_scale",
+        "left_overlap",
+        "right_overlap",
+        "upper_fold_keel",
+        "lower_fold_keel",
+        "left_gold_root",
+        "right_gold_root"
+      ],
+      "dimensions": [
+        16.5,
+        21.5,
+        2.1544210526315783
+      ],
+      "bounds": {
+        "min": [
+          -0.25,
+          -2.75,
+          7.4
+        ],
+        "max": [
+          16.25,
+          18.75,
+          9.554421052631579
+        ]
+      },
+      "element_count": 7,
+      "mesh_stats": [
+        {
+          "name": "folded_main_scale",
+          "faces": 144,
+          "signed_volume": 186.91846708333358,
+          "reversed": false
+        },
+        {
+          "name": "left_overlap",
+          "faces": 28,
+          "signed_volume": 21.065599999999993,
+          "reversed": false
+        },
+        {
+          "name": "right_overlap",
+          "faces": 28,
+          "signed_volume": 21.06560000000021,
+          "reversed": false
+        },
+        {
+          "name": "upper_fold_keel",
+          "faces": 20,
+          "signed_volume": 7.903499999999981,
+          "reversed": false
+        },
+        {
+          "name": "lower_fold_keel",
+          "faces": 12,
+          "signed_volume": 0.9239999999999626,
+          "reversed": false
+        },
+        {
+          "name": "left_gold_root",
+          "faces": 16,
+          "signed_volume": 0.8665999999999834,
+          "reversed": false
+        },
+        {
+          "name": "right_gold_root",
+          "faces": 16,
+          "signed_volume": 0.8666000000002128,
+          "reversed": false
+        }
+      ],
+      "editable_sha256": "c5ab3f8d9b18c6c6fc2636ca27abc129d6d7d2ad074765722a7b5350d84f5d95",
+      "runtime": {
+        "solid_obj": "art/model-review/balanced-models-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_ice_scale_astral_solid.obj",
+        "glass_obj": null,
+        "mtl": "art/model-review/balanced-models-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_ice_scale_astral.mtl",
+        "atlas": "art/model-review/balanced-models-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_ice_scale_astral.png",
+        "particle": "art/model-review/balanced-models-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_ice_scale_astral_particle.png",
+        "item_json": "art/model-review/balanced-models-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/item/entropy_ice_scale_astral.json",
+        "entity_json": null,
+        "legacy_texture": null,
+        "atlas_size": 128,
+        "coordinate_offset": 0,
+        "faces": 264,
+        "triangles": 264,
+        "quads": 0
+      },
+      "atlas_sha256": "31928a0b9f4e368864230ee468c2c6adf4ff969b701a51e318949278b15500c4",
+      "particle_sha256": "500d8ece38e67bccb865a4f1b18f864589e598b9538bad93ca04c92dd39e1d65",
+      "material_tiles": {
+        "5302548f-5b0b-78b9-1f96-f13c9d0c62e0": {
+          "x": 2,
+          "y": 2,
+          "width": 32,
+          "height": 32,
+          "name": "body.png"
+        },
+        "dd3cf3f1-c1aa-2eeb-6255-45aac6e3c18c": {
+          "x": 38,
+          "y": 2,
+          "width": 32,
+          "height": 32,
+          "name": "back.png"
+        },
+        "b63e1f4c-7052-a6cf-0776-68dc5f1b1bcf": {
+          "x": 74,
+          "y": 2,
+          "width": 32,
+          "height": 32,
+          "name": "edge.png"
+        },
+        "d901b16b-4951-120d-4a0b-80657f8f438e": {
+          "x": 2,
+          "y": 38,
+          "width": 32,
+          "height": 32,
+          "name": "gold.png"
+        },
+        "4add9863-e2f8-5515-96c9-797e4acc0188": {
+          "x": 38,
+          "y": 38,
+          "width": 32,
+          "height": 32,
+          "name": "plate.png"
+        }
+      }
+    },
+    {
+      "asset": "entropy_ice_scale_aurora",
+      "label": "熵冰鳞 · 青碧极光",
+      "model_path": "models/entropy_ice_scale_aurora/model.bbmodel",
+      "plan_path": "models/entropy_ice_scale_aurora/plan.json",
+      "target_size": {
+        "blockbench_units": [
+          16.5,
+          21.5,
+          2.7
+        ]
+      },
+      "axis": "-Y",
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "custom_model_data": 5,
+      "functional_parts": [
+        "folded_main_scale",
+        "left_overlap",
+        "right_overlap",
+        "upper_fold_keel",
+        "lower_fold_keel",
+        "left_gold_root",
+        "right_gold_root"
+      ],
+      "dimensions": [
+        16.5,
+        21.5,
+        2.1544210526315783
+      ],
+      "bounds": {
+        "min": [
+          -0.25,
+          -2.75,
+          7.4
+        ],
+        "max": [
+          16.25,
+          18.75,
+          9.554421052631579
+        ]
+      },
+      "element_count": 7,
+      "mesh_stats": [
+        {
+          "name": "folded_main_scale",
+          "faces": 144,
+          "signed_volume": 186.91846708333358,
+          "reversed": false
+        },
+        {
+          "name": "left_overlap",
+          "faces": 28,
+          "signed_volume": 21.065599999999993,
+          "reversed": false
+        },
+        {
+          "name": "right_overlap",
+          "faces": 28,
+          "signed_volume": 21.06560000000021,
+          "reversed": false
+        },
+        {
+          "name": "upper_fold_keel",
+          "faces": 20,
+          "signed_volume": 7.903499999999981,
+          "reversed": false
+        },
+        {
+          "name": "lower_fold_keel",
+          "faces": 12,
+          "signed_volume": 0.9239999999999626,
+          "reversed": false
+        },
+        {
+          "name": "left_gold_root",
+          "faces": 16,
+          "signed_volume": 0.8665999999999834,
+          "reversed": false
+        },
+        {
+          "name": "right_gold_root",
+          "faces": 16,
+          "signed_volume": 0.8666000000002128,
+          "reversed": false
+        }
+      ],
+      "editable_sha256": "77cb0c2135c9e901bcc92ab60542d946300b34b34c32d655a7846444ea6f74e2",
+      "runtime": {
+        "solid_obj": "art/model-review/balanced-models-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_ice_scale_aurora_solid.obj",
+        "glass_obj": null,
+        "mtl": "art/model-review/balanced-models-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/mesh/entropy_ice_scale_aurora.mtl",
+        "atlas": "art/model-review/balanced-models-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_ice_scale_aurora.png",
+        "particle": "art/model-review/balanced-models-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_ice_scale_aurora_particle.png",
+        "item_json": "art/model-review/balanced-models-2026-10-23/stage/src/main/resources/assets/entropy_ice_dragon/models/item/entropy_ice_scale_aurora.json",
+        "entity_json": null,
+        "legacy_texture": null,
+        "atlas_size": 128,
+        "coordinate_offset": 0,
+        "faces": 264,
+        "triangles": 264,
+        "quads": 0
+      },
+      "atlas_sha256": "e52e000abece218e7129476e2a5df066bd2157cd5d741f4a176a609ccc3f10b4",
+      "particle_sha256": "3a8cac315e80d46d05a39c64562ac71e440abe3ace5041dec6a0ce121287e7ed",
+      "material_tiles": {
+        "a3865c04-263e-3dd3-9275-4eb0460d949c": {
+          "x": 2,
+          "y": 2,
+          "width": 32,
+          "height": 32,
+          "name": "body.png"
+        },
+        "24003eff-720c-143f-5b73-79d314363477": {
+          "x": 38,
+          "y": 2,
+          "width": 32,
+          "height": 32,
+          "name": "back.png"
+        },
+        "fcc58ca5-e2e6-09e0-931d-566d94dfd7a0": {
+          "x": 74,
+          "y": 2,
+          "width": 32,
+          "height": 32,
+          "name": "edge.png"
+        },
+        "8ca32e13-64f2-ecb3-7b5d-525565163997": {
+          "x": 2,
+          "y": 38,
+          "width": 32,
+          "height": 32,
+          "name": "gold.png"
+        },
+        "7e2c09c7-fc99-96c4-b7a9-896617cec258": {
+          "x": 38,
+          "y": 38,
+          "width": 32,
+          "height": 32,
+          "name": "plate.png"
+        }
+      }
+    }
+  ]
+}

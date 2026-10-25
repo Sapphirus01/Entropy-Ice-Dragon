@@ -1,0 +1,247 @@
+{
+  "date": "2026-10-23",
+  "models": [
+    {
+      "asset": "entropy_icicle",
+      "dimensions": [
+        4.3999999999999995,
+        24,
+        4.3999999999999995
+      ],
+      "faces": 313,
+      "meshes": [],
+      "critical_view_coverage": [
+        561,
+        895,
+        1792
+      ],
+      "native_pixels_preserved": true
+    },
+    {
+      "asset": "entropy_chaos_icicle",
+      "dimensions": [
+        3.6080000000000005,
+        28,
+        3.6080000000000005
+      ],
+      "faces": 315,
+      "meshes": [],
+      "critical_view_coverage": [
+        358,
+        542,
+        1590
+      ],
+      "native_pixels_preserved": true
+    },
+    {
+      "asset": "entropy_order_missile",
+      "dimensions": [
+        8,
+        5.818181818181818,
+        18.5
+      ],
+      "faces": 429,
+      "meshes": [],
+      "critical_view_coverage": [
+        2032,
+        2116,
+        3099
+      ],
+      "native_pixels_preserved": true
+    },
+    {
+      "asset": "entropy_order_fragment",
+      "dimensions": [
+        3.1112,
+        10.666666666666668,
+        1.4299999999999997
+      ],
+      "faces": 253,
+      "meshes": [],
+      "critical_view_coverage": [
+        479,
+        727,
+        2175
+      ],
+      "native_pixels_preserved": true
+    },
+    {
+      "asset": "entropy_ice_scale",
+      "dimensions": [
+        16.5,
+        21.5,
+        2.6999999999999993
+      ],
+      "faces": 429,
+      "meshes": [],
+      "critical_view_coverage": [
+        6069,
+        1502,
+        6069
+      ],
+      "native_pixels_preserved": true
+    },
+    {
+      "asset": "entropy_ice_scale_opal",
+      "dimensions": [
+        16.5,
+        21.5,
+        2.6999999999999993
+      ],
+      "faces": 429,
+      "meshes": [],
+      "critical_view_coverage": [
+        6069,
+        1502,
+        6069
+      ],
+      "native_pixels_preserved": true
+    },
+    {
+      "asset": "entropy_ice_scale_astral",
+      "dimensions": [
+        16.5,
+        21.5,
+        2.6999999999999993
+      ],
+      "faces": 429,
+      "meshes": [],
+      "critical_view_coverage": [
+        6069,
+        1502,
+        6069
+      ],
+      "native_pixels_preserved": true
+    },
+    {
+      "asset": "entropy_ice_scale_aurora",
+      "dimensions": [
+        16.5,
+        21.5,
+        2.6999999999999993
+      ],
+      "faces": 429,
+      "meshes": [],
+      "critical_view_coverage": [
+        6069,
+        1502,
+        6069
+      ],
+      "native_pixels_preserved": true
+    }
+  ],
+  "runtime_file_hashes": true,
+  "unrelated_files_unchanged": false,
+  "limitations": [
+    "No Blockbench GUI available through the connected tools.",
+    "No Gradle/build/test/game operation executed.",
+    "Offline raster views do not simulate Minecraft lighting or dragon age scaling."
+  ],
+  "external_workspace_changes": [
+    {
+      "path": "src/main/java/by/sapphirus/entropy_ice_dragon/client/event/EntropyIceAvatarVisualEvent.java",
+      "observed_sha256": "816ad2975d186238243b408549a42eeff3b90d74ecedcdb9653b049c5d7fbf41",
+      "preserved": true
+    },
+    {
+      "path": "src/main/java/by/sapphirus/entropy_ice_dragon/entity/custom/OrbitingEntropyIcicleItemDisplayEntity.java",
+      "observed_sha256": "9ed480c158f7f3a77c1ccc10540a09f1916f44c3de1b782c9e59febce183ccb1",
+      "preserved": true
+    },
+    {
+      "path": "src/main/java/by/sapphirus/entropy_ice_dragon/Entropy_ice_dragon.java",
+      "observed_sha256": "168ee89212bbbd5ce4aad93ab99c9917e6cd1f53b0a02c710d0d0b75b391b61e",
+      "preserved": true
+    },
+    {
+      "path": "src/main/java/by/sapphirus/entropy_ice_dragon/event/AttachmentLifecycleEvent.java",
+      "observed_sha256": "3e0ee717706f24edab2172906b40d992ad9c66aba92edbd731b1a85b18bf48a1",
+      "preserved": true
+    },
+    {
+      "path": "src/main/java/by/sapphirus/entropy_ice_dragon/event/EIDEntityRenderersEvent.java",
+      "observed_sha256": "434c1fdd08fbff95d449253c75f1f6748a9503bb240fa49c24a5762a5fe89151",
+      "preserved": true
+    },
+    {
+      "path": "src/main/java/by/sapphirus/entropy_ice_dragon/event/EntropyIceAvatarEvent.java",
+      "observed_sha256": "c479ed194cef7de8228eb92eecb1d3fb60f3e5f4fa7eefe7f92606d11f92e3b8",
+      "preserved": true
+    },
+    {
+      "path": "src/main/java/by/sapphirus/entropy_ice_dragon/service/EntropyChaosBreathService.java",
+      "observed_sha256": "3a1e83358bb216d0f8e97bc1870a5941ed9e618cd8537ae4fb4adda4dac16211",
+      "preserved": true
+    },
+    {
+      "path": "src/main/java/by/sapphirus/entropy_ice_dragon/service/EntropyIceAvatarService.java",
+      "observed_sha256": "ea32901fcd92f0f548dcad79db5e69d867d68ca6d5d81b2e3401473f79bcb1be",
+      "preserved": true
+    },
+    {
+      "path": "src/main/java/by/sapphirus/entropy_ice_dragon/service/EntropyIceCondensationService.java",
+      "observed_sha256": "0148dc882ee92b8cff71542a7b64c84221aac91e4a8598b5315599578e5edec0",
+      "preserved": true
+    },
+    {
+      "path": "src/main/java/by/sapphirus/entropy_ice_dragon/service/EntropyIceStormService.java",
+      "observed_sha256": "8bfc7fa91f14c60a7105805ad1fbbe190a1a511b43814ebbf0c14a1d5a782718",
+      "preserved": true
+    },
+    {
+      "path": "README.md",
+      "observed_sha256": "7fb5a8a23ccf92780744f6d2d94072da958eeff1efdb49f80311cb83397aa757",
+      "preserved": true
+    }
+  ],
+  "scale_palette": {
+    "metric": "Visible same-position surface pixels crossing L*35/65 bands with |delta L*|>=15; six views, no lighting. A project-specific tonal-layout proxy, not a universal aesthetic score.",
+    "threshold": 20,
+    "pairs": [
+      {
+        "a": "entropy_ice_scale",
+        "b": "entropy_ice_scale_opal",
+        "percent": 93.95,
+        "brighter_percent": 93.95,
+        "darker_percent": 0
+      },
+      {
+        "a": "entropy_ice_scale",
+        "b": "entropy_ice_scale_astral",
+        "percent": 0,
+        "brighter_percent": 0,
+        "darker_percent": 0
+      },
+      {
+        "a": "entropy_ice_scale",
+        "b": "entropy_ice_scale_aurora",
+        "percent": 0.64,
+        "brighter_percent": 0.64,
+        "darker_percent": 0
+      },
+      {
+        "a": "entropy_ice_scale_opal",
+        "b": "entropy_ice_scale_astral",
+        "percent": 94.68,
+        "brighter_percent": 0,
+        "darker_percent": 94.68
+      },
+      {
+        "a": "entropy_ice_scale_opal",
+        "b": "entropy_ice_scale_aurora",
+        "percent": 77.51,
+        "brighter_percent": 0,
+        "darker_percent": 77.51
+      },
+      {
+        "a": "entropy_ice_scale_astral",
+        "b": "entropy_ice_scale_aurora",
+        "percent": 55.04,
+        "brighter_percent": 55.04,
+        "darker_percent": 0
+      }
+    ],
+    "minimum": 0,
+    "meets_threshold": false
+  }
+}

@@ -45,6 +45,10 @@ public class OrbitingMirrorImageItemDisplayRenderer
 
     float horizontalYaw = owner.getViewYRot(partialTick);
     float formation = projection.materialization(partialTick);
+    if (!EntropyTimelineCrystalRenderer.beginProjection(
+        projection, owner, partialTick, formation)) {
+      return;
+    }
     Color color =
         projection.highEntropy()
             ? Color.ofRGBA(158, 64, 238, (int) (168 * formation))
@@ -58,6 +62,8 @@ public class OrbitingMirrorImageItemDisplayRenderer
         packedLight,
         PROJECTION_SCALE * (0.65F + 0.35F * formation),
         color);
+    EntropyTimelineCrystalRenderer.renderProjection(
+        projection, owner, partialTick, formation, poseStack, bufferSource, packedLight);
   }
 
   @Override

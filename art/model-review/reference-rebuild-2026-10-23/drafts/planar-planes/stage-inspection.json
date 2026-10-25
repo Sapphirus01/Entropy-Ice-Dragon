@@ -1,0 +1,920 @@
+{
+  "date": "2026-10-23",
+  "models": [
+    {
+      "asset": "entropy_icicle",
+      "dimensions": [
+        4.3999999999999995,
+        24,
+        4.3999999999999995
+      ],
+      "faces": 372,
+      "meshes": [
+        {
+          "name": "frost_continuous_cobalt_belly",
+          "closed": true,
+          "volume": 51.325669650000016
+        },
+        {
+          "name": "frost_pale_sloping_upper_blade",
+          "closed": true,
+          "volume": 4.664596907500002
+        },
+        {
+          "name": "frost_broad_blue_cheek",
+          "closed": true,
+          "volume": 6.758702896666669
+        },
+        {
+          "name": "frost_lower_cobalt_keel",
+          "closed": true,
+          "volume": 8.829186858333332
+        },
+        {
+          "name": "frost_upper_shoulder_step",
+          "closed": true,
+          "volume": 0.5924972424999996
+        },
+        {
+          "name": "frost_short_shoulder_bevel",
+          "closed": true,
+          "volume": 1.609455353333334
+        },
+        {
+          "name": "frost_needle_cutting_point",
+          "closed": true,
+          "volume": 0.07261820500000007
+        },
+        {
+          "name": "frost_rear_socket",
+          "closed": true,
+          "volume": 6.085775999999997
+        },
+        {
+          "name": "frost_gold_neck_upper",
+          "closed": true,
+          "volume": 0.9363200000000013
+        },
+        {
+          "name": "frost_gold_neck_lower",
+          "closed": true,
+          "volume": 2.088216
+        },
+        {
+          "name": "frost_neck_blue_interruption",
+          "closed": true,
+          "volume": 0.7738840000000009
+        },
+        {
+          "name": "frost_cap_crossbar",
+          "closed": true,
+          "volume": 18.13504
+        },
+        {
+          "name": "frost_cap_vertical_bar",
+          "closed": true,
+          "volume": 26.073792000000005
+        },
+        {
+          "name": "frost_cap_left_lobe",
+          "closed": true,
+          "volume": 4.381281000000007
+        },
+        {
+          "name": "frost_cap_right_lobe",
+          "closed": true,
+          "volume": 4.381281000000006
+        },
+        {
+          "name": "frost_cap_face_rear_inset",
+          "closed": true,
+          "volume": 0.09604000000000008
+        },
+        {
+          "name": "frost_cap_face_front_inset",
+          "closed": true,
+          "volume": 0.10779999999999887
+        },
+        {
+          "name": "frost_cap_inner_blue_square",
+          "closed": true,
+          "volume": 0.08363519999999988
+        }
+      ],
+      "critical_view_coverage": [
+        542,
+        804,
+        1872
+      ],
+      "native_pixels_preserved": true
+    },
+    {
+      "asset": "entropy_chaos_icicle",
+      "dimensions": [
+        3.6080000000000005,
+        28,
+        3.237680000000001
+      ],
+      "faces": 442,
+      "meshes": [
+        {
+          "name": "chaos_dark_double_taper_body",
+          "closed": true,
+          "volume": 79.10205396559995
+        },
+        {
+          "name": "chaos_long_forward_cutting_plane",
+          "closed": true,
+          "volume": 2.557869901500001
+        },
+        {
+          "name": "chaos_right_oblique_cheek",
+          "closed": true,
+          "volume": 7.482142056333333
+        },
+        {
+          "name": "chaos_left_dorsal_roof",
+          "closed": true,
+          "volume": 5.781986966433332
+        },
+        {
+          "name": "chaos_broken_rear_blade",
+          "closed": true,
+          "volume": 2.835300606
+        },
+        {
+          "name": "chaos_short_violet_cleft_floor",
+          "closed": true,
+          "volume": 2.5566530000000003
+        },
+        {
+          "name": "chaos_cleft_bright_inner_chip",
+          "closed": true,
+          "volume": 0.16645599999999988
+        },
+        {
+          "name": "chaos_dorsal_forward_tooth",
+          "closed": true,
+          "volume": 0.6684025200000001
+        },
+        {
+          "name": "chaos_dorsal_middle_tooth",
+          "closed": true,
+          "volume": 1.1455774260000005
+        },
+        {
+          "name": "chaos_dorsal_rear_tooth",
+          "closed": true,
+          "volume": 0.6862239154999987
+        },
+        {
+          "name": "chaos_rear_short_edge",
+          "closed": true,
+          "volume": 0.2331343990000001
+        },
+        {
+          "name": "chaos_cyan_forward_lip",
+          "closed": true,
+          "volume": 0.6561128860000001
+        },
+        {
+          "name": "chaos_small_lower_cyan_fracture",
+          "closed": true,
+          "volume": 0.3280375
+        },
+        {
+          "name": "chaos_bottom_blue_tooth",
+          "closed": true,
+          "volume": 0.7899810000000003
+        }
+      ],
+      "critical_view_coverage": [
+        310,
+        487,
+        1643
+      ],
+      "native_pixels_preserved": true
+    },
+    {
+      "asset": "entropy_order_missile",
+      "dimensions": [
+        8,
+        4.4912,
+        18.5
+      ],
+      "faces": 429,
+      "meshes": [
+        {
+          "name": "order_long_triangular_keel",
+          "closed": true,
+          "volume": 87.69702968
+        },
+        {
+          "name": "order_left_open_spear_roof",
+          "closed": true,
+          "volume": 24.4004109425
+        },
+        {
+          "name": "order_right_open_spear_roof",
+          "closed": true,
+          "volume": 24.4004109425
+        },
+        {
+          "name": "order_left_major_sweepback",
+          "closed": true,
+          "volume": 12.819507684666664
+        },
+        {
+          "name": "order_right_major_sweepback",
+          "closed": true,
+          "volume": 12.819507684666663
+        },
+        {
+          "name": "order_left_swept_outer_bevel",
+          "closed": true,
+          "volume": 1.474725173333332
+        },
+        {
+          "name": "order_right_swept_outer_bevel",
+          "closed": true,
+          "volume": 1.474725173333333
+        },
+        {
+          "name": "order_recessed_dark_spindle_bed",
+          "closed": true,
+          "volume": 3.6162046079999994
+        },
+        {
+          "name": "order_exposed_short_violet_spindle",
+          "closed": true,
+          "volume": 2.3148560735999997
+        },
+        {
+          "name": "order_spindle_center_facet",
+          "closed": true,
+          "volume": 0.1909180000000002
+        },
+        {
+          "name": "order_port_ice_cutting_lip",
+          "closed": true,
+          "volume": 3.0656844760000004
+        },
+        {
+          "name": "order_starboard_ice_cutting_bevel",
+          "closed": true,
+          "volume": 2.797773776833334
+        },
+        {
+          "name": "order_short_gold_socket",
+          "closed": true,
+          "volume": 6.055163999999999
+        },
+        {
+          "name": "order_gold_left_collar_jaw",
+          "closed": true,
+          "volume": 1.8888479999999992
+        },
+        {
+          "name": "order_gold_right_collar_jaw",
+          "closed": true,
+          "volume": 1.8888480000000003
+        },
+        {
+          "name": "order_short_cyan_tail_block",
+          "closed": true,
+          "volume": 5.033160000000002
+        },
+        {
+          "name": "order_tail_upper_glint",
+          "closed": true,
+          "volume": 0.3356200000000003
+        },
+        {
+          "name": "order_lower_reverse_bevel",
+          "closed": true,
+          "volume": 34.279826917
+        }
+      ],
+      "critical_view_coverage": [
+        1252,
+        1264,
+        1833
+      ],
+      "native_pixels_preserved": true
+    },
+    {
+      "asset": "entropy_order_fragment",
+      "dimensions": [
+        3.1112,
+        11,
+        1.0235354999999995
+      ],
+      "faces": 403,
+      "meshes": [
+        {
+          "name": "shard_asymmetric_broken_blank",
+          "closed": true,
+          "volume": 6.059068717416006
+        },
+        {
+          "name": "shard_long_sloping_blue_blade",
+          "closed": true,
+          "volume": 0.7696717885133333
+        },
+        {
+          "name": "shard_shorter_offset_blade",
+          "closed": true,
+          "volume": 1.1179654969600004
+        },
+        {
+          "name": "shard_narrow_cyan_cutting_lip",
+          "closed": true,
+          "volume": 0.25027374580000034
+        },
+        {
+          "name": "shard_short_split_cleft",
+          "closed": true,
+          "volume": 0.16808479999999995
+        },
+        {
+          "name": "shard_violet_inner_fracture",
+          "closed": true,
+          "volume": 0.04271843134
+        },
+        {
+          "name": "shard_purple_broken_left_root",
+          "closed": true,
+          "volume": 0.4704753076833331
+        },
+        {
+          "name": "shard_purple_broken_right_root",
+          "closed": true,
+          "volume": 0.6005401355200002
+        },
+        {
+          "name": "shard_rear_violet_tooth",
+          "closed": true,
+          "volume": 0.058775482133333286
+        },
+        {
+          "name": "shard_blue_root_outer_facet",
+          "closed": true,
+          "volume": 0.20790063493333338
+        },
+        {
+          "name": "shard_lower_long_oblique_bevel",
+          "closed": true,
+          "volume": 1.8156072393766662
+        }
+      ],
+      "critical_view_coverage": [
+        360,
+        590,
+        2149
+      ],
+      "native_pixels_preserved": true
+    },
+    {
+      "asset": "entropy_ice_scale",
+      "dimensions": [
+        16.5,
+        21.5,
+        2.676957142859285
+      ],
+      "faces": 651,
+      "meshes": [
+        {
+          "name": "convex_back_shell_right",
+          "closed": true,
+          "volume": 93.02383529500005
+        },
+        {
+          "name": "convex_back_shell_left",
+          "closed": true,
+          "volume": 93.02383529500001
+        },
+        {
+          "name": "upper_oblique_armor_right",
+          "closed": true,
+          "volume": 31.415831374999996
+        },
+        {
+          "name": "upper_oblique_armor_left",
+          "closed": true,
+          "volume": 31.415831375000003
+        },
+        {
+          "name": "lower_oblique_armor_right",
+          "closed": true,
+          "volume": 40.98934585492168
+        },
+        {
+          "name": "lower_oblique_armor_left",
+          "closed": true,
+          "volume": 40.98934585492166
+        },
+        {
+          "name": "lower_armor_lip_right",
+          "closed": true,
+          "volume": 36.91314700733335
+        },
+        {
+          "name": "lower_armor_lip_left",
+          "closed": true,
+          "volume": 36.91314700733333
+        },
+        {
+          "name": "upper_keel_broad_facet",
+          "closed": true,
+          "volume": 32.76448619650502
+        },
+        {
+          "name": "upper_keel_cyan_bevel",
+          "closed": true,
+          "volume": 20.040720813139416
+        },
+        {
+          "name": "lower_keel_broad_facet",
+          "closed": true,
+          "volume": 11.823379687500005
+        },
+        {
+          "name": "lower_keel_cyan_bevel",
+          "closed": true,
+          "volume": 7.272127848258759
+        },
+        {
+          "name": "short_core_socket",
+          "closed": true,
+          "volume": 7.858139666666666
+        },
+        {
+          "name": "inset_violet_eye",
+          "closed": true,
+          "volume": 1.4873489375000006
+        },
+        {
+          "name": "short_gold_shoulder_inlay_right",
+          "closed": true,
+          "volume": 0.1529549999999995
+        },
+        {
+          "name": "short_gold_shoulder_inlay_left",
+          "closed": true,
+          "volume": 0.15295500000000148
+        },
+        {
+          "name": "upper_armor_overlap_edge_right",
+          "closed": true,
+          "volume": 4.775867187499999
+        },
+        {
+          "name": "upper_armor_overlap_edge_left",
+          "closed": true,
+          "volume": 4.775867187499999
+        }
+      ],
+      "critical_view_coverage": [
+        6027,
+        1569,
+        6024
+      ],
+      "native_pixels_preserved": true
+    },
+    {
+      "asset": "entropy_ice_scale_opal",
+      "dimensions": [
+        16.5,
+        21.5,
+        2.676957142859285
+      ],
+      "faces": 651,
+      "meshes": [
+        {
+          "name": "convex_back_shell_right",
+          "closed": true,
+          "volume": 93.02383529500005
+        },
+        {
+          "name": "convex_back_shell_left",
+          "closed": true,
+          "volume": 93.02383529500001
+        },
+        {
+          "name": "upper_oblique_armor_right",
+          "closed": true,
+          "volume": 31.415831374999996
+        },
+        {
+          "name": "upper_oblique_armor_left",
+          "closed": true,
+          "volume": 31.415831375000003
+        },
+        {
+          "name": "lower_oblique_armor_right",
+          "closed": true,
+          "volume": 40.98934585492168
+        },
+        {
+          "name": "lower_oblique_armor_left",
+          "closed": true,
+          "volume": 40.98934585492166
+        },
+        {
+          "name": "lower_armor_lip_right",
+          "closed": true,
+          "volume": 36.91314700733335
+        },
+        {
+          "name": "lower_armor_lip_left",
+          "closed": true,
+          "volume": 36.91314700733333
+        },
+        {
+          "name": "upper_keel_broad_facet",
+          "closed": true,
+          "volume": 32.76448619650502
+        },
+        {
+          "name": "upper_keel_cyan_bevel",
+          "closed": true,
+          "volume": 20.040720813139416
+        },
+        {
+          "name": "lower_keel_broad_facet",
+          "closed": true,
+          "volume": 11.823379687500005
+        },
+        {
+          "name": "lower_keel_cyan_bevel",
+          "closed": true,
+          "volume": 7.272127848258759
+        },
+        {
+          "name": "short_core_socket",
+          "closed": true,
+          "volume": 7.858139666666666
+        },
+        {
+          "name": "inset_violet_eye",
+          "closed": true,
+          "volume": 1.4873489375000006
+        },
+        {
+          "name": "short_gold_shoulder_inlay_right",
+          "closed": true,
+          "volume": 0.1529549999999995
+        },
+        {
+          "name": "short_gold_shoulder_inlay_left",
+          "closed": true,
+          "volume": 0.15295500000000148
+        },
+        {
+          "name": "upper_armor_overlap_edge_right",
+          "closed": true,
+          "volume": 4.775867187499999
+        },
+        {
+          "name": "upper_armor_overlap_edge_left",
+          "closed": true,
+          "volume": 4.775867187499999
+        }
+      ],
+      "critical_view_coverage": [
+        6027,
+        1569,
+        6024
+      ],
+      "native_pixels_preserved": true
+    },
+    {
+      "asset": "entropy_ice_scale_astral",
+      "dimensions": [
+        16.5,
+        21.5,
+        2.676957142859285
+      ],
+      "faces": 651,
+      "meshes": [
+        {
+          "name": "convex_back_shell_right",
+          "closed": true,
+          "volume": 93.02383529500005
+        },
+        {
+          "name": "convex_back_shell_left",
+          "closed": true,
+          "volume": 93.02383529500001
+        },
+        {
+          "name": "upper_oblique_armor_right",
+          "closed": true,
+          "volume": 31.415831374999996
+        },
+        {
+          "name": "upper_oblique_armor_left",
+          "closed": true,
+          "volume": 31.415831375000003
+        },
+        {
+          "name": "lower_oblique_armor_right",
+          "closed": true,
+          "volume": 40.98934585492168
+        },
+        {
+          "name": "lower_oblique_armor_left",
+          "closed": true,
+          "volume": 40.98934585492166
+        },
+        {
+          "name": "lower_armor_lip_right",
+          "closed": true,
+          "volume": 36.91314700733335
+        },
+        {
+          "name": "lower_armor_lip_left",
+          "closed": true,
+          "volume": 36.91314700733333
+        },
+        {
+          "name": "upper_keel_broad_facet",
+          "closed": true,
+          "volume": 32.76448619650502
+        },
+        {
+          "name": "upper_keel_cyan_bevel",
+          "closed": true,
+          "volume": 20.040720813139416
+        },
+        {
+          "name": "lower_keel_broad_facet",
+          "closed": true,
+          "volume": 11.823379687500005
+        },
+        {
+          "name": "lower_keel_cyan_bevel",
+          "closed": true,
+          "volume": 7.272127848258759
+        },
+        {
+          "name": "short_core_socket",
+          "closed": true,
+          "volume": 7.858139666666666
+        },
+        {
+          "name": "inset_violet_eye",
+          "closed": true,
+          "volume": 1.4873489375000006
+        },
+        {
+          "name": "short_gold_shoulder_inlay_right",
+          "closed": true,
+          "volume": 0.1529549999999995
+        },
+        {
+          "name": "short_gold_shoulder_inlay_left",
+          "closed": true,
+          "volume": 0.15295500000000148
+        },
+        {
+          "name": "upper_armor_overlap_edge_right",
+          "closed": true,
+          "volume": 4.775867187499999
+        },
+        {
+          "name": "upper_armor_overlap_edge_left",
+          "closed": true,
+          "volume": 4.775867187499999
+        }
+      ],
+      "critical_view_coverage": [
+        6027,
+        1569,
+        6024
+      ],
+      "native_pixels_preserved": true
+    },
+    {
+      "asset": "entropy_ice_scale_aurora",
+      "dimensions": [
+        16.5,
+        21.5,
+        2.676957142859285
+      ],
+      "faces": 651,
+      "meshes": [
+        {
+          "name": "convex_back_shell_right",
+          "closed": true,
+          "volume": 93.02383529500005
+        },
+        {
+          "name": "convex_back_shell_left",
+          "closed": true,
+          "volume": 93.02383529500001
+        },
+        {
+          "name": "upper_oblique_armor_right",
+          "closed": true,
+          "volume": 31.415831374999996
+        },
+        {
+          "name": "upper_oblique_armor_left",
+          "closed": true,
+          "volume": 31.415831375000003
+        },
+        {
+          "name": "lower_oblique_armor_right",
+          "closed": true,
+          "volume": 40.98934585492168
+        },
+        {
+          "name": "lower_oblique_armor_left",
+          "closed": true,
+          "volume": 40.98934585492166
+        },
+        {
+          "name": "lower_armor_lip_right",
+          "closed": true,
+          "volume": 36.91314700733335
+        },
+        {
+          "name": "lower_armor_lip_left",
+          "closed": true,
+          "volume": 36.91314700733333
+        },
+        {
+          "name": "upper_keel_broad_facet",
+          "closed": true,
+          "volume": 32.76448619650502
+        },
+        {
+          "name": "upper_keel_cyan_bevel",
+          "closed": true,
+          "volume": 20.040720813139416
+        },
+        {
+          "name": "lower_keel_broad_facet",
+          "closed": true,
+          "volume": 11.823379687500005
+        },
+        {
+          "name": "lower_keel_cyan_bevel",
+          "closed": true,
+          "volume": 7.272127848258759
+        },
+        {
+          "name": "short_core_socket",
+          "closed": true,
+          "volume": 7.858139666666666
+        },
+        {
+          "name": "inset_violet_eye",
+          "closed": true,
+          "volume": 1.4873489375000006
+        },
+        {
+          "name": "short_gold_shoulder_inlay_right",
+          "closed": true,
+          "volume": 0.1529549999999995
+        },
+        {
+          "name": "short_gold_shoulder_inlay_left",
+          "closed": true,
+          "volume": 0.15295500000000148
+        },
+        {
+          "name": "upper_armor_overlap_edge_right",
+          "closed": true,
+          "volume": 4.775867187499999
+        },
+        {
+          "name": "upper_armor_overlap_edge_left",
+          "closed": true,
+          "volume": 4.775867187499999
+        }
+      ],
+      "critical_view_coverage": [
+        6027,
+        1569,
+        6024
+      ],
+      "native_pixels_preserved": true
+    }
+  ],
+  "runtime_file_hashes": true,
+  "unrelated_files_unchanged": false,
+  "limitations": [
+    "No Blockbench GUI available through the connected tools.",
+    "No Gradle/build/test/game operation executed.",
+    "Offline raster views do not simulate Minecraft lighting or dragon age scaling."
+  ],
+  "external_workspace_changes": [
+    {
+      "path": "src/main/java/by/sapphirus/entropy_ice_dragon/client/event/EntropyIceAvatarVisualEvent.java",
+      "observed_sha256": "816ad2975d186238243b408549a42eeff3b90d74ecedcdb9653b049c5d7fbf41",
+      "preserved": true
+    },
+    {
+      "path": "src/main/java/by/sapphirus/entropy_ice_dragon/entity/custom/OrbitingEntropyIcicleItemDisplayEntity.java",
+      "observed_sha256": "9ed480c158f7f3a77c1ccc10540a09f1916f44c3de1b782c9e59febce183ccb1",
+      "preserved": true
+    },
+    {
+      "path": "src/main/java/by/sapphirus/entropy_ice_dragon/Entropy_ice_dragon.java",
+      "observed_sha256": "168ee89212bbbd5ce4aad93ab99c9917e6cd1f53b0a02c710d0d0b75b391b61e",
+      "preserved": true
+    },
+    {
+      "path": "src/main/java/by/sapphirus/entropy_ice_dragon/event/AttachmentLifecycleEvent.java",
+      "observed_sha256": "3e0ee717706f24edab2172906b40d992ad9c66aba92edbd731b1a85b18bf48a1",
+      "preserved": true
+    },
+    {
+      "path": "src/main/java/by/sapphirus/entropy_ice_dragon/event/EIDEntityRenderersEvent.java",
+      "observed_sha256": "434c1fdd08fbff95d449253c75f1f6748a9503bb240fa49c24a5762a5fe89151",
+      "preserved": true
+    },
+    {
+      "path": "src/main/java/by/sapphirus/entropy_ice_dragon/event/EntropyIceAvatarEvent.java",
+      "observed_sha256": "c479ed194cef7de8228eb92eecb1d3fb60f3e5f4fa7eefe7f92606d11f92e3b8",
+      "preserved": true
+    },
+    {
+      "path": "src/main/java/by/sapphirus/entropy_ice_dragon/service/EntropyChaosBreathService.java",
+      "observed_sha256": "3a1e83358bb216d0f8e97bc1870a5941ed9e618cd8537ae4fb4adda4dac16211",
+      "preserved": true
+    },
+    {
+      "path": "src/main/java/by/sapphirus/entropy_ice_dragon/service/EntropyIceAvatarService.java",
+      "observed_sha256": "ea32901fcd92f0f548dcad79db5e69d867d68ca6d5d81b2e3401473f79bcb1be",
+      "preserved": true
+    },
+    {
+      "path": "src/main/java/by/sapphirus/entropy_ice_dragon/service/EntropyIceCondensationService.java",
+      "observed_sha256": "0148dc882ee92b8cff71542a7b64c84221aac91e4a8598b5315599578e5edec0",
+      "preserved": true
+    },
+    {
+      "path": "src/main/java/by/sapphirus/entropy_ice_dragon/service/EntropyIceStormService.java",
+      "observed_sha256": "8bfc7fa91f14c60a7105805ad1fbbe190a1a511b43814ebbf0c14a1d5a782718",
+      "preserved": true
+    },
+    {
+      "path": "README.md",
+      "observed_sha256": "7fb5a8a23ccf92780744f6d2d94072da958eeff1efdb49f80311cb83397aa757",
+      "preserved": true
+    }
+  ],
+  "scale_palette": {
+    "metric": "Visible same-position surface pixels crossing L*35/65 bands with |delta L*|>=15; six views, no lighting. A project-specific tonal-layout proxy, not a universal aesthetic score.",
+    "threshold": 20,
+    "pairs": [
+      {
+        "a": "entropy_ice_scale",
+        "b": "entropy_ice_scale_opal",
+        "percent": 94.02,
+        "brighter_percent": 94.02,
+        "darker_percent": 0
+      },
+      {
+        "a": "entropy_ice_scale",
+        "b": "entropy_ice_scale_astral",
+        "percent": 0,
+        "brighter_percent": 0,
+        "darker_percent": 0
+      },
+      {
+        "a": "entropy_ice_scale",
+        "b": "entropy_ice_scale_aurora",
+        "percent": 0.48,
+        "brighter_percent": 0.48,
+        "darker_percent": 0
+      },
+      {
+        "a": "entropy_ice_scale_opal",
+        "b": "entropy_ice_scale_astral",
+        "percent": 94.78,
+        "brighter_percent": 0,
+        "darker_percent": 94.78
+      },
+      {
+        "a": "entropy_ice_scale_opal",
+        "b": "entropy_ice_scale_aurora",
+        "percent": 80.5,
+        "brighter_percent": 0,
+        "darker_percent": 80.5
+      },
+      {
+        "a": "entropy_ice_scale_astral",
+        "b": "entropy_ice_scale_aurora",
+        "percent": 58.73,
+        "brighter_percent": 58.73,
+        "darker_percent": 0
+      }
+    ],
+    "minimum": 0,
+    "meets_threshold": false
+  }
+}

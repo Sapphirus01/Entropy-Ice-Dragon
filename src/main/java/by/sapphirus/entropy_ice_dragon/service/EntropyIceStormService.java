@@ -35,11 +35,13 @@ import net.minecraft.world.phys.Vec3;
 /** Server-authoritative state and gameplay for one entropy ice storm effect. */
 public final class EntropyIceStormService {
   public static final double CHAOS_ENTROPY_THRESHOLD = 10.0;
+  public static final double DAMAGE_MULTIPLIER = 1.25;
 
   private static final double ADULT_GROWTH = 40.0;
   private static final double ENTROPY_GAIN = 10.0;
   private static final int ATTACK_INTERVAL_TICKS = 20;
   private static final int DISPLAY_COUNT = 13;
+  private static final double DISPLAY_ORBIT_SPEED = 0.28;
   private static final double DISPLAY_RADIUS_AT_GROWTH_70 =
       Math.sqrt(DragonVisualScale.SCALE_AT_GROWTH_70);
   private static final double INNER_RADIUS_MULTIPLIER = 4.0;
@@ -146,6 +148,7 @@ public final class EntropyIceStormService {
           useChaos
               ? chaosAreaDamage(target, innerLayer, skillLevel)
               : normalAreaDamage(innerLayer, skillLevel);
+      damage = (float) Math.min(damage * DAMAGE_MULTIPLIER, (double) Float.MAX_VALUE);
       if (target.hurt(useChaos ? chaosDamage : normalDamage, damage)) {
         applyKnockback(player, target);
       }
@@ -243,6 +246,82 @@ public final class EntropyIceStormService {
     player.removeData(EIDAttachments.ENTROPY_ICE_STORM_NEXT_ATTACK_GAME_TIME);
   }
 
+  /** Updates presentation only; the established twenty-tick damage pulse is unchanged. */
+  public static void tickFinale(ServerPlayer player) {
+    MobEffectInstance effect = player.getEffect(EIDEffects.ENTROPY_ICE_STORM_EFFECT);
+    if (effect != null
+        && effect.getDuration() > 20
+        && OrbitingEntropyIcicleItemDisplayManager.getInstance()
+            .getDisplaysForPlayer(player.getUUID())
+            .stream()
+            .anyMatch(OrbitingEntropyIcicleItemDisplayEntity::isFinale)) {
+      // A duration refresh may move an already-preparing storm away from its expiry window.
+      rebuildDisplays(player);
+    }
+    if (effect != null
+        && effect.getDuration() > 0
+        && effect.getDuration() <= 20
+        && isValidCaster(player)
+        && ensurePersistentState(player)
+        && !EntropyReverseScaleService.isRestoring(player)) {
+      prepareFinale(player, effect.getDuration());
+    }
+  }
+
+  private static List<OrbitingEntropyIcicleItemDisplayEntity> prepareFinale(
+      ServerPlayer player, int remainingTicks) {
+    int count =
+        15
+            + EntropyIceStackService.clampStacks(
+                player.getData(EIDAttachments.ENTROPY_ICE_STORM_ENTROPY_ICE_COUNT));
+    OrbitingEntropyIcicleItemDisplayManager manager =
+        OrbitingEntropyIcicleItemDisplayManager.getInstance();
+    List<OrbitingEntropyIcicleItemDisplayEntity> displays =
+        new ArrayList<>(manager.getDisplaysForPlayer(player.getUUID()));
+    displays.removeIf(display -> display.isRemoved() || display.level() != player.serverLevel());
+    List<OrbitingEntropyIcicleItemDisplayEntity> slots =
+        new ArrayList<>(java.util.Collections.nCopies(count, null));
+    for (OrbitingEntropyIcicleItemDisplayEntity display : displays) {
+      int slot = display.finaleIndex();
+      if (slot >= 0 && slot < count && slots.get(slot) == null) {
+        slots.set(slot, display);
+      }
+    }
+    // Preserve assigned phases when one missing entity is recreated; never renumber the survivors.
+    for (OrbitingEntropyIcicleItemDisplayEntity display : displays) {
+      if (display.isFinale()) {
+        continue;
+      }
+      int slot = slots.indexOf(null);
+      if (slot >= 0) {
+        slots.set(slot, display);
+      }
+    }
+    long endTick = player.serverLevel().getGameTime() + Math.max(0, remainingTicks);
+    for (int index = 0; index < count; index++) {
+      boolean added = slots.get(index) == null;
+      OrbitingEntropyIcicleItemDisplayEntity display = slots.get(index);
+      if (added) {
+        boolean chaos = chaosEnabled(player) && index % 5 == 0;
+        display =
+            manager.createRandomOrbitingItem(
+                player,
+                player.serverLevel(),
+                (chaos ? EIDItems.ENTROPY_CHAOS_ICICLE : EIDItems.ENTROPY_ICICLE)
+                    .get()
+                    .getDefaultInstance(),
+                7 * DISPLAY_RADIUS_AT_GROWTH_70,
+                DISPLAY_ORBIT_SPEED);
+        slots.set(index, display);
+      }
+      display.beginFinale(index, count, endTick, added);
+      if (remainingTicks <= 0 && display.refillScale(0) <= 0.001F) {
+        display.completeFinaleGrowth();
+      }
+    }
+    return slots;
+  }
+
   /** Only natural expiry releases the remaining crystals; other cleanup remains harmless. */
   public static void onEffectExpired(ServerPlayer player) {
     if (!isValidCaster(player)
@@ -251,10 +330,9 @@ public final class EntropyIceStormService {
       clearState(player);
       return;
     }
-    List<OrbitingEntropyIcicleItemDisplayEntity> displays =
-        new ArrayList<>(
-            OrbitingEntropyIcicleItemDisplayManager.getInstance()
-                .getDisplaysForPlayer(player.getUUID()));
+    // Read the consumed stack snapshot before removing the marker. Refill/left-click shots do not
+    // change this budget; a cancelled/removed effect never enters this natural-expiry path.
+    List<OrbitingEntropyIcicleItemDisplayEntity> displays = prepareFinale(player, 0);
     // Consume the cast marker before spawning: repeated/reentrant expiry cannot release twice.
     player.removeData(EIDAttachments.ENTROPY_ICE_STORM_ENTROPY_ICE_COUNT);
     int released = 0;
@@ -272,7 +350,7 @@ public final class EntropyIceStormService {
       clearState(player);
     }
     if (released > 0) {
-      // A single ensemble cue avoids stacking thirteen identical three-layer launch sounds.
+      // One ensemble cue for the entire 15..35 projectile salvo.
       EIDSoundscapes.playIcicleShoot(player.serverLevel(), player.position(), chaos, 0.92F);
     }
   }
@@ -440,6 +518,7 @@ public final class EntropyIceStormService {
   }
 
   private static int spawnVolley(ServerLevel level, ServerPlayer player, int count) {
+    tickFinale(player);
     RandomSource random = level.getRandom();
     boolean chaosEnabled = player.getData(EIDAttachments.ENTROPY_ICE_STORM_CHAOS_ENABLED);
     OrbitingEntropyIcicleItemDisplayManager manager =
@@ -501,7 +580,7 @@ public final class EntropyIceStormService {
               .get()
               .getDefaultInstance(),
           (7 + radiusOffset) * DISPLAY_RADIUS_AT_GROWTH_70,
-          0.2);
+          DISPLAY_ORBIT_SPEED);
     }
   }
 
