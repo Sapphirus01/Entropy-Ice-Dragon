@@ -10,7 +10,6 @@ import by.sapphirus.entropy_ice_dragon.network.EntropyMealVisualPayload;
 import by.sapphirus.entropy_ice_dragon.utils.PlayerUtil;
 import java.util.Map;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.player.Player;
@@ -166,10 +165,6 @@ public final class EntropyFoodService {
       state.putInt("manaTicks", manaTicks - 1);
     }
     state.putInt("breathTicks", Math.max(0, Math.min(160, state.getInt("breathTicks")) - 1));
-    warnBeforeExpiry(
-        player, state, "coreWarned", player.getEffect(EIDEffects.CORE_STABILITY_EFFECT), "core");
-    warnBeforeExpiry(
-        player, state, "sealWarned", player.getEffect(EIDEffects.THERMAL_SEAL_EFFECT), "seal");
     boolean sealed = player.hasEffect(EIDEffects.THERMAL_SEAL_EFFECT);
     if (sealed) {
       state.putInt("thermalRecovery", 0);
@@ -284,17 +279,6 @@ public final class EntropyFoodService {
         && player.isAlive()
         && !player.isSpectator()
         && PlayerUtil.playerIsEntropyIceDragon(player);
-  }
-
-  private static void warnBeforeExpiry(
-      Player player, CompoundTag state, String key, MobEffectInstance effect, String name) {
-    if (effect == null || effect.getDuration() > 100 || effect.isInfiniteDuration()) {
-      state.putBoolean(key, false);
-    } else if (!state.getBoolean(key)) {
-      player.displayClientMessage(
-          Component.translatable("message.entropy_ice_dragon.food." + name + "_ending"), true);
-      state.putBoolean(key, true);
-    }
   }
 
   private static void restoreMana(Player player, float amount, boolean sync) {

@@ -84,20 +84,7 @@ public class EntropyHud {
     rightHeight += HUD_ROW_HEIGHT;
     renderBar(graphics, player, displayedIce, ENTROPY_ICE_TEXTURE, rightHeight, false, null);
     rightHeight += HUD_ROW_HEIGHT;
-    EntropyStatusLayout status = new EntropyStatusLayout(graphics, player);
-    status.row(
-        Component.translatable(
-            "hud.entropy_ice_dragon.resources",
-            formatValue(entropy),
-            trendComponent(player),
-            entropyIceStacks),
-        overCore ? 0xFFD38AFF : 0xFF9EDFFF);
-    if (preview != null) {
-      status.row(preview.text(), preview.color());
-    }
-    renderExperienceStatus(status, player, entropy, overCore);
-    renderAvatarDebt(status, player);
-    EntropyFoodHud.render(status, player);
+    // Keep resource bars and their flashing previews without the owner status text overlay.
 
     // 更新原版HUD高度偏移
     minecraft.gui.rightHeight = rightHeight;

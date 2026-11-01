@@ -4,7 +4,6 @@ import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.attachment.EntropyAttachmentHandler;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
 import by.sapphirus.entropy_ice_dragon.utils.PlayerUtil;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.player.Player;
 
@@ -43,12 +42,8 @@ public final class EntropyTransitionService {
     }
     if (extreme == LOW) {
       player.addEffect(new MobEffectInstance(EIDEffects.ORDER_ECHO_EFFECT, 160, 0));
-      player.displayClientMessage(
-          Component.translatable("message.entropy_ice_dragon.order_echo"), true);
     } else {
       player.addEffect(new MobEffectInstance(EIDEffects.CHAOS_PULSE_EFFECT, 200, 0));
-      player.displayClientMessage(
-          Component.translatable("message.entropy_ice_dragon.chaos_pulse"), true);
     }
   }
 

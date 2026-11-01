@@ -1,0 +1,27 @@
+{
+  "files": [
+    {
+      "path": "src/main/java/by/sapphirus/entropy_ice_dragon/client/gui/hud/EntropyHud.java",
+      "before_sha256": "3c0ecc39c132ee7ff8dadb6f1c00cd7e8bbe61f2ed9b1ff2eea32aef51c84620",
+      "after_sha256": "8b91ff85aabe1ac00b7df3baa0e7484f0284498bb3e712d8721927ece320ee30"
+    },
+    {
+      "path": "src/main/java/by/sapphirus/entropy_ice_dragon/item/EIDCreativeModeTabs.java",
+      "before_sha256": "ae2abb92e4fdf2a5ab7af03c01564d7ecbaa6e3cce7340fe151f742a7c8d6b2f",
+      "after_sha256": "cb336cac386adebcb47020fe7b36a63ee776c4dbaa2ea756047ed914dc421ded"
+    },
+    {
+      "path": "src/main/java/by/sapphirus/entropy_ice_dragon/service/EntropyFoodService.java",
+      "before_sha256": "a084bb5c0f79a2aabd3111d15afbec38fb981caff7303813b030eef03f65d49c",
+      "after_sha256": "c961b9eaf5ded7dfb920d181335b8fa8c21b37f70a86ab8043d73ea9ebd69c6b"
+    },
+    {
+      "path": "src/main/java/by/sapphirus/entropy_ice_dragon/service/EntropyTransitionService.java",
+      "before_sha256": "77ac4247d4a4b830b218f2669d57c233095860caf63499cc6b6daaf28d729167",
+      "after_sha256": "5160bae5408ae844c7d762eef5cd2c5ba7c55a0962f82d362f9caaf69534a10b"
+    }
+  ],
+  "scope": "HUD status/actionbar text and creative-tab presentation only",
+  "runtime_validation": "Pending IntelliJ IDEA; no build/tests/game run",
+  "old_item_registry": "Retained for existing saves; removed from tab display list only"
+}
