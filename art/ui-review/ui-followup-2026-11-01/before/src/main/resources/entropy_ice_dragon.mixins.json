@@ -1,0 +1,27 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "by.sapphirus.entropy_ice_dragon.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "refmap": "entropy_ice_dragon.refmap.json",
+  "mixins": [
+    "DragonAbilityCastingMixin",
+    "DragonAbilityCooldownMixin",
+    "ExileDragonAbilityMixin",
+    "ExileEntitySoundMixin",
+    "ExileLivingEntityCollisionMixin",
+    "ExilePlayerSoundMixin",
+    "MagicDataCastingMixin",
+    "ServerGamePacketListenerImplMixin"
+  ],
+  "client": [
+    "CastingFovMixin",
+    "ExileEntityRenderDispatcherMixin",
+    "GameRendererMixin",
+    "MagicHudCastingMixin",
+    "LivingEntityRendererInvoker"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

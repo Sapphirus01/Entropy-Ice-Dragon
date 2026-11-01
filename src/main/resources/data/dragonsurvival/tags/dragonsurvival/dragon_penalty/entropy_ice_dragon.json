@@ -2,6 +2,7 @@
     "replace": true,
     "values": [
         "dragonsurvival:item_blacklist",
-        "dragonsurvival:fear"
+        "dragonsurvival:fear",
+        "entropy_ice_dragon:entropy_corroded_core"
     ]
 }

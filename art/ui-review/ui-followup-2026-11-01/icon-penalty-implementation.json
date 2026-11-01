@@ -1,0 +1,70 @@
+{
+  "artifact": {
+    "path": "C:\\Users\\Administrator\\.gradle\\caches\\modules-2\\files-2.1\\curse.maven\\dragons-survival-420799\\7296733\\996ecb9bfaed07eca7d8ac8cc74a98a1fcd5cdef\\dragons-survival-420799-7296733.jar",
+    "sha256": "b16904b6f5cc4acdd6bc96fedf9fa3a1c88575c67305d7cf6898c322676305fd",
+    "target_version": "2.0.51",
+    "inspection": "ZIP JSON plus direct binary classfile constant pool, descriptors and Code attribute reads; no Java or javap"
+  },
+  "body_icon": {
+    "source": "C:\\Users\\Administrator\\Desktop\\Assets\\Entropy Ice Dragon\\小龙.png",
+    "source_sha256": "c0276b615cadfa3aba2fd9bab4c6baf519f0622cf614be55b3419e3b61725ecf",
+    "source_size": [
+      32,
+      32
+    ],
+    "alpha_bounds": [
+      3,
+      3,
+      28,
+      28
+    ],
+    "adaptation": "Remove only fully transparent margins to obtain native 25x25 content; repeat unchanged RGBA pixels into four 25-pixel states at y=0,25,50,75 on a 32x104 sheet; no scaling, recoloring or asset generation.",
+    "target": "src\\main\\resources\\assets\\entropy_ice_dragon\\textures\\gui\\custom\\body\\entropy_ice_dragon.png",
+    "target_sha256": "d6b8ebd481bb987cf150cef5daff1546abd59f86810320e250b5eba85e79f95e",
+    "species": "dragonsurvival:entropy_ice_dragon",
+    "body_map": "src\\main\\resources\\data\\dragonsurvival\\data_maps\\dragonsurvival\\dragon_body\\body_icons.json",
+    "body_directions": [
+      "dragonsurvival:center",
+      "dragonsurvival:east",
+      "dragonsurvival:north",
+      "dragonsurvival:south",
+      "dragonsurvival:west"
+    ],
+    "skin_menu_route": "DragonBodyIconMixin constructor tail uses BodyIcons only for Entropy DragonSkinsScreen; Species and Editor already use species map upstream"
+  },
+  "penalty": {
+    "id": "entropy_ice_dragon:entropy_corroded_core",
+    "source": "C:\\Users\\Administrator\\Desktop\\Assets\\Entropy Ice Dragon\\Ui大礼包\\熵蚀冰核 .png",
+    "source_sha256": "3958c8c9b5bb00449a2ee4e96f32fefbbc1f96f06cc301475d7cd8f43c77a1ae",
+    "source_size": [
+      32,
+      32
+    ],
+    "target": "src\\main\\resources\\assets\\entropy_ice_dragon\\textures\\gui\\sprites\\penalties\\entropy_corroded_core.png",
+    "target_sha256": "3958c8c9b5bb00449a2ee4e96f32fefbbc1f96f06cc301475d7cd8f43c77a1ae",
+    "tag": "src\\main\\resources\\data\\dragonsurvival\\tags\\dragonsurvival\\dragon_penalty\\entropy_ice_dragon.json",
+    "effect": "dragonsurvival:informational",
+    "trigger": "dragonsurvival:instant",
+    "trigger_rate": 20,
+    "mechanics": "InformationalPenalty.apply is no-op; existing EntropyCoreService and EntropyCoreStrainEffect remain sole mechanics owners. No extra damage/effect or supply is registered.",
+    "translation_keys": [
+      "dragon_penalty.entropy_ice_dragon.entropy_corroded_core",
+      "dragon_penalty.entropy_ice_dragon.entropy_corroded_core.desc"
+    ]
+  },
+  "required_shared_integration": {
+    "client_mixin": "DragonBodyIconMixin",
+    "translations": "Root agent supplies translation keys listed above."
+  },
+  "backup_existing_files": [
+    {
+      "path": "src\\main\\resources\\data\\dragonsurvival\\data_maps\\dragonsurvival\\dragon_body\\body_icons.json",
+      "before_sha256": "54503f92c801f1cef9d600a233ff5c3b42de75312fefdd034173b17f54ccf20e"
+    },
+    {
+      "path": "src\\main\\resources\\data\\dragonsurvival\\tags\\dragonsurvival\\dragon_penalty\\entropy_ice_dragon.json",
+      "before_sha256": "fe9dfc2f00847ecee0ed4c7441dbc63fcbfd090d258e753e11435be6546c5c48"
+    }
+  ],
+  "execution_boundary": "Assets and source edits only. No Gradle, Java, javap, builds, tests, Minecraft, dependency changes or Git mutations."
+}

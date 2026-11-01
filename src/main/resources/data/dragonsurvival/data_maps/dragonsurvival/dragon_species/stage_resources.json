@@ -7,8 +7,8 @@
 					"skin": "entropy_ice_dragon:textures/dragon/defaults/adult.png"
 				},
 				"growth_icon": {
-					"hover_icon": "dragonsurvival:textures/gui/custom/stage/cave/adult_stage_hover.png",
-					"icon": "dragonsurvival:textures/gui/custom/stage/cave/adult_stage_main.png"
+					"hover_icon": "entropy_ice_dragon:textures/gui/custom/stage/entropy_ice/adult_stage.png",
+					"icon": "entropy_ice_dragon:textures/gui/custom/stage/entropy_ice/adult_stage.png"
 				}
 			},
 			"dragonsurvival:ancient": {
@@ -17,8 +17,8 @@
 					"skin": "entropy_ice_dragon:textures/dragon/defaults/ancient.png"
 				},
 				"growth_icon": {
-					"hover_icon": "dragonsurvival:textures/gui/custom/stage/cave/ancient_stage_hover.png",
-					"icon": "dragonsurvival:textures/gui/custom/stage/cave/ancient_stage_main.png"
+					"hover_icon": "entropy_ice_dragon:textures/gui/custom/stage/entropy_ice/ancient_stage.png",
+					"icon": "entropy_ice_dragon:textures/gui/custom/stage/entropy_ice/ancient_stage.png"
 				}
 			},
 			"dragonsurvival:newborn": {
@@ -27,8 +27,8 @@
 					"skin": "entropy_ice_dragon:textures/dragon/defaults/newborn.png"
 				},
 				"growth_icon": {
-					"hover_icon": "dragonsurvival:textures/gui/custom/stage/cave/newborn_stage_hover.png",
-					"icon": "dragonsurvival:textures/gui/custom/stage/cave/newborn_stage_main.png"
+					"hover_icon": "entropy_ice_dragon:textures/gui/custom/stage/entropy_ice/newborn_stage.png",
+					"icon": "entropy_ice_dragon:textures/gui/custom/stage/entropy_ice/newborn_stage.png"
 				}
 			},
 			"dragonsurvival:young": {
@@ -37,8 +37,8 @@
 					"skin": "entropy_ice_dragon:textures/dragon/defaults/young.png"
 				},
 				"growth_icon": {
-					"hover_icon": "dragonsurvival:textures/gui/custom/stage/cave/young_stage_hover.png",
-					"icon": "dragonsurvival:textures/gui/custom/stage/cave/young_stage_main.png"
+					"hover_icon": "entropy_ice_dragon:textures/gui/custom/stage/entropy_ice/young_stage.png",
+					"icon": "entropy_ice_dragon:textures/gui/custom/stage/entropy_ice/young_stage.png"
 				}
 			}
 		}

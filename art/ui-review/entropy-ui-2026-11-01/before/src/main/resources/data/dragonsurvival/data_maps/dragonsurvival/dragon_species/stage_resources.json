@@ -1,0 +1,46 @@
+{
+	"values": {
+		"dragonsurvival:entropy_ice_dragon": {
+			"dragonsurvival:adult": {
+				"default_skin": {
+					"glow_skin": "entropy_ice_dragon:textures/dragon/defaults/adult_glow.png",
+					"skin": "entropy_ice_dragon:textures/dragon/defaults/adult.png"
+				},
+				"growth_icon": {
+					"hover_icon": "dragonsurvival:textures/gui/custom/stage/cave/adult_stage_hover.png",
+					"icon": "dragonsurvival:textures/gui/custom/stage/cave/adult_stage_main.png"
+				}
+			},
+			"dragonsurvival:ancient": {
+				"default_skin": {
+					"glow_skin": "entropy_ice_dragon:textures/dragon/defaults/ancient_glow.png",
+					"skin": "entropy_ice_dragon:textures/dragon/defaults/ancient.png"
+				},
+				"growth_icon": {
+					"hover_icon": "dragonsurvival:textures/gui/custom/stage/cave/ancient_stage_hover.png",
+					"icon": "dragonsurvival:textures/gui/custom/stage/cave/ancient_stage_main.png"
+				}
+			},
+			"dragonsurvival:newborn": {
+				"default_skin": {
+					"glow_skin": "entropy_ice_dragon:textures/dragon/defaults/newborn_glow.png",
+					"skin": "entropy_ice_dragon:textures/dragon/defaults/newborn.png"
+				},
+				"growth_icon": {
+					"hover_icon": "dragonsurvival:textures/gui/custom/stage/cave/newborn_stage_hover.png",
+					"icon": "dragonsurvival:textures/gui/custom/stage/cave/newborn_stage_main.png"
+				}
+			},
+			"dragonsurvival:young": {
+				"default_skin": {
+					"glow_skin": "entropy_ice_dragon:textures/dragon/defaults/young_glow.png",
+					"skin": "entropy_ice_dragon:textures/dragon/defaults/young.png"
+				},
+				"growth_icon": {
+					"hover_icon": "dragonsurvival:textures/gui/custom/stage/cave/young_stage_hover.png",
+					"icon": "dragonsurvival:textures/gui/custom/stage/cave/young_stage_main.png"
+				}
+			}
+		}
+	}
+}

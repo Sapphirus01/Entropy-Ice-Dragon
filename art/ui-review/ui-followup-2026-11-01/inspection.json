@@ -1,0 +1,19 @@
+{
+  "static_only": true,
+  "changed_delivery_files": 27,
+  "backup_entries_verified": 9,
+  "source_copies_verified": 17,
+  "previous_ui_files_preserved": 31,
+  "previous_buff_icons_preserved": 35,
+  "json_and_png_readability": "all scoped files readable",
+  "independent_review": "No blocking source/schema issue; exact 2.0.51 members, all12 mana PNGs, four body cells, core source bytes,12foodslots and2fontglyphs verified by ui_followup_review",
+  "manual_preview": "preview.png viewed; distinct supplied colors and icon alignment",
+  "not_run": [
+    "Gradle",
+    "Java",
+    "javap",
+    "build",
+    "tests",
+    "Minecraft"
+  ]
+}

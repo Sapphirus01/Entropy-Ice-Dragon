@@ -1,0 +1,345 @@
+{
+  "task": "Mana artwork phase selection only",
+  "created_utc": "2026-11-01T09:04:56.625960+00:00",
+  "dependency": {
+    "coordinate": "curse.maven:dragons-survival-420799:7296733",
+    "metadata_version": "2.0.51",
+    "jar": "C:/Users/Administrator/.gradle/caches/modules-2/files-2.1/curse.maven/dragons-survival-420799/7296733/996ecb9bfaed07eca7d8ac8cc74a98a1fcd5cdef/dragons-survival-420799-7296733.jar",
+    "sha256": "b16904b6f5cc4acdd6bc96fedf9fa3a1c88575c67305d7cf6898c322676305fd",
+    "inspection": "Read-only Python constant-pool and Code attribute inspection; no Java tools",
+    "render_descriptor": "(Lnet/minecraft/client/gui/GuiGraphics;Lnet/minecraft/client/DeltaTracker;)V",
+    "mana_sprites_expression": "Lby/dragonsurvivalteam/dragonsurvival/common/codecs/MiscResources;manaSprites()Ljava/util/Optional;",
+    "expression_count": 1,
+    "expression_code_offset": 972,
+    "state_call_offsets": {
+      "empty": [
+        1139,
+        1204
+      ],
+      "recovery": [
+        1179,
+        1223
+      ],
+      "reserved": [
+        1275
+      ],
+      "full": [
+        1300
+      ]
+    },
+    "mana_sprites_constructor_order": [
+      "full",
+      "reserved",
+      "recovery",
+      "empty"
+    ]
+  },
+  "design": {
+    "phases": [
+      {
+        "id": "low",
+        "entropy": "<8",
+        "color": "blue-white"
+      },
+      {
+        "id": "medium",
+        "entropy": ">=8 and <14",
+        "color": "blue"
+      },
+      {
+        "id": "high",
+        "entropy": ">=14",
+        "color": "purple"
+      }
+    ],
+    "phase_source": "EntropyFoodHud existing fixed visual bands; synchronized EntropyAttachmentHandler.getEntropy(player)",
+    "state_mapping": {
+      "full": "framed 9x9",
+      "reserved": "small 7x7 centered",
+      "recovery": "micro 5x5 centered, existing upstream alpha animation retained",
+      "empty": "exhausted gray 5x5 centered"
+    },
+    "species_guard": "PlayerUtil.playerIsNotEntropyIceDragon; original Optional returned unchanged for all other species and null player",
+    "unchanged": "No changes to mana math, row topology, positioning, timing, regeneration, tint, abilities, or gameplay"
+  },
+  "files": [
+    {
+      "path": "src/main/resources/assets/entropy_ice_dragon/textures/gui/custom/mana_icons/entropy_phases/low/full.png",
+      "action": "created",
+      "source": "C:\\Users\\Administrator\\Desktop\\Assets\\Entropy Ice Dragon\\魔力条 成长条\\魔力块 蓝白.png",
+      "source_sha256": "1947ba5b8af44ab6b948eeeece487afd41652d5325fa54af3c97d836d714cc56",
+      "source_size": [
+        9,
+        9
+      ],
+      "target_size": [
+        9,
+        9
+      ],
+      "operation": "RGBA pixel-preserving centered paste on transparent 9x9 canvas; no resize/recolor",
+      "offset": [
+        0,
+        0
+      ],
+      "sha256": "bb60fff6e3389c9438f538a67bd2cd923eaf8ee95d57085085e6d5a76b1123d4"
+    },
+    {
+      "path": "src/main/resources/assets/entropy_ice_dragon/textures/gui/custom/mana_icons/entropy_phases/low/reserved.png",
+      "action": "created",
+      "source": "C:\\Users\\Administrator\\Desktop\\Assets\\Entropy Ice Dragon\\魔力条 成长条\\魔力块 蓝白 小.png",
+      "source_sha256": "6fbb9754f0678c3d5f539b749085e54681a396153455372b4d01c17b616fc240",
+      "source_size": [
+        7,
+        7
+      ],
+      "target_size": [
+        9,
+        9
+      ],
+      "operation": "RGBA pixel-preserving centered paste on transparent 9x9 canvas; no resize/recolor",
+      "offset": [
+        1,
+        1
+      ],
+      "sha256": "33edebbb6fa366170e2464d35d1cb384653ea88f86f02118725ef089b63cb3dd"
+    },
+    {
+      "path": "src/main/resources/assets/entropy_ice_dragon/textures/gui/custom/mana_icons/entropy_phases/low/recovery.png",
+      "action": "created",
+      "source": "C:\\Users\\Administrator\\Desktop\\Assets\\Entropy Ice Dragon\\魔力条 成长条\\魔力块 蓝白 微.png",
+      "source_sha256": "499cfb0561d0b3c7664655830d98802abaae5fc695a8a2fb2bb74f5fc381f02b",
+      "source_size": [
+        5,
+        5
+      ],
+      "target_size": [
+        9,
+        9
+      ],
+      "operation": "RGBA pixel-preserving centered paste on transparent 9x9 canvas; no resize/recolor",
+      "offset": [
+        2,
+        2
+      ],
+      "sha256": "cdf0752de846b7b374e74ba54ff73b1a5fb12570a1d8131f6f9ae9d85987aa6a"
+    },
+    {
+      "path": "src/main/resources/assets/entropy_ice_dragon/textures/gui/custom/mana_icons/entropy_phases/low/empty.png",
+      "action": "created",
+      "source": "C:\\Users\\Administrator\\Desktop\\Assets\\Entropy Ice Dragon\\魔力条 成长条\\魔力块 耗尽.png",
+      "source_sha256": "3f0dba08881daa29777012c78bafb35b4065f4b569c355461dfaf0d588e8ce77",
+      "source_size": [
+        5,
+        5
+      ],
+      "target_size": [
+        9,
+        9
+      ],
+      "operation": "RGBA pixel-preserving centered paste on transparent 9x9 canvas; no resize/recolor",
+      "offset": [
+        2,
+        2
+      ],
+      "sha256": "8c5d8da4fb0aef9fd2cb4f47e842891ca4992a66ad6017e989a20e31021c1ea5"
+    },
+    {
+      "path": "src/main/resources/assets/entropy_ice_dragon/textures/gui/custom/mana_icons/entropy_phases/medium/full.png",
+      "action": "created",
+      "source": "C:\\Users\\Administrator\\Desktop\\Assets\\Entropy Ice Dragon\\魔力条 成长条\\魔力块 蓝.png",
+      "source_sha256": "e9cc7a31eaba57c6cd8966f957d8c22b33f32efc0b360cc8f7be9b132592ac3a",
+      "source_size": [
+        9,
+        9
+      ],
+      "target_size": [
+        9,
+        9
+      ],
+      "operation": "RGBA pixel-preserving centered paste on transparent 9x9 canvas; no resize/recolor",
+      "offset": [
+        0,
+        0
+      ],
+      "sha256": "9184314607ede79dd2bd0ecf691c91af9aee74fe9d82e9e80c5fd4ba68c89bd8"
+    },
+    {
+      "path": "src/main/resources/assets/entropy_ice_dragon/textures/gui/custom/mana_icons/entropy_phases/medium/reserved.png",
+      "action": "created",
+      "source": "C:\\Users\\Administrator\\Desktop\\Assets\\Entropy Ice Dragon\\魔力条 成长条\\魔力块 蓝 小.png",
+      "source_sha256": "a2e649a97137d5c154c62510fc814096ad0d34dbd5b6c683b917138f356e4fac",
+      "source_size": [
+        7,
+        7
+      ],
+      "target_size": [
+        9,
+        9
+      ],
+      "operation": "RGBA pixel-preserving centered paste on transparent 9x9 canvas; no resize/recolor",
+      "offset": [
+        1,
+        1
+      ],
+      "sha256": "7cd2182483216d859fbe2a3086c4d0429d89ab0bd51e49d24f56a8e3aa99e96b"
+    },
+    {
+      "path": "src/main/resources/assets/entropy_ice_dragon/textures/gui/custom/mana_icons/entropy_phases/medium/recovery.png",
+      "action": "created",
+      "source": "C:\\Users\\Administrator\\Desktop\\Assets\\Entropy Ice Dragon\\魔力条 成长条\\魔力块 蓝 微.png",
+      "source_sha256": "75a72eefa961c1cc2b4b8d363af408b7e46222c13166fbde5a97f21f95763ab6",
+      "source_size": [
+        5,
+        5
+      ],
+      "target_size": [
+        9,
+        9
+      ],
+      "operation": "RGBA pixel-preserving centered paste on transparent 9x9 canvas; no resize/recolor",
+      "offset": [
+        2,
+        2
+      ],
+      "sha256": "e3f35993e6c1a70f03fb78cf1e16aeffe0a81ea1e25a2288104b3dab8d3b9d0c"
+    },
+    {
+      "path": "src/main/resources/assets/entropy_ice_dragon/textures/gui/custom/mana_icons/entropy_phases/medium/empty.png",
+      "action": "created",
+      "source": "C:\\Users\\Administrator\\Desktop\\Assets\\Entropy Ice Dragon\\魔力条 成长条\\魔力块 耗尽.png",
+      "source_sha256": "3f0dba08881daa29777012c78bafb35b4065f4b569c355461dfaf0d588e8ce77",
+      "source_size": [
+        5,
+        5
+      ],
+      "target_size": [
+        9,
+        9
+      ],
+      "operation": "RGBA pixel-preserving centered paste on transparent 9x9 canvas; no resize/recolor",
+      "offset": [
+        2,
+        2
+      ],
+      "sha256": "8c5d8da4fb0aef9fd2cb4f47e842891ca4992a66ad6017e989a20e31021c1ea5"
+    },
+    {
+      "path": "src/main/resources/assets/entropy_ice_dragon/textures/gui/custom/mana_icons/entropy_phases/high/full.png",
+      "action": "created",
+      "source": "C:\\Users\\Administrator\\Desktop\\Assets\\Entropy Ice Dragon\\魔力条 成长条\\魔力块 紫 .png",
+      "source_sha256": "ab0f8d98b5c5ee49e625be3a2dbaae04eec5e5a8e30073bf62e0e255eab57e5e",
+      "source_size": [
+        9,
+        9
+      ],
+      "target_size": [
+        9,
+        9
+      ],
+      "operation": "RGBA pixel-preserving centered paste on transparent 9x9 canvas; no resize/recolor",
+      "offset": [
+        0,
+        0
+      ],
+      "sha256": "a66cd14529cb25831145cbe905e40517be3bd17ada31f550ba1f6a9f8e6f4dc2"
+    },
+    {
+      "path": "src/main/resources/assets/entropy_ice_dragon/textures/gui/custom/mana_icons/entropy_phases/high/reserved.png",
+      "action": "created",
+      "source": "C:\\Users\\Administrator\\Desktop\\Assets\\Entropy Ice Dragon\\魔力条 成长条\\魔力块 紫 小.png",
+      "source_sha256": "f947f9dc36a87e68525aec38b6f5e74d56762e4c81fd38eeef12391ed8ce4144",
+      "source_size": [
+        7,
+        7
+      ],
+      "target_size": [
+        9,
+        9
+      ],
+      "operation": "RGBA pixel-preserving centered paste on transparent 9x9 canvas; no resize/recolor",
+      "offset": [
+        1,
+        1
+      ],
+      "sha256": "8cba88e4fdc889dfb9c54298e47f7dbe1bd8f613939a4142f3977f4f3f65ea0f"
+    },
+    {
+      "path": "src/main/resources/assets/entropy_ice_dragon/textures/gui/custom/mana_icons/entropy_phases/high/recovery.png",
+      "action": "created",
+      "source": "C:\\Users\\Administrator\\Desktop\\Assets\\Entropy Ice Dragon\\魔力条 成长条\\魔力块 紫 微.png",
+      "source_sha256": "901af244fa8b749e214b4e7c9876398bd90e5d827ad3b0ab2d180c12ba9dad23",
+      "source_size": [
+        5,
+        5
+      ],
+      "target_size": [
+        9,
+        9
+      ],
+      "operation": "RGBA pixel-preserving centered paste on transparent 9x9 canvas; no resize/recolor",
+      "offset": [
+        2,
+        2
+      ],
+      "sha256": "2825a480b069ec9ad1771e2b04daf919cabda824b40619b87e135d3776baad1d"
+    },
+    {
+      "path": "src/main/resources/assets/entropy_ice_dragon/textures/gui/custom/mana_icons/entropy_phases/high/empty.png",
+      "action": "created",
+      "source": "C:\\Users\\Administrator\\Desktop\\Assets\\Entropy Ice Dragon\\魔力条 成长条\\魔力块 耗尽.png",
+      "source_sha256": "3f0dba08881daa29777012c78bafb35b4065f4b569c355461dfaf0d588e8ce77",
+      "source_size": [
+        5,
+        5
+      ],
+      "target_size": [
+        9,
+        9
+      ],
+      "operation": "RGBA pixel-preserving centered paste on transparent 9x9 canvas; no resize/recolor",
+      "offset": [
+        2,
+        2
+      ],
+      "sha256": "8c5d8da4fb0aef9fd2cb4f47e842891ca4992a66ad6017e989a20e31021c1ea5"
+    },
+    {
+      "path": "src/main/java/by/sapphirus/entropy_ice_dragon/client/gui/hud/EntropyManaSprites.java",
+      "action": "created",
+      "source": "project-owned authored Java source",
+      "sha256": "48b24989dad5e97aa2063940dc10c83a5cb669e0debe5a64e37df435a24c7f00"
+    },
+    {
+      "path": "src/main/java/by/sapphirus/entropy_ice_dragon/mixin/MagicHudManaSpritesMixin.java",
+      "action": "created",
+      "source": "project-owned authored Java source",
+      "sha256": "0593a6779baf28f1d12ef0caccb144c7f51c3a2313d81a3a03ad2fa2b81b3748"
+    },
+    {
+      "path": "art/ui-review/ui-followup-2026-11-01/inspect_classfile.py",
+      "action": "created",
+      "source": "project-owned read-only artifact inspection helper requested by root agent",
+      "sha256": "a20877444ce12bce36d5413d0e094b99295f808d1bd012afa4cf2b1462a53f43"
+    }
+  ],
+  "root_integration_required": {
+    "client_mixin_entry": "MagicHudManaSpritesMixin",
+    "species_json_recommended_static_fallback": "entropy_ice_dragon:textures/gui/custom/mana_icons/entropy_phases/low/{full,reserved,recovery,empty}.png"
+  },
+  "backup_note": "All owned target files were absent before implementation; no prior bytes to back up. Existing runtime files untouched.",
+  "not_executed": [
+    "Java",
+    "Gradle",
+    "build",
+    "tests",
+    "Minecraft",
+    "IntelliJ verification"
+  ],
+  "intellij_handoff": [
+    "Compile project and confirm MixinExtras target resolves once on DS 2.0.51",
+    "In client compare entropy 7.9,8,13.9,14: low blue-white / medium blue / high purple",
+    "Check full, exhausted/casting, ordinary/boosted recovery, reserved slots; retain existing positions and blink",
+    "Change species and reconnect to confirm stock mana sprites remain unchanged"
+  ],
+  "supplemental_audit": "food-binary-audit.json contains exact DS2.0.51 food/AppleSkin atlas evidence requested by root; it is an audit artifact, not a runtime resource."
+}

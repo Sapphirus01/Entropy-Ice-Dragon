@@ -1,4 +1,6 @@
 {
+  "dragon_penalty.entropy_ice_dragon.entropy_corroded_core": "§5Entropy-Corroded Ice Core§r",
+  "dragon_penalty.entropy_ice_dragon.entropy_corroded_core.desc": "Remaining above the core's entropy threshold builds strain after a 3-second grace period, reducing attack damage and mining speed. Severe strain periodically deals damage. Returning to or below the threshold gradually relieves strain; Core Stability clears and temporarily suppresses it.",
   "skin_part.entropy_ice_dragon.entropy_horns_long_straight": "Long Straight Cyan Crystal Horns",
   "skin_part.entropy_ice_dragon.entropy_base_rime": "Frost Blue Scales",
   "skin_part.entropy_ice_dragon.entropy_base_cobalt": "Royal Blue Scales",

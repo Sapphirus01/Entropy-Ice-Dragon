@@ -1,4 +1,6 @@
 {
+  "dragon_penalty.entropy_ice_dragon.entropy_corroded_core": "§5熵蚀冰核§r",
+  "dragon_penalty.entropy_ice_dragon.entropy_corroded_core.desc": "熵值持续高于冰核阈值时，经过3秒缓冲后逐渐积累侵蚀，降低攻击伤害与挖掘速度；侵蚀严重时会持续受到伤害。将熵值降至阈值及以下可逐渐恢复，冰核稳定效果可清除并暂时抑制侵蚀。",
   "skin_part.entropy_ice_dragon.entropy_horns_long_straight": "青晶长直角",
   "skin_part.entropy_ice_dragon.entropy_base_rime": "霜蓝鳞",
   "skin_part.entropy_ice_dragon.entropy_base_cobalt": "宝蓝鳞",

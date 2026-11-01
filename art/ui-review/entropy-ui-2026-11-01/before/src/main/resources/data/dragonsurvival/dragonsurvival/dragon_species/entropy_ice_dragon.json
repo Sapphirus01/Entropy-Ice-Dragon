@@ -1,0 +1,34 @@
+{
+	"abilities": "#dragonsurvival:entropy_ice_dragon",
+	"misc_resources": {
+		"ability_bar": "dragonsurvival:textures/gui/custom/casting_bars/cave/cast_bar.png",
+		"altar_banner": "dragonsurvival:textures/gui/custom/altar/cave/altar_icon.png",
+		"food_sprites": "entropy_ice_dragon:textures/gui/custom/food_icons/entropy_ice_food_icons.png",
+		"food_tooltip": {
+			"font": "entropy_ice_dragon:food_tooltip_icon_font",
+			"nutrition_icon": "\\uEA02",
+			"saturation_icon": "\\uEA05"
+		},
+		"growth_crystal": {
+			"empty": "entropy_ice_dragon:textures/gui/custom/stage/entropy_ice/point_main.png",
+			"full": "entropy_ice_dragon:textures/gui/custom/stage/entropy_ice/point_hover.png"
+		},
+		"growth_left_arrow": {
+			"hover_icon": "entropy_ice_dragon:textures/gui/custom/stage/entropy_ice/left_arrow_hover.png",
+			"icon": "entropy_ice_dragon:textures/gui/custom/stage/entropy_ice/left_arrow_main.png"
+		},
+		"growth_right_arrow": {
+			"hover_icon": "entropy_ice_dragon:textures/gui/custom/stage/entropy_ice/right_arrow_hover.png",
+			"icon": "entropy_ice_dragon:textures/gui/custom/stage/entropy_ice/right_arrow_main.png"
+		},
+		"mana_sprites": {
+			"empty": "entropy_ice_dragon:textures/gui/custom/mana_icons/entropy_ice/empty.png",
+			"full": "entropy_ice_dragon:textures/gui/custom/mana_icons/entropy_ice/full.png",
+			"recovery": "entropy_ice_dragon:textures/gui/custom/mana_icons/entropy_ice/recovery.png",
+			"reserved": "entropy_ice_dragon:textures/gui/custom/mana_icons/entropy_ice/reserved.png"
+		},
+		"primary_color": "#43D8F4",
+		"secondary_color": "#3F2970"
+	},
+	"penalties": "#dragonsurvival:entropy_ice_dragon"
+}

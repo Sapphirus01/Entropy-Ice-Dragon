@@ -1,0 +1,176 @@
+{
+  "date": "2026-11-01",
+  "scope": "Four additional UI requests only; no version/Git/build changes",
+  "files": [
+    {
+      "path": "README.md",
+      "action": "modified",
+      "sha256": "c64033c70848770ec3e286355e8c88bbb3199a355adb5de048642a02c098d14b",
+      "before_sha256": "d82e221897690a7cb1f3a754b818dfa797fe375b7f737c7739cfca4e0db6ea76"
+    },
+    {
+      "path": "src/main/java/by/sapphirus/entropy_ice_dragon/client/gui/hud/EntropyManaSprites.java",
+      "action": "added",
+      "sha256": "48b24989dad5e97aa2063940dc10c83a5cb669e0debe5a64e37df435a24c7f00",
+      "before_sha256": null
+    },
+    {
+      "path": "src/main/java/by/sapphirus/entropy_ice_dragon/mixin/DragonBodyIconMixin.java",
+      "action": "added",
+      "sha256": "f127941f7db435dd6bb053cf6f6994cee080429418527fe95a01de37f01265e0",
+      "before_sha256": null
+    },
+    {
+      "path": "src/main/java/by/sapphirus/entropy_ice_dragon/mixin/MagicHudManaSpritesMixin.java",
+      "action": "added",
+      "sha256": "0593a6779baf28f1d12ef0caccb144c7f51c3a2313d81a3a03ad2fa2b81b3748",
+      "before_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/entropy_ice_dragon/lang/en_us.json",
+      "action": "modified",
+      "sha256": "bcd04096adeec31af58e3c9cad7f124fdd68c64a156fff5cd3311fac1a220891",
+      "before_sha256": "ab437644564e1e84eed97ecd5eb670912731036a073add9ef6eb292476c68f27"
+    },
+    {
+      "path": "src/main/resources/assets/entropy_ice_dragon/lang/zh_cn.json",
+      "action": "modified",
+      "sha256": "e8b1591e2c784a0ef734e976fcab81f1d20b433305839ed777cca7961f13138c",
+      "before_sha256": "ddf6400d8dd5db80295a96b839f1996254b099bfabce7559d1bac3398b5a9e28"
+    },
+    {
+      "path": "src/main/resources/assets/entropy_ice_dragon/textures/gui/custom/body/entropy_ice_dragon.png",
+      "action": "added",
+      "sha256": "d6b8ebd481bb987cf150cef5daff1546abd59f86810320e250b5eba85e79f95e",
+      "before_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/entropy_ice_dragon/textures/gui/custom/food_icons/entropy_ice_food_icons.png",
+      "action": "modified",
+      "sha256": "2f8e9d3b76e9de8df33374546194f6dee8f67d199068807d759d3ac334f22fba",
+      "before_sha256": "79629e6855b6f8cd0f4aa17227d7f951a1aae21e23d8a2e1ddaa936b25ae6525"
+    },
+    {
+      "path": "src/main/resources/assets/entropy_ice_dragon/textures/gui/custom/mana_icons/entropy_phases/high/empty.png",
+      "action": "added",
+      "sha256": "8c5d8da4fb0aef9fd2cb4f47e842891ca4992a66ad6017e989a20e31021c1ea5",
+      "before_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/entropy_ice_dragon/textures/gui/custom/mana_icons/entropy_phases/high/full.png",
+      "action": "added",
+      "sha256": "a66cd14529cb25831145cbe905e40517be3bd17ada31f550ba1f6a9f8e6f4dc2",
+      "before_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/entropy_ice_dragon/textures/gui/custom/mana_icons/entropy_phases/high/recovery.png",
+      "action": "added",
+      "sha256": "2825a480b069ec9ad1771e2b04daf919cabda824b40619b87e135d3776baad1d",
+      "before_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/entropy_ice_dragon/textures/gui/custom/mana_icons/entropy_phases/high/reserved.png",
+      "action": "added",
+      "sha256": "8cba88e4fdc889dfb9c54298e47f7dbe1bd8f613939a4142f3977f4f3f65ea0f",
+      "before_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/entropy_ice_dragon/textures/gui/custom/mana_icons/entropy_phases/low/empty.png",
+      "action": "added",
+      "sha256": "8c5d8da4fb0aef9fd2cb4f47e842891ca4992a66ad6017e989a20e31021c1ea5",
+      "before_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/entropy_ice_dragon/textures/gui/custom/mana_icons/entropy_phases/low/full.png",
+      "action": "added",
+      "sha256": "bb60fff6e3389c9438f538a67bd2cd923eaf8ee95d57085085e6d5a76b1123d4",
+      "before_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/entropy_ice_dragon/textures/gui/custom/mana_icons/entropy_phases/low/recovery.png",
+      "action": "added",
+      "sha256": "cdf0752de846b7b374e74ba54ff73b1a5fb12570a1d8131f6f9ae9d85987aa6a",
+      "before_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/entropy_ice_dragon/textures/gui/custom/mana_icons/entropy_phases/low/reserved.png",
+      "action": "added",
+      "sha256": "33edebbb6fa366170e2464d35d1cb384653ea88f86f02118725ef089b63cb3dd",
+      "before_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/entropy_ice_dragon/textures/gui/custom/mana_icons/entropy_phases/medium/empty.png",
+      "action": "added",
+      "sha256": "8c5d8da4fb0aef9fd2cb4f47e842891ca4992a66ad6017e989a20e31021c1ea5",
+      "before_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/entropy_ice_dragon/textures/gui/custom/mana_icons/entropy_phases/medium/full.png",
+      "action": "added",
+      "sha256": "9184314607ede79dd2bd0ecf691c91af9aee74fe9d82e9e80c5fd4ba68c89bd8",
+      "before_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/entropy_ice_dragon/textures/gui/custom/mana_icons/entropy_phases/medium/recovery.png",
+      "action": "added",
+      "sha256": "e3f35993e6c1a70f03fb78cf1e16aeffe0a81ea1e25a2288104b3dab8d3b9d0c",
+      "before_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/entropy_ice_dragon/textures/gui/custom/mana_icons/entropy_phases/medium/reserved.png",
+      "action": "added",
+      "sha256": "7cd2182483216d859fbe2a3086c4d0429d89ab0bd51e49d24f56a8e3aa99e96b",
+      "before_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/entropy_ice_dragon/textures/gui/sprites/penalties/entropy_corroded_core.png",
+      "action": "added",
+      "sha256": "3958c8c9b5bb00449a2ee4e96f32fefbbc1f96f06cc301475d7cd8f43c77a1ae",
+      "before_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/entropy_ice_dragon/textures/icons/food_tooltip_icons.png",
+      "action": "modified",
+      "sha256": "6ec33291b2ac32a04cab4130ba0b97bce50cc2ab96159abc3d19072cf99ccf3b",
+      "before_sha256": "76d059fb919a336a3fee5be976113d4ec74e57a5bbd4c3753b99d2bbd806eeb9"
+    },
+    {
+      "path": "src/main/resources/data/dragonsurvival/data_maps/dragonsurvival/dragon_body/body_icons.json",
+      "action": "modified",
+      "sha256": "ddd167a1097cb4b15be14e762fdf28668bdfa3a9cb689fd1388a3479513c3f26",
+      "before_sha256": "54503f92c801f1cef9d600a233ff5c3b42de75312fefdd034173b17f54ccf20e"
+    },
+    {
+      "path": "src/main/resources/data/dragonsurvival/dragonsurvival/dragon_species/entropy_ice_dragon.json",
+      "action": "modified",
+      "sha256": "94a778002443d2fa81d83fc8cec1dbd0b6c02a551060d2a74f8e333f4b426edd",
+      "before_sha256": "c89880558289539eacbbb237862eace1f16138f7af7cd795aefed397b07df75f"
+    },
+    {
+      "path": "src/main/resources/data/dragonsurvival/tags/dragonsurvival/dragon_penalty/entropy_ice_dragon.json",
+      "action": "modified",
+      "sha256": "2d0b6184dbfff9bb68a10391a84b473045953c5c3fcb73efe9499660b1b6997c",
+      "before_sha256": "fe9dfc2f00847ecee0ed4c7441dbc63fcbfd090d258e753e11435be6546c5c48"
+    },
+    {
+      "path": "src/main/resources/data/entropy_ice_dragon/dragonsurvival/dragon_penalty/entropy_corroded_core.json",
+      "action": "added",
+      "sha256": "c1691f0293d1d036888a09d3cc28b802f5f5776ac5a53b01f92507b25634b81f",
+      "before_sha256": null
+    },
+    {
+      "path": "src/main/resources/entropy_ice_dragon.mixins.json",
+      "action": "modified",
+      "sha256": "ad18645697fcf82628f8e97391bde905c9965528e72fa88059ea80ac7bb79c5a",
+      "before_sha256": "e6190698ec0a8078d5458a34206fd0d4c76308f23fc8a2411353a872028a1b44"
+    }
+  ],
+  "backup_zip": {
+    "path": "before.zip",
+    "sha256": "7960863a2433b62eac72c6b226c13f2674f0b3d1332e69ca2a94ad6955b23370",
+    "previous_files": 9
+  },
+  "source_snapshot_files": 17,
+  "art_preview": "preview.png",
+  "documentation": "README.md"
+}

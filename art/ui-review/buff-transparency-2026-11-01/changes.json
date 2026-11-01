@@ -1,0 +1,327 @@
+{
+  "method": "User-authorized alpha-only exact per-artwork palette masks; all RGB and dimensions preserved.",
+  "changed": [
+    {
+      "file": "chaos_pulse.png",
+      "before_sha256": "42e383c72dd1091db7cb663941b382b770f2f6a9ec88da70f7bac333f84dbcc8",
+      "after_sha256": "345d489229e51b6bb78b8472c5a4a61aa22904f041055308f416b89cb05ae6fd",
+      "transparent_pixels_added": 215,
+      "size": [
+        18,
+        18
+      ],
+      "background_palette": [
+        "1e1671",
+        "342b9b",
+        "4036af",
+        "4a3fbe",
+        "564bcf",
+        "6e62f0",
+        "211c4c"
+      ],
+      "rgb_unchanged": true
+    },
+    {
+      "file": "entropy_chaos.png",
+      "before_sha256": "42e383c72dd1091db7cb663941b382b770f2f6a9ec88da70f7bac333f84dbcc8",
+      "after_sha256": "345d489229e51b6bb78b8472c5a4a61aa22904f041055308f416b89cb05ae6fd",
+      "transparent_pixels_added": 215,
+      "size": [
+        18,
+        18
+      ],
+      "background_palette": [
+        "1e1671",
+        "342b9b",
+        "4036af",
+        "4a3fbe",
+        "564bcf",
+        "6e62f0",
+        "211c4c"
+      ],
+      "rgb_unchanged": true
+    },
+    {
+      "file": "entropy_time.png",
+      "before_sha256": "42e383c72dd1091db7cb663941b382b770f2f6a9ec88da70f7bac333f84dbcc8",
+      "after_sha256": "345d489229e51b6bb78b8472c5a4a61aa22904f041055308f416b89cb05ae6fd",
+      "transparent_pixels_added": 215,
+      "size": [
+        18,
+        18
+      ],
+      "background_palette": [
+        "1e1671",
+        "342b9b",
+        "4036af",
+        "4a3fbe",
+        "564bcf",
+        "6e62f0",
+        "211c4c"
+      ],
+      "rgb_unchanged": true
+    },
+    {
+      "file": "core_strain.png",
+      "before_sha256": "c538c5c43ae98ab7009aa56c9cf2f1d37d24008470b7275808d65591d4d6923b",
+      "after_sha256": "f620aad8824cd15002ddeaa3210bfb56a9028f0cdf70d5ac262c327fce46d97b",
+      "transparent_pixels_added": 131,
+      "size": [
+        18,
+        18
+      ],
+      "background_palette": [
+        "1e1671",
+        "2b1fb0",
+        "382ad8",
+        "3225c6"
+      ],
+      "rgb_unchanged": true
+    },
+    {
+      "file": "penalty.png",
+      "before_sha256": "c538c5c43ae98ab7009aa56c9cf2f1d37d24008470b7275808d65591d4d6923b",
+      "after_sha256": "f620aad8824cd15002ddeaa3210bfb56a9028f0cdf70d5ac262c327fce46d97b",
+      "transparent_pixels_added": 131,
+      "size": [
+        18,
+        18
+      ],
+      "background_palette": [
+        "1e1671",
+        "2b1fb0",
+        "382ad8",
+        "3225c6"
+      ],
+      "rgb_unchanged": true
+    },
+    {
+      "file": "entropy_exile_breath_control.png",
+      "before_sha256": "28f1d96247c7171c254c297e655bab9092d2ea263681229d1868f0ad05a5b504",
+      "after_sha256": "f3431d767a914f05779e7cbf0ebdf53a822ac5954825ee96f81a3f1fb5ec1564",
+      "transparent_pixels_added": 105,
+      "size": [
+        18,
+        18
+      ],
+      "background_palette": [
+        "1e1671",
+        "342b9b",
+        "4036af",
+        "564bcf",
+        "4a3fbe",
+        "211c4c"
+      ],
+      "rgb_unchanged": true
+    },
+    {
+      "file": "exile.png",
+      "before_sha256": "28f1d96247c7171c254c297e655bab9092d2ea263681229d1868f0ad05a5b504",
+      "after_sha256": "f3431d767a914f05779e7cbf0ebdf53a822ac5954825ee96f81a3f1fb5ec1564",
+      "transparent_pixels_added": 105,
+      "size": [
+        18,
+        18
+      ],
+      "background_palette": [
+        "1e1671",
+        "342b9b",
+        "4036af",
+        "564bcf",
+        "4a3fbe",
+        "211c4c"
+      ],
+      "rgb_unchanged": true
+    },
+    {
+      "file": "entropy_ice_area_cast.png",
+      "before_sha256": "4579ed78c1cfaddffbcb7aeea9747e48b787fe3a1013d920cca187ee60bbf131",
+      "after_sha256": "51cf1c4ee60786d26b01d7dc8c315e45cd44ee4d694bb72b7964aa0d1892f88d",
+      "transparent_pixels_added": 32,
+      "size": [
+        18,
+        18
+      ],
+      "background_palette": [
+        "1e1671",
+        "2b1fb0",
+        "3225c6",
+        "382ad8"
+      ],
+      "rgb_unchanged": true
+    },
+    {
+      "file": "time_slow.png",
+      "before_sha256": "4579ed78c1cfaddffbcb7aeea9747e48b787fe3a1013d920cca187ee60bbf131",
+      "after_sha256": "51cf1c4ee60786d26b01d7dc8c315e45cd44ee4d694bb72b7964aa0d1892f88d",
+      "transparent_pixels_added": 32,
+      "size": [
+        18,
+        18
+      ],
+      "background_palette": [
+        "1e1671",
+        "2b1fb0",
+        "3225c6",
+        "382ad8"
+      ],
+      "rgb_unchanged": true
+    },
+    {
+      "file": "entropy_order_missile.png",
+      "before_sha256": "48d196ab00ac139a37392bc6c280340e239eae2782c3daf691729a87020fac5d",
+      "after_sha256": "49ed83810fe9771010299b9200cb47424a8a4f32fe111ebd642d10dd9bfc78a2",
+      "transparent_pixels_added": 245,
+      "size": [
+        18,
+        18
+      ],
+      "background_palette": [
+        "1e1671",
+        "2b1fb0",
+        "382ad8",
+        "3225c6",
+        "3e2eed"
+      ],
+      "rgb_unchanged": true
+    },
+    {
+      "file": "time_stop.png",
+      "before_sha256": "48d196ab00ac139a37392bc6c280340e239eae2782c3daf691729a87020fac5d",
+      "after_sha256": "49ed83810fe9771010299b9200cb47424a8a4f32fe111ebd642d10dd9bfc78a2",
+      "transparent_pixels_added": 245,
+      "size": [
+        18,
+        18
+      ],
+      "background_palette": [
+        "1e1671",
+        "2b1fb0",
+        "382ad8",
+        "3225c6",
+        "3e2eed"
+      ],
+      "rgb_unchanged": true
+    },
+    {
+      "file": "entropy_ice_avatar_cast.png",
+      "before_sha256": "8b1e8499d73b5b08c1c09435821c25f1139127834072001c8a15ed191e914259",
+      "after_sha256": "0009e9e0cbe4032fc2b618e97b7f716c419e2d132d4876ef2bdac1bef2269dae",
+      "transparent_pixels_added": 176,
+      "size": [
+        18,
+        18
+      ],
+      "background_palette": [
+        "241b80",
+        "342b9b",
+        "4036af",
+        "695ee0",
+        "5b50d3",
+        "4c42c3"
+      ],
+      "rgb_unchanged": true
+    },
+    {
+      "file": "entropy_ice_condensation.png",
+      "before_sha256": "b3bdb7b5a5a8dda2aa1ae7202582b388b5ab81b5de85db6b5e8170f580130389",
+      "after_sha256": "07a1c494335233022e2e405d19b45e12011abc0834d90d2dd40743f88a58ef63",
+      "transparent_pixels_added": 185,
+      "size": [
+        18,
+        18
+      ],
+      "background_palette": [
+        "1e1671",
+        "342b9b",
+        "4036af",
+        "564bcf",
+        "6358e0",
+        "211c4c",
+        "5c1671",
+        "812b9b",
+        "9336af"
+      ],
+      "rgb_unchanged": true
+    },
+    {
+      "file": "entropy_ice_timeline_cast.png",
+      "before_sha256": "7f2b23d9aeef2350ca26d2a8a998c139a8528c49725bae2f1d7ed3a29be39616",
+      "after_sha256": "9be44ddffbad197f6d8ac1b43c5c1139defc7144c2a06fa1fd301b665e33e128",
+      "transparent_pixels_added": 99,
+      "size": [
+        18,
+        18
+      ],
+      "background_palette": [
+        "1e1671",
+        "342b9b",
+        "4036af",
+        "695ee0",
+        "5b50d3"
+      ],
+      "rgb_unchanged": true
+    },
+    {
+      "file": "entropy_reverse_scale_cast.png",
+      "before_sha256": "201d626050b8c398d88d8790a789f06159f890b711efbe54725dd0a730e5f3b1",
+      "after_sha256": "d3e229631b8466620031765fc38a1bbbcf84464264d7c8f8e0cb6b6b46d9644e",
+      "transparent_pixels_added": 221,
+      "size": [
+        18,
+        18
+      ],
+      "background_palette": [
+        "1e1671",
+        "342b9b",
+        "4036af",
+        "5b50d3",
+        "695ee0",
+        "4c42c3",
+        "564bcf"
+      ],
+      "rgb_unchanged": true
+    },
+    {
+      "file": "entropy_rift_leap_cast.png",
+      "before_sha256": "d1b68342a79b6ce0d79668319571fd915c5df36e95cf35ca067ba38e221e3e3c",
+      "after_sha256": "99a055599a750c967689eac9793f2c540d8a1a69751dfa70768c546b239b29e4",
+      "transparent_pixels_added": 230,
+      "size": [
+        18,
+        18
+      ],
+      "background_palette": [
+        "1e1671",
+        "342b9b",
+        "4036af",
+        "5b50d3",
+        "4c42c3"
+      ],
+      "rgb_unchanged": true
+    }
+  ],
+  "unchanged": [
+    "core_stability.png",
+    "entropy_balance_law.png",
+    "entropy_change.png",
+    "entropy_ice.png",
+    "entropy_ice_avatar.png",
+    "entropy_ice_power.png",
+    "entropy_ice_revival.png",
+    "entropy_ice_scale.png",
+    "entropy_ice_storm.png",
+    "entropy_ice_tenacity.png",
+    "entropy_increase_area.png",
+    "entropy_reduction_area.png",
+    "low_entropy_resistance.png",
+    "magic_resistance.png",
+    "order_echo.png",
+    "residual_shell.png",
+    "thermal_seal.png",
+    "time_acceleration.png",
+    "timeline.png"
+  ],
+  "backup_zip_sha256": "1b9b010df35e2bbe473c56941d6b366d585e17e7fc6730fd81b7b5a2154f44c9",
+  "game_validation": "Not run; IDEA owns build and Minecraft verification."
+}

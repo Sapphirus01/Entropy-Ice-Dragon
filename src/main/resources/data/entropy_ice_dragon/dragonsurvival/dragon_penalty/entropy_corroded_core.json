@@ -1,0 +1,10 @@
+{
+  "icon": "entropy_ice_dragon:penalties/entropy_corroded_core",
+  "effect": {
+    "penalty_type": "dragonsurvival:informational"
+  },
+  "trigger": {
+    "penalty_trigger": "dragonsurvival:instant",
+    "trigger_rate": 20
+  }
+}

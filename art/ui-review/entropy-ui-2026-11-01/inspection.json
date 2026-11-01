@@ -1,0 +1,11 @@
+{
+  "images": 28,
+  "runtime_files": 32,
+  "source_hashes_match": true,
+  "backup_hashes_match": true,
+  "pixel_preserving_canvas_adaptations": true,
+  "four_default_skins_unchanged": true,
+  "species_other_fields_unchanged": true,
+  "json_parses": true,
+  "scope": "Read-only asset inspection. No compile, tests, reload or game execution."
+}

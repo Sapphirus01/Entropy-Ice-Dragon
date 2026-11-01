@@ -1,0 +1,508 @@
+{
+  "source_root": "C:\\Users\\Administrator\\Desktop\\Assets\\Entropy Ice Dragon",
+  "date": "2026-11-01",
+  "files": [
+    {
+      "target": "src/main/resources/assets/entropy_ice_dragon/textures/gui/custom/stage/entropy_ice/newborn_stage.png",
+      "sha256": "e0d9b54f43694c9ee5cb0e3ca9440eb4c016664e94c6a6a41f7a96e9aaf4a142",
+      "previous_sha256": null,
+      "source": "一级 改.png",
+      "source_id": "S229",
+      "source_sha256": "e0d9b54f43694c9ee5cb0e3ca9440eb4c016664e94c6a6a41f7a96e9aaf4a142",
+      "operation": "copy",
+      "source_size": [
+        22,
+        22
+      ],
+      "size": [
+        22,
+        22
+      ]
+    },
+    {
+      "target": "src/main/resources/assets/entropy_ice_dragon/textures/gui/custom/stage/entropy_ice/young_stage.png",
+      "sha256": "8966748e6331eb58ea451165d64c86fed92b9c4ff14babb13a3559c9e12d52e2",
+      "previous_sha256": null,
+      "source": "二级 改.png",
+      "source_id": "S231",
+      "source_sha256": "8966748e6331eb58ea451165d64c86fed92b9c4ff14babb13a3559c9e12d52e2",
+      "operation": "copy",
+      "source_size": [
+        22,
+        22
+      ],
+      "size": [
+        22,
+        22
+      ]
+    },
+    {
+      "target": "src/main/resources/assets/entropy_ice_dragon/textures/gui/custom/stage/entropy_ice/adult_stage.png",
+      "sha256": "e92af20921713d08b33035367894eb2259970be5e372081c49bb43baea1570bb",
+      "previous_sha256": null,
+      "source": "三级 改.png",
+      "source_id": "S230",
+      "source_sha256": "e92af20921713d08b33035367894eb2259970be5e372081c49bb43baea1570bb",
+      "operation": "copy",
+      "source_size": [
+        22,
+        22
+      ],
+      "size": [
+        22,
+        22
+      ]
+    },
+    {
+      "target": "src/main/resources/assets/entropy_ice_dragon/textures/gui/custom/stage/entropy_ice/ancient_stage.png",
+      "sha256": "6e8ba13f8ff9117fe90e71415e9a59fc53fb9e7adae0eafe843b54a27f8f6ebf",
+      "previous_sha256": null,
+      "source": "四级 改.png",
+      "source_id": "S232",
+      "source_sha256": "6e8ba13f8ff9117fe90e71415e9a59fc53fb9e7adae0eafe843b54a27f8f6ebf",
+      "operation": "copy",
+      "source_size": [
+        22,
+        22
+      ],
+      "size": [
+        22,
+        22
+      ]
+    },
+    {
+      "target": "src/main/resources/assets/entropy_ice_dragon/textures/item/entropy_ice_dragon_soul.png",
+      "sha256": "de42971b904ca2b8260ae77b1fbd5f5b704cf8691ee7bd282bf0b3efffdf35ec",
+      "previous_sha256": null,
+      "source": "灵魂容器.png",
+      "source_id": "S235",
+      "source_sha256": "de42971b904ca2b8260ae77b1fbd5f5b704cf8691ee7bd282bf0b3efffdf35ec",
+      "operation": "copy",
+      "source_size": [
+        16,
+        16
+      ],
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "target": "src/main/resources/assets/entropy_ice_dragon/textures/gui/custom/casting_bars/entropy_ice/cast_bar.png",
+      "sha256": "c29c0360a183daceb4dd4044d3a146f7ee32ff9e3fdfff5af20ba1587d3df600",
+      "previous_sha256": null,
+      "source": "法条.png",
+      "source_id": "S234",
+      "source_sha256": "18cb80488114e46810272b2ad7c546451f55591fb199bb3c2d494fa427ec6d55",
+      "operation": "cast_canvas",
+      "source_size": [
+        197,
+        46
+      ],
+      "size": [
+        196,
+        47
+      ]
+    },
+    {
+      "target": "src/main/resources/assets/entropy_ice_dragon/textures/gui/custom/altar/entropy_ice/altar_icon.png",
+      "sha256": "f7518690b6c15ef74e2a749c7ef839d656ca0a41df030ee7818f0f5136e8c124",
+      "previous_sha256": null,
+      "source": "抉择…….png",
+      "source_id": "S233",
+      "source_sha256": "f7518690b6c15ef74e2a749c7ef839d656ca0a41df030ee7818f0f5136e8c124",
+      "operation": "copy",
+      "source_size": [
+        49,
+        294
+      ],
+      "size": [
+        49,
+        294
+      ]
+    },
+    {
+      "target": "src/main/resources/assets/entropy_ice_dragon/textures/mob_effect/time_acceleration.png",
+      "sha256": "491fd690920fb9fbf6bda6492022c14839ede7bc49eae6d14838cdc1202c9f16",
+      "previous_sha256": "4579ed78c1cfaddffbcb7aeea9747e48b787fe3a1013d920cca187ee60bbf131",
+      "source": "Buff图标/时序加速 Buff.png",
+      "source_id": "S020",
+      "source_sha256": "491fd690920fb9fbf6bda6492022c14839ede7bc49eae6d14838cdc1202c9f16",
+      "operation": "copy",
+      "source_size": [
+        16,
+        16
+      ],
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "target": "src/main/resources/assets/entropy_ice_dragon/textures/mob_effect/entropy_ice_storm.png",
+      "sha256": "d78cea8da203b6533d3f8f682c3f843f20d8d101ae87f6540497d91ced93826c",
+      "previous_sha256": "a8544345f95887298a02908d2e5073ad31c7e5fed42624e317d55d2eb6f80977",
+      "source": "Buff图标/风暴 Buff.png",
+      "source_id": "S030",
+      "source_sha256": "d78cea8da203b6533d3f8f682c3f843f20d8d101ae87f6540497d91ced93826c",
+      "operation": "copy",
+      "source_size": [
+        16,
+        16
+      ],
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "target": "src/main/resources/assets/entropy_ice_dragon/textures/mob_effect/entropy_ice_scale.png",
+      "sha256": "3184f1784a811fff4c10459925d7fec5741c1fc0907ff7a2d13608335347e300",
+      "previous_sha256": "201d626050b8c398d88d8790a789f06159f890b711efbe54725dd0a730e5f3b1",
+      "source": "Buff图标/冰鳞 Buff.png",
+      "source_id": "S016",
+      "source_sha256": "3184f1784a811fff4c10459925d7fec5741c1fc0907ff7a2d13608335347e300",
+      "operation": "copy",
+      "source_size": [
+        16,
+        16
+      ],
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "target": "src/main/resources/assets/entropy_ice_dragon/textures/mob_effect/entropy_ice_avatar.png",
+      "sha256": "a38005b1e0e3dc40925a229c2e68ee479e6c27de850c5f8c2c4a96dc5127dafd",
+      "previous_sha256": "8b1e8499d73b5b08c1c09435821c25f1139127834072001c8a15ed191e914259",
+      "source": "Buff图标/化身 Buff.png",
+      "source_id": "S017",
+      "source_sha256": "a38005b1e0e3dc40925a229c2e68ee479e6c27de850c5f8c2c4a96dc5127dafd",
+      "operation": "copy",
+      "source_size": [
+        16,
+        16
+      ],
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "target": "src/main/resources/assets/entropy_ice_dragon/textures/mob_effect/timeline.png",
+      "sha256": "0368b749c658e14be20ed749d12c7f4a1ac1c9610c6fa8179047d4315a47c9ff",
+      "previous_sha256": "7f2b23d9aeef2350ca26d2a8a998c139a8528c49725bae2f1d7ed3a29be39616",
+      "source": "Buff图标/时线 Buff.png",
+      "source_id": "S021",
+      "source_sha256": "0368b749c658e14be20ed749d12c7f4a1ac1c9610c6fa8179047d4315a47c9ff",
+      "operation": "copy",
+      "source_size": [
+        16,
+        16
+      ],
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "target": "src/main/resources/assets/entropy_ice_dragon/textures/mob_effect/entropy_increase_area.png",
+      "sha256": "4ac8b988d0e9a9afb48a23c60a3da5cfb78c4a418f24bc1a9c36ab8b40665490",
+      "previous_sha256": "4579ed78c1cfaddffbcb7aeea9747e48b787fe3a1013d920cca187ee60bbf131",
+      "source": "Buff图标/熵增领域 buff.png",
+      "source_id": "S028",
+      "source_sha256": "4ac8b988d0e9a9afb48a23c60a3da5cfb78c4a418f24bc1a9c36ab8b40665490",
+      "operation": "copy",
+      "source_size": [
+        16,
+        16
+      ],
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "target": "src/main/resources/assets/entropy_ice_dragon/textures/mob_effect/entropy_reduction_area.png",
+      "sha256": "d0487883e803be7bb189b30d9033f12e35b7afccbbee1f3eca42272fe96b2b8f",
+      "previous_sha256": "4579ed78c1cfaddffbcb7aeea9747e48b787fe3a1013d920cca187ee60bbf131",
+      "source": "Buff图标/熵减领域 buff.png",
+      "source_id": "S026",
+      "source_sha256": "d0487883e803be7bb189b30d9033f12e35b7afccbbee1f3eca42272fe96b2b8f",
+      "operation": "copy",
+      "source_size": [
+        16,
+        16
+      ],
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "target": "src/main/resources/assets/entropy_ice_dragon/textures/mob_effect/entropy_ice.png",
+      "sha256": "3bbdf9bda382a4175973ca3f82a7306f3fec7360774d86540006b5fa3bcc9a15",
+      "previous_sha256": "629b5f2a65a89abb41b6d266e2c30d0e5df19d5655a98af4aa4631b5b5a94f17",
+      "source": "Buff图标/熵冰 buff.png",
+      "source_id": "S024",
+      "source_sha256": "3bbdf9bda382a4175973ca3f82a7306f3fec7360774d86540006b5fa3bcc9a15",
+      "operation": "copy",
+      "source_size": [
+        16,
+        16
+      ],
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "target": "src/main/resources/assets/entropy_ice_dragon/textures/mob_effect/entropy_ice_power.png",
+      "sha256": "a8f2650c3887a1beb146f9fd700c2f9c68a62cfbc965f8367fab0468f2d0b23b",
+      "previous_sha256": "6840862ccbef23833b060ed995a1c3dcb6adf4154b201408edd0ff62252fadf3",
+      "source": "Buff图标/熵冰之力 Buff.png",
+      "source_id": "S025",
+      "source_sha256": "a8f2650c3887a1beb146f9fd700c2f9c68a62cfbc965f8367fab0468f2d0b23b",
+      "operation": "copy",
+      "source_size": [
+        16,
+        16
+      ],
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "target": "src/main/resources/assets/entropy_ice_dragon/textures/mob_effect/entropy_ice_tenacity.png",
+      "sha256": "1d35929fc1136400a749c6689a41ae8e52d42da304cbd2176981dda2c6e60c4b",
+      "previous_sha256": "11f258c7fc849b2436a0d2f1bbb9c17ffdd9d9f623d6f57c0ba3b31408909928",
+      "source": "Buff图标/坚韧 Buff.png",
+      "source_id": "S019",
+      "source_sha256": "1d35929fc1136400a749c6689a41ae8e52d42da304cbd2176981dda2c6e60c4b",
+      "operation": "copy",
+      "source_size": [
+        16,
+        16
+      ],
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "target": "src/main/resources/assets/entropy_ice_dragon/textures/mob_effect/magic_resistance.png",
+      "sha256": "98675a0617e6b52eb31c6781388fc7df7c27b9c581b3d7c32eb7ccd57e118ff5",
+      "previous_sha256": "506b756e1715f840f4075016df7d44fcdbd29db7034e281cd1e5c5e657422d23",
+      "source": "Buff图标/法伤盾 Buff.png",
+      "source_id": "S022",
+      "source_sha256": "98675a0617e6b52eb31c6781388fc7df7c27b9c581b3d7c32eb7ccd57e118ff5",
+      "operation": "copy",
+      "source_size": [
+        16,
+        16
+      ],
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "target": "src/main/resources/assets/entropy_ice_dragon/textures/mob_effect/entropy_ice_revival.png",
+      "sha256": "95eefa84229e9034633d150f45a0bdf4354510e1eb594aef0bfd5038b600f260",
+      "previous_sha256": "228fd7894e268fa2e4982ce92b0adbe06764cf505453a97baa025b4b7f0d1917",
+      "source": "Buff图标/回魂 buff.png",
+      "source_id": "S018",
+      "source_sha256": "95eefa84229e9034633d150f45a0bdf4354510e1eb594aef0bfd5038b600f260",
+      "operation": "copy",
+      "source_size": [
+        16,
+        16
+      ],
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "target": "src/main/resources/assets/entropy_ice_dragon/textures/mob_effect/entropy_change.png",
+      "sha256": "041805021a03c97568dd698be05620ed1dde974d1b8b9cb3f1d236a41a6943f7",
+      "previous_sha256": "e2dd64ed052d88171231834490a5685525e20938c4cc8c704c582c80cb056ee3",
+      "source": "Buff图标/熵变 buff.png",
+      "source_id": "S027",
+      "source_sha256": "041805021a03c97568dd698be05620ed1dde974d1b8b9cb3f1d236a41a6943f7",
+      "operation": "copy",
+      "source_size": [
+        16,
+        16
+      ],
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "target": "src/main/resources/assets/entropy_ice_dragon/textures/mob_effect/low_entropy_resistance.png",
+      "sha256": "9e789df2e9ddb5213a83a6427cead7a9a435bb13d6b916cc6b46db40cdd9e6f4",
+      "previous_sha256": "ba0956a9687c9bed061aee2fe6653f28ab630e8fa66c692124378a6fcf4fd18d",
+      "source": "Buff图标/火抗 Buff.png",
+      "source_id": "S023",
+      "source_sha256": "9e789df2e9ddb5213a83a6427cead7a9a435bb13d6b916cc6b46db40cdd9e6f4",
+      "operation": "copy",
+      "source_size": [
+        16,
+        16
+      ],
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "target": "src/main/resources/assets/entropy_ice_dragon/textures/mob_effect/entropy_balance_law.png",
+      "sha256": "ce526f44402fa00957ad11ca49f81d6de2a759d527a2562291b8faa7e2ef62ab",
+      "previous_sha256": "f18919d6f617f382f393de525e34adc422f5215aa24c1d76037948ead3d40d22",
+      "source": "Buff图标/熵恒  buff.png",
+      "source_id": "S029",
+      "source_sha256": "ce526f44402fa00957ad11ca49f81d6de2a759d527a2562291b8faa7e2ef62ab",
+      "operation": "copy",
+      "source_size": [
+        16,
+        16
+      ],
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "target": "src/main/resources/assets/entropy_ice_dragon/textures/gui/custom/stage/entropy_ice/point_main.png",
+      "sha256": "807d77f9a56fc0a5f3972d10a3fa672a7bb646194e0b0b28ed44fda619bb28b3",
+      "previous_sha256": "993ebd074653889388c2da4e7d180e275d35e05b44f1b3cb1c3acfe3cfee45c8",
+      "source": "魔力条 成长条/成长条 灰.png",
+      "source_id": "S257",
+      "source_sha256": "c026bd2ff6f51cb4725b9bc462ccc69e4fe9d2aff504cfb09bad3f9f6145ace8",
+      "operation": "growth_canvas",
+      "source_size": [
+        7,
+        16
+      ],
+      "size": [
+        8,
+        16
+      ]
+    },
+    {
+      "target": "src/main/resources/assets/entropy_ice_dragon/textures/gui/custom/stage/entropy_ice/point_hover.png",
+      "sha256": "cd5c46b557b69dd9d1113971fb0bdb76ef9ea6c445e3c7faceda0efdab8d10df",
+      "previous_sha256": "9d12a5448f55160e47a69bacf0d2f265746f09b374a191433700d0974b9af56d",
+      "source": "魔力条 成长条/成长条 (1).png",
+      "source_id": "S252",
+      "source_sha256": "113c40ab9cea579ffcf14eb22c7a40e74c2718f2b898787a3da6258823f89db7",
+      "operation": "growth_canvas",
+      "source_size": [
+        7,
+        16
+      ],
+      "size": [
+        8,
+        16
+      ]
+    },
+    {
+      "target": "src/main/resources/assets/entropy_ice_dragon/textures/gui/custom/stage/entropy_ice/left_arrow_main.png",
+      "sha256": "8147df9ddf2ee3b177731efe5709044f66fd1b1c3792fd5c85fcee9a542aa7d3",
+      "previous_sha256": "b64ce4d858c5888b4863b20271ee9c5fd8cc5817baf338eca160523e98b389d6",
+      "source": "魔力条 成长条/成长条 左 灰.png",
+      "source_id": "S255",
+      "source_sha256": "2bed34c72bdee3077d62256e1274880b70db4dbac40502abebbc19f3998d5354",
+      "operation": "arrow_canvas",
+      "source_size": [
+        9,
+        14
+      ],
+      "size": [
+        12,
+        16
+      ]
+    },
+    {
+      "target": "src/main/resources/assets/entropy_ice_dragon/textures/gui/custom/stage/entropy_ice/left_arrow_hover.png",
+      "sha256": "b0a248648ef8bf29d6b8fa5c2e631b528b70524305aad0fd5d539e52341f77ec",
+      "previous_sha256": "accd475268f2034d67a43728cff8d1e958b8d68438587339c32d01440383eb23",
+      "source": "魔力条 成长条/成长条 左.png",
+      "source_id": "S256",
+      "source_sha256": "a110c4d25460abf03c542ce89859d814aa299aa9e582c59ffadeaf3d3fab1131",
+      "operation": "arrow_canvas",
+      "source_size": [
+        9,
+        14
+      ],
+      "size": [
+        12,
+        16
+      ]
+    },
+    {
+      "target": "src/main/resources/assets/entropy_ice_dragon/textures/gui/custom/stage/entropy_ice/right_arrow_main.png",
+      "sha256": "4e758a17667ecd46d3aa9f3387220237f485d82670b02aab6cdab9db5d7acbae",
+      "previous_sha256": "dc2612207cab8e1a1ce2e9899cd4c82a1451c0de54e1775f9e919bc75788d79a",
+      "source": "魔力条 成长条/成长条 右 灰.png",
+      "source_id": "S253",
+      "source_sha256": "cc43152098010b977b1dbb7df63fcf71ea622d5f62d67d18bc67573901a81671",
+      "operation": "arrow_canvas",
+      "source_size": [
+        9,
+        14
+      ],
+      "size": [
+        12,
+        16
+      ]
+    },
+    {
+      "target": "src/main/resources/assets/entropy_ice_dragon/textures/gui/custom/stage/entropy_ice/right_arrow_hover.png",
+      "sha256": "33e3d15eb7d87bd794d26659c173395896f004ff5b20007daed4dc3e4b3397f1",
+      "previous_sha256": "892349c14f05a1acec50b08401d638f747f5de6b40e1b9c86f9ed3e89b19da9e",
+      "source": "魔力条 成长条/成长条 右.png",
+      "source_id": "S254",
+      "source_sha256": "338ca2fb86abe34b37fa4d822bf4fd75e351426e4ca32d8f1e9911d069cb2abe",
+      "operation": "arrow_canvas",
+      "source_size": [
+        9,
+        14
+      ],
+      "size": [
+        12,
+        16
+      ]
+    },
+    {
+      "target": "src/main/resources/assets/entropy_ice_dragon/custom_soul_icons/entropy_ice_dragon.json",
+      "sha256": "9b1b72ba6bb499441baf8c4ae0bacda5674afb2da1960cd2992cbebae760d61f",
+      "previous_sha256": null,
+      "operation": "new_soul_mapping"
+    },
+    {
+      "target": "src/main/resources/assets/entropy_ice_dragon/models/item/entropy_ice_dragon_soul.json",
+      "sha256": "6435f986114a430cd185437ca1cc4c328bd7448160c923a8aeac7321949587ab",
+      "previous_sha256": null,
+      "operation": "new_soul_model"
+    },
+    {
+      "target": "src/main/resources/data/dragonsurvival/dragonsurvival/dragon_species/entropy_ice_dragon.json",
+      "sha256": "c89880558289539eacbbb237862eace1f16138f7af7cd795aefed397b07df75f",
+      "previous_sha256": "4dd7adfb1c1ae01025d21224abf0f360df2ffa173c0608bcfba0ae46ef9d7c35",
+      "operation": "species_cast_bar_and_portrait_references"
+    },
+    {
+      "target": "src/main/resources/data/dragonsurvival/data_maps/dragonsurvival/dragon_species/stage_resources.json",
+      "sha256": "7861f324e78f545d265f93cfea08bb82bdd98c1078870deb52820091508b6f13",
+      "previous_sha256": "94cd5cbb17e088ffc178c5bcdaa2d1e1ade97e15d68c946590568ad91e130357",
+      "operation": "four_stage_head_references"
+    }
+  ],
+  "portrait": "Supplied by user after initial inventory: 抉择…….png, 49x294, upper hover / lower idle.",
+  "scope": "28 supplied images; 32 runtime files. No skill icon, mana, gameplay, version or Java changes."
+}

@@ -1,0 +1,56 @@
+{
+  "sources": [
+    {
+      "role": "full",
+      "path": "C:\\Users\\Administrator\\Desktop\\Assets\\Entropy Ice Dragon\\整格饱食度.png",
+      "sha256": "a5f411e0cee07e9f14e00ed30f0023c891e3dbb5f369675398252b8d47cddc22"
+    },
+    {
+      "role": "half",
+      "path": "C:\\Users\\Administrator\\Desktop\\Assets\\Entropy Ice Dragon\\半格饱食度.png",
+      "sha256": "fcfdf1719b7c84b64869b16086647a4f5f258286d43d3a2605abafbb5b9afc2e"
+    },
+    {
+      "role": "saturation_full",
+      "path": "C:\\Users\\Administrator\\Desktop\\Assets\\Entropy Ice Dragon\\整格饱和度.png",
+      "sha256": "0a8ebb1b97645768ef2c15ad8b3e51f4198b354290a852b067195f256e113914"
+    },
+    {
+      "role": "saturation_half",
+      "path": "C:\\Users\\Administrator\\Desktop\\Assets\\Entropy Ice Dragon\\半格饱和度.png",
+      "sha256": "3c3f36fe809597c89ad32b88dd2934c4ee2213671b0796b28ae8dbedae522a3f"
+    },
+    {
+      "role": "saturation_tiny",
+      "path": "C:\\Users\\Administrator\\Desktop\\Assets\\Entropy Ice Dragon\\一小点饱和度.png",
+      "sha256": "795f11fe94ce675dd4ad9f7fb6ae80399a670142f9864f1537472e43d123431f"
+    }
+  ],
+  "atlas_slots": {
+    "0": "empty",
+    "9": "saturation_half",
+    "18": "saturation_tiny",
+    "27": "saturation_full",
+    "36": "full",
+    "45": "half",
+    "72": "full_hunger",
+    "81": "half_hunger",
+    "90": "full_preview",
+    "99": "half_preview",
+    "108": "empty_preview",
+    "117": "empty_hunger"
+  },
+  "adaptation": "Provided 9x9 RGBA art copied without scaling/recoloring. Empty uses full RGB with alpha x0.25. Hunger-effect and preview slots reuse supplied full/half; no alternate effect artwork supplied. Unused atlas cells and other font glyphs retained.",
+  "font_glyphs": {
+    "U+EA02": "full",
+    "U+EA05": "saturation_full"
+  },
+  "before": {
+    "src/main/resources/assets/entropy_ice_dragon/textures/gui/custom/food_icons/entropy_ice_food_icons.png": "79629e6855b6f8cd0f4aa17227d7f951a1aae21e23d8a2e1ddaa936b25ae6525",
+    "src/main/resources/assets/entropy_ice_dragon/textures/icons/food_tooltip_icons.png": "76d059fb919a336a3fee5be976113d4ec74e57a5bbd4c3753b99d2bbd806eeb9"
+  },
+  "outputs": {
+    "src/main/resources/assets/entropy_ice_dragon/textures/gui/custom/food_icons/entropy_ice_food_icons.png": "2f8e9d3b76e9de8df33374546194f6dee8f67d199068807d759d3ac334f22fba",
+    "src/main/resources/assets/entropy_ice_dragon/textures/icons/food_tooltip_icons.png": "6ec33291b2ac32a04cab4130ba0b97bce50cc2ab96159abc3d19072cf99ccf3b"
+  }
+}

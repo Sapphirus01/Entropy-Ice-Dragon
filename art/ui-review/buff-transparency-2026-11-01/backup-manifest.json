@@ -1,0 +1,181 @@
+{
+  "date": "2026-11-01",
+  "scope": "Entire mob_effect directory before alpha cleanup",
+  "files": [
+    {
+      "file": "chaos_pulse.png",
+      "sha256": "42e383c72dd1091db7cb663941b382b770f2f6a9ec88da70f7bac333f84dbcc8",
+      "bytes": 387
+    },
+    {
+      "file": "core_stability.png",
+      "sha256": "44d41e0c27b603c35b6eec35286576f513de35dcbfa5e5d8c8d11d4d4532e207",
+      "bytes": 871
+    },
+    {
+      "file": "core_strain.png",
+      "sha256": "c538c5c43ae98ab7009aa56c9cf2f1d37d24008470b7275808d65591d4d6923b",
+      "bytes": 567
+    },
+    {
+      "file": "entropy_balance_law.png",
+      "sha256": "ce526f44402fa00957ad11ca49f81d6de2a759d527a2562291b8faa7e2ef62ab",
+      "bytes": 431
+    },
+    {
+      "file": "entropy_change.png",
+      "sha256": "041805021a03c97568dd698be05620ed1dde974d1b8b9cb3f1d236a41a6943f7",
+      "bytes": 367
+    },
+    {
+      "file": "entropy_chaos.png",
+      "sha256": "42e383c72dd1091db7cb663941b382b770f2f6a9ec88da70f7bac333f84dbcc8",
+      "bytes": 387
+    },
+    {
+      "file": "entropy_exile_breath_control.png",
+      "sha256": "28f1d96247c7171c254c297e655bab9092d2ea263681229d1868f0ad05a5b504",
+      "bytes": 634
+    },
+    {
+      "file": "entropy_ice.png",
+      "sha256": "3bbdf9bda382a4175973ca3f82a7306f3fec7360774d86540006b5fa3bcc9a15",
+      "bytes": 356
+    },
+    {
+      "file": "entropy_ice_area_cast.png",
+      "sha256": "4579ed78c1cfaddffbcb7aeea9747e48b787fe3a1013d920cca187ee60bbf131",
+      "bytes": 677
+    },
+    {
+      "file": "entropy_ice_avatar.png",
+      "sha256": "a38005b1e0e3dc40925a229c2e68ee479e6c27de850c5f8c2c4a96dc5127dafd",
+      "bytes": 459
+    },
+    {
+      "file": "entropy_ice_avatar_cast.png",
+      "sha256": "8b1e8499d73b5b08c1c09435821c25f1139127834072001c8a15ed191e914259",
+      "bytes": 484
+    },
+    {
+      "file": "entropy_ice_condensation.png",
+      "sha256": "b3bdb7b5a5a8dda2aa1ae7202582b388b5ab81b5de85db6b5e8170f580130389",
+      "bytes": 487
+    },
+    {
+      "file": "entropy_ice_power.png",
+      "sha256": "a8f2650c3887a1beb146f9fd700c2f9c68a62cfbc965f8367fab0468f2d0b23b",
+      "bytes": 479
+    },
+    {
+      "file": "entropy_ice_revival.png",
+      "sha256": "95eefa84229e9034633d150f45a0bdf4354510e1eb594aef0bfd5038b600f260",
+      "bytes": 399
+    },
+    {
+      "file": "entropy_ice_scale.png",
+      "sha256": "3184f1784a811fff4c10459925d7fec5741c1fc0907ff7a2d13608335347e300",
+      "bytes": 453
+    },
+    {
+      "file": "entropy_ice_storm.png",
+      "sha256": "d78cea8da203b6533d3f8f682c3f843f20d8d101ae87f6540497d91ced93826c",
+      "bytes": 510
+    },
+    {
+      "file": "entropy_ice_tenacity.png",
+      "sha256": "1d35929fc1136400a749c6689a41ae8e52d42da304cbd2176981dda2c6e60c4b",
+      "bytes": 378
+    },
+    {
+      "file": "entropy_ice_timeline_cast.png",
+      "sha256": "7f2b23d9aeef2350ca26d2a8a998c139a8528c49725bae2f1d7ed3a29be39616",
+      "bytes": 504
+    },
+    {
+      "file": "entropy_increase_area.png",
+      "sha256": "4ac8b988d0e9a9afb48a23c60a3da5cfb78c4a418f24bc1a9c36ab8b40665490",
+      "bytes": 474
+    },
+    {
+      "file": "entropy_order_missile.png",
+      "sha256": "48d196ab00ac139a37392bc6c280340e239eae2782c3daf691729a87020fac5d",
+      "bytes": 475
+    },
+    {
+      "file": "entropy_reduction_area.png",
+      "sha256": "d0487883e803be7bb189b30d9033f12e35b7afccbbee1f3eca42272fe96b2b8f",
+      "bytes": 475
+    },
+    {
+      "file": "entropy_reverse_scale_cast.png",
+      "sha256": "201d626050b8c398d88d8790a789f06159f890b711efbe54725dd0a730e5f3b1",
+      "bytes": 465
+    },
+    {
+      "file": "entropy_rift_leap_cast.png",
+      "sha256": "d1b68342a79b6ce0d79668319571fd915c5df36e95cf35ca067ba38e221e3e3c",
+      "bytes": 396
+    },
+    {
+      "file": "entropy_time.png",
+      "sha256": "42e383c72dd1091db7cb663941b382b770f2f6a9ec88da70f7bac333f84dbcc8",
+      "bytes": 387
+    },
+    {
+      "file": "exile.png",
+      "sha256": "28f1d96247c7171c254c297e655bab9092d2ea263681229d1868f0ad05a5b504",
+      "bytes": 634
+    },
+    {
+      "file": "low_entropy_resistance.png",
+      "sha256": "9e789df2e9ddb5213a83a6427cead7a9a435bb13d6b916cc6b46db40cdd9e6f4",
+      "bytes": 482
+    },
+    {
+      "file": "magic_resistance.png",
+      "sha256": "98675a0617e6b52eb31c6781388fc7df7c27b9c581b3d7c32eb7ccd57e118ff5",
+      "bytes": 441
+    },
+    {
+      "file": "order_echo.png",
+      "sha256": "629b5f2a65a89abb41b6d266e2c30d0e5df19d5655a98af4aa4631b5b5a94f17",
+      "bytes": 307
+    },
+    {
+      "file": "penalty.png",
+      "sha256": "c538c5c43ae98ab7009aa56c9cf2f1d37d24008470b7275808d65591d4d6923b",
+      "bytes": 567
+    },
+    {
+      "file": "residual_shell.png",
+      "sha256": "629b5f2a65a89abb41b6d266e2c30d0e5df19d5655a98af4aa4631b5b5a94f17",
+      "bytes": 307
+    },
+    {
+      "file": "thermal_seal.png",
+      "sha256": "89022046d4b1a8410a33446a2ea6f75c5f6e2cf060010b2913ab5795dc48cf16",
+      "bytes": 907
+    },
+    {
+      "file": "time_acceleration.png",
+      "sha256": "491fd690920fb9fbf6bda6492022c14839ede7bc49eae6d14838cdc1202c9f16",
+      "bytes": 458
+    },
+    {
+      "file": "time_slow.png",
+      "sha256": "4579ed78c1cfaddffbcb7aeea9747e48b787fe3a1013d920cca187ee60bbf131",
+      "bytes": 677
+    },
+    {
+      "file": "time_stop.png",
+      "sha256": "48d196ab00ac139a37392bc6c280340e239eae2782c3daf691729a87020fac5d",
+      "bytes": 475
+    },
+    {
+      "file": "timeline.png",
+      "sha256": "0368b749c658e14be20ed749d12c7f4a1ac1c9610c6fa8179047d4315a47c9ff",
+      "bytes": 371
+    }
+  ]
+}
