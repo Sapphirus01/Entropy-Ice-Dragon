@@ -2,9 +2,11 @@ package by.sapphirus.entropy_ice_dragon.mixin;
 
 import by.dragonsurvivalteam.dragonsurvival.client.gui.screens.DragonSkinsScreen;
 import by.dragonsurvivalteam.dragonsurvival.client.gui.screens.dragon_editor.buttons.DragonBodyButton;
+import by.dragonsurvivalteam.dragonsurvival.common.capability.DragonStateProvider;
 import by.dragonsurvivalteam.dragonsurvival.registry.data_maps.BodyIcons;
 import by.dragonsurvivalteam.dragonsurvival.registry.dragon.body.DragonBody;
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.Holder;
@@ -41,10 +43,18 @@ public abstract class DragonBodyIconMixin {
       boolean useBackground,
       boolean noTooltip,
       CallbackInfo callback) {
-    if (screen instanceof DragonSkinsScreen skinsScreen
-        && Entropy_ice_dragon.dragonSurvivalId("entropy_ice_dragon")
-            .equals(skinsScreen.handler.speciesId())) {
-      icon = BodyIcons.getIcon(dragonBody, skinsScreen.handler.speciesKey());
+    if (!(screen instanceof DragonSkinsScreen)) {
+      return;
+    }
+    var player = Minecraft.getInstance().player;
+    if (player == null) {
+      return;
+    }
+    // The skin browser's preview handler became static in newer Dragon Survival versions
+    // and can use a cave-dragon fallback for addon species. Use the owner's real species.
+    var handler = DragonStateProvider.getData(player);
+    if (Entropy_ice_dragon.dragonSurvivalId("entropy_ice_dragon").equals(handler.speciesId())) {
+      icon = BodyIcons.getIcon(dragonBody, handler.speciesKey());
     }
   }
 }

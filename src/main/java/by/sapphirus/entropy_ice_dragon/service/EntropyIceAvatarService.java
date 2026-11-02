@@ -472,7 +472,9 @@ public final class EntropyIceAvatarService {
   }
 
   private static void clearVisualBand(ServerPlayer player) {
-    player.removeData(EIDAttachments.ENTROPY_ICE_AVATAR_HIGH_ENTROPY);
+    if (player.getExistingDataOrNull(EIDAttachments.ENTROPY_ICE_AVATAR_HIGH_ENTROPY) != null) {
+      player.removeData(EIDAttachments.ENTROPY_ICE_AVATAR_HIGH_ENTROPY);
+    }
   }
 
   private static void clearLegacyAttachments(ServerPlayer player) {

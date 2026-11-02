@@ -7,6 +7,7 @@ import by.dragonsurvivalteam.dragonsurvival.common.capability.DragonStateProvide
 import by.dragonsurvivalteam.dragonsurvival.common.entity.DragonEntity;
 import by.dragonsurvivalteam.dragonsurvival.registry.attachments.MovementData;
 import com.mojang.blaze3d.vertex.PoseStack;
+import java.lang.reflect.Field;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Function;
@@ -107,9 +108,7 @@ public final class TemporalDragonProjectionRenderer {
     double previousHeadYaw = movement.headYaw;
     double previousHeadPitch = movement.headPitch;
     double previousBodyYaw = movement.bodyYaw;
-    double previousHeadYawLastFrame = movement.headYawLastFrame;
-    double previousHeadPitchLastFrame = movement.headPitchLastFrame;
-    double previousBodyYawLastFrame = movement.bodyYawLastFrame;
+    MovementPoseHistory previousMovementHistory = MovementPoseHistory.capture(movement);
     float previousMovementXRot = movement.prevXRot;
     float previousMovementZRot = movement.prevZRot;
     float previousDragonXRot = dragon.prevXRot;
@@ -119,20 +118,18 @@ public final class TemporalDragonProjectionRenderer {
     Map<String, Vec3> previousBonePositions =
         ownerBonePositions == null ? null : new HashMap<>(ownerBonePositions);
 
-    movement.headYaw = 0.0;
-    movement.headPitch = 0.0;
-    movement.bodyYaw = horizontalYaw;
-    movement.headYawLastFrame = 0.0;
-    movement.headPitchLastFrame = 0.0;
-    movement.bodyYawLastFrame = horizontalYaw;
-    movement.prevXRot = 0.0F;
-    movement.prevZRot = 0.0F;
-    dragon.prevXRot = 0.0F;
-    dragon.prevZRot = 0.0F;
-    dragon.isInInventory = true;
-
     poseStack.pushPose();
     try {
+      movement.headYaw = 0.0;
+      movement.headPitch = 0.0;
+      movement.bodyYaw = horizontalYaw;
+      MovementPoseHistory.apply(movement, 0.0, 0.0, horizontalYaw);
+      movement.prevXRot = 0.0F;
+      movement.prevZRot = 0.0F;
+      dragon.prevXRot = 0.0F;
+      dragon.prevZRot = 0.0F;
+      dragon.isInInventory = true;
+
       if (Math.abs(bodyPitch) > 1.0E-3F) {
         float yawRadians = (float) Math.toRadians(horizontalYaw);
         poseStack.mulPose(
@@ -152,9 +149,6 @@ public final class TemporalDragonProjectionRenderer {
       movement.headYaw = previousHeadYaw;
       movement.headPitch = previousHeadPitch;
       movement.bodyYaw = previousBodyYaw;
-      movement.headYawLastFrame = previousHeadYawLastFrame;
-      movement.headPitchLastFrame = previousHeadPitchLastFrame;
-      movement.bodyYawLastFrame = previousBodyYawLastFrame;
       movement.prevXRot = previousMovementXRot;
       movement.prevZRot = previousMovementZRot;
       dragon.prevXRot = previousDragonXRot;
@@ -167,6 +161,54 @@ public final class TemporalDragonProjectionRenderer {
         ownerBonePositions.putAll(previousBonePositions);
         DragonRenderer.BONE_POSITIONS.put(dragon.getId(), ownerBonePositions);
       }
+      previousMovementHistory.restore(movement);
+    }
+  }
+
+  /** Keeps the previous-angle snapshot isolated across Dragon Survival's frame-to-tick rename. */
+  private record MovementPoseHistory(double headYaw, double headPitch, double bodyYaw) {
+    private static final Field HEAD_YAW = resolveField("headYawLastTick", "headYawLastFrame");
+    private static final Field HEAD_PITCH = resolveField("headPitchLastTick", "headPitchLastFrame");
+    private static final Field BODY_YAW = resolveField("bodyYawLastTick", "bodyYawLastFrame");
+
+    private static MovementPoseHistory capture(MovementData movement) {
+      try {
+        return new MovementPoseHistory(
+            HEAD_YAW.getDouble(movement),
+            HEAD_PITCH.getDouble(movement),
+            BODY_YAW.getDouble(movement));
+      } catch (IllegalAccessException exception) {
+        throw new IllegalStateException("Cannot read Dragon Survival movement history", exception);
+      }
+    }
+
+    private void restore(MovementData movement) {
+      apply(movement, this.headYaw, this.headPitch, this.bodyYaw);
+    }
+
+    private static void apply(
+        MovementData movement, double headYaw, double headPitch, double bodyYaw) {
+      try {
+        HEAD_YAW.setDouble(movement, headYaw);
+        HEAD_PITCH.setDouble(movement, headPitch);
+        BODY_YAW.setDouble(movement, bodyYaw);
+      } catch (IllegalAccessException exception) {
+        throw new IllegalStateException("Cannot write Dragon Survival movement history", exception);
+      }
+    }
+
+    private static Field resolveField(String tickName, String frameName) {
+      for (String name : new String[] {tickName, frameName}) {
+        try {
+          Field field = MovementData.class.getField(name);
+          if (field.getType() == double.class) {
+            return field;
+          }
+        } catch (NoSuchFieldException ignored) {
+          // Older Dragon Survival versions keep these public doubles under the frame name.
+        }
+      }
+      throw new IllegalStateException("Unsupported Dragon Survival movement history: " + tickName);
     }
   }
 

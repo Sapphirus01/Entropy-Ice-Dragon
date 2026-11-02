@@ -1,0 +1,1804 @@
+{
+  "basis": "Existing pre-fix compiled addon classes; current source Mixin strings. No Java execution.",
+  "limitations": "External inherited Minecraft/GeckoLib members are not resolved; Codec key scans do not execute decoding or prove semantics.",
+  "artifacts": {
+    "old": {
+      "path": "C:\\Users\\Administrator\\.gradle\\caches\\modules-2\\files-2.1\\curse.maven\\dragons-survival-420799\\7296733\\996ecb9bfaed07eca7d8ac8cc74a98a1fcd5cdef\\dragons-survival-420799-7296733.jar",
+      "sha256": "b16904b6f5cc4acdd6bc96fedf9fa3a1c88575c67305d7cf6898c322676305fd"
+    },
+    "new": {
+      "path": "other\\compatibility\\dragon-survival-2.0.72-2026-11-02\\DragonSurvival-1.21.1-v2.0.72-01.11.2026-all.jar",
+      "sha256": "444090a31d9633b6784268fb2ad4719ab18aa30e8f619e8982c45f7ec15a5b37"
+    }
+  },
+  "member_reference_count": 70,
+  "member_differences": [
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/client/gui/screens/DragonSkinsScreen",
+      "tag": 9,
+      "name": "handler",
+      "descriptor": "Lby/dragonsurvivalteam/dragonsurvival/common/capability/DragonStateHandler;",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/mixin/DragonBodyIconMixin"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/client/gui/screens/DragonSkinsScreen",
+        "access": 17
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/client/gui/screens/DragonSkinsScreen",
+        "access": 25
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/common/handlers/magic/ManaHandler",
+      "tag": 10,
+      "name": "getCurrentMana",
+      "descriptor": "(Lnet/minecraft/world/entity/player/Player;)F",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/client/event/EntropyFoodTooltipEvent"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/common/handlers/magic/ManaHandler",
+        "access": 9
+      },
+      "new": null
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/network/syncing/SyncMana",
+      "tag": 10,
+      "name": "<init>",
+      "descriptor": "(F)V",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/mixin/DragonAbilityCastingMixin",
+        "by/sapphirus/entropy_ice_dragon/service/EntropyFoodService"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/network/syncing/SyncMana",
+        "access": 1
+      },
+      "new": null
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MovementData",
+      "tag": 9,
+      "name": "bodyYawLastFrame",
+      "descriptor": "D",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/entity/client/TemporalDragonProjectionRenderer"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MovementData",
+        "access": 1
+      },
+      "new": null
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MovementData",
+      "tag": 9,
+      "name": "headPitchLastFrame",
+      "descriptor": "D",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/entity/client/TemporalDragonProjectionRenderer"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MovementData",
+        "access": 1
+      },
+      "new": null
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MovementData",
+      "tag": 9,
+      "name": "headYawLastFrame",
+      "descriptor": "D",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/entity/client/TemporalDragonProjectionRenderer"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MovementData",
+        "access": 1
+      },
+      "new": null
+    }
+  ],
+  "member_references": [
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/client/DragonSurvivalClient",
+      "tag": 9,
+      "name": "DRAGON_MODEL",
+      "descriptor": "Lby/dragonsurvivalteam/dragonsurvival/client/models/DragonModel;",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/client/event/EntropyIceAvatarVisualEvent$AvatarShellDragonRenderer",
+        "by/sapphirus/entropy_ice_dragon/entity/client/TemporalDragonProjectionRenderer$TintedDragonRenderer"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/client/DragonSurvivalClient",
+        "access": 9
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/client/DragonSurvivalClient",
+        "access": 9
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/client/gui/screens/DragonSkinsScreen",
+      "tag": 9,
+      "name": "handler",
+      "descriptor": "Lby/dragonsurvivalteam/dragonsurvival/common/capability/DragonStateHandler;",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/mixin/DragonBodyIconMixin"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/client/gui/screens/DragonSkinsScreen",
+        "access": 17
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/client/gui/screens/DragonSkinsScreen",
+        "access": 25
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/client/render/ClientDragonRenderer",
+      "tag": 10,
+      "name": "getDragon",
+      "descriptor": "(Lnet/minecraft/world/entity/player/Player;)Lby/dragonsurvivalteam/dragonsurvival/common/entity/DragonEntity;",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/client/event/EntropyBodyFeedbackEvent",
+        "by/sapphirus/entropy_ice_dragon/entity/client/EntropyOrderMissileChargeRenderer"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/client/render/ClientDragonRenderer",
+        "access": 9
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/client/render/ClientDragonRenderer",
+        "access": 9
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/client/render/ClientDragonRenderer",
+      "tag": 10,
+      "name": "getOrCreateDragon",
+      "descriptor": "(Lnet/minecraft/world/entity/player/Player;)Lby/dragonsurvivalteam/dragonsurvival/common/entity/DragonEntity;",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/client/event/EntropyIceAvatarVisualEvent",
+        "by/sapphirus/entropy_ice_dragon/entity/client/TemporalDragonProjectionRenderer"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/client/render/ClientDragonRenderer",
+        "access": 9
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/client/render/ClientDragonRenderer",
+        "access": 9
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/client/render/entity/dragon/DragonRenderer",
+      "tag": 9,
+      "name": "BONE_POSITIONS",
+      "descriptor": "Ljava/util/Map;",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/client/event/EntropyBodyFeedbackEvent",
+        "by/sapphirus/entropy_ice_dragon/client/event/EntropyIceAvatarVisualEvent",
+        "by/sapphirus/entropy_ice_dragon/entity/client/EntropyOrderMissileChargeRenderer",
+        "by/sapphirus/entropy_ice_dragon/entity/client/TemporalDragonProjectionRenderer"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/client/render/entity/dragon/DragonRenderer",
+        "access": 25
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/client/render/entity/dragon/DragonRenderer",
+        "access": 25
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/client/render/entity/dragon/DragonRenderer",
+      "tag": 10,
+      "name": "<init>",
+      "descriptor": "(Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;Lsoftware/bernie/geckolib/model/GeoModel;)V",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/client/event/EntropyIceAvatarVisualEvent$AvatarShellDragonRenderer",
+        "by/sapphirus/entropy_ice_dragon/entity/client/TemporalDragonProjectionRenderer$TintedDragonRenderer"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/client/render/entity/dragon/DragonRenderer",
+        "access": 1
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/client/render/entity/dragon/DragonRenderer",
+        "access": 1
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/common/capability/DragonStateHandler",
+      "tag": 10,
+      "name": "getGrowth",
+      "descriptor": "()D",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/service/EntropyIceStormService",
+        "by/sapphirus/entropy_ice_dragon/service/EntropyIceTimelineService",
+        "by/sapphirus/entropy_ice_dragon/utils/DragonVisualScale"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/common/capability/DragonStateHandler",
+        "access": 1
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/common/capability/DragonStateHandler",
+        "access": 1
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/common/capability/DragonStateHandler",
+      "tag": 10,
+      "name": "species",
+      "descriptor": "()Lnet/minecraft/core/Holder;",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/utils/PlayerUtil"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/common/capability/DragonStateHandler",
+        "access": 1
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/common/capability/DragonStateHandler",
+        "access": 1
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/common/capability/DragonStateHandler",
+      "tag": 10,
+      "name": "speciesId",
+      "descriptor": "()Lnet/minecraft/resources/ResourceLocation;",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/mixin/DragonBodyIconMixin"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/common/capability/DragonStateHandler",
+        "access": 1
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/common/capability/DragonStateHandler",
+        "access": 1
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/common/capability/DragonStateHandler",
+      "tag": 10,
+      "name": "speciesKey",
+      "descriptor": "()Lnet/minecraft/resources/ResourceKey;",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/mixin/DragonBodyIconMixin"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/common/capability/DragonStateHandler",
+        "access": 1
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/common/capability/DragonStateHandler",
+        "access": 1
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/common/capability/DragonStateProvider",
+      "tag": 10,
+      "name": "getData",
+      "descriptor": "(Lnet/minecraft/world/entity/player/Player;)Lby/dragonsurvivalteam/dragonsurvival/common/capability/DragonStateHandler;",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/service/EntropyIceStormService",
+        "by/sapphirus/entropy_ice_dragon/service/EntropyIceTimelineService",
+        "by/sapphirus/entropy_ice_dragon/utils/DragonVisualScale",
+        "by/sapphirus/entropy_ice_dragon/utils/PlayerUtil"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/common/capability/DragonStateProvider",
+        "access": 9
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/common/capability/DragonStateProvider",
+        "access": 9
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/common/capability/DragonStateProvider",
+      "tag": 10,
+      "name": "isDragon",
+      "descriptor": "(Lnet/minecraft/world/entity/Entity;)Z",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/client/event/EntropyIceAvatarVisualEvent",
+        "by/sapphirus/entropy_ice_dragon/client/gui/hud/EntropyHud",
+        "by/sapphirus/entropy_ice_dragon/entity/client/EntropyLivingProjectionRenderer",
+        "by/sapphirus/entropy_ice_dragon/entity/client/OrbitingMirrorImageItemDisplayRenderer",
+        "by/sapphirus/entropy_ice_dragon/entity/client/TemporalDragonProjectionRenderer",
+        "by/sapphirus/entropy_ice_dragon/mixin/ExileDragonAbilityMixin",
+        "by/sapphirus/entropy_ice_dragon/service/EntropyCoreService",
+        "by/sapphirus/entropy_ice_dragon/service/EntropyIceAreaService",
+        "by/sapphirus/entropy_ice_dragon/service/ExileService",
+        "by/sapphirus/entropy_ice_dragon/utils/DragonVisualScale"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/common/capability/DragonStateProvider",
+        "access": 9
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/common/capability/DragonStateProvider",
+        "access": 9
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/common/codecs/MiscResources$ManaSprites",
+      "tag": 10,
+      "name": "<init>",
+      "descriptor": "(Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/resources/ResourceLocation;)V",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/client/gui/hud/EntropyManaSprites"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/common/codecs/MiscResources$ManaSprites",
+        "access": 1
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/common/codecs/MiscResources$ManaSprites",
+        "access": 1
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/common/entity/DragonEntity",
+      "tag": 9,
+      "name": "isInInventory",
+      "descriptor": "Z",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/entity/client/TemporalDragonProjectionRenderer"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/common/entity/DragonEntity",
+        "access": 1
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/common/entity/DragonEntity",
+        "access": 1
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/common/entity/DragonEntity",
+      "tag": 9,
+      "name": "prevXRot",
+      "descriptor": "F",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/entity/client/TemporalDragonProjectionRenderer"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/common/entity/DragonEntity",
+        "access": 1
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/common/entity/DragonEntity",
+        "access": 1
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/common/entity/DragonEntity",
+      "tag": 9,
+      "name": "prevZRot",
+      "descriptor": "F",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/entity/client/TemporalDragonProjectionRenderer"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/common/entity/DragonEntity",
+        "access": 1
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/common/entity/DragonEntity",
+        "access": 1
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/common/entity/DragonEntity",
+      "tag": 9,
+      "name": "renderingWasCancelled",
+      "descriptor": "Z",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/client/event/EntropyBodyFeedbackEvent",
+        "by/sapphirus/entropy_ice_dragon/client/event/EntropyIceAvatarVisualEvent",
+        "by/sapphirus/entropy_ice_dragon/entity/client/EntropyOrderMissileChargeRenderer"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/common/entity/DragonEntity",
+        "access": 1
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/common/entity/DragonEntity",
+        "access": 1
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/common/entity/DragonEntity",
+      "tag": 10,
+      "name": "<init>",
+      "descriptor": "(Lnet/minecraft/world/entity/EntityType;Lnet/minecraft/world/level/Level;)V",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/entity/client/EntropyAreaDragonProjectionRenderer$AttackProjectionDragon"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/common/entity/DragonEntity",
+        "access": 1
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/common/entity/DragonEntity",
+        "access": 1
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/common/entity/DragonEntity",
+      "tag": 10,
+      "name": "getId",
+      "descriptor": "()I",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/client/event/EntropyBodyFeedbackEvent",
+        "by/sapphirus/entropy_ice_dragon/client/event/EntropyIceAvatarVisualEvent",
+        "by/sapphirus/entropy_ice_dragon/entity/client/EntropyOrderMissileChargeRenderer",
+        "by/sapphirus/entropy_ice_dragon/entity/client/TemporalDragonProjectionRenderer"
+      ],
+      "old": null,
+      "new": null
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/common/handlers/DragonFoodHandler",
+      "tag": 10,
+      "name": "dragonFoodHandlingIsDisabled",
+      "descriptor": "()Z",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/client/event/EntropyBodyFeedbackEvent"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/common/handlers/DragonFoodHandler",
+        "access": 9
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/common/handlers/DragonFoodHandler",
+        "access": 9
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/common/handlers/DragonFoodHandler",
+      "tag": 10,
+      "name": "isEdible",
+      "descriptor": "(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;)Z",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/client/event/EntropyBodyFeedbackEvent"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/common/handlers/DragonFoodHandler",
+        "access": 9
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/common/handlers/DragonFoodHandler",
+        "access": 9
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/common/handlers/magic/ManaHandler",
+      "tag": 10,
+      "name": "getCurrentMana",
+      "descriptor": "(Lnet/minecraft/world/entity/player/Player;)F",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/client/event/EntropyFoodTooltipEvent"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/common/handlers/magic/ManaHandler",
+        "access": 9
+      },
+      "new": null
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/common/handlers/magic/ManaHandler",
+      "tag": 10,
+      "name": "getMaxMana",
+      "descriptor": "(Lnet/minecraft/world/entity/player/Player;)F",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/client/event/EntropyFoodTooltipEvent"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/common/handlers/magic/ManaHandler",
+        "access": 9
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/common/handlers/magic/ManaHandler",
+        "access": 9
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/common/handlers/magic/ManaHandler",
+      "tag": 10,
+      "name": "replenishMana",
+      "descriptor": "(Lnet/minecraft/world/entity/player/Player;F)V",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/service/EntropyFoodService"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/common/handlers/magic/ManaHandler",
+        "access": 9
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/common/handlers/magic/ManaHandler",
+        "access": 9
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/network/syncing/SyncCooldown",
+      "tag": 10,
+      "name": "<init>",
+      "descriptor": "(Lnet/minecraft/resources/ResourceKey;I)V",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/service/EntropyIceAvatarService"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/network/syncing/SyncCooldown",
+        "access": 1
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/network/syncing/SyncCooldown",
+        "access": 1
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/network/syncing/SyncMana",
+      "tag": 10,
+      "name": "<init>",
+      "descriptor": "(F)V",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/mixin/DragonAbilityCastingMixin",
+        "by/sapphirus/entropy_ice_dragon/service/EntropyFoodService"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/network/syncing/SyncMana",
+        "access": 1
+      },
+      "new": null
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/DSAttributes",
+      "tag": 9,
+      "name": "DRAGON_BREATH_RANGE",
+      "descriptor": "Lnet/minecraft/core/Holder;",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/event/ExileBreathTargetingEvent"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/DSAttributes",
+        "access": 25
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/DSAttributes",
+        "access": 25
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/DSAttributes",
+      "tag": 9,
+      "name": "MANA",
+      "descriptor": "Lnet/minecraft/core/Holder;",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/effect/EntropyIceEffect"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/DSAttributes",
+        "access": 25
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/DSAttributes",
+        "access": 25
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/DSAttributes",
+      "tag": 9,
+      "name": "MANA_REGENERATION",
+      "descriptor": "Lnet/minecraft/core/Holder;",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/effect/EntropyBalanceLawEffect"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/DSAttributes",
+        "access": 25
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/DSAttributes",
+        "access": 25
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/DSEffects",
+      "tag": 9,
+      "name": "SOURCE_OF_MAGIC",
+      "descriptor": "Lnet/minecraft/core/Holder;",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/compat/EntropyCastingSupport"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/DSEffects",
+        "access": 9
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/DSEffects",
+        "access": 9
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/DSEntities",
+      "tag": 9,
+      "name": "DRAGON",
+      "descriptor": "Lnet/neoforged/neoforge/registries/DeferredHolder;",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/entity/client/EntropyAreaDragonProjectionRenderer$AttackProjectionDragon"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/DSEntities",
+        "access": 9
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/DSEntities",
+        "access": 9
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/DSItems",
+      "tag": 9,
+      "name": "DRAGON_SOUL",
+      "descriptor": "Lnet/minecraft/core/Holder;",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/item/EIDCreativeModeTabs"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/DSItems",
+        "access": 25
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/DSItems",
+        "access": 25
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MagicData",
+      "tag": 10,
+      "name": "fromSlot",
+      "descriptor": "(I)Lby/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/DragonAbilityInstance;",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/mixin/ExileDragonAbilityMixin"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MagicData",
+        "access": 1
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MagicData",
+        "access": 1
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MagicData",
+      "tag": 10,
+      "name": "getAbility",
+      "descriptor": "(Lnet/minecraft/resources/ResourceKey;)Lby/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/DragonAbilityInstance;",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/attachment/EntropyAttachmentHandler",
+        "by/sapphirus/entropy_ice_dragon/service/EntropyVisualStateService"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MagicData",
+        "access": 1
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MagicData",
+        "access": 1
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MagicData",
+      "tag": 10,
+      "name": "getCurrentMana",
+      "descriptor": "()F",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/mixin/DragonAbilityCastingMixin",
+        "by/sapphirus/entropy_ice_dragon/service/EntropyFoodService"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MagicData",
+        "access": 1
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MagicData",
+        "access": 1
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MagicData",
+      "tag": 10,
+      "name": "getCurrentlyCasting",
+      "descriptor": "()Lby/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/DragonAbilityInstance;",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/client/event/EntropyOrderMissileCastVisualEvent",
+        "by/sapphirus/entropy_ice_dragon/client/event/EntropyRiftCastVisualEvent",
+        "by/sapphirus/entropy_ice_dragon/client/gui/hud/EntropyCastPreview",
+        "by/sapphirus/entropy_ice_dragon/entity/client/EntropyBreathModelRenderer",
+        "by/sapphirus/entropy_ice_dragon/entity/client/EntropyCondensationRenderer",
+        "by/sapphirus/entropy_ice_dragon/entity/client/EntropyCrystalPresentation$Charge",
+        "by/sapphirus/entropy_ice_dragon/entity/client/EntropyOrderMissileChargeRenderer",
+        "by/sapphirus/entropy_ice_dragon/mixin/CastingFovMixin",
+        "by/sapphirus/entropy_ice_dragon/mixin/MagicHudCastingMixin",
+        "by/sapphirus/entropy_ice_dragon/service/EntropyDefenseCastVisualService"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MagicData",
+        "access": 1
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MagicData",
+        "access": 1
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MagicData",
+      "tag": 10,
+      "name": "getData",
+      "descriptor": "(Lnet/minecraft/world/entity/player/Player;)Lby/dragonsurvivalteam/dragonsurvival/registry/attachments/MagicData;",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/attachment/EntropyAttachmentHandler",
+        "by/sapphirus/entropy_ice_dragon/client/event/EntropyOrderMissileCastVisualEvent",
+        "by/sapphirus/entropy_ice_dragon/client/event/EntropyRiftCastVisualEvent",
+        "by/sapphirus/entropy_ice_dragon/client/gui/hud/EntropyCastPreview",
+        "by/sapphirus/entropy_ice_dragon/entity/client/EntropyBreathModelRenderer",
+        "by/sapphirus/entropy_ice_dragon/entity/client/EntropyCondensationRenderer",
+        "by/sapphirus/entropy_ice_dragon/entity/client/EntropyCrystalPresentation$Charge",
+        "by/sapphirus/entropy_ice_dragon/entity/client/EntropyOrderMissileChargeRenderer",
+        "by/sapphirus/entropy_ice_dragon/mixin/CastingFovMixin",
+        "by/sapphirus/entropy_ice_dragon/mixin/DragonAbilityCastingMixin",
+        "by/sapphirus/entropy_ice_dragon/mixin/MagicHudCastingMixin",
+        "by/sapphirus/entropy_ice_dragon/service/EntropyDefenseCastVisualService",
+        "by/sapphirus/entropy_ice_dragon/service/EntropyFoodService",
+        "by/sapphirus/entropy_ice_dragon/service/EntropyVisualStateService",
+        "by/sapphirus/entropy_ice_dragon/service/ExileService"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MagicData",
+        "access": 9
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MagicData",
+        "access": 9
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MagicData",
+      "tag": 10,
+      "name": "getSelectedAbility",
+      "descriptor": "()Lby/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/DragonAbilityInstance;",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/mixin/MagicDataCastingMixin"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MagicData",
+        "access": 1
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MagicData",
+        "access": 1
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MagicData",
+      "tag": 10,
+      "name": "isCasting",
+      "descriptor": "()Z",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/service/ExileService"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MagicData",
+        "access": 1
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MagicData",
+        "access": 1
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MagicData",
+      "tag": 10,
+      "name": "stopCasting",
+      "descriptor": "(Lnet/minecraft/world/entity/player/Player;)V",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/service/ExileService"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MagicData",
+        "access": 1
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MagicData",
+        "access": 1
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MovementData",
+      "tag": 9,
+      "name": "bodyYaw",
+      "descriptor": "D",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/entity/client/TemporalDragonProjectionRenderer",
+        "by/sapphirus/entropy_ice_dragon/service/EntropyIceAreaService"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MovementData",
+        "access": 1
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MovementData",
+        "access": 1
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MovementData",
+      "tag": 9,
+      "name": "bodyYawLastFrame",
+      "descriptor": "D",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/entity/client/TemporalDragonProjectionRenderer"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MovementData",
+        "access": 1
+      },
+      "new": null
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MovementData",
+      "tag": 9,
+      "name": "headPitch",
+      "descriptor": "D",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/entity/client/TemporalDragonProjectionRenderer"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MovementData",
+        "access": 1
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MovementData",
+        "access": 1
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MovementData",
+      "tag": 9,
+      "name": "headPitchLastFrame",
+      "descriptor": "D",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/entity/client/TemporalDragonProjectionRenderer"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MovementData",
+        "access": 1
+      },
+      "new": null
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MovementData",
+      "tag": 9,
+      "name": "headYaw",
+      "descriptor": "D",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/entity/client/TemporalDragonProjectionRenderer"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MovementData",
+        "access": 1
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MovementData",
+        "access": 1
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MovementData",
+      "tag": 9,
+      "name": "headYawLastFrame",
+      "descriptor": "D",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/entity/client/TemporalDragonProjectionRenderer"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MovementData",
+        "access": 1
+      },
+      "new": null
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MovementData",
+      "tag": 9,
+      "name": "prevXRot",
+      "descriptor": "F",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/entity/client/TemporalDragonProjectionRenderer"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MovementData",
+        "access": 1
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MovementData",
+        "access": 1
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MovementData",
+      "tag": 9,
+      "name": "prevZRot",
+      "descriptor": "F",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/entity/client/TemporalDragonProjectionRenderer"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MovementData",
+        "access": 1
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MovementData",
+        "access": 1
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MovementData",
+      "tag": 10,
+      "name": "getData",
+      "descriptor": "(Lnet/minecraft/world/entity/Entity;)Lby/dragonsurvivalteam/dragonsurvival/registry/attachments/MovementData;",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/entity/client/TemporalDragonProjectionRenderer",
+        "by/sapphirus/entropy_ice_dragon/service/EntropyIceAreaService"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MovementData",
+        "access": 9
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MovementData",
+        "access": 9
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/data_components/DSDataComponents",
+      "tag": 9,
+      "name": "DRAGON_SOUL",
+      "descriptor": "Ljava/util/function/Supplier;",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/item/EIDCreativeModeTabs"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/data_components/DSDataComponents",
+        "access": 25
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/data_components/DSDataComponents",
+        "access": 25
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/data_components/DragonSoulData",
+      "tag": 10,
+      "name": "<init>",
+      "descriptor": "(Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/nbt/CompoundTag;D)V",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/item/EIDCreativeModeTabs"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/data_components/DragonSoulData",
+        "access": 1
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/data_components/DragonSoulData",
+        "access": 1
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/data_maps/BodyIcons",
+      "tag": 10,
+      "name": "getIcon",
+      "descriptor": "(Lnet/minecraft/core/Holder;Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/resources/ResourceLocation;",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/mixin/DragonBodyIconMixin"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/data_maps/BodyIcons",
+        "access": 9
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/data_maps/BodyIcons",
+        "access": 9
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/DragonAbility",
+      "tag": 9,
+      "name": "REGISTRY",
+      "descriptor": "Lnet/minecraft/resources/ResourceKey;",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/attachment/EntropyAttachmentHandler",
+        "by/sapphirus/entropy_ice_dragon/service/EntropyVisualStateService"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/DragonAbility",
+        "access": 25
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/DragonAbility",
+        "access": 25
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/DragonAbilityInstance",
+      "tag": 10,
+      "name": "cooldown",
+      "descriptor": "()I",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/service/EntropyIceAvatarService"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/DragonAbilityInstance",
+        "access": 1
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/DragonAbilityInstance",
+        "access": 1
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/DragonAbilityInstance",
+      "tag": 10,
+      "name": "getCurrentTick",
+      "descriptor": "()I",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/client/event/EntropyOrderMissileCastVisualEvent",
+        "by/sapphirus/entropy_ice_dragon/client/event/EntropyRiftCastVisualEvent",
+        "by/sapphirus/entropy_ice_dragon/entity/client/EntropyBreathModelRenderer",
+        "by/sapphirus/entropy_ice_dragon/entity/client/EntropyCondensationRenderer",
+        "by/sapphirus/entropy_ice_dragon/entity/client/EntropyCrystalPresentation$Charge",
+        "by/sapphirus/entropy_ice_dragon/entity/client/EntropyOrderMissileChargeRenderer",
+        "by/sapphirus/entropy_ice_dragon/service/EntropyDefenseCastVisualService"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/DragonAbilityInstance",
+        "access": 1
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/DragonAbilityInstance",
+        "access": 1
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/DragonAbilityInstance",
+      "tag": 10,
+      "name": "isApplyingEffects",
+      "descriptor": "()Z",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/mixin/DragonAbilityCooldownMixin"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/DragonAbilityInstance",
+        "access": 1
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/DragonAbilityInstance",
+        "access": 1
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/DragonAbilityInstance",
+      "tag": 10,
+      "name": "isPassive",
+      "descriptor": "()Z",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/mixin/DragonAbilityCooldownMixin"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/DragonAbilityInstance",
+        "access": 1
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/DragonAbilityInstance",
+        "access": 1
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/DragonAbilityInstance",
+      "tag": 10,
+      "name": "key",
+      "descriptor": "()Lnet/minecraft/resources/ResourceKey;",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/service/EntropyIceAvatarService"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/DragonAbilityInstance",
+        "access": 1
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/DragonAbilityInstance",
+        "access": 1
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/DragonAbilityInstance",
+      "tag": 10,
+      "name": "level",
+      "descriptor": "()I",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/attachment/EntropyAttachmentHandler",
+        "by/sapphirus/entropy_ice_dragon/entity/client/EntropyOrderMissileChargeRenderer",
+        "by/sapphirus/entropy_ice_dragon/service/EntropyVisualStateService"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/DragonAbilityInstance",
+        "access": 1
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/DragonAbilityInstance",
+        "access": 1
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/DragonAbilityInstance",
+      "tag": 10,
+      "name": "location",
+      "descriptor": "()Lnet/minecraft/resources/ResourceLocation;",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/client/event/EntropyOrderMissileCastVisualEvent",
+        "by/sapphirus/entropy_ice_dragon/client/event/EntropyRiftCastVisualEvent",
+        "by/sapphirus/entropy_ice_dragon/client/gui/hud/EntropyCastPreview",
+        "by/sapphirus/entropy_ice_dragon/compat/EntropyCastingSupport",
+        "by/sapphirus/entropy_ice_dragon/entity/client/EntropyBreathModelRenderer",
+        "by/sapphirus/entropy_ice_dragon/entity/client/EntropyCondensationRenderer",
+        "by/sapphirus/entropy_ice_dragon/entity/client/EntropyCrystalPresentation$Charge",
+        "by/sapphirus/entropy_ice_dragon/entity/client/EntropyOrderMissileChargeRenderer",
+        "by/sapphirus/entropy_ice_dragon/mixin/DragonAbilityCooldownMixin",
+        "by/sapphirus/entropy_ice_dragon/mixin/ExileDragonAbilityMixin",
+        "by/sapphirus/entropy_ice_dragon/service/EntropyDefenseCastVisualService"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/DragonAbilityInstance",
+        "access": 1
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/DragonAbilityInstance",
+        "access": 1
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/targeting/TargetingMode",
+      "tag": 9,
+      "name": "ALLIES_AND_SELF",
+      "descriptor": "Lby/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/targeting/TargetingMode;",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/service/EntropyIceAreaService",
+        "by/sapphirus/entropy_ice_dragon/service/EntropyIceStormService"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/targeting/TargetingMode",
+        "access": 16409
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/targeting/TargetingMode",
+        "access": 16409
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/targeting/TargetingMode",
+      "tag": 9,
+      "name": "ENEMIES",
+      "descriptor": "Lby/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/targeting/TargetingMode;",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/service/EntropyIceAreaService",
+        "by/sapphirus/entropy_ice_dragon/service/EntropyIceStormService"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/targeting/TargetingMode",
+        "access": 16409
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/targeting/TargetingMode",
+        "access": 16409
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/server/handlers/ServerFlightHandler",
+      "tag": 10,
+      "name": "isFlying",
+      "descriptor": "(Lnet/minecraft/world/entity/player/Player;)Z",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/client/event/EntropyPassiveVisualEvent"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/server/handlers/ServerFlightHandler",
+        "access": 9
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/server/handlers/ServerFlightHandler",
+        "access": 9
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/server/handlers/ServerFlightHandler",
+      "tag": 10,
+      "name": "isGliding",
+      "descriptor": "(Lnet/minecraft/world/entity/player/Player;)Z",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/client/event/EntropyPassiveVisualEvent"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/server/handlers/ServerFlightHandler",
+        "access": 9
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/server/handlers/ServerFlightHandler",
+        "access": 9
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/server/handlers/ServerFlightHandler",
+      "tag": 10,
+      "name": "isSpin",
+      "descriptor": "(Lnet/minecraft/world/entity/player/Player;)Z",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/client/event/EntropyPassiveVisualEvent"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/server/handlers/ServerFlightHandler",
+        "access": 9
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/server/handlers/ServerFlightHandler",
+        "access": 9
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/util/DragonAnimations",
+      "tag": 9,
+      "name": "FLY_DIVE",
+      "descriptor": "Lby/dragonsurvivalteam/dragonsurvival/util/DragonAnimations;",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/entity/client/EntropyAreaDragonProjectionRenderer"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/util/DragonAnimations",
+        "access": 16409
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/util/DragonAnimations",
+        "access": 16409
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/util/DragonAnimations",
+      "tag": 9,
+      "name": "FLY_DIVE_ALT",
+      "descriptor": "Lby/dragonsurvivalteam/dragonsurvival/util/DragonAnimations;",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/entity/client/EntropyAreaDragonProjectionRenderer"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/util/DragonAnimations",
+        "access": 16409
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/util/DragonAnimations",
+        "access": 16409
+      }
+    },
+    {
+      "owner": "by/dragonsurvivalteam/dragonsurvival/util/DragonAnimations",
+      "tag": 10,
+      "name": "getAnimation",
+      "descriptor": "()Lsoftware/bernie/geckolib/animation/RawAnimation;",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/entity/client/EntropyAreaDragonProjectionRenderer"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/util/DragonAnimations",
+        "access": 1
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/util/DragonAnimations",
+        "access": 1
+      }
+    },
+    {
+      "owner": "by/sapphirus/entropy_ice_dragon/entity/client/EntropyAreaDragonProjectionRenderer$AttackProjectionDragon",
+      "tag": 9,
+      "name": "mainAnimationController",
+      "descriptor": "Lsoftware/bernie/geckolib/animation/AnimationController;",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/entity/client/EntropyAreaDragonProjectionRenderer$AttackProjectionDragon"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/common/entity/DragonEntity",
+        "access": 1
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/common/entity/DragonEntity",
+        "access": 1
+      }
+    },
+    {
+      "owner": "by/sapphirus/entropy_ice_dragon/entity/client/EntropyAreaDragonProjectionRenderer$AttackProjectionDragon",
+      "tag": 9,
+      "name": "playerId",
+      "descriptor": "Ljava/lang/Integer;",
+      "callers": [
+        "by/sapphirus/entropy_ice_dragon/entity/client/EntropyAreaDragonProjectionRenderer",
+        "by/sapphirus/entropy_ice_dragon/entity/client/EntropyAreaDragonProjectionRenderer$AttackProjectionDragon"
+      ],
+      "old": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/common/entity/DragonEntity",
+        "access": 65
+      },
+      "new": {
+        "declaring_class": "by/dragonsurvivalteam/dragonsurvival/common/entity/DragonEntity",
+        "access": 65
+      }
+    }
+  ],
+  "mixin_injections": [
+    {
+      "mixin": "CastingFovMixin.java",
+      "kind": "ModifyExpressionValue",
+      "owner": "by/dragonsurvivalteam/dragonsurvival/client/handlers/magic/FOVHandler",
+      "method": "onFovEvent(Lnet/neoforged/neoforge/client/event/ComputeFovModifierEvent;)V",
+      "target": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/DragonAbilityInstance getCurrentTick ()I",
+      "require": 2,
+      "old": {
+        "method_found": true,
+        "target_count": 2
+      },
+      "new": {
+        "method_found": true,
+        "target_count": 2
+      }
+    },
+    {
+      "mixin": "CastingFovMixin.java",
+      "kind": "ModifyExpressionValue",
+      "owner": "by/dragonsurvivalteam/dragonsurvival/client/handlers/magic/FOVHandler",
+      "method": "onFovEvent(Lnet/neoforged/neoforge/client/event/ComputeFovModifierEvent;)V",
+      "target": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/activation/Activation getCastTime (I)I",
+      "require": 1,
+      "old": {
+        "method_found": true,
+        "target_count": 1
+      },
+      "new": {
+        "method_found": true,
+        "target_count": 1
+      }
+    },
+    {
+      "mixin": "DragonAbilityCastingMixin.java",
+      "kind": "Inject",
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/DragonAbilityInstance",
+      "method": "tickActions(Lnet/minecraft/world/entity/player/Player;)V",
+      "target": null,
+      "require": 1,
+      "old": {
+        "method_found": true,
+        "target_count": null
+      },
+      "new": {
+        "method_found": true,
+        "target_count": null
+      }
+    },
+    {
+      "mixin": "DragonAbilityCastingMixin.java",
+      "kind": "ModifyExpressionValue",
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/DragonAbilityInstance",
+      "method": "hasEnoughMana(Lnet/minecraft/world/entity/player/Player;)Z",
+      "target": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/activation/Activation getInitialManaCost (I)F",
+      "require": 1,
+      "old": {
+        "method_found": true,
+        "target_count": 1
+      },
+      "new": {
+        "method_found": true,
+        "target_count": 1
+      }
+    },
+    {
+      "mixin": "DragonAbilityCastingMixin.java",
+      "kind": "WrapOperation",
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/DragonAbilityInstance",
+      "method": "tickActions(Lnet/minecraft/world/entity/player/Player;)V",
+      "target": "by/dragonsurvivalteam/dragonsurvival/common/handlers/magic/ManaHandler consumeMana (Lnet/minecraft/world/entity/player/Player;F)V",
+      "require": 1,
+      "old": {
+        "method_found": true,
+        "target_count": 2
+      },
+      "new": {
+        "method_found": true,
+        "target_count": 2
+      }
+    },
+    {
+      "mixin": "DragonAbilityCastingMixin.java",
+      "kind": "Inject",
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/DragonAbilityInstance",
+      "method": "setActive(Lnet/minecraft/world/entity/player/Player;Z)V",
+      "target": null,
+      "require": 1,
+      "old": {
+        "method_found": true,
+        "target_count": null
+      },
+      "new": {
+        "method_found": true,
+        "target_count": null
+      }
+    },
+    {
+      "mixin": "DragonAbilityCastingMixin.java",
+      "kind": "Inject",
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/DragonAbilityInstance",
+      "method": "release(Lnet/minecraft/world/entity/player/Player;)V",
+      "target": null,
+      "require": 1,
+      "old": {
+        "method_found": true,
+        "target_count": null
+      },
+      "new": {
+        "method_found": true,
+        "target_count": null
+      }
+    },
+    {
+      "mixin": "DragonAbilityCooldownMixin.java",
+      "kind": "Inject",
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/DragonAbilityInstance",
+      "method": "tickActions(Lnet/minecraft/world/entity/player/Player;)V",
+      "target": null,
+      "require": 1,
+      "old": {
+        "method_found": true,
+        "target_count": null
+      },
+      "new": {
+        "method_found": true,
+        "target_count": null
+      }
+    },
+    {
+      "mixin": "DragonAbilityCooldownMixin.java",
+      "kind": "ModifyExpressionValue",
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/DragonAbilityInstance",
+      "method": "tickActions(Lnet/minecraft/world/entity/player/Player;)V",
+      "target": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/activation/Activation getCooldown (I)I",
+      "require": 1,
+      "old": {
+        "method_found": true,
+        "target_count": 1
+      },
+      "new": {
+        "method_found": true,
+        "target_count": 1
+      }
+    },
+    {
+      "mixin": "DragonAbilityCooldownMixin.java",
+      "kind": "Inject",
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/DragonAbilityInstance",
+      "method": "tickActions(Lnet/minecraft/world/entity/player/Player;)V",
+      "target": null,
+      "require": 1,
+      "old": {
+        "method_found": true,
+        "target_count": null
+      },
+      "new": {
+        "method_found": true,
+        "target_count": null
+      }
+    },
+    {
+      "mixin": "DragonAbilityCooldownMixin.java",
+      "kind": "Inject",
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/DragonAbilityInstance",
+      "method": "release(Lnet/minecraft/world/entity/player/Player;)V",
+      "target": null,
+      "require": 1,
+      "old": {
+        "method_found": true,
+        "target_count": null
+      },
+      "new": {
+        "method_found": true,
+        "target_count": null
+      }
+    },
+    {
+      "mixin": "DragonAbilityCooldownMixin.java",
+      "kind": "ModifyExpressionValue",
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/DragonAbilityInstance",
+      "method": "release(Lnet/minecraft/world/entity/player/Player;)V",
+      "target": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/activation/Activation getCooldown (I)I",
+      "require": 1,
+      "old": {
+        "method_found": true,
+        "target_count": 1
+      },
+      "new": {
+        "method_found": true,
+        "target_count": 1
+      }
+    },
+    {
+      "mixin": "DragonAbilityCooldownMixin.java",
+      "kind": "Inject",
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/DragonAbilityInstance",
+      "method": "release(Lnet/minecraft/world/entity/player/Player;)V",
+      "target": null,
+      "require": 1,
+      "old": {
+        "method_found": true,
+        "target_count": null
+      },
+      "new": {
+        "method_found": true,
+        "target_count": null
+      }
+    },
+    {
+      "mixin": "DragonBodyIconMixin.java",
+      "kind": "Inject",
+      "owner": "by/dragonsurvivalteam/dragonsurvival/client/gui/screens/dragon_editor/buttons/DragonBodyButton",
+      "method": "<init>(Lnet/minecraft/client/gui/screens/Screen;IIIILnet/minecraft/core/Holder;Lnet/minecraft/resources/ResourceLocation;Lby/dragonsurvivalteam/dragonsurvival/client/gui/screens/dragon_editor/buttons/DragonBodyButton$LockedReason;Lnet/minecraft/client/gui/components/Button$OnPress;ZZ)V",
+      "target": null,
+      "require": 1,
+      "old": {
+        "method_found": true,
+        "target_count": null
+      },
+      "new": {
+        "method_found": true,
+        "target_count": null
+      }
+    },
+    {
+      "mixin": "ExileDragonAbilityMixin.java",
+      "kind": "Inject",
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MagicData",
+      "method": "attemptCast(Lnet/minecraft/world/entity/player/Player;I)Z",
+      "target": null,
+      "require": 1,
+      "old": {
+        "method_found": true,
+        "target_count": null
+      },
+      "new": {
+        "method_found": true,
+        "target_count": null
+      }
+    },
+    {
+      "mixin": "MagicDataCastingMixin.java",
+      "kind": "ModifyExpressionValue",
+      "owner": "by/dragonsurvivalteam/dragonsurvival/registry/attachments/MagicData",
+      "method": "beginCasting(Lnet/minecraft/world/entity/player/Player;)V",
+      "target": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/activation/Activation getCastTime (I)I",
+      "require": 1,
+      "old": {
+        "method_found": true,
+        "target_count": 1
+      },
+      "new": {
+        "method_found": true,
+        "target_count": 1
+      }
+    },
+    {
+      "mixin": "MagicHudCastingMixin.java",
+      "kind": "ModifyExpressionValue",
+      "owner": "by/dragonsurvivalteam/dragonsurvival/client/gui/hud/MagicHUD",
+      "method": "render(Lnet/minecraft/client/gui/GuiGraphics;Lnet/minecraft/client/DeltaTracker;)V",
+      "target": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/activation/Activation getCastTime (I)I",
+      "require": 1,
+      "old": {
+        "method_found": true,
+        "target_count": 1
+      },
+      "new": {
+        "method_found": true,
+        "target_count": 1
+      }
+    },
+    {
+      "mixin": "MagicHudManaSpritesMixin.java",
+      "kind": "ModifyExpressionValue",
+      "owner": "by/dragonsurvivalteam/dragonsurvival/client/gui/hud/MagicHUD",
+      "method": "render(Lnet/minecraft/client/gui/GuiGraphics;Lnet/minecraft/client/DeltaTracker;)V",
+      "target": "by/dragonsurvivalteam/dragonsurvival/common/codecs/MiscResources manaSprites ()Ljava/util/Optional;",
+      "require": 1,
+      "old": {
+        "method_found": true,
+        "target_count": 1
+      },
+      "new": {
+        "method_found": true,
+        "target_count": 1
+      }
+    }
+  ],
+  "codec_classes_with_field_declarations": 207,
+  "codec_declaration_changes": [
+    {
+      "class": "by/dragonsurvivalteam/dragonsurvival/common/codecs/DamageModification",
+      "removed": [
+        [
+          "damage_types",
+          "com/mojang/serialization/Codec fieldOf (Ljava/lang/String;)Lcom/mojang/serialization/MapCodec;"
+        ]
+      ],
+      "added": [
+        [
+          "damage_types",
+          "com/mojang/serialization/Codec optionalFieldOf (Ljava/lang/String;)Lcom/mojang/serialization/MapCodec;"
+        ]
+      ]
+    },
+    {
+      "class": "by/dragonsurvivalteam/dragonsurvival/common/codecs/DragonAbilityHolder",
+      "removed": [
+        [
+          "abilities",
+          "com/mojang/serialization/Codec fieldOf (Ljava/lang/String;)Lcom/mojang/serialization/MapCodec;"
+        ],
+        [
+          "applicable_species",
+          "com/mojang/serialization/Codec optionalFieldOf (Ljava/lang/String;)Lcom/mojang/serialization/MapCodec;"
+        ],
+        [
+          "is_removal",
+          "com/mojang/serialization/codecs/PrimitiveCodec optionalFieldOf (Ljava/lang/String;Ljava/lang/Object;)Lcom/mojang/serialization/MapCodec;"
+        ]
+      ],
+      "added": [
+        [
+          "pairs",
+          "com/mojang/serialization/Codec fieldOf (Ljava/lang/String;)Lcom/mojang/serialization/MapCodec;"
+        ],
+        [
+          "applicable_species",
+          "com/mojang/serialization/Codec optionalFieldOf (Ljava/lang/String;Ljava/lang/Object;)Lcom/mojang/serialization/MapCodec;"
+        ]
+      ]
+    },
+    {
+      "class": "by/dragonsurvivalteam/dragonsurvival/common/codecs/MiscResources",
+      "removed": [],
+      "added": [
+        [
+          "custom_growth_info",
+          "com/mojang/serialization/Codec optionalFieldOf (Ljava/lang/String;)Lcom/mojang/serialization/MapCodec;"
+        ]
+      ]
+    },
+    {
+      "class": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/entity_effects/ItemConversionEffect$ItemTo",
+      "removed": [
+        [
+          "conversion_rate",
+          "com/mojang/serialization/Codec optionalFieldOf (Ljava/lang/String;Ljava/lang/Object;)Lcom/mojang/serialization/MapCodec;"
+        ]
+      ],
+      "added": [
+        [
+          "conversion_rate",
+          "com/mojang/serialization/codecs/PrimitiveCodec optionalFieldOf (Ljava/lang/String;Ljava/lang/Object;)Lcom/mojang/serialization/MapCodec;"
+        ]
+      ]
+    },
+    {
+      "class": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/entity_effects/ProjectileEffect",
+      "removed": [
+        [
+          "projectile_data",
+          "com/mojang/serialization/Codec fieldOf (Ljava/lang/String;)Lcom/mojang/serialization/MapCodec;"
+        ]
+      ],
+      "added": [
+        [
+          "projectile_data",
+          "com/mojang/serialization/Codec optionalFieldOf (Ljava/lang/String;)Lcom/mojang/serialization/MapCodec;"
+        ],
+        [
+          "projectile_type",
+          "com/mojang/serialization/Codec optionalFieldOf (Ljava/lang/String;)Lcom/mojang/serialization/MapCodec;"
+        ]
+      ]
+    },
+    {
+      "class": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/entity_effects/SwimEffect",
+      "removed": [
+        [
+          "max_oxygen",
+          "com/mojang/serialization/Codec fieldOf (Ljava/lang/String;)Lcom/mojang/serialization/MapCodec;"
+        ]
+      ],
+      "added": [
+        [
+          "max_oxygen",
+          "com/mojang/serialization/Codec optionalFieldOf (Ljava/lang/String;Ljava/lang/Object;)Lcom/mojang/serialization/MapCodec;"
+        ],
+        [
+          "has_stable_swim",
+          "com/mojang/serialization/Codec optionalFieldOf (Ljava/lang/String;Ljava/lang/Object;)Lcom/mojang/serialization/MapCodec;"
+        ]
+      ]
+    },
+    {
+      "class": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/ability/targeting/AbilityTargeting$EntityTargeting",
+      "removed": [],
+      "added": [
+        [
+          "is_harmful",
+          "com/mojang/serialization/codecs/PrimitiveCodec optionalFieldOf (Ljava/lang/String;Ljava/lang/Object;)Lcom/mojang/serialization/MapCodec;"
+        ]
+      ]
+    },
+    {
+      "class": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/body/DragonBody$ScalingProportions",
+      "removed": [],
+      "added": [
+        [
+          "ceiling_climbing_offset_multiplier",
+          "com/mojang/serialization/Codec optionalFieldOf (Ljava/lang/String;Ljava/lang/Object;)Lcom/mojang/serialization/MapCodec;"
+        ]
+      ]
+    },
+    {
+      "class": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/body/DragonBody",
+      "removed": [
+        [
+          "mounting_offset",
+          "com/mojang/serialization/Codec optionalFieldOf (Ljava/lang/String;)Lcom/mojang/serialization/MapCodec;"
+        ]
+      ],
+      "added": [
+        [
+          "rideable",
+          "com/mojang/serialization/codecs/PrimitiveCodec optionalFieldOf (Ljava/lang/String;Ljava/lang/Object;)Lcom/mojang/serialization/MapCodec;"
+        ]
+      ]
+    },
+    {
+      "class": "by/dragonsurvivalteam/dragonsurvival/registry/dragon/penalty/ItemBlacklistPenalty",
+      "removed": [
+        [
+          "items",
+          "com/mojang/serialization/Codec fieldOf (Ljava/lang/String;)Lcom/mojang/serialization/MapCodec;"
+        ]
+      ],
+      "added": [
+        [
+          "items",
+          "com/mojang/serialization/Codec optionalFieldOf (Ljava/lang/String;Ljava/lang/Object;)Lcom/mojang/serialization/MapCodec;"
+        ],
+        [
+          "predicate",
+          "com/mojang/serialization/Codec optionalFieldOf (Ljava/lang/String;)Lcom/mojang/serialization/MapCodec;"
+        ]
+      ]
+    }
+  ]
+}

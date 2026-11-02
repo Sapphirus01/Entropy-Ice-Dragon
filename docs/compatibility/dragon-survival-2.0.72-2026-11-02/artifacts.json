@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-02",
+  "minecraft": "1.21.1",
+  "compile_dragon_survival": "2.0.51",
+  "runtime_target": "2.0.72",
+  "curseforge_file_id": 9398330,
+  "release_url": "https://www.curseforge.com/minecraft/mc-mods/dragons-survival/files/9398330",
+  "source_revision": "7623d8435bd5dad4a05f9fb55a964a1941f79194",
+  "jar_path": "other/compatibility/dragon-survival-2.0.72-2026-11-02/DragonSurvival-1.21.1-v2.0.72-01.11.2026-all.jar",
+  "jar_sha256": "444090a31d9633b6784268fb2ad4719ab18aa30e8f619e8982c45f7ec15a5b37",
+  "jar_bytes": 13748181,
+  "log_path": "C:/Users/Administrator/Downloads/latest.log",
+  "log_sha256": "7e8b36431eb8f4d9323fd090c03e19e4d14681d67f4df9d93ecffe9465bc7f8a",
+  "scope": "Compatibility code only; dependency pin, version and game installation unchanged"
+}

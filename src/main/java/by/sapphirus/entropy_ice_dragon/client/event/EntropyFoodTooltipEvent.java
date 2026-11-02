@@ -3,6 +3,7 @@ package by.sapphirus.entropy_ice_dragon.client.event;
 import by.dragonsurvivalteam.dragonsurvival.common.handlers.magic.ManaHandler;
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.attachment.EntropyAttachmentHandler;
+import by.sapphirus.entropy_ice_dragon.compat.DragonSurvivalManaCompat;
 import by.sapphirus.entropy_ice_dragon.service.EntropyFoodService;
 import by.sapphirus.entropy_ice_dragon.service.EntropyFoodService.FoodProfile;
 import by.sapphirus.entropy_ice_dragon.service.EntropyIceStackService;
@@ -97,7 +98,9 @@ public final class EntropyFoodTooltipEvent {
               Math.min(
                   food.immediateMana(),
                   Math.max(
-                      0.0F, ManaHandler.getMaxMana(player) - ManaHandler.getCurrentMana(player)))));
+                      0.0F,
+                      ManaHandler.getMaxMana(player)
+                          - DragonSurvivalManaCompat.availableMana(player)))));
     }
     if (food.manaTicks() > 0) {
       add(lines, "mana_slow", ChatFormatting.BLUE, number(food.slowMana()), food.manaTicks() / 20);

@@ -1,10 +1,9 @@
 package by.sapphirus.entropy_ice_dragon.service;
 
 import by.dragonsurvivalteam.dragonsurvival.common.handlers.magic.ManaHandler;
-import by.dragonsurvivalteam.dragonsurvival.network.syncing.SyncMana;
-import by.dragonsurvivalteam.dragonsurvival.registry.attachments.MagicData;
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.attachment.EntropyAttachmentHandler;
+import by.sapphirus.entropy_ice_dragon.compat.DragonSurvivalManaCompat;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
 import by.sapphirus.entropy_ice_dragon.network.EntropyMealVisualPayload;
 import by.sapphirus.entropy_ice_dragon.utils.PlayerUtil;
@@ -284,8 +283,7 @@ public final class EntropyFoodService {
   private static void restoreMana(Player player, float amount, boolean sync) {
     ManaHandler.replenishMana(player, amount);
     if (sync && player instanceof ServerPlayer serverPlayer) {
-      PacketDistributor.sendToPlayer(
-          serverPlayer, new SyncMana(MagicData.getData(player).getCurrentMana()));
+      DragonSurvivalManaCompat.syncCurrentMana(serverPlayer);
     }
   }
 

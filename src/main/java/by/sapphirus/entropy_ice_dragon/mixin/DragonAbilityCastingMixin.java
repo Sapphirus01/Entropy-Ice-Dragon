@@ -1,8 +1,7 @@
 package by.sapphirus.entropy_ice_dragon.mixin;
 
-import by.dragonsurvivalteam.dragonsurvival.network.syncing.SyncMana;
-import by.dragonsurvivalteam.dragonsurvival.registry.attachments.MagicData;
 import by.dragonsurvivalteam.dragonsurvival.registry.dragon.ability.DragonAbilityInstance;
+import by.sapphirus.entropy_ice_dragon.compat.DragonSurvivalManaCompat;
 import by.sapphirus.entropy_ice_dragon.compat.EntropyCastingState;
 import by.sapphirus.entropy_ice_dragon.compat.EntropyCastingSupport;
 import by.sapphirus.entropy_ice_dragon.effect.EIDEffects;
@@ -13,7 +12,6 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.neoforge.network.PacketDistributor;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -143,8 +141,7 @@ public abstract class DragonAbilityCastingMixin implements EntropyCastingState {
       // A pulse refreshed during this cast belongs to the next cast.
       player.removeEffect(EIDEffects.CHAOS_PULSE_EFFECT);
     }
-    PacketDistributor.sendToPlayer(
-        serverPlayer, new SyncMana(MagicData.getData(player).getCurrentMana()));
+    DragonSurvivalManaCompat.syncCurrentMana(serverPlayer);
   }
 
   @Inject(

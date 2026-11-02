@@ -1,0 +1,50 @@
+{
+  "files": [
+    {
+      "path": "README.md",
+      "before_sha256": "d32c205003881ec11dcdeccf07efaa746598c06f5b7e1b6525ea689aa90ca084",
+      "after_sha256": "300471b0841a2c2b36c695e4165fef050dad03e08c4dbdb62b202aec06fbb7a7"
+    },
+    {
+      "path": "src/main/java/by/sapphirus/entropy_ice_dragon/client/event/EntropyFoodTooltipEvent.java",
+      "before_sha256": "fe1066159df41172db2c64ff153519b6c7485f335e0fca01177060ec23714255",
+      "after_sha256": "6132519311feaa88339687d05bcc509b61d74d180cf98dfb3a5fd9e71d136837"
+    },
+    {
+      "path": "src/main/java/by/sapphirus/entropy_ice_dragon/entity/client/TemporalDragonProjectionRenderer.java",
+      "before_sha256": "4b3bcc1bcd02b975565bbbea7b9cd220f762c5c3d193372fb9bdcfcfa853a137",
+      "after_sha256": "17860f69e9e925a8f533afe1ef8a3627d03cfe2ab65d8548197b27cd79437f9e"
+    },
+    {
+      "path": "src/main/java/by/sapphirus/entropy_ice_dragon/mixin/DragonAbilityCastingMixin.java",
+      "before_sha256": "8f2da3f44510cc8f7addab6fd95ed242301b286ed3039d57a99b370bfd3ede1b",
+      "after_sha256": "94f0e4dbcee9d20e67ef352e2cac397239d089a248da5e207a7409a06d95e479"
+    },
+    {
+      "path": "src/main/java/by/sapphirus/entropy_ice_dragon/mixin/DragonBodyIconMixin.java",
+      "before_sha256": "a12dd786e13003c5ede4c4b3db5e707b2bd4d1393ff61b5d3d1e5a95d2fa73f7",
+      "after_sha256": "066aa6ecf7a68f0db7f988d318707e2d5bb54c8bec22b0e7c28044d43ccbfba1"
+    },
+    {
+      "path": "src/main/java/by/sapphirus/entropy_ice_dragon/service/EntropyFoodService.java",
+      "before_sha256": "c961b9eaf5ded7dfb920d181335b8fa8c21b37f70a86ab8043d73ea9ebd69c6b",
+      "after_sha256": "0688a47bc8151d0c420194b70b69d29ad24125aebbbbb2aa2035a1df9ca9327f"
+    },
+    {
+      "path": "src/main/java/by/sapphirus/entropy_ice_dragon/compat/DragonSurvivalManaCompat.java",
+      "before_sha256": null,
+      "after_sha256": "3dacaf48785835cf379d89e81a54824c8d1216c5097e6231f990c8d151ee5779"
+    }
+  ],
+  "hard_references_to_removed_members": [],
+  "checks": "Static source/member and diff inspection only; exact old/new API evidence in adjacent reports",
+  "not_run": [
+    "Java",
+    "javap",
+    "Gradle",
+    "build",
+    "tests",
+    "Minecraft"
+  ],
+  "new_file_has_no_previous_backup": "src/main/java/by/sapphirus/entropy_ice_dragon/compat/DragonSurvivalManaCompat.java"
+}

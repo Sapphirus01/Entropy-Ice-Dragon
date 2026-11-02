@@ -2,12 +2,15 @@ package by.sapphirus.entropy_ice_dragon.client.event;
 
 import by.sapphirus.entropy_ice_dragon.Entropy_ice_dragon;
 import by.sapphirus.entropy_ice_dragon.entity.custom.EntropyLivingProjectionEntity;
+import java.util.IdentityHashMap;
+import java.util.Map;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.RenderFrameEvent;
 import net.neoforged.neoforge.client.event.RenderHandEvent;
 import net.neoforged.neoforge.client.event.RenderLivingEvent;
 import net.neoforged.neoforge.client.event.RenderNameTagEvent;
@@ -17,7 +20,16 @@ import net.neoforged.neoforge.common.util.TriState;
 /** Client-only renderer cancellation driven by the independently tracked exile projections. */
 @EventBusSubscriber(modid = Entropy_ice_dragon.MODID, value = Dist.CLIENT)
 public final class ExileRenderEvent {
+  private static final Map<LivingEntity, Boolean> FRAME_VISIBILITY = new IdentityHashMap<>();
+
   private ExileRenderEvent() {}
+
+  @SubscribeEvent(priority = EventPriority.HIGHEST)
+  public static void onRenderFrame(RenderFrameEvent.Pre event) {
+    // Player, body, name-tag and hand passes can ask about the same entity in one frame.
+    // Recheck next frame so projection spawn/removal cannot leave a stale visibility decision.
+    FRAME_VISIBILITY.clear();
+  }
 
   @SubscribeEvent(priority = EventPriority.HIGHEST)
   public static void onRenderPlayer(RenderPlayerEvent.Pre event) {
@@ -56,6 +68,10 @@ public final class ExileRenderEvent {
     if (entity == null || !entity.isAddedToLevel() || entity.isRemoved()) {
       return false;
     }
+    return FRAME_VISIBILITY.computeIfAbsent(entity, ExileRenderEvent::findExileProjection);
+  }
+
+  private static boolean findExileProjection(LivingEntity entity) {
     return !entity
         .level()
         .getEntitiesOfClass(
