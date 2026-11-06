@@ -502,6 +502,11 @@ public final class EntropyIceTimelineService {
     abandon(player);
   }
 
+  /** Species changes discard active projections and any remaining escape immunity. */
+  public static void clearForSpeciesChange(ServerPlayer player) {
+    abandon(player);
+  }
+
   public static void clearDeathClone(ServerPlayer original, ServerPlayer clone) {
     abandon(original);
     abandon(clone);

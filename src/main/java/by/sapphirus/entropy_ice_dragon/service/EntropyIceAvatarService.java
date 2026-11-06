@@ -332,6 +332,11 @@ public final class EntropyIceAvatarService {
     abandon(player);
   }
 
+  /** Species changes abandon accumulated damage without scheduling a settlement. */
+  public static void clearForSpeciesChange(ServerPlayer player) {
+    abandon(player);
+  }
+
   /** Clears only process-local guards; persisted avatar state remains available for reconnect. */
   public static void onPlayerLogout(ServerPlayer player) {
     UUID playerId = player.getUUID();

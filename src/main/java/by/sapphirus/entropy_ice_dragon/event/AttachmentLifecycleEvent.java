@@ -6,6 +6,7 @@ import by.sapphirus.entropy_ice_dragon.service.EntropyIceAvatarService;
 import by.sapphirus.entropy_ice_dragon.service.EntropyIceStormService;
 import by.sapphirus.entropy_ice_dragon.service.EntropyIceTimelineService;
 import by.sapphirus.entropy_ice_dragon.service.EntropyReverseScaleService;
+import by.sapphirus.entropy_ice_dragon.service.EntropySpeciesCleanupService;
 import by.sapphirus.entropy_ice_dragon.service.EntropyVisualStateService;
 import by.sapphirus.entropy_ice_dragon.service.LegacyAttachmentSyncService;
 import net.minecraft.server.level.ServerPlayer;
@@ -29,6 +30,10 @@ public final class AttachmentLifecycleEvent {
     }
 
     if (player instanceof ServerPlayer serverPlayer) {
+      if (EntropySpeciesCleanupService.reconcile(serverPlayer)) {
+        LegacyAttachmentSyncService.forget(serverPlayer);
+        return;
+      }
       EntropyReverseScaleService.reconcileAvailablePlayer(serverPlayer);
       EntropyIceAvatarService.reconcileAvailablePlayer(serverPlayer);
       EntropyIceTimelineService.reconcileAvailablePlayer(serverPlayer);
@@ -45,6 +50,10 @@ public final class AttachmentLifecycleEvent {
   @SubscribeEvent(priority = EventPriority.HIGHEST)
   public static void onPlayerChangedDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
     if (event.getEntity() instanceof ServerPlayer player) {
+      if (EntropySpeciesCleanupService.reconcile(player)) {
+        LegacyAttachmentSyncService.forget(player);
+        return;
+      }
       EntropyReverseScaleService.reconcileAvailablePlayer(player);
       EntropyIceAvatarService.reconcileAvailablePlayer(player);
       EntropyIceTimelineService.reconcileAvailablePlayer(player);
@@ -76,6 +85,11 @@ public final class AttachmentLifecycleEvent {
         || !(event.getOriginal() instanceof ServerPlayer original)) {
       return;
     }
+    if (EntropySpeciesCleanupService.reconcile(clone)) {
+      EntropySpeciesCleanupService.reconcile(original);
+      LegacyAttachmentSyncService.forget(original);
+      return;
+    }
     if (event.isWasDeath()) {
       EntropyReverseScaleService.clearDeathClone(original, clone);
       EntropyIceAvatarService.clearDeathClone(original, clone);
@@ -102,8 +116,19 @@ public final class AttachmentLifecycleEvent {
   }
 
   @SubscribeEvent
+  public static void onPlayerPreTick(PlayerTickEvent.Pre event) {
+    if (event.getEntity() instanceof ServerPlayer player) {
+      // Recover old saves before a stale effect gets an opportunity to tick.
+      EntropySpeciesCleanupService.reconcile(player);
+    }
+  }
+
+  @SubscribeEvent
   public static void onPlayerPostTick(PlayerTickEvent.Post event) {
     if (event.getEntity() instanceof ServerPlayer player) {
+      if (EntropySpeciesCleanupService.reconcile(player)) {
+        return;
+      }
       // A rollback must install its archived avatar before a same-tick removal can settle.
       if (EntropyReverseScaleService.hasPendingRestore(player)) {
         EntropyReverseScaleService.processPendingRestore(player);

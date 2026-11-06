@@ -397,6 +397,12 @@ public final class EntropyReverseScaleService {
     abandonSnapshot(player);
   }
 
+  /** Species changes discard the snapshot before removing its control, so no restore is queued. */
+  public static void clearForSpeciesChange(ServerPlayer player) {
+    abandonSnapshot(player);
+    player.removeEffect(EIDEffects.ENTROPY_ICE_SCALE_EFFECT);
+  }
+
   public static void clearDeathClone(ServerPlayer original, ServerPlayer clone) {
     original.removeData(EIDAttachments.ENTROPY_REVERSE_SCALE_SNAPSHOT);
     clone.removeData(EIDAttachments.ENTROPY_REVERSE_SCALE_SNAPSHOT);
