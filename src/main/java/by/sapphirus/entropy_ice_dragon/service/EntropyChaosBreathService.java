@@ -27,10 +27,10 @@ public final class EntropyChaosBreathService {
   private static final int CONTROL_HEARTBEAT_GRACE_TICKS = 2;
   private static final double ENTROPY_COST_PER_PULSE = 0.3;
   private static final double PLAYER_DAMAGE_MULTIPLIER = 0.4;
-  private static final double[] BASE_DAMAGE = {2.0, 4.0, 8.0, 16.0};
+  private static final double[] BASE_DAMAGE = {1.0, 2.0, 4.0, 8.0};
   private static final double[] BASE_RANGE = {6.0, 11.0, 17.0, 24.0};
-  private static final double[] BASE_PROCESSING_ACCELERATION = {0.5, 1.0, 1.5, 2.0};
-  private static final double[] BASE_CROP_ACCELERATION = {2.0, 4.0, 6.0, 8.0};
+  private static final double[] BASE_PROCESSING_ACCELERATION = {1.0, 2.0, 3.0, 4.0};
+  private static final double[] BASE_CROP_ACCELERATION = {4.0, 8.0, 12.0, 16.0};
   private static final Map<UUID, BreathSession> SESSIONS = new HashMap<>();
 
   private EntropyChaosBreathService() {}

@@ -123,6 +123,7 @@ public final class EntropyAreaDragonProjectionEntity extends Display.ItemDisplay
     Entity targetEntity = level.getEntity(this.targetUuid);
     Player ownerPlayer = level.getPlayerByUUID(this.ownerUuid().orElseThrow());
     if (!(targetEntity instanceof LivingEntity target)
+        || target instanceof Player
         || !(ownerPlayer instanceof ServerPlayer owner)
         || !target.isAlive()
         || target.isRemoved()) {

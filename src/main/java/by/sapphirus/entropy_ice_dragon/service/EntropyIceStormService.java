@@ -26,9 +26,12 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.Display;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -133,10 +136,8 @@ public final class EntropyIceStormService {
     double outerRadiusSqr = outerRadius * outerRadius;
     RandomSource random = level.getRandom();
 
-    for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, candidates)) {
-      if (!isValidEnemyTarget(player, target)) {
-        continue;
-      }
+    for (Entity target :
+        level.getEntities(player, candidates, entity -> isValidOrbitTarget(player, entity))) {
       double distanceSqr = center.distanceToSqr(target.position());
       if (!Double.isFinite(distanceSqr) || distanceSqr > outerRadiusSqr) {
         continue;
@@ -421,6 +422,23 @@ public final class EntropyIceStormService {
         && !ExileService.isExiled(player);
   }
 
+  private static boolean isValidOrbitTarget(ServerPlayer caster, Entity target) {
+    if (target == caster
+        || target.level() != caster.level()
+        || !target.isAlive()
+        || target.isRemoved()
+        || target.isSpectator()
+        || target instanceof Display
+        || (target instanceof Projectile projectile && projectile.getOwner() == caster)
+        || (target instanceof LivingEntity living && ExileService.isExiled(living))) {
+      return false;
+    }
+    // The orbit cuts through neutral creatures, pets and damageable non-living entities too.
+    // Let each entity's hurt implementation enforce damage immunity and server PvP rules.
+    return !(target instanceof Player otherPlayer) || caster.canHarmPlayer(otherPlayer);
+  }
+
+  /** Released projectiles retain their existing enemy-only targeting. */
   public static boolean isValidEnemyTarget(ServerPlayer caster, LivingEntity target) {
     if (target == caster
         || target.level() != caster.level()
@@ -477,8 +495,8 @@ public final class EntropyIceStormService {
     return finiteDamage(damage, OUTER_NORMAL_DAMAGE);
   }
 
-  private static float chaosAreaDamage(LivingEntity target, boolean innerLayer, int skillLevel) {
-    float maxHealth = target.getMaxHealth();
+  private static float chaosAreaDamage(Entity target, boolean innerLayer, int skillLevel) {
+    float maxHealth = target instanceof LivingEntity living ? living.getMaxHealth() : 0.0F;
     double percent = innerLayer ? INNER_CHAOS_BASE_PERCENT + skillLevel : OUTER_CHAOS_PERCENT;
     double scaledDamage = (double) maxHealth * percent / 100.0;
     float minimum = innerLayer ? INNER_CHAOS_MINIMUM_DAMAGE : OUTER_CHAOS_MINIMUM_DAMAGE;
@@ -503,7 +521,7 @@ public final class EntropyIceStormService {
     return new DamageSource(damageType, player, player);
   }
 
-  private static void applyKnockback(ServerPlayer caster, LivingEntity target) {
+  private static void applyKnockback(ServerPlayer caster, Entity target) {
     Vec3 direction = target.position().subtract(caster.position());
     double horizontalLengthSqr = direction.x * direction.x + direction.z * direction.z;
     if (!Double.isFinite(horizontalLengthSqr) || horizontalLengthSqr <= MIN_DIRECTION_LENGTH_SQR) {

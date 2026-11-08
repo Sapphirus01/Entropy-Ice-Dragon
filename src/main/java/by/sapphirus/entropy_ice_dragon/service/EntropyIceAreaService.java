@@ -297,6 +297,10 @@ public final class EntropyIceAreaService {
 
   private static void spawnReductionProjection(
       ServerPlayer caster, LivingEntity target, AreaEffectProfile profile) {
+    // Player debuffs keep their existing targeting rules; diving ghosts never attack players.
+    if (target instanceof Player) {
+      return;
+    }
     ServerLevel level = caster.serverLevel();
     float strikeDamage =
         (float)
@@ -367,7 +371,8 @@ public final class EntropyIceAreaService {
   /** Applies the server-authoritative hit only after its diving projection has faded. */
   public static void completeReductionStrike(
       ServerPlayer caster, LivingEntity target, float damage, EntropyBand band) {
-    if (!isValidCaster(caster)
+    if (target instanceof Player
+        || !isValidCaster(caster)
         || target.level() != caster.level()
         || !target.isAlive()
         || target.isRemoved()
