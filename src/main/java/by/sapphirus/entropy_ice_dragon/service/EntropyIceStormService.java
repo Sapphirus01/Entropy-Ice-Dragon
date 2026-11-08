@@ -44,7 +44,7 @@ public final class EntropyIceStormService {
   private static final double ENTROPY_GAIN = 10.0;
   private static final int ATTACK_INTERVAL_TICKS = 20;
   private static final int DISPLAY_COUNT = 13;
-  private static final double DISPLAY_ORBIT_SPEED = 0.28;
+  private static final double DISPLAY_ORBIT_SPEED = 0.35;
   private static final double DISPLAY_RADIUS_AT_GROWTH_70 =
       Math.sqrt(DragonVisualScale.SCALE_AT_GROWTH_70);
   private static final double INNER_RADIUS_MULTIPLIER = 4.0;

@@ -227,7 +227,9 @@ public class EntropyIcicleEntity extends AbstractArrow {
     projectile.entityData.set(STORM_RELEASE_EPOCH, level.getGameTime());
     projectile.entityData.set(
         STORM_RELEASE_SCALE,
-        (float) (1.44 * DragonVisualScale.SCALE_AT_GROWTH_70 * display.refillScale(-1.0F)));
+        OrbitingEntropyIcicleItemDisplayEntity.MODEL_SCALE
+            * DragonVisualScale.SCALE_AT_GROWTH_70
+            * display.refillScale(-1.0F));
     // Match both orbit phase and owner movement from the display's previous render pose.
     Vec3 previousOwnerPosition = new Vec3(owner.xOld, owner.yOld, owner.zOld);
     Vec3 previousDisplayPosition =
@@ -621,10 +623,12 @@ public class EntropyIcicleEntity extends AbstractArrow {
     }
     int remaining = this.entityData.get(GROWTH_REMAINING);
     if (isOrbitHandoff() && isPreparing()) {
-      // The orbit renderer uses 1.44 * absolute model scale; flight uses scale / 1.70.
+      // Match the orbit renderer's current scale; flight uses scale / 1.70.
       return (float)
           (1.0
-              + (1.44 * DragonVisualScale.SCALE_AT_GROWTH_70 - 1.0)
+              + (OrbitingEntropyIcicleItemDisplayEntity.MODEL_SCALE
+                      * DragonVisualScale.SCALE_AT_GROWTH_70
+                  - 1.0)
                   * (1.0 - handoffProgress(partialTick)));
     }
     if (remaining <= 0) {

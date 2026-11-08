@@ -57,6 +57,7 @@ public final class EntropyIceAreaService {
   private static final double[] BASE_DAMAGE = {5.0, 10.0, 20.0, 40.0};
   private static final double[] BASE_SPEED = {0.15, 0.30, 0.45, 0.60};
   private static final double[] BASE_ARMOR = {2.0, 4.0, 6.0, 8.0};
+  private static final double INCREASE_ARMOR_MULTIPLIER = 2.0;
   private static final double GOLDEN_ANGLE = Math.PI * (3.0 - Math.sqrt(5.0));
   private static final List<AreaEffectProfile> REDUCTION_TARGET_PROFILES =
       buildTargetProfiles(Mode.REDUCTION);
@@ -217,6 +218,10 @@ public final class EntropyIceAreaService {
     return targetProfile(Mode.INCREASE, targetAmplifier).increaseArmor();
   }
 
+  public static double timeAccelerationToughnessModifier(int targetAmplifier) {
+    return timeAccelerationArmorModifier(targetAmplifier) * 0.5;
+  }
+
   /** Client visual lookup for a synchronized target-effect amplifier. */
   public static EntropyBand targetEntropyBand(Mode mode, int targetAmplifier) {
     return targetProfile(mode, targetAmplifier).band();
@@ -239,7 +244,7 @@ public final class EntropyIceAreaService {
         BASE_SPEED[skillIndex],
         BASE_ARMOR[skillIndex] * band.reductionArmorMultiplier,
         BASE_SPEED[skillIndex] * band.increaseSpeedMultiplier,
-        BASE_ARMOR[skillIndex] * band.increaseArmorMultiplier);
+        BASE_ARMOR[skillIndex] * INCREASE_ARMOR_MULTIPLIER * band.increaseArmorMultiplier);
   }
 
   private static int elapsedTicks(AreaEffectProfile profile, MobEffectInstance controller) {

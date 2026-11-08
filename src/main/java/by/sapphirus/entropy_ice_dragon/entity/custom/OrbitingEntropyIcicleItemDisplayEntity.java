@@ -23,6 +23,8 @@ import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3f;
 
 public class OrbitingEntropyIcicleItemDisplayEntity extends Display.ItemDisplay {
+  // Shared with projectile handoffs so leaving the smaller orbit never causes a size jump.
+  public static final float MODEL_SCALE = 1.08F;
   private static final DustParticleOptions NORMAL_DUST =
       new DustParticleOptions(new Vector3f(0.38F, 0.78F, 1.0F), 0.7F);
   private static final DustParticleOptions CHAOS_DUST =
@@ -328,7 +330,7 @@ public class OrbitingEntropyIcicleItemDisplayEntity extends Display.ItemDisplay 
     double age = level().getGameTime() + tickOffset - (this.entityData.get(DATA_FINALE_END) - 20);
     double t = Math.clamp(age / 20, 0, 1);
     // Integrate the accelerating angular speed, so both positions and tangents are continuous.
-    double angle = slot * Math.PI * 2 / ringCount + ring * 0.43 + age * 0.28 + 0.0021 * age * age;
+    double angle = slot * Math.PI * 2 / ringCount + ring * 0.43 + age * 0.35 + 0.002625 * age * age;
     Vec3 axis =
         new Vec3(
                 ring == 0 ? 0.14 : ring == 1 ? -0.20 : 0.10,

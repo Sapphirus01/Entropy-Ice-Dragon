@@ -12,7 +12,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 
 public class OrbitingEntropyIcicleItemDisplayRenderer extends DisplayRenderer.ItemDisplayRenderer {
-  private static final float MODEL_SCALE = 1.44F;
 
   public OrbitingEntropyIcicleItemDisplayRenderer(EntityRendererProvider.Context context) {
     super(context);
@@ -59,7 +58,7 @@ public class OrbitingEntropyIcicleItemDisplayRenderer extends DisplayRenderer.It
       float interpolationProgress) {
     poseStack.pushPose();
     try {
-      float modelScale = MODEL_SCALE * ownerScale(entity);
+      float modelScale = OrbitingEntropyIcicleItemDisplayEntity.MODEL_SCALE * ownerScale(entity);
       poseStack.scale(modelScale, modelScale, modelScale);
       // The item mesh points along local +Y; the display entity faces along local +Z.
       poseStack.mulPose(Axis.XP.rotationDegrees(90.0F));

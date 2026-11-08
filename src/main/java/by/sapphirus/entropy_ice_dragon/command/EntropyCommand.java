@@ -22,7 +22,8 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
 @EventBusSubscriber(modid = Entropy_ice_dragon.MODID)
 public class EntropyCommand {
   private static final SimpleCommandExceptionType NOT_ENTROPY_ICE_DRAGON =
-      new SimpleCommandExceptionType(Component.literal("目标玩家不是熵冰龙"));
+      new SimpleCommandExceptionType(
+          Component.translatable("commands.entropy_ice_dragon.not_entropy_ice_dragon"));
 
   @SubscribeEvent
   public static void onRegisterCommands(RegisterCommandsEvent event) {
@@ -104,12 +105,11 @@ public class EntropyCommand {
     double threshold = EntropyAttachmentHandler.getCoreThreshold(target);
     source.sendSuccess(
         () ->
-            Component.literal(
-                target.getName().getString()
-                    + " 的熵值为 "
-                    + format(entropy)
-                    + "，当前熵蚀临界值为 "
-                    + format(threshold)),
+            Component.translatable(
+                "commands.entropy_ice_dragon.query_entropy",
+                target.getName(),
+                format(entropy),
+                format(threshold)),
         false);
     return 1;
   }
@@ -117,7 +117,10 @@ public class EntropyCommand {
   private static int queryEntropyIceStacks(ServerPlayer target, CommandSourceStack source) {
     int stacks = EntropyIceStackService.getStacks(target);
     source.sendSuccess(
-        () -> Component.literal(target.getName().getString() + " 的熵冰层数为 " + stacks), false);
+        () ->
+            Component.translatable(
+                "commands.entropy_ice_dragon.query_stacks", target.getName(), stacks),
+        false);
     return 1;
   }
 
@@ -134,19 +137,17 @@ public class EntropyCommand {
             : EntropyAttachmentHandler.addEntropy(target, value);
     source.sendSuccess(
         () ->
-            Component.literal(
-                target.getName().getString()
-                    + " 的熵值："
-                    + format(result.oldValue())
-                    + " -> "
-                    + format(result.newValue())
-                    + "（请求变化 "
-                    + format(result.requestedDelta())
-                    + "，实际变化 "
-                    + format(result.actualDelta())
-                    + "，clamp="
-                    + result.wasClamped()
-                    + ")"),
+            Component.translatable(
+                "commands.entropy_ice_dragon.modify_entropy",
+                target.getName(),
+                format(result.oldValue()),
+                format(result.newValue()),
+                format(result.requestedDelta()),
+                format(result.actualDelta()),
+                Component.translatable(
+                    result.wasClamped()
+                        ? "commands.entropy_ice_dragon.clamped"
+                        : "commands.entropy_ice_dragon.not_clamped")),
         false);
     return result.wasApplied() ? 1 : 0;
   }

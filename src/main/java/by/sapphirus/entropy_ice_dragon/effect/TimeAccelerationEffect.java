@@ -26,5 +26,10 @@ public class TimeAccelerationEffect extends MobEffect {
         Entropy_ice_dragon.addonId("time_acceleration_armor"),
         AttributeModifier.Operation.ADD_VALUE,
         EntropyIceAreaService::timeAccelerationArmorModifier);
+    addAttributeModifier(
+        Attributes.ARMOR_TOUGHNESS,
+        Entropy_ice_dragon.addonId("time_acceleration_armor_toughness"),
+        AttributeModifier.Operation.ADD_VALUE,
+        EntropyIceAreaService::timeAccelerationToughnessModifier);
   }
 }
