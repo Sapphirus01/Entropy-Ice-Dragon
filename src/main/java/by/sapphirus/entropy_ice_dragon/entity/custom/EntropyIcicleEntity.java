@@ -627,8 +627,8 @@ public class EntropyIcicleEntity extends AbstractArrow {
       return (float)
           (1.0
               + (OrbitingEntropyIcicleItemDisplayEntity.MODEL_SCALE
-                      * DragonVisualScale.SCALE_AT_GROWTH_70
-                  - 1.0)
+                          * DragonVisualScale.SCALE_AT_GROWTH_70
+                      - 1.0)
                   * (1.0 - handoffProgress(partialTick)));
     }
     if (remaining <= 0) {

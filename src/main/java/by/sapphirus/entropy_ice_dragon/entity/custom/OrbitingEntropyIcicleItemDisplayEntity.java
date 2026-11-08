@@ -330,7 +330,8 @@ public class OrbitingEntropyIcicleItemDisplayEntity extends Display.ItemDisplay 
     double age = level().getGameTime() + tickOffset - (this.entityData.get(DATA_FINALE_END) - 20);
     double t = Math.clamp(age / 20, 0, 1);
     // Integrate the accelerating angular speed, so both positions and tangents are continuous.
-    double angle = slot * Math.PI * 2 / ringCount + ring * 0.43 + age * 0.35 + 0.002625 * age * age;
+    double angle =
+        slot * Math.PI * 2 / ringCount + ring * 0.43 + age * 0.315 + 0.0023625 * age * age;
     Vec3 axis =
         new Vec3(
                 ring == 0 ? 0.14 : ring == 1 ? -0.20 : 0.10,
