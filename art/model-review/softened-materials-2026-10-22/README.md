@@ -2,7 +2,7 @@
 
 按本次确认的方向，轻度降低颜色饱和感，并减少表面繁杂花纹，重点处理四款熵冰鳞。修改已同步到正式资源和可编辑模型。
 
-[前后对照 PNG](comparison.png) · [离线对照 HTML](comparison.html) · [当前模型总览](../release-0.20.16/preview.png) · [当前可旋转预览](../release-0.20.16/preview.html) · [逐文件修改记录](revision.json)
+[前后对照 PNG](comparison.png) · [当前模型总览](../release-0.20.16/preview.png) · [逐文件修改记录](revision.json)
 
 对照图左侧为修改前、右侧为修改后。两侧读取同一份正式 OBJ 几何与 UV，分别使用修改前后的正式 PNG 图集；镜头、缩放、背景、光照一致。每幅附有 128 px 缩小观察图。
 

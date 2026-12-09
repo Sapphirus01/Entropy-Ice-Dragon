@@ -5,7 +5,6 @@
 ## 看图挑选
 
 - [四套 × 五件 PNG 对照](preview.png)：横向看同套五件，纵向比较同件的四种配色。
-- [可旋转预览](preview.html)：在浏览器打开本地文件，可切换四套对照或单套、拖动同步旋转、滚轮缩放，以及切换深浅背景。无需网络或本地服务器。
 - [SVG 对照](preview.svg)
 - [六组两两差异及计算口径](palette-differences.md) · [逐模型、逐视角完整数据](palette-differences.json)
 
@@ -42,7 +41,7 @@
 - `frostwhite/`、`amethyst/`、`glacier/`、`moonstone/`：各五组 `model.bbmodel` / `plan.json` / `notes.md`，各六张 32×32 材质、一张材质板、`manifest.json` 和方案 `notes.md`。
 - `source/geometry.json`、`source/glass-alpha.json`、`source/README.md`：冻结的共同几何/UV与透明度输入。独立重生成不需要旧候选目录。
 - `generate-variants.mjs`、`variants.json`：四套像素绘制源与索引。
-- `preview-core.mjs`、`render-palettes.mjs`、`preview.html`、`preview.png`、`preview.svg`：真实几何/材质的预览源与交付图。
+- `preview-core.mjs`、`render-palettes.mjs`、`preview.png`、`preview.svg`：真实几何/材质的预览源与交付图。
 - `measure-palette-structure.mjs`、`palette-differences.json`、`palette-differences.md`：本轮指定的配色差异测量源与结果。
 - `README.md`：本文件。
 

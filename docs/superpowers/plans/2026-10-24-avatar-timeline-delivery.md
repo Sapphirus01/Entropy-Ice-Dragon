@@ -72,4 +72,4 @@
 5. 时线单条代偿、最后一条代偿、致命接管、无安全位置无法接管、高熵120秒到期、重施法替换。末段与实际消耗／传送一致，不出现额外保护或延迟。
 6. 隐身、放逐、死亡、换维度、断线重登、走出再进入跟踪范围；不残留晶体，不误播结束；最多36条分支和多人同场时检查帧时间。
 
-预览入口：[模型说明](../../../art/model-review/avatar-timeline-2026-10-24/README.md)、[离线分镜](../../../art/model-review/avatar-timeline-2026-10-24/sequence.png)、[交互预览](../../../art/model-review/avatar-timeline-2026-10-24/preview.html)。
+预览入口：[模型说明](../../../art/model-review/avatar-timeline-2026-10-24/README.md)、[离线分镜](../../../art/model-review/avatar-timeline-2026-10-24/sequence.png)。

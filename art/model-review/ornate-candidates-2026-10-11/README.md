@@ -5,7 +5,6 @@
 ## 看图与模型入口
 
 - [实际模型总览 PNG](preview.png) · [SVG](preview.svg)
-- [可旋转画廊](preview.html)：浏览器打开本地文件；同件四款共用镜头与取景，可旋转、切换视角和背景。
 - [配色结构差异](palette-differences.md) · [详细数据](palette-differences.json)
 
 | 方向 | 配色重点 | 熵序冰弹 | 熵冰鳞 |
@@ -42,7 +41,7 @@
 - `locked/`：保留的两件冰锥和对应材质。
 - `source/`：共同几何、两件冰锥原始快照、保留前的旧候选文件指纹。
 - `generate-missiles.mjs`、`generate-scales.mjs`、`assemble-candidates.mjs`：创作与整理源文件。
-- `preview-core.mjs`、`render-gallery.mjs`、`preview.html`、`preview.png`、`preview.svg`：实际模型预览源与成果。
+- `preview-core.mjs`、`render-gallery.mjs`、`preview.png`、`preview.svg`：实际模型预览源与成果。
 - `measure-palette-structure.mjs`、`palette-differences.json`、`palette-differences.md`：差异计算源与结果。
 - `variants.json`、`retained-icicles.json`、本 `README.md`：索引和交付说明。
 

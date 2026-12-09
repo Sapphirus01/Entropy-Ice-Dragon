@@ -2,8 +2,8 @@
 
 按用户选定的 Balanced Design 图重建八件模型，已将本版模型和贴图写入正式资源。当前工作源为本目录的 `models/`。原有批准尺寸包络、模型朝向、枢轴和资源映射继续沿用。
 
-- [参考图与实际导出模型逐件对照](reference-comparison.html) / [对照 PNG](reference-comparison.png)
-- [可旋转的实际模型](preview.html) / [实际模型总览 PNG](preview.png)
+- [参考图与实际导出模型逐件对照（PNG）](reference-comparison.png)
+- [实际模型总览 PNG](preview.png)
 - [唯一参考图](approved-reference.png)
 - [上一版源文件与预览](../reference-refinement-2026-10-23/README.md)
 

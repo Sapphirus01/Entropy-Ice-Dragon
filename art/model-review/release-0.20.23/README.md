@@ -3,7 +3,6 @@
 版本日期：2026-10-24。本版应用最终选定的八件组合：普通熵冰锥、熵序冰弹、熵冰碎片使用重建版；熵乱冰锥与四款熵冰鳞沿用 0.20.22 中的上一版。
 
 - [组合预览 PNG](preview.png) / [SVG](preview.svg)
-- [可旋转预览](preview.html)：内嵌实际 OBJ 几何与贴图；正面、背面和侧面可分别查看。
 - [资源及源文件清单](manifest.json)
 - [静态交付检查](inspection.json)
 - [提交说明](COMMIT_MESSAGE.txt)

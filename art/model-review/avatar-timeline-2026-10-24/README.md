@@ -4,7 +4,6 @@
 
 这组资源用于已确认的化身、时线演出。原化身朦胧摆动虚影没有替换，时线龙形虚影也继续使用玩家当前 Dragon Survival 外观。
 
-- [可拖动时间的离线动作预览](preview.html)：四组演出、播放速度和镜头方位控制，材质全部内嵌。
 - [16 格分镜](sequence.png)：准备、展开、维持、消耗、合拢；化身汇聚、开口菱形、承伤和结算。
 - [实施与 IDEA 验收清单](../../../docs/superpowers/plans/2026-10-24-avatar-timeline-delivery.md)。
 

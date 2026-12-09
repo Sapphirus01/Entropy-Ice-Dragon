@@ -2,7 +2,7 @@
 
 2026-10-23。八件可编辑模型与像素材质已经制作，并替换当前工作区中的对应正式资源。项目版本仍为 0.20.22；没有提交或推送 Git。
 
-[实际模型总览](preview.png) · [可拖动旋转的本地预览](preview.html) · [用户选定的概念图](approved-reference.png) · [完整资源清单](manifest.json)
+[实际模型总览](preview.png) · [用户选定的概念图](approved-reference.png) · [完整资源清单](manifest.json)
 
 总览、交互预览和转台图读取本轮导出的 OBJ 顶点、逐顶点 UV 与正式 PNG，使用离线面光照。它们不是概念图再生成，也不是 Minecraft 截图。交互 HTML 已生成，当前环境没有可连接的浏览器，尚未做浏览器操作验收。
 

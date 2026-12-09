@@ -3,8 +3,7 @@
 依据本轮用户给出的第二张「Balanced Design」概念图，再次修订八件实际模型，并将资源写入项目工作区。重点是贴近参考中独立交叠的晶片、宽窄变化的亮脊和深浅分明的甲面，同时把熵乱冰锥略微压暗、偏紫。
 
 - [本版实际模型总览](preview.png) / [SVG](preview.svg)
-- [可旋转模型预览](preview.html)：每件模型独立旋转、缩放，并有参考视角、正面、背面、侧面按钮。
-- [上一版与本版同视角对照](comparison.html) / [对照 PNG](comparison.png)
+- [上一版与本版同视角对照（PNG）](comparison.png)
 - [用户指定的图2](approved-reference.png)
 - [上一版完整目录](../voxel-match-2026-10-23/README.md)
 

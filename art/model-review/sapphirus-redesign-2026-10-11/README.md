@@ -5,7 +5,6 @@
 ## 先看效果
 
 - [实际模型 PNG 总览](preview.png)：五件模型、冰弹晶芯、鳞面近景和鳞片背面。
-- [可旋转预览](preview.html)：用浏览器打开本地文件，拖动旋转、滚轮缩放，也可切换正反面与侧面。模型数据和纹理已内嵌，无需服务器或联网。
 - [SVG 总览](preview.svg)：与 PNG 使用同一组实际几何、UV 和材质。
 - [像素材质一览](materials/texture-sheet.png) · [参考来源和尺寸依据](reference-notes.md)
 
