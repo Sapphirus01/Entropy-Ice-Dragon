@@ -1,0 +1,15 @@
+Use case: precise-object-edit
+Asset type: Minecraft Dragon Survival species-selection pixel-art portrait.
+
+Input 1 — EDIT TARGET: the existing 49x294 selection portrait atlas, altar_icon.png. The top 49x147 half is the colored hover portrait; the bottom half is its grayscale idle state. Keep the original pixel-art style, framing, upward-facing side profile, starry dark background and mint-blue ornament at the top.
+Input 2 — ANATOMY AND COLOR REFERENCE ONLY: the user's detailed blue dragon illustration, 1D932C6E966B3F865BBC79205291A0D7.png. Do not reproduce its painted rendering, pose, signature or full-body composition.
+
+Primary request: make the dragon in the existing portrait more faithful to the reference while retaining the original deliberate low-resolution pixel clusters. Preserve its narrow vertical composition. Produce one colored half first; the matching grayscale half must be derived from the same finished pixels during atlas packaging.
+
+Correct the dragon's color hierarchy: cobalt and royal-blue scales occupy the largest area, with deep indigo shadows and selective azure highlights. The ventral armor consists of readable segmented gold plates with purple-red seams, rather than a broad neon-purple surface. Pale cyan belongs mainly on the crystalline horns and cheek fins, not as a large unstructured patch on the chest. Place restrained short gold edges on a few primary neck-scale rows. Keep a small purple eye.
+
+Correct the head within the existing pose: a long, defined muzzle, strong brow and layered cheek scales. Give the swept-back cyan horns a clear gold and purple-red root sheath. Preserve the portrait's current crop; do not introduce a tail crystal or append a full body. The diagonal pale streak and lower-left purple curls read as ice breath and swirling energy: preserve their motion in icy white/cyan, indigo and cool violet. Do not misread this region as ventral armor or invent wing fingers there.
+
+Style invariants: hard pixel edges, coherent small pixel clusters, restrained palette, existing light direction, original angular silhouette and readable contrast at 49x147. No painted gradients, blur, antialiased vector outlines, photorealism, glossy 3D, new ornaments, text, labels or watermark. Keep the star field and top decoration unchanged wherever possible.
+
+Production constraints: actual runtime atlas remains 49x294 RGBA, top=color and bottom=grayscale, both perfectly aligned. Preserve the original atlas separately. Do not replace skin textures, models, growth icons or any other UI asset.

@@ -1,0 +1,33 @@
+{
+  "method": "User-authorized local pixel refinement; no AI image generation and no interpolation of runtime artwork.",
+  "original_sha256": "f7518690b6c15ef74e2a749c7ef839d656ca0a41df030ee7818f0f5136e8c124",
+  "candidate_sha256": "31e3e539be7faa562483ed1aaa304a2f390e44fbc6d1fba5a173dc808b9d9ab4",
+  "atlas_size": [
+    49,
+    294
+  ],
+  "top_pixels_changed": 4248,
+  "protected_top_rows": 43,
+  "protected_top_unchanged": true,
+  "protected_dark_background_pixels": 1715,
+  "protected_dark_background_unchanged": true,
+  "material_pixel_counts": {
+    "ice": 190,
+    "blue": 1377,
+    "gold": 318,
+    "seam": 225,
+    "mist": 843,
+    "beam": 177,
+    "energy": 1116
+  },
+  "detail_pixels": 22,
+  "breath_edge_pixels": 46,
+  "grayscale_derived_from_same_color_pixels": true,
+  "alpha_extrema": [
+    255,
+    255
+  ],
+  "game_validated": false,
+  "installed": true,
+  "runtime_sha256": "31e3e539be7faa562483ed1aaa304a2f390e44fbc6d1fba5a173dc808b9d9ab4"
+}
